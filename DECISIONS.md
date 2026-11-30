@@ -13,6 +13,28 @@ Newest entries first.
 
 ---
 
+## 2026-12-01: Site accuracy and health, five pages verified, all correct
+
+The Tuesday routine under `playbooks/site-health.md`. The my ex will not return the children article of 30 Nov 2026 joined the
+ledger, so there are 59 legal pages and five a week. Verified: debt recovery, intervention orders, dying without a will,
+property after separation and contracts for business, the five oldest articles among the pages last verified on 9 Nov 2026.
+Every statement of law on them was read against the authorised versions that day and none needed correcting, so no page
+moved its dates. The Acts and provisions read are in each page's ledger row. Two things were checked because they changed
+on or near the day: the Corporations Act 2001 (Cth) and the Income Tax Assessment Act 1997 (Cth) each have a version in force
+from 1 December 2026 not yet compiled, made by Schedule 1 to the Treasury Laws Amendment (Financial Reporting System Reform)
+Act 2026, and the items concerned touch only financial reporting and auditing provisions, none of which any page relies on;
+and the Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (Cth) still commences on 1 July 2027, as the
+contracts article says.
+
+First run of December, so the structural audit ran: the gate passed with 113 checks and the photograph check passed; every
+indexable page is in the sitemap and nothing else is; every article is in feed.xml and every legal page in llms.txt; no
+duplicate titles or descriptions, one h1 a page, no skipped heading levels and no image without alt text; robots.txt is
+still permissive. The only pages with no inbound link are 404.html and the two noindex thank you pages, as intended, and the
+wills hub's 71 character title is the one CLAUDE.md accepts. No cross links were added, because the new article was already
+linked from the three pages that discuss its subject.
+
+---
+
 ## 2026-11-27: Demand scan, one FAQ entry added to faq.html, on what to do when an ex will not return the children, read against the headings of sections 67Q to 67V of the Family Law Act 1975 (Cth) on legislation.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 27 November 2026 with scripts/fees.py stamp.
 
 ---
