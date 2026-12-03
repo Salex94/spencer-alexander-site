@@ -13,6 +13,8 @@ Newest entries first.
 
 ---
 
+## 2026-12-04: Demand scan, one FAQ entry added to faq.html, on whether a handwritten note or a note on a phone is a valid will in Victoria, read against sections 7 and 9 of the Wills Act 1997 (Vic), version 036, on legislation.vic.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 4 December 2026 with scripts/fees.py stamp.
+
 ## 2026-12-01: Site accuracy and health, five pages verified, all correct
 
 The Tuesday routine under `playbooks/site-health.md`. The my ex will not return the children article of 30 Nov 2026 joined the
