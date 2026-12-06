@@ -15,7 +15,9 @@
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "brief": {
-  "sources": ["Corporations Act 2001 (Cth)"],
+  "sources": [
+   "Corporations Act 2001 (Cth)"
+  ],
   "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm setting up companies and drafting shareholder agreements and constitutions for founders, family businesses and co-owners, and acting when co-owners fall out, with the principal overseeing every matter.",
   "bullets": [
    "Under the Corporations Act 2001 (Cth), a proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and can have no more than 50 shareholders who are not employees.",
@@ -105,6 +107,10 @@
   {
    "href": "/insight-business-partner-disputes-victoria",
    "label": "Falling out with a business partner: what happens when the owners of a company cannot agree"
+  },
+  {
+   "href": "/insight-shareholder-dispute-lawyer",
+   "label": "Do I need a lawyer for a shareholder dispute, and what will it cost?"
   },
   {
    "href": "/insight-directors-duties-victoria",
