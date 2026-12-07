@@ -13,6 +13,48 @@ Newest entries first.
 
 ---
 
+## 2026-12-08: Site accuracy and health, five pages verified, two articles corrected for Acts passed on 2 December 2026
+
+The Tuesday routine under `playbooks/site-health.md`. The shareholder dispute article of 7 Dec 2026 joined the ledger, so
+there are 60 legal pages and five a week. Verified: guardianship and administration orders, child support, buying a
+business, advance care directives and spousal maintenance, the five oldest articles among the pages last verified on
+9 Nov 2026. Guardianship, buying a business, advance care directives and spousal maintenance were correct; the Acts and
+provisions read are in each page's ledger row. The Estate Agents Act 1980 (Vic) has a new version, 137, in force from
+25 Nov 2026, which commences the Housing Statement Reform Act 2025 amendments; sections 4 and 52, which the buying a
+business article relies on, are unchanged. Not the first run of the month, so no structural audit.
+
+- **Correction, insight-child-support-australia.html.** Old: "None of these reforms had been enacted when this guide was
+  last reviewed, so the rules described above continue to apply until each change commences." New: "The first stage
+  became law as the Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support
+  Scheme No. 1) Act 2026 (Cth), which received Royal Assent on 2 December 2026, and its changes take effect on 1 July 2027.
+  From that day Services Australia can refuse an application for an assessment, or for a change of assessment, where it
+  reasonably believes that letting it proceed would cause harm, and can dismiss an objection that has little or no
+  prospect of success. The rules for collecting unpaid amounts when a case moves from private collection to Services
+  Australia also change on that day. Until 1 July 2027, and for any announced measure not yet enacted, the rules described above
+  continue to apply." Source: Act No. 114 of 2026, read on legislation.gov.au: section 2, Schedules 1 to 3 commencing
+  1 July 2027; Schedule 1 items 4 and 9, new sections 30C and 98FA of the Child Support (Assessment) Act 1989, and the new
+  section 84A of the Child Support (Registration and Collection) Act 1988; Schedule 2, the changes to sections 23 to 39A of
+  that Act. The Sources line and the Article citations name the new Act. Current law the page states, including the three
+  and nine month arrears rule in section 39A and the 28 and 90 day objection periods in section 81, is unchanged until
+  1 July 2027.
+- **Correction out of turn, insight-testamentary-trusts.html**, found while checking the Income Tax Assessment Act
+  versions. The page called the minimum tax on discretionary trusts bills that were not yet law. Old: "and the bills for it
+  were introduced into Federal Parliament in October 2026." New: "and the bills for it, introduced into Federal Parliament
+  in October 2026, passed and received Royal Assent on 2 December 2026 as the Treasury Laws Amendment (Tax Reform No. 3)
+  Act 2026 (Cth) and the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 (Cth). The minimum tax
+  applies to income years starting on or after 1 July 2028." "the exclusion the bills give" became "the exclusion the law
+  gives", and "The bills are not yet law and may change before they pass, so anyone weighing the tax treatment of a
+  testamentary trust should take current advice." became "Anyone weighing the tax treatment of a testamentary trust,
+  including one in a will already signed, should take current advice." Source: Act No. 112 of 2026, section 2, Schedule 1
+  items inserting sections 101AC and 101AD into the Income Tax Assessment Act 1936, and item 21, which applies them to
+  income years starting on or after 1 July 2028; Act No. 113 of 2026, the 30 per cent rate. The page's description of the
+  testamentary trust exclusion matches section 101AD as enacted. Its other provisions were read again the same day, so the
+  page was dated with `--law-read` and its ledger row moved too.
+- Both pages were dated 8 Dec 2026 with `scripts/fees.py stamp`, which moved dateModified, the Open Graph time, the shown
+  updated date, the currency line to December 2026, the sitemap and llms.txt.
+
+---
+
 ## 2026-12-04: Demand scan, one FAQ entry added to faq.html, on whether a handwritten note or a note on a phone is a valid will in Victoria, read against sections 7 and 9 of the Wills Act 1997 (Vic), version 036, on legislation.vic.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 4 December 2026 with scripts/fees.py stamp.
 
 ## 2026-12-01: Site accuracy and health, five pages verified, all correct
