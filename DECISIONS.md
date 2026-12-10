@@ -13,6 +13,10 @@ Newest entries first.
 
 ---
 
+## 2026-12-11: Demand scan, one FAQ entry added to faq.html, on when the 12 months of separation before a divorce starts, read against sections 48, 49 and 50 of the Family Law Act 1975 (Cth), compilation C2025C00341, on legislation.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 11 December 2026 with scripts/fees.py stamp.
+
+---
+
 ## 2026-12-08: Site accuracy and health, five pages verified, two articles corrected for Acts passed on 2 December 2026
 
 The Tuesday routine under `playbooks/site-health.md`. The shareholder dispute article of 7 Dec 2026 joined the ledger, so
