@@ -19,7 +19,10 @@
   "text": "Under the Powers of Attorney Act 2014 (Vic), an enduring power of attorney can be made only by an adult who has the capacity to make it, so the time to act is while they can still understand what they are signing."
  },
  "brief": {
-  "sources": ["Powers of Attorney Act 2014 (Vic)", "Medical Treatment Planning and Decisions Act 2016 (Vic)"],
+  "sources": [
+   "Powers of Attorney Act 2014 (Vic)",
+   "Medical Treatment Planning and Decisions Act 2016 (Vic)"
+  ],
   "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm preparing enduring powers of attorney and appointments of medical treatment decision makers for adults across Victoria, and acting at VCAT when an attorney's conduct is questioned, with the principal overseeing every matter.",
   "bullets": [
    "An enduring power of attorney can cover financial matters, personal matters or both, and can be used from the day it is made unless it says otherwise.",
@@ -114,6 +117,10 @@
   {
    "href": "/insight-power-of-attorney-misuse",
    "label": "Misuse of a power of attorney in Victoria: what can you do?"
+  },
+  {
+   "href": "/insight-power-of-attorney-aged-care",
+   "label": "Can you use a parent's power of attorney to move them into aged care?"
   },
   {
    "href": "/wills-and-estates",
