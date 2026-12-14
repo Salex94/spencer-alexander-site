@@ -13,6 +13,24 @@ Newest entries first.
 
 ---
 
+## 2026-12-15: Site accuracy and health, five pages verified, all correct
+
+The Tuesday routine under `playbooks/site-health.md`. The power of attorney for an aged care move article of 14 Dec 2026
+joined the ledger, so there are 61 legal pages and five a week. Verified: directors' duties, fraudulent calumny,
+grandparents' rights, safe harbour and small business restructuring, and power of attorney misuse, the five oldest
+articles among the pages last verified on 9 Nov 2026. Every statement of law on them was read against the authorised
+versions that day and none needed correcting, so no page moved its dates. The Acts and provisions read are in each
+page's ledger row. Checked because they changed near the day: the Corporations Act 2001 (Cth) is now compiled as
+compilation 150 from 1 Dec 2026, and its version from 4 Dec 2026, made by Schedule 1 to the Treasury Laws Amendment
+(Strengthening Financial Systems and Other Measures) Act 2025, touches substantial holdings, registers, freezing orders
+and one word in section 191(2)(c), none of which changes a statement on the site; the Corporations Regulations 2001
+(Cth) amendments of 4 and 8 Dec 2026 change fee amounts, forms and the large proprietary company thresholds from
+financial years beginning 1 July 2027, which no page states. No later decision in Re the Estate of Iovenitti was found,
+so the fraudulent calumny article's hedged account stands. Not the first run of the month, so no structural audit.
+The faq.html Sources line queued from the audit of 23 Nov 2026 is still queued.
+
+---
+
 ## 2026-12-11: Demand scan, one FAQ entry added to faq.html, on when the 12 months of separation before a divorce starts, read against sections 48, 49 and 50 of the Family Law Act 1975 (Cth), compilation C2025C00341, on legislation.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 11 December 2026 with scripts/fees.py stamp.
 
 ---
