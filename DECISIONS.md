@@ -13,6 +13,10 @@ Newest entries first.
 
 ---
 
+## 2026-12-18: Demand scan, one FAQ entry added to faq.html, on taking the children overseas on holiday without the other parent's agreement, read against sections 65X, 65Y, 65YA, 65Z and 65ZAA of the Family Law Act 1975 (Cth), compilation C2025C00341, on legislation.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 18 December 2026 with scripts/fees.py stamp.
+
+---
+
 ## 2026-12-15: Site accuracy and health, five pages verified, all correct
 
 The Tuesday routine under `playbooks/site-health.md`. The power of attorney for an aged care move article of 14 Dec 2026
