@@ -13,6 +13,24 @@ Newest entries first.
 
 ---
 
+## 2026-12-21: Weekly article, what happens at a first meeting with a family lawyer, a Family Law hire guide
+
+New article insight-first-meeting-family-lawyer.html. Rotation: Family Law was due, its newest article 30 Nov 2026.
+Alternation: the newest article, insight-power-of-attorney-aged-care.html, was added by 2cacfa9, checked after
+unshallowing the clone, whose message carries `Article type: ordinary`, so a hire guide was due, matching the backlog
+marker. Topic: backlog item 5 of the scan of 18 Dec 2026, the recommendation. Read that run in the authorised versions:
+Family Law Act 1975 (Cth), compilation C2025C00341, still the latest with no unincorporated amendments, sections 12E,
+44, 48, 49, 60D and 60I; Legal Profession Uniform Law Application Act 2014 (Vic), version 018, Schedule 1 sections 174
+and 181. Fees quoted from playbooks/fees.json: the joint divorce application and consent orders for an agreed property
+settlement, recorded with scripts/fees.py snapshot. Photograph: none of the six spares suited, being people presented
+as a family, Flinders Street, a newspaper chart and binders already on the commercial pages, so Unsplash
+photo-1544787219-7f47ccb76574, a cup of tea and two biscuits on a coaster, was fetched by id, inspected and committed
+with its WebP sibling. family-law.html dated with scripts/fees.py stamp 2026-12-21 and no --law-read. Cross links
+wrapping existing words, no dates moved: faq.html first appointment answer, the de facto separation article, whose
+wordCount moved by one as the gate counts links, and service-divorce.html through its content file's related list.
+
+---
+
 ## 2026-12-18: Demand scan, one FAQ entry added to faq.html, on taking the children overseas on holiday without the other parent's agreement, read against sections 65X, 65Y, 65YA, 65Z and 65ZAA of the Family Law Act 1975 (Cth), compilation C2025C00341, on legislation.gov.au; faq.html's reviewed date, FAQPage dateModified, sitemap lastmod and the llms.txt Last updated line moved to 18 December 2026 with scripts/fees.py stamp.
 
 ---
