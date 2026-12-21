@@ -13,6 +13,22 @@ Newest entries first.
 
 ---
 
+## 2026-12-22: Site accuracy and health, five pages verified, all correct
+
+The Tuesday routine under `playbooks/site-health.md`. The first meeting with a family lawyer article of 21 Dec 2026
+joined the ledger, so there are 62 legal pages and five a week. Verified: agreed property settlement, business partner
+disputes, trustee company or lawyer, enforcing property orders, and terms and conditions, the five oldest articles among
+the pages last verified on 9 Nov 2026. Every statement of law on them was read against the authorised versions that day
+and none needed correcting, so no page moved its dates. The Acts and provisions read are in each page's ledger row.
+Checked because they changed near the day: the Corporations Act 2001 (Cth) is now compilation 151 from 4 Dec 2026, and
+its later versions from 8 Apr and 1 Jul 2027 touch none of the provisions the pages rely on; the Competition and Consumer
+Regulations 2010 (Cth) are compilation 101 from 5 Dec 2026, with regulation 90 unchanged; the Family Law Act 1975 (Cth)
+is still compilation 101 with no unincorporated amendments. The National Enforcement List practice direction was again
+confirmed by search of the court's own pages, whose site remains blocked. Not the first run of the month, so no
+structural audit. The faq.html Sources line queued from the audit of 23 Nov 2026 is still queued.
+
+---
+
 ## 2026-12-21: Weekly article, what happens at a first meeting with a family lawyer, a Family Law hire guide
 
 New article insight-first-meeting-family-lawyer.html. Rotation: Family Law was due, its newest article 30 Nov 2026.
