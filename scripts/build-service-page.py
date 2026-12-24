@@ -124,7 +124,7 @@ def main(path, outdir=None):
     chrome = re.search(r'<body>.*?</header>\n', hub, re.S).group(0).replace(' class="is-active"', "")
     if c["hub"] == "family-law" and "data-quick-exit" not in chrome:
         chrome = chrome.replace('<a class="skip-link" href="#main">Skip to content</a>\n',
-                                '<a class="skip-link" href="#main">Skip to content</a>\n  <a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a>\n', 1)
+                                '<a class="skip-link" href="#main">Skip to content</a>\n  <aside class="exit" aria-label="Quick exit"><a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a></aside>\n', 1)
     tail = hub[hub.index("  <footer class=\"site-footer\">"):]
     rail_call = re.search(r'<div class="rail-card">.*?<p class="rail-card__meta">.*?</p>\n          </div>', hub, re.S).group(0)
 

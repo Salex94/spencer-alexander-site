@@ -164,6 +164,13 @@ a.sa-logo { padding: 8px 0; }
   .form-in-view .mobile-enquire:not(:focus-visible) { display: none; }
 }
 @media (max-width: 339px) { .mobile-bar a { font-size: .9375rem; } .mobile-enquire { flex-basis: 31%; } }
+/* A phone held sideways has no height to spare, so the number moves up into a slimmer header and the bar steps aside */
+@media (min-width: 600px) and (max-width: 999px) and (max-height: 480px) {
+  .site-header__inner, .site-header--bar .site-header__inner { height: 58px; }
+  .header-right .btn { display: inline-flex; margin-right: 14px; }
+  .mobile-bar { display: none; }
+  .site-footer { padding-bottom: 34px; }
+}
 
 /* Quick exit on family law pages: one press leaves for a neutral site. A slim strip above everything on a phone. */
 .quick-exit { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; background: var(--ink); color: var(--light); border: 1px solid rgba(251, 249, 245, .3); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
@@ -171,10 +178,12 @@ a.sa-logo { padding: 8px 0; }
 .quick-exit:hover { background: var(--wine-deep); }
 .quick-exit:focus-visible { outline-color: var(--brass-rule); }
 @media (max-width: 999px) {
-  body > .quick-exit { position: sticky; inset: 0 0 auto; z-index: 65; display: flex; justify-content: center; width: 100%; min-height: 40px; padding: 6px 16px; border: 0; font-size: var(--text-xs); }
-  body > .quick-exit ~ .site-header { top: 40px; }
-  html.has-quick-exit { scroll-padding-top: 146px; }
-  body > .quick-exit ~ .site-header .mobile-menu { top: 40px; height: calc(100vh - 40px); height: calc(100dvh - 40px); }
+  .exit { position: sticky; top: 0; z-index: 65; }
+  .quick-exit { position: static; display: flex; justify-content: center; width: 100%; min-height: 44px; padding: 6px 16px; border: 0; font-size: var(--text-xs); }
+  .quick-exit:focus-visible { outline-offset: -4px; }
+  .exit ~ .site-header { top: 44px; }
+  html.has-quick-exit { scroll-padding-top: 150px; }
+  .exit ~ .site-header .mobile-menu { top: 44px; height: calc(100vh - 44px); height: calc(100dvh - 44px); }
 }
 
 /* The footer closes on the firm's name, the width of the page */
@@ -206,9 +215,11 @@ a.sa-logo { padding: 8px 0; }
 }
 
 /* 3. PAGE HEADINGS ========================================================= */
-/* Night ground, with the engraver's ruled lines behind the words */
+/* Night ground, with the engraver's ruled lines beside the words and never through them */
 section.field-dark:has(> .pagehero), section.field-dark.cta { position: relative; overflow: hidden; }
-section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; opacity: .3; pointer-events: none; }
+section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; opacity: .42; pointer-events: none; -webkit-mask-image: var(--clear); mask-image: var(--clear); --clear: linear-gradient(90deg, transparent 52%, #000 100%); }
+section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#000, transparent 118px, transparent calc(100% - 96px), #000); }
+@media (max-width: 999px) { section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { --clear: linear-gradient(transparent calc(100% - 84px), #000); } }
 .pagehero { position: relative; padding-block: clamp(28px, 3vw, 48px) clamp(56px, 6.6vw, 112px); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-bottom: clamp(44px, 6.4vw, 108px); font-size: var(--text-xs); line-height: 1.5; color: var(--light-soft); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
@@ -257,10 +268,10 @@ section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { co
 .pagehero__emblem--small { --fig: clamp(300px, 40vw, 680px); opacity: .5; }
 .pagehero__emblem--small.pagehero__emblem--estates { --fig: clamp(360px, 48vw, 800px); opacity: .42; }
 .pagehero > :not(.pagehero__emblem) { position: relative; z-index: 1; }
-@media (max-width: 899px) {
-  .pagehero__emblem { top: 0; translate: 0 -18%; opacity: .55; --fig: 92vw; --cut: .42; }
-  .pagehero__emblem--estates { --fig: 112vw; --cut: .5; opacity: .46; }
-  .pagehero__emblem--small { opacity: .34; }
+/* Narrower than a laptop, the words need the whole width, so the figure sits smaller in the corner above them */
+@media (max-width: 1099px) {
+  .pagehero__emblem, .pagehero__emblem--small { top: 0; translate: 0 -46%; opacity: .74; --fig: clamp(236px, 58vw, 560px); --cut: .4; }
+  .pagehero__emblem--estates, .pagehero__emblem--small.pagehero__emblem--estates { translate: 0 -50%; opacity: .62; --fig: clamp(280px, 66vw, 640px); --cut: .46; }
 }
 
 /* What a practice area covers, advice on one side and disputes on the other */
@@ -454,7 +465,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .article-toc[open] > summary::after { content: "\2212"; }
 .article-toc .article-toc ol, .article-toc ol { padding: 0 0 18px; list-style: none; }
 .article-toc li { font: 400 1rem/1.4 var(--sans) !important; margin: 0 !important; }
-.article-toc li a { display: flex; align-items: center; min-height: 40px; padding: 6px 0; text-decoration-color: transparent; }
+.article-toc li a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; text-decoration-color: transparent; }
 @media (min-width: 1200px) { .article-toc ol { columns: 2; column-gap: var(--g); } .article-toc li { break-inside: avoid; } }
 
 /* A prompt to call, set between two rules */
@@ -491,6 +502,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .charges thead th { border-top: 1px solid var(--hair-strong); font-size: var(--text-sm); color: var(--stone); }
 .charges .charges__group th { padding-top: 26px; text-align: left; white-space: normal; font: 400 1.1875rem/1.35 var(--serif); color: var(--wine-deep); }
 .charges__source, .charges__note { font-size: var(--text-sm); color: var(--stone); }
+.charges th .charges__note { display: block; margin-top: 2px; }
 .article__body .charges__note, .article__body .charges__source { font: 400 var(--text-sm)/1.6 var(--sans); }
 .print-only { display: none; }
 
@@ -736,41 +748,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .limit h3 { grid-column: 1 / 7; } .limit p { grid-column: 7 / -1; margin-top: 13px; }
 }
 
-/* The film, then the principal in his own words */
-.film { position: relative; }
-.film__player { position: relative; }
-.film__frame { position: relative; aspect-ratio: 16 / 9; max-height: 100vh; max-height: 100svh; width: 100%; overflow: hidden; background: var(--night); }
-.film__video { width: 100%; height: 100%; object-fit: cover; background: var(--night); }
-.is-playing .film__video { object-fit: contain; }
-.film__say { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--m); padding-bottom: clamp(32px, 4.4vw, 80px); background: linear-gradient(90deg, rgba(26, 7, 12, .94), rgba(26, 7, 12, .72) 34%, rgba(26, 7, 12, 0) 66%); pointer-events: none; }
-.film__say::before { content: ""; position: absolute; inset: 0; background: url(../assets/emblems/lines.svg) 0 50% / cover no-repeat; opacity: .42; -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 58%); mask-image: linear-gradient(90deg, #000 20%, transparent 58%); }
-.film__say > * { position: relative; }
-.film__title { font: 200 clamp(2.75rem, 1rem + 6.2vw, 7.75rem)/.99 var(--serif); letter-spacing: -.036em; max-width: 6.6em; }
-.film__play { display: none; align-items: center; gap: 18px; margin-top: clamp(20px, 2.4vw, 42px); padding: 0; min-height: 64px; border: 0; background: none; color: var(--light); font: 500 1.0625rem/1.2 var(--sans); cursor: pointer; pointer-events: auto; }
-.js .film__play { display: inline-flex; }
-.film__play::before { content: ""; position: absolute; inset: -100vh -100vw; display: none; }
-.film__play-btn { display: grid; place-items: center; width: 64px; height: 64px; background: var(--brass); color: var(--night); transition: background-color .2s; }
-.film__play-btn svg { width: 22px; height: 22px; margin-left: 3px; }
-.film__play:hover .film__play-btn { background: var(--light); }
-.film__play:hover .film__play-label { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
-.is-playing .film__say, .is-ended .film__say { visibility: hidden; }
-html:not(.js) .film__say { position: static; background: none; }
-.film__card { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; background: var(--night); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; pointer-events: none; }
-.is-ended .film__card { opacity: 1; visibility: visible; transition-delay: 0s; pointer-events: auto; }
-.film__after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 24px var(--m) 0; }
-.film__after p { max-width: 44em; font-size: 1rem; color: var(--light-soft); }
-.film__after-phone { display: none; }
-.film__after-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 899px) {
-  .film__frame { aspect-ratio: auto; height: min(118vw, 100svh - 128px); min-height: 400px; }
-  .film__video { object-position: 71% 50%; }
-  .film__say { background: linear-gradient(180deg, rgba(26, 7, 12, 0) 34%, rgba(26, 7, 12, .8) 72%, var(--night)); padding-bottom: 28px; }
-  .film__say::before { background-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent 46%, #000 88%); mask-image: linear-gradient(180deg, transparent 46%, #000 88%); }
-  .film__title { font-size: clamp(2.75rem, 12.2vw, 5rem); }
-  .film__after-desk { display: none; } .film__after-phone { display: inline; }
-  .film__after-actions, .film__after-actions .btn { width: 100%; }
-}
-
+/* The principal, in his own words */
 .principal { padding-block: var(--air); }
 .principal blockquote { font: 200 clamp(2.375rem, .6rem + 6vw, 7.5rem)/1.03 var(--serif); letter-spacing: -.034em; text-indent: -.4em; text-wrap: balance; }
 .principal figcaption { margin-top: clamp(24px, 2.6vw, 40px); font-size: var(--text-sm); color: var(--brass); }
@@ -845,7 +823,7 @@ html:not(.js) .film__say { position: static; background: none; }
 
 /* 8. PRINT ================================================================= */
 @media print {
-  .site-header, .mobile-menu, .mobile-bar, .skip-link, .quick-exit, .rail, .film, .cta, .site-footer, .hero__art, .pagehero__emblem, .room__fig, .article-callout, .reach,
+  .site-header, .mobile-menu, .mobile-bar, .skip-link, .exit, .rail, .cta, .site-footer, .hero__art, .pagehero__emblem, .room__fig, .article-callout, .reach,
   .filters, .load-more, .article-foot, .article-toc, .hero__actions, .pagehero__actions, .resource-subscribe, .btn { display: none !important; }
   *, *::before, *::after { background: none !important; color: #111 !important; box-shadow: none !important; }
   body { padding: 0 !important; font-size: 11pt; }

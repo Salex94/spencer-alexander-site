@@ -8,7 +8,7 @@ This file summarises the firm and lists its published legal guidance. All articl
 
 ## Key pages
 
-- [Home](https://www.spenceralexander.com.au/): Overview of the firm and its three practice areas, with a 54 second video introduction from the principal, Spencer Alexander, filmed in the firm's Box Hill offices; the transcript is carried in the page's VideoObject markup.
+- [Home](https://www.spenceralexander.com.au/): Overview of the firm and its three practice areas, commercial law, wills and estates and family law, with the advice it gives and the disputes it handles in each, and three legal time limits that cannot wait.
 - [Commercial Law](https://www.spenceralexander.com.au/commercial-law.html): Commercial lawyers in Box Hill, Melbourne: business structures, contracts, sales and acquisitions, leasing, commercial disputes and debt recovery in Victoria.
 - [Family Law](https://www.spenceralexander.com.au/family-law.html): Family lawyers in Box Hill, Melbourne: divorce and separation, parenting arrangements, property settlement, binding financial agreements, intervention orders.
 - [Wills & Estates](https://www.spenceralexander.com.au/wills-and-estates.html): Wills and estates lawyers in Box Hill, Melbourne: wills, powers of attorney, probate and estate administration, contested estates and family provision claims.

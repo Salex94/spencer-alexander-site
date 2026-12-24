@@ -153,7 +153,7 @@
     if (!el) return;
     e.preventDefault();
     // On phones the Quick exit strip sits above the sticky header, so the landing point moves down by its height
-    var qe = document.querySelector("body > .quick-exit");
+    var qe = document.querySelector(".exit");
     var off = 84 + (qe && getComputedStyle(qe).position === "sticky" ? qe.offsetHeight : 0);
     var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
     if (top < 0) top = 0;
@@ -214,94 +214,6 @@
       );
     }
   }, true);
-  // Home page film: click to play, source chosen for the device, end card stays up when it ends
-  var film = document.querySelector("[data-film]");
-  if (film) {
-    var video = film.querySelector("video");
-    // The poster is fetched only as the band approaches, so it never competes with the first paint
-    var posterSrc = video.getAttribute("data-poster");
-    if (posterSrc) {
-      if ("IntersectionObserver" in window) {
-        var posterIo = new IntersectionObserver(function (entries) {
-          if (entries.some(function (e) { return e.isIntersecting; })) { video.poster = posterSrc; posterIo.disconnect(); }
-        }, { rootMargin: "1200px 0px" });
-        posterIo.observe(film);
-      } else {
-        video.poster = posterSrc;
-      }
-    }
-    var playBtn = film.querySelector("[data-film-play]");
-    var card = film.querySelector("[data-film-card]");
-    var after = film.querySelector("[data-film-after]");
-    var replay = film.querySelector("[data-film-replay]");
-    var chosen = false;
-    var quiet = function (p) { if (p && p.catch) p.catch(function () {}); };
-    // With script running, the overlay is the one control until play; without it the native controls stay
-    video.removeAttribute("controls");
-    var pickSource = function () {
-      if (chosen) return;
-      chosen = true;
-      var small = video.getAttribute("data-src-720");
-      var large = video.getAttribute("data-src-1080");
-      var conn = navigator.connection || {};
-      var slow = !!conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || "");
-      var handheld = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches;
-      var pick = small && (slow || handheld) ? small : large;
-      if (pick) video.src = pick;
-    };
-    var loadCard = function () {
-      if (!card || card.hasAttribute("data-loaded")) return;
-      var small = card.getAttribute("data-src-small");
-      card.setAttribute("data-loaded", "");
-      card.src = small && card.clientWidth < 700 ? small : card.getAttribute("data-src");
-    };
-    var leaveNativeSurfaces = function () {
-      var fs = document.fullscreenElement || document.webkitFullscreenElement;
-      if (fs === video) {
-        quiet(document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen && document.webkitExitFullscreen()));
-      } else if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) {
-        video.webkitExitFullscreen();
-      }
-      if (document.pictureInPictureElement === video && document.exitPictureInPicture) quiet(document.exitPictureInPicture());
-    };
-    var start = function () {
-      pickSource();
-      video.setAttribute("controls", "");
-      quiet(video.play());
-      video.focus({ preventScroll: true });
-    };
-    // If the file cannot play, the overlay comes back so the visitor can try again
-    video.addEventListener("error", function () {
-      film.classList.remove("is-playing", "is-ended");
-      video.removeAttribute("controls");
-      if (after) after.hidden = true;
-      chosen = false;
-    });
-    if (playBtn) playBtn.addEventListener("click", start);
-    // The play event is the one place that sets the playing state, however playback was resumed
-    video.addEventListener("play", function () {
-      film.classList.add("is-playing");
-      film.classList.remove("is-ended");
-      video.setAttribute("controls", "");
-      if (card) card.setAttribute("aria-hidden", "true");
-      if (after) after.hidden = true;
-    });
-    video.addEventListener("playing", loadCard);
-    video.addEventListener("ended", function () {
-      var hadFocus = film.contains(document.activeElement);
-      leaveNativeSurfaces();
-      loadCard();
-      film.classList.add("is-ended");
-      video.removeAttribute("controls");
-      if (card) card.removeAttribute("aria-hidden");
-      if (after) after.hidden = false;
-      if (hadFocus && replay) replay.focus({ preventScroll: true });
-    });
-    if (replay) replay.addEventListener("click", function () {
-      video.currentTime = 0;
-      start();
-    });
-  }
 })();
 
   // Contents list: open on wide screens, collapsed on phones so the answer comes first
