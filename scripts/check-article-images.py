@@ -38,14 +38,13 @@ def article_photos():
         if not os.path.exists(page):
             continue
         html = open(page, encoding="utf-8").read()
-        # Each card/hero is an <a href="/insight-*"> (clean URL, no .html since
-        # 15 Aug 2026; the old .html form is still accepted) shortly followed
-        # by its <img>.
-        for m in re.finditer(
-            r'href="/?(insight-[^"#?]+?)(?:\.html)?"[\s\S]{0,600}?src="assets/photos/([^"]+)"',
-            html,
-        ):
-            used[stem(m.group(2))].add(m.group(1) + ".html")
+        # Each card is a block holding its photograph and then its title, which is its one link (24 Dec 2026). The
+        # clean address carries no .html since 15 Aug 2026; the old form is still accepted.
+        for card in re.findall(r'<article class="(?:post-card|featured)[^"]*">[\s\S]*?</article>', html):
+            photo = re.search(r'src="assets/photos/([^"]+)"', card)
+            link = re.search(r'href="/?(insight-[^"#?]+?)(?:\.html)?"', card)
+            if photo and link:
+                used[stem(photo.group(1))].add(link.group(1) + ".html")
     return used
 
 

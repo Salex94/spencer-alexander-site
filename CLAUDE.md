@@ -124,8 +124,9 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
-- **Names a screen reader hears.** Each article card is named by its own title, with `t-` and `m-` ids made from the
-  article's address, and the gate checks that every id is used once.
+- **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
+  the whole card, so a screen reader hears the title and Google reads it as the words of the link. The gate checks
+  that, and that every id is used once.
 - Version keys: styles.css v10, site.css v28, site.js v21 on every page, and engrave.js v1 on the home page.
 
 ## Before publishing anything, run the gate

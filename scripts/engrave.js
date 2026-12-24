@@ -16,9 +16,9 @@
   var END = 3000;
   var HEAD = [.513, .37];                        /* the middle of the head, as a share of the picture */
   var query = new URLSearchParams(location.search), asked = query.get('at'), at = asked === null ? null : Math.max(0, +asked || 0);
-  var calm = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = w.matchMedia('(prefers-reduced-motion: reduce)').matches, calm = still;
 
-  function plain() { art.classList.add('is-plain'); d.documentElement.setAttribute('data-ready', ''); }
+  function plain() { img.style.opacity = ''; art.classList.add('is-plain'); d.documentElement.setAttribute('data-ready', ''); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function ease(t, a, b) { var x = clamp((t - a) / (b - a), 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); }
   function out(t, a, b) { var x = clamp((t - a) / (b - a), 0, 1); return 1 - Math.pow(1 - x, 1.55); }
@@ -158,6 +158,14 @@
   var t = at !== null ? at : (calm || seen ? END : 0), loaded = false, waiting = false, late, last = 0, frames = 0, slow = 0, hurry = 1;
 
   function settle() { draw(t); d.documentElement.setAttribute('data-ready', ''); }
+  /* the finished picture comes up out of the dark, for a visitor who has seen the opening and for a computer that cannot draw it */
+  function rise() {
+    settle();
+    if (still || at !== null || !canvas.animate) return;
+    img.style.opacity = 0;                                                         /* the photograph beneath never shows through */
+    var up = canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
+    up.onfinish = up.oncancel = function () { img.style.opacity = ''; };
+  }
   function tick(now) {
     if (last) {
       var gap = now - last; frames++; if (gap > 55) slow++;
@@ -183,7 +191,7 @@
     } catch (e) { return plain(); }
     loaded = true; clearTimeout(late);
     if (w.performance && performance.now() > 3500) hurry = 4;                      /* a visitor on a slow connection has waited enough */
-    if (t >= END || at !== null) (d.fonts ? d.fonts.ready : Promise.resolve()).then(settle);
+    if (t >= END || at !== null) (d.fonts ? d.fonts.ready : Promise.resolve()).then(rise);
     else if (waiting) { waiting = false; last = 0; requestAnimationFrame(tick); }
   }
   function decoded(i) { return i.decode ? i.decode() : new Promise(function (yes, no) { if (i.complete) yes(); else { i.onload = yes; i.onerror = no; } }); }

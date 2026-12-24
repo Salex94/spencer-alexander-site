@@ -214,13 +214,10 @@
     var top = document.querySelector(".featured"), lead = null;
     if (top && cards.length) {
       lead = cards[0].cloneNode(true);
-      lead.setAttribute("href", top.getAttribute("href"));
       [["picture", "picture"], [".post-cat", ".post-cat"], [".post-card__title", ".featured__title"], [".post-card__excerpt", ".featured__excerpt"], [".post-card__meta", ".post-meta"]].forEach(function (p) {
         var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
         if (to && from) to.innerHTML = from.innerHTML;
       });
-      Array.prototype.forEach.call(lead.querySelectorAll("[id]"), function (x) { x.id += "-lead"; });
-      ["aria-labelledby", "aria-describedby"].forEach(function (k) { if (lead.hasAttribute(k)) lead.setAttribute(k, lead.getAttribute(k) + "-lead"); });
     }
     var area = was.get("area") || "all", every = was.has("every");
     find.value = was.get("find") || "";
@@ -248,7 +245,7 @@
     if (more) more.addEventListener("click", function () {
       var next = cards.filter(function (c) { return !c.offsetHeight; })[0];
       every = true; show();
-      if (next) next.focus({ preventScroll: true });
+      if (next) next.querySelector("a").focus({ preventScroll: true });
     });
     find.addEventListener("input", show);
     show();

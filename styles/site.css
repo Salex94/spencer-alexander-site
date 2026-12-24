@@ -59,10 +59,10 @@ main:focus { outline: 0; }
 .btn--primary:hover, .btn--outline:hover { background: var(--wine-deep); border-color: var(--wine-deep); color: var(--light); }
 
 /* A quiet link with its arrow */
-.card-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; color: var(--wine); text-decoration: underline; text-decoration-color: var(--hair-strong); }
+.card-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; color: var(--wine); text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: .22em; }
 .card-link:hover { text-decoration-color: currentColor; }
 .card-link svg, .related__link svg, .faq-more svg { flex: none; stroke-width: 1.4; transition: transform .25s var(--ease); }
-.card-link:hover svg, .related__link:hover svg, .faq-more:hover svg { transform: translateX(4px); }
+.card-link:hover svg, .featured:hover .card-link svg, .related__link:hover svg, .faq-more:hover svg { transform: translateX(4px); }
 .article-foot .card-link:hover svg { transform: translateX(-4px); }
 
 /* Photographs share one treatment, wine ink on ivory paper, so pictures from many sources read as one set */
@@ -694,7 +694,13 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 
 .post-cat { font: 500 var(--text-xs)/1.45 var(--sans); color: var(--wine); }
 .post-meta { font-size: var(--text-sm); color: var(--stone); }
-.featured { display: grid; gap: 26px var(--g); text-decoration: none; }
+/* A card is a block whose title is its one link, and the link reaches over the whole of it */
+.featured, .post-card { position: relative; }
+.featured__title a, .post-card__title a { color: inherit; text-decoration: none; }
+.featured__title a::after, .post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.featured__title a:focus-visible, .post-card__title a:focus-visible { outline: none; }
+.featured__title a:focus-visible::after, .post-card__title a:focus-visible::after { outline: 3px solid var(--wine); outline-offset: 4px; }
+.featured { display: grid; gap: 26px var(--g); }
 .featured__media { position: relative; }
 .featured__media picture { aspect-ratio: 8 / 5; }
 .featured__media .post-cat, .post-card__media .post-cat { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 8px 16px 0 0; background: var(--ivory); }
@@ -717,7 +723,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .find__count { min-height: 1.6em; margin-top: 8px; font-size: var(--text-sm); color: var(--stone); }
 @media (min-width: 56.25em) { .find { margin-left: calc((100% + var(--g)) / 3); } }
 .post-grid { display: grid; gap: 56px var(--g); }
-.post-card { display: block; text-decoration: none; }
+.post-card { display: block; }
 .post-card__media { position: relative; }
 .post-card__media picture { aspect-ratio: 8 / 5; }
 .post-card__body { padding-top: 16px; }

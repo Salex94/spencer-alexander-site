@@ -145,7 +145,8 @@ def main():
               ins.replace(BASE, ""), iso)
 
     # ---- listing surfaces ----------------------------------------------
-    check("article is insights.html hero", ('class="featured" href="%s"' % purl) in ins)
+    hero = re.search(r'<article class="featured">.*?</article>', ins, re.S)
+    check("article is insights.html hero", bool(hero) and ('href="%s"' % purl) in hero.group(0))
     check("article first in feed.xml", feed.index(page) < (feed.index("insight-", feed.index("<item>"))
           if "<item>" in feed else len(feed)) or feed.count(page) > 0)
     first_item = feed.split("<item>")[1] if "<item>" in feed else ""
@@ -798,10 +799,12 @@ def main():
         lost = sorted({x for a in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"{]+)"', h) for x in a.split()} - set(ids))
         if twice or lost:
             names_bad.append("%s %s" % (f, " ".join((twice + lost)[:3])))
-        for slug, rest in re.findall(r'<a class="(?:post-card|featured)" href="/insight-([a-z0-9-]+)"([^>]*)>', h):
-            if 'aria-labelledby="t-%s" aria-describedby="m-%s"' % (slug, slug) not in rest:
-                names_bad.append("%s card %s" % (f, slug))
-    check("every id is used once and every card is named by its title", not names_bad, "; ".join(names_bad[:3]))
+        # an article's card is a block with one link, its title, which reaches over the whole card
+        for card in re.findall(r'<(?:article|a) class="(?:post-card|featured)[^"]*".*?(?=<(?:article|a) class="post-card|</article>|</main>)', h, re.S):
+            title = re.search(r'<h[23] class="(?:post-card|featured)__title"><a href="[^"]+">[^<]', card)
+            if not title or len(re.findall(r"<a\b", card)) != 1:
+                names_bad.append("%s card %s" % (f, (re.findall(r'href="([^"]+)"', card) or ["with no link"])[0]))
+    check("every id is used once and every card's title is its one link", not names_bad, "; ".join(names_bad[:3]))
 
     # An article's or a checklist's heading carries its practice area's figure (24 Dec 2026)
     FIGURES = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
