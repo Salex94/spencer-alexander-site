@@ -82,7 +82,7 @@ main:focus { outline: 0; }
 .duo::after, .article-figure picture::after, .featured__media picture::after, .post-card__media picture::after { background: #2B0B13; mix-blend-mode: screen; }
 
 /* A telephone number stays on one line, and no heading or link in a list ends on a single word */
-a[href^="tel:"]:not(.btn, .close__call) { white-space: nowrap; }
+a[href^="tel:"]:not(.btn, .close__call, .footer-num, .info-block__val a) { white-space: nowrap; } /* the numbers that stand alone may take two lines, which only text made very large needs */
 .related__link, .faq-q, .scope summary, .reach__text > strong:first-child, .svc__title, .fee-note__t, .rail-list li, h3, h4 { text-wrap: balance; }
 
 /* Larger text, chosen in the browser or on the phone, never pushes a line past the edge of the page */
@@ -233,7 +233,7 @@ a.sa-logo { padding: 8px 0; }
 .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px var(--g); }
 .footer-col__h { margin-bottom: 6px; font: 500 var(--text-xs)/1.45 var(--sans); color: var(--brass); }
 .footer-links { display: grid; justify-items: start; }
-.footer-num { font: 300 1.75rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--light); white-space: nowrap; }
+.footer-num { font: 300 1.75rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--light); }
 .footer-addr { display: grid; justify-items: start; }
 .footer-addr span { padding: 9px 0; }
 .site-footer .sa-logo { display: block; margin: clamp(56px, 7vw, 120px) 0 clamp(26px, 3vw, 44px); color: var(--light); }
@@ -633,7 +633,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .hero-rating .stars { display: none; }
 .hero-rating strong { font-weight: 500; }
 
-.contact-grid { display: grid; gap: 72px var(--g); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px var(--g); }
 .info-block { padding: 16px 0 20px; border-top: 1px solid var(--hair); }
 .info-block:first-child { border-top-color: var(--hair-strong); }
 .info-block__label { font: 500 var(--text-xs)/1.45 var(--sans); color: var(--wine); }
@@ -651,7 +651,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .form-card__d { margin: 14px 0 26px; max-width: 38em; }
 .form-card__d a { text-decoration-color: var(--brass-rule); }
 .form { display: grid; gap: 22px; }
-.form-row { display: grid; gap: 22px var(--g); }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px var(--g); }
 .field { display: grid; align-content: end; min-width: 0; }
 .form-row:has(.form__error:not([hidden])) .field { align-content: start; }
 .field label { font-size: 1rem; font-weight: 500; line-height: 1.4; }
@@ -667,7 +667,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .field .form__error { margin: 2px 0 6px; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
 .form__note { font-size: var(--text-sm); line-height: 1.6; color: var(--stone); }
 .form.is-sending button[type="submit"] { opacity: .72; cursor: progress; }
-@media (min-width: 40em) { .form-row { grid-template-columns: 1fr 1fr; align-items: end; } }
+@media (min-width: 40em) { .form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
 @media (min-width: 62.5em) {
   .contact-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
   .form-card { grid-column: 1 / 8; padding-right: clamp(0px, 3vw, 64px); }
