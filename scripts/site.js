@@ -86,7 +86,7 @@
   var head = document.querySelector(".site-header--over"), first = document.querySelector(window.matchMedia("(max-width: 43.6875em)").matches ? ".hero h1" : ".hero");
   if (head && first && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
-      var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      var now = entries[entries.length - 1], past = !now.isIntersecting && now.boundingClientRect.top < 0; // the latest word, where two arrive together
       head.classList.toggle("site-header--over", !past);
       head.classList.toggle("site-header--bar", past);
     }, { rootMargin: "-68px 0px 0px 0px" }).observe(first);
@@ -103,7 +103,7 @@
   var night = document.querySelector(".site-header--night"), heading = document.querySelector("main > section.field-dark:first-child");
   if (night && heading && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
-      night.classList.toggle("site-header--night", entries[0].isIntersecting);
+      night.classList.toggle("site-header--night", entries[entries.length - 1].isIntersecting);
     }, { rootMargin: "-84px 0px 0px 0px" }).observe(heading);
   }
   // The fixed call bar on phones steps aside while one of the page's own call buttons is on screen, and while the menu is open
@@ -368,7 +368,7 @@
   var card = form.closest(".form-card") || form;
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
-      document.body.classList.toggle("form-in-view", entries[0].isIntersecting);
+      document.body.classList.toggle("form-in-view", entries[entries.length - 1].isIntersecting);
     }).observe(card);
   }
   // The sentence stands above the field it is about, where neither the call bar nor a phone's own keyboard can cover it, and
