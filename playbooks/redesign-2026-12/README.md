@@ -14,6 +14,9 @@ the steps for publishing it and for undoing it.
      price of the firm's, as `playbooks/article.md` now sets out.
    - `index.html` and `insights.html` keep the branch's version, and the new article's cards are added by hand, the
      newest first. On the front page the day in a card's last line sits inside `<span class="nowrap">`.
+   - A photograph that came with an article from main has only its 800 pixel files. Download it again at 1280 by 800
+     from the address in the article's `og:image`, look at it, and run `python3 scripts/make-webp.py --photo` with the
+     download and its number, which writes all four sizes. Take its row out of `playbooks/photographs.md` if it is there.
    - `faq.html`, a hub or a service page changed on both sides keeps the branch's markup and gains main's words. A
      service page is changed in its content file and rebuilt with `scripts/build-service-page.py`.
    - `playbooks/fees.json` and `playbooks/fees-renditions.json` keep the branch's version, and

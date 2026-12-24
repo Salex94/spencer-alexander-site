@@ -34,7 +34,9 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   Each row says in whole sentences what the fixed fee covers and what would add to it. The same scopes stand in the
   private schedule, so a change to one is made to the other the same day. The page says that the fee in the engagement
   letter is the one that applies and that a price quoted for the firm anywhere else may be out of date, because old
-  copies are still quoted elsewhere. A service page and a hub set their fee note out in labelled rows.
+  copies are still quoted elsewhere. Between the halves and the rows, three steps say how a visitor finds out the cost,
+  the free first call, the fee in writing and their own decision, and the class `work--level` keeps them on one line. A
+  service page and a hub set their fee note out in labelled rows.
 - **Each service has one name** in the markup, the menus, the headings and llms.txt.
 
 **The design**
@@ -53,14 +55,23 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
   page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
   `playbooks/photographs.md` lists the photographs already chosen and ready to use, with what each suits and its alt
-  text, and an article takes one of those first. Spencer's portrait is large on the home
-  page and the About page and small beside the buttons on a service page, and appears nowhere else without his word.
+  text, and an article takes one of those first. Spencer's portrait is large on the home page and the About page and
+  small beside the buttons on a service page, and appears nowhere else without his word. The front page offers it as
+  AVIF first, which `scripts/make-plate.py` writes, and WebP after.
+- **Typeface files.** A page fetches a core file for each weight, holding the characters the pages use, and the full
+  file only for a sign outside it. `scripts/core-fonts.py` writes the core files and is run again after a full file is
+  replaced. Spectral 600 is there for bold words in the reading text, because a browser given no bold thickens the
+  letters itself and smears them. The stand-in typefaces in `styles/styles.css` are set to the width of the site's own
+  words, weight by weight, so nothing moves when the real ones arrive.
 - **The opening** on the home page is drawn by `scripts/engrave.js`: lines are ruled across the dark, swell into his
   portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
   plays once a visit. The firm's name, the headline and the telephone number are on the screen from the first paint and
   never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the finished
   picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores. Never put
-  anything in front of the words, and never make it longer.
+  anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the first
+  screen has been scrolled past, waits without drawing while a picture is still on its way, leaves the photograph alone
+  after nine seconds without one, and gives a computer with no graphics card the finished picture at once. To look at
+  it on such a computer, add `?play` to the address, or `?at=1400` to hold it at that many thousandths of a second.
 - **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
   practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
   words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate, and
@@ -102,6 +113,11 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   comes back as they left it.
 - **The executor's checklist** keeps its ticks on the visitor's own device, and the privacy page says so. The separation
   checklist never does, because a device in that home may be shared.
+- **The next page** is made ready in the background while a visitor points at its link or presses it, by a few lines at
+  the end of `scripts/site.js`, in browsers that know how. The front page is only fetched and never drawn ahead, so its
+  opening is not spent unseen.
+- **Blocks below the first screen** settle into place as they arrive, side by side ones a moment apart, and on a phone
+  within about a quarter of a second. Prices, time limits, answers and anything a visitor came to read stay put.
 - **What must keep holding on every page**: text enlarged to twice its size and a window enlarged to 400 per cent lose
   nothing; everything can be reached and seen with a keyboard, with a brass ring on dark grounds and a wine one on
   light; Escape closes a menu; a visitor who asks for less motion gets none; high contrast themes keep the photographs
