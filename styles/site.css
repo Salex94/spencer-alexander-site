@@ -1126,8 +1126,8 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .print-only { display: block !important; margin-top: 18px; font-size: 11pt; }
   main:not(:has(.print-only))::after { content: "Spencer Alexander Lawyers, Suite 10, 1 Main Street, Box Hill VIC 3128. (03) 9125 8355. spenceralexander.com.au"; display: block; margin: 18pt var(--m) 0; padding-top: 8pt; border-top: 1px solid #999; font-size: 11pt; }
   img { max-height: 90mm; }
-  h1, h2, h3, h4, dt, summary, caption, .label, .sa-eyebrow, .step__t { break-after: avoid; }
-  h1, h2, h3, h4, dt, li, figure, blockquote, .svc, .author-card, .fee, .fee-rows > div, .charges tr, .limit, .step, .reach { break-inside: avoid; }
+  h1, h2, h3, h4, dt, summary, caption, .label, .sa-eyebrow, .step__t, .section-head { break-after: avoid; }
+  h1, h2, h3, h4, dt, li, figure, blockquote, .section-head, .post-card, .svc, .author-card, .fee, .fee-rows > div, .charges tr, .limit, .step, .reach { break-inside: avoid; }
   .faq-item::details-content, .scope::details-content { content-visibility: visible; block-size: auto; }
   .faq-q__ic, .scope__ic { display: none; }
 }
