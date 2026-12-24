@@ -34,7 +34,6 @@ main:focus { outline: 0; }
 /* Small labels, headings and leads */
 .label, .sa-eyebrow, .eyebrow-light { display: block; font: 500 var(--text-xs)/1.45 var(--sans); letter-spacing: .012em; color: var(--wine); }
 .eyebrow-light, .field-dark .label, .field-wine .label { color: var(--brass); }
-.sa-rule { display: none; }
 .h2 { font: 200 clamp(2rem, 1.2rem + 2.9vw, 4.25rem)/1.07 var(--serif); letter-spacing: -.024em; color: var(--wine-deep); }
 .field-dark .h2, .field-wine .h2 { color: var(--light); }
 .lead { font: 300 var(--text-lead)/1.46 var(--serif); }
@@ -67,19 +66,19 @@ main:focus { outline: 0; }
 .article-foot .card-link:hover svg { transform: translateX(-4px); }
 
 /* Photographs share one treatment, wine ink on ivory paper, so pictures from many sources read as one set */
-.duo, .article-figure picture, .featured__media picture, .post-card__media picture { position: relative; display: block; overflow: hidden; isolation: isolate; background: var(--linen); }
-.duo img, .article-figure img, .featured__media img, .post-card__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.22) brightness(.92); }
-.duo::before, .article-figure picture::before, .featured__media picture::before, .post-card__media picture::before,
-.duo::after, .article-figure picture::after, .featured__media picture::after, .post-card__media picture::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.article-figure picture, .featured__media picture, .post-card__media picture { position: relative; display: block; overflow: hidden; isolation: isolate; background: var(--linen); }
+.article-figure img, .featured__media img, .post-card__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.22) brightness(.92); }
+.article-figure picture::before, .featured__media picture::before, .post-card__media picture::before,
+.article-figure picture::after, .featured__media picture::after, .post-card__media picture::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 @media (forced-colors: active) {
-  .duo::before, .duo::after, .article-figure picture::before, .article-figure picture::after, .featured__media picture::before, .featured__media picture::after, .post-card__media picture::before, .post-card__media picture::after { display: none; }
+  .article-figure picture::before, .article-figure picture::after, .featured__media picture::before, .featured__media picture::after, .post-card__media picture::before, .post-card__media picture::after { display: none; }
   .filters button[aria-pressed="true"] { border-bottom: 3px solid Highlight; }
 }
 @media (forced-colors: active) and (prefers-color-scheme: dark) {
   .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='m1 1 7 7 7-7'/%3E%3C/svg%3E") !important; }
 }
-.duo::before, .article-figure picture::before, .featured__media picture::before, .post-card__media picture::before { background: #F2E7DC; mix-blend-mode: multiply; }
-.duo::after, .article-figure picture::after, .featured__media picture::after, .post-card__media picture::after { background: #2B0B13; mix-blend-mode: screen; }
+.article-figure picture::before, .featured__media picture::before, .post-card__media picture::before { background: #F2E7DC; mix-blend-mode: multiply; }
+.article-figure picture::after, .featured__media picture::after, .post-card__media picture::after { background: #2B0B13; mix-blend-mode: screen; }
 
 /* A telephone number stays on one line, and no heading or link in a list ends on a single word */
 a[href^="tel:"]:not(.btn, .close__call, .footer-num, .info-block__val a) { white-space: nowrap; } /* the numbers that stand alone may take two lines, which only text made very large needs */
@@ -87,7 +86,7 @@ a[href^="tel:"]:not(.btn, .close__call, .footer-num, .info-block__val a) { white
 
 /* Larger text, chosen in the browser or on the phone, never pushes a line past the edge of the page */
 .sa-logo, .room__name { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.room__say, .room__side, .room__more { overflow-wrap: break-word; }
+.room__say, .room__side { overflow-wrap: break-word; }
 .reach__text strong, .site-footer a, main a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 /* 2. HEADER, MENUS, FOOTER ================================================= */
@@ -630,7 +629,6 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 
 /* 6. CONTACT, ABOUT, INSIGHTS ============================================== */
 .hero-rating { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-size: var(--text-sm); color: var(--brass); text-decoration-color: var(--brass-rule); }
-.hero-rating .stars { display: none; }
 .hero-rating strong { font-weight: 500; }
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px var(--g); }
@@ -878,7 +876,6 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
     @keyframes grow { from { transform: scale(.94); } to { transform: scale(1.06); } }
   }
 }
-.room__more { grid-column: 1 / 2; padding-inline: var(--m); margin-top: 22px; }
 
 /* on a laptop a room fits one screen, from its name to its last link */
 @media (min-width: 62.5em) and (max-height: 1000px) {
