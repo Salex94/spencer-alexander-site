@@ -1146,7 +1146,9 @@ PROMISE_RX = re.compile(r"\bpublish(?:es|ed|ing)?\b(?: \w+){0,4} (?:fixed )?(?:f
                         r"|\b(?:fees?|prices?) (?:published|listed|shown) on\b|\b(?:fee|price) list\b(?! since)"
                         r"|\bfees page (?:lists|gives|shows|publishes|quotes|carries|says)\b|\bevery (?:fee|price) at a glance\b"
                         r"|\b(?:listed|published) (?:fees?|prices?)\b|\bsee (?:our|the) prices\b|\ball prices are\b"
-                        r"|\b(?:fees?|prices?)\b[^.]{0,60}\b(?:is|are) on (?:our|the) fees page\b", re.I)
+                        r"|\b(?:fees?|prices?)\b[^.]{0,60}\b(?:is|are) on (?:our|the) fees page\b"
+                        # a description that ends "and our fee" promises the reader a figure the page does not give
+                        r"|\band (?:our|the firm's) (?:fixed )?fees?[.\"]|\bthe firm's fees? for\b", re.I)
 # A court or ASIC publishes a fee list of its own, and the fee for publishing the probate notice is a fee to publish.
 NOT_OURS_RX = re.compile(r"\bASIC\b|\bSupreme Court\b|\bProbate Office\b|\bCommonwealth\b|\bnotice\b|\badvertis|\bthe Court(?:'s)?\b", re.I)
 PRICED_PARTS = ('class="fee__price"', 'class="fee__gst"', "pagehero__prices", 'class="fee-index__price"', '"priceRange"',
