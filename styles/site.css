@@ -240,6 +240,7 @@ a.sa-logo { padding: 8px 0; }
 .footer-social { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 20px; }
 .footer-social a, .footer-links a, .footer-addr a, .footer-num { display: inline-flex; align-items: center; min-height: 44px; }
 .footer-addr a { overflow-wrap: anywhere; }
+.footer-addr a[target] { white-space: nowrap; } /* Safari parted 1 from Main Street */
 .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px var(--g); }
 .footer-col__h { margin-bottom: 6px; font: 500 var(--text-xs)/1.45 var(--sans); color: var(--brass); }
 .footer-links { display: grid; justify-items: start; }
@@ -253,7 +254,7 @@ a.sa-logo { padding: 8px 0; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; font-size: .875rem; line-height: 1.6; }
 @media (max-width: 43.6875em) { .footer-cols > :first-child { grid-column: 1 / -1; } }
 @media (min-width: 43.75em) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
-@media (min-width: 62.5em) {
+@media (min-width: 67.5em) {
   .footer-top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / 5; }
   .footer-cols { grid-column: 5 / -1; grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -439,6 +440,7 @@ section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#00
 .svc p { margin-top: 12px; line-height: 1.62; max-width: 40rem; }
 @media (min-width: 47.5em) {
   .svc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: var(--g); align-items: baseline; }
+  .svc__title { padding-right: 16px; } /* a heading breaks before it runs into its paragraph */
   .svc p { margin-top: 0; }
 }
 .svc p a, .prose a, .fee-note a, .step__d a, .brief a, .faq-a a, .article-sources a, .rail-card__d a, .form__note a, .info-block a, .bio a { text-decoration-color: var(--brass-rule); }
@@ -744,7 +746,8 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .bio__body > * + * { margin-top: 1.1em; }
 .bio__body p { font: 400 var(--text-read)/1.6 var(--serif); max-width: 40rem; }
 .bio__body p.bio__lead { font: 300 var(--text-lead)/1.4 var(--serif); letter-spacing: -.008em; color: var(--wine-deep); max-width: none; }
-@media (min-width: 56.25em) { .bio { grid-template-columns: repeat(12, minmax(0, 1fr)); } .bio__media { grid-column: 1 / 6; } .bio__body { grid-column: 7 / -1; } }
+@media (min-width: 56.25em) { .bio { grid-template-columns: repeat(12, minmax(0, 1fr)); } .bio__media { grid-column: 1 / 6; } .bio__body { grid-column: 7 / -1; }
+  .section-head:has(+ .bio) > .h2 { grid-column: 7 / -1; font-size: min(clamp(2rem, 1.2rem + 2.9vw, 4.25rem), 4.3vw); } } /* his name stands over his own words */
 .quals { margin-top: var(--air); padding-top: 18px; border-top: 1px solid var(--hair-strong); }
 .quals__grid { display: grid; gap: 28px var(--g); margin-top: 22px; }
 .cred__k { font: 300 clamp(1.375rem, 1.2rem + .7vw, 1.75rem)/1.2 var(--serif); letter-spacing: -.012em; color: var(--wine-deep); text-wrap: balance; }
@@ -972,6 +975,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
    headings are held to what the screen can carry, and every line may break, so nothing runs off the side */
 @media (max-width: 12.5em) {
   html main { overflow-wrap: anywhere; }
+  html .footer-addr a[target] { white-space: normal; }
   html main :is(a[href^="tel:"]:not(#_), .nowrap, .thesis span, .reach > a) { white-space: normal; }
   html :is(.pagehero__title, .cta__title, .practice__title, .limits__title, .close__title, .h2, .faq-group__h, .form-card__t, .featured__title, .voice blockquote, .principal blockquote) { font-size: 12.5vw; }
   html :is(.article__body h2, .article__body .article__lead, .review-card__q, .step__t, .fee-note__t, .rail-card__t, .svc__title, .post-card__title, .limit h3, .reach__text > strong:first-child) { font-size: 10.5vw; }
@@ -1026,7 +1030,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 .limits__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(20px, 2vw, 36px); }
 @media (min-width: 56.25em) {
   .limit { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .limit__n { margin-right: -.3em; }
+  .limit__n { margin-right: -.3em; font-size: min(clamp(4rem, 1.6rem + 8.2vw, 10.5rem), calc(10.8vw - 8px)); } /* Six months stands clear of the words beside it */
   .limit h3 { grid-column: 1 / 7; } .limit p { grid-column: 7 / -1; margin-top: 13px; }
 }
 
