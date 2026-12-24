@@ -3,7 +3,7 @@
   "use strict";
   document.documentElement.classList.add("js");
   // A number stays on the line with its unit, so 21 never parts from days, and so does a section with its number, and a
-  // heading or a link never breaks inside a hyphenated word. The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
+  // heading, a link or the opening lines beneath a heading never break inside a hyphenated word. The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
   var body = document.getElementById("main");
   if (body && document.createTreeWalker) {
     var units = /(\d) (?=(?:business )?(?:days?|weeks?|months?|years?|hours?|minutes?|per cent|million|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)\b)/g;
@@ -19,7 +19,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".btn[href^='tel:']"), function (el) {
       texts(el, /\d/).forEach(function (n) { n.data = n.data.replace(/\(0\d\) \d{4} \d{4}/, function (all) { return all.replace(/ /g, "\u00a0"); }); });
     });
-    Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, main a"), function (el) {
+    Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, main a, .pagehero__lead, .article__lead"), function (el) {
       texts(el, /[a-z]-[a-z]/i).forEach(function (n) {
         var line = document.createElement("span");
         n.data.split(/([a-z]+(?:-[a-z]+)+)/i).forEach(function (part, i) {

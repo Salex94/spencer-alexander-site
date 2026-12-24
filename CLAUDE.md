@@ -72,9 +72,12 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   wills and estates and the two strands for family law. They sit beside the words and never behind them, at every
   width. In the front page's practice rooms a figure rises like a quarter of the sun from the foot of the disputes'
   half and turns a little as the page passes, on a wide screen a closing band carries a quarter of the figure its page
-  opened on, and the two checklists on the resources page carry their own. The fine ruled lines of a dark heading run
-  at its side, or along its foot on a phone, and a page that opens on ruled lines and no figure closes on them too. An article or a checklist carries its own area's figure in its heading,
-  `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and the gate checks it.
+  opened on, and the two checklists on the resources page carry their own. The fine ruled lines of a dark heading begin
+  where its words end, run along its foot on a phone, and on a short heading keep to the corners that hold no words, so
+  they never pass behind a line of text. A short heading whose title leaves room beneath it carries `pagehero--foot` for
+  the lower corner. A page that opens on ruled lines and no figure closes on them too. An article or a checklist carries
+  its own area's figure in its heading, `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and the gate
+  checks it.
 - **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
   page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
@@ -172,9 +175,9 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
-- **A number stays on the line with its unit**, so 21 never parts from days, nor section from its number, and a heading or a link never breaks
-  inside a hyphenated word. A few lines at the top of `scripts/site.js` see to both, so the pages themselves keep
-  plain spaces and hyphens.
+- **A number stays on the line with its unit**, so 21 never parts from days, nor section from its number, and a heading, a link or the
+  opening lines beneath a heading never break inside a hyphenated word. A few lines at the top of `scripts/site.js`
+  see to both, so the pages themselves keep plain spaces and hyphens.
 - **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
   the whole card, so a screen reader hears the title and Google reads it as the words of the link. The gate checks
   that, and that every id is used once.

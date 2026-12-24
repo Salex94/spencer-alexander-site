@@ -263,10 +263,15 @@ a.sa-logo { padding: 8px 0; }
 }
 
 /* 3. PAGE HEADINGS ========================================================= */
-/* Night ground, with the engraver's ruled lines beside the words and never through them */
+/* Night ground, with the engraver's ruled lines beside the words and never through them: the words of a heading end within 53.75rem of its left edge, and there the lines begin */
 main > section.field-dark:first-child, section.field-dark.cta { position: relative; overflow: hidden; }
-section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; --clear: linear-gradient(90deg, transparent 62%, #000 100%); }
-section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#000, transparent 118px, transparent calc(100% - 96px), #000); }
+section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; --clear: linear-gradient(90deg, transparent max(62%, 53.75rem), #000 100%); }
+/* a short heading fills its two sides, so the lines keep to the corners with no words, the top right and, where the title leaves room, the bottom left */
+@media (min-width: 62.5em) {
+  section.field-dark:has(> .pagehero--side)::before { inset: 0 0 auto 32%; height: 116px; opacity: .5; --lines: url(../assets/emblems/lines.svg) 100% 0 / max(100vw, 1200px) auto no-repeat; --clear: radial-gradient(farthest-side at 100% 0, #000 12%, transparent); }
+  section.field-dark:has(> .pagehero--foot)::after { content: ""; position: absolute; inset: auto 52% 0 0; height: 70px; background: #DDBE98; opacity: .5; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 0 100% / max(100vw, 1200px) auto no-repeat; --clear: radial-gradient(farthest-side at 0 100%, #000 12%, transparent); -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; }
+}
+@media (min-width: 62.5em) and (max-height: 1000px) { section.field-dark:has(> .pagehero--side)::before { height: 66px; } }
 /* on a phone and a tablet only the foot shows them, so only the foot is drawn, at one pitch on every page */
 @media (max-width: 62.4375em) { section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { inset: auto 0 0; height: 64px; --lines: url(../assets/emblems/lines.svg) 50% 100% / auto 560px no-repeat; --clear: linear-gradient(transparent, #000); } }
 .pagehero { position: relative; padding-block: clamp(28px, 3vw, 48px) clamp(56px, 6.6vw, 112px); }
@@ -588,7 +593,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
   body:has(.pagehero__emblem[src*="estates"]) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/estates.svg); }
   body:has(.pagehero__emblem[src*="family"]) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/family.svg); }
   /* and a page that opened on the ruled lines closes on them */
-  body:not(:has(.pagehero__emblem)) .field-wine.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; --clear: linear-gradient(90deg, transparent 70%, #000); -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; }
+  body:not(:has(.pagehero__emblem)) .field-wine.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; --clear: linear-gradient(90deg, transparent max(70%, 58.75rem), #000); -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; }
 }
 
 /* 5. ARTICLES AND READING PAGES ============================================ */
