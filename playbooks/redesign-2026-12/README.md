@@ -24,9 +24,9 @@ the steps for publishing it and for undoing it.
    - `playbooks/fees.json` and `playbooks/fees-renditions.json` keep the branch's version, and
      `python3 scripts/fees.py snapshot` is run once every sentence the check prints has been read.
    - `scripts/content-backlog.md` keeps main's version. Any row whose angle asks for the firm's prices is reworded to
-     ask what moves the cost and how the fee is settled. Three questions that people often ask and no page yet answers
-     are added to it as article items, each for its own practice area: leaving a commercial lease early, a landlord
-     changing the locks over unpaid rent, and changing the locks at home after separation.
+     ask what moves the cost and how the fee is settled. Three subjects the FAQ page answers only in a paragraph are
+     added to it as article items: leaving a commercial lease early, a landlord changing the locks over unpaid rent, and
+     changing the locks at home after separation.
 2. Run `python3 scripts/propagate-chrome.py`, then `python3 scripts/check-publish.py`,
    `python3 scripts/check-article-images.py` and `python3 scripts/refresh-google-rating.py`. All must pass.
 3. Read the merged pages once more for law and for price, and look at the front page, a hub, a service page, an article

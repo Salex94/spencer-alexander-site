@@ -76,8 +76,13 @@ in the browser. The current page and its practice area are marked in the menus o
 uses a screen reader. A few statements of law were made exact, each read again on 24 December 2026 in the authorised
 version: when an enduring power of attorney has effect, sections 37 and 39 of the Powers of Attorney Act 2014 (Vic), and
 the Federal Circuit and Family Court's filing fees, sections 2.02 to 2.06 and Schedule 1 of the Family Law (Fees)
-Regulations 2022 (Cth), compilation 2, which now stand in the Sources lines of the pages that give them. No other page's
-law was read again for this.
+Regulations 2022 (Cth), compilation 2, which now stand in the Sources lines of the pages that give them. Three questions
+people often ask were added to the FAQ page, each answered from Acts read the same day in the version then in force:
+leaving a commercial lease early, from sections 60 to 62 of the Retail Leases Act 2003 (Vic), version 027; a landlord
+changing the locks over unpaid rent, from section 146 of the Property Law Act 1958 (Vic), version 142, section 85 of the
+Supreme Court Act 1986 (Vic), version 113, and section 89 of the Retail Leases Act; and changing the locks at home after
+separation, from section 114 of the Family Law Act 1975 (Cth), compilation 101, and sections 81 and 82 of the Family
+Violence Protection Act 2008 (Vic), version 071. No other page's law was read again for this.
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.
