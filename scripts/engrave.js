@@ -6,7 +6,8 @@
    The photograph stands beneath the canvas from the first paint, so it is what shows if anything here cannot run: no
    WebGL, no script, a slow phone, or a visitor who has asked for less motion, who sees the finished picture at once.
    scripts/make-plate.py writes the working picture this file reads. Add ?at=1400 to the address to hold the opening at
-   that many milliseconds, which is how its frames are photographed. */
+   that many milliseconds, which is how its frames are photographed, or ?play to see it move on a computer that has no
+   graphics card, where a visitor is given the finished picture. */
 (function (w, d) {
   'use strict';
   var art = d.querySelector('[data-plate]');
@@ -14,7 +15,7 @@
   var canvas = art.querySelector('canvas'), img = art.querySelector('img'), title = d.getElementById('h1');
   var END = 3000;
   var HEAD = [.513, .37];                        /* the middle of the head, as a share of the picture */
-  var asked = new URLSearchParams(location.search).get('at'), at = asked === null ? null : Math.max(0, +asked || 0);
+  var query = new URLSearchParams(location.search), asked = query.get('at'), at = asked === null ? null : Math.max(0, +asked || 0);
   var calm = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function plain() { art.classList.add('is-plain'); d.documentElement.setAttribute('data-ready', ''); }
@@ -108,9 +109,14 @@
     return { cut: out(t, 0, 1300), swell: ease(t, 420, 1420), move: out(t, 0, 460) * (1 - ease(t, 780, 1480)), dev: ease(t, 1660, END), shine: -.5 + 2.4 * ease(t, 1300, 2300), clock: t / 1000 };
   }
 
-  var gl;
-  try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }); } catch (e) { /* no-op */ }
+  function context(card) { try { return canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: card }); } catch (e) { return null; } }
+  var gl = context(true);
+  var soft = !gl, card;
+  if (soft) gl = context(false);
   if (!gl) return plain();
+  card = gl.getExtension('WEBGL_debug_renderer_info');
+  if (card && /swiftshader|llvmpipe|softpipe|basic render|software/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL))) soft = true;
+  if (soft && !query.has('play')) calm = true;                                     /* no graphics card: one still picture, drawn once */
   gl.clearColor(26 / 255, 7 / 255, 12 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);   /* the page's own ground, never a black frame */
   gl.getExtension('OES_standard_derivatives');
   var prog = gl.createProgram(), ok = [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].every(function (z) {
@@ -149,21 +155,23 @@
   var seen = false;
   try { seen = sessionStorage.getItem('sa-opening') === '1'; sessionStorage.setItem('sa-opening', '1'); } catch (e) { /* no-op */ }
   if (location.hash.length > 1) seen = true;
-  var t = at !== null ? at : (calm || seen ? END : 0), loaded = false, last = 0, frames = 0, slow = 0, hurry = 1;
+  var t = at !== null ? at : (calm || seen ? END : 0), loaded = false, waiting = false, late, last = 0, frames = 0, slow = 0, hurry = 1;
 
   function settle() { draw(t); d.documentElement.setAttribute('data-ready', ''); }
   function tick(now) {
     if (last) {
       var gap = now - last; frames++; if (gap > 55) slow++;
-      if (frames > 10 && slow / frames > .5) t = END;            /* a machine this slow gets the finished picture */
+      /* a machine this slow gets the finished picture, and so does a visitor who has already left the first screen */
+      if ((frames > 10 && slow / frames > .5) || w.scrollY > canvas.clientHeight) t = END;
       t = Math.min(t + Math.min(gap, 50) * hurry, loaded ? END : 700);
     }
     last = now; draw(t);
-    if (t < END || !loaded) requestAnimationFrame(tick); else { stop(); settle(); }
+    if (t < END) { if (loaded || t < 700) requestAnimationFrame(tick); else waiting = true; }   /* nothing is redrawn while a picture is on its way */
+    else if (loaded) { stop(); settle(); }
   }
   /* a visitor who starts to scroll, tap or type is never kept watching */
   function skip() { hurry = 4; }
-  var cues = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+  var cues = ['wheel', 'touchmove', 'scroll', 'pointerdown', 'keydown'];
   cues.forEach(function (c) { w.addEventListener(c, skip, { passive: true }); });
   function stop() { cues.forEach(function (c) { w.removeEventListener(c, skip); }); }
 
@@ -173,12 +181,16 @@
       gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, plate);
     } catch (e) { return plain(); }
-    loaded = true;
+    loaded = true; clearTimeout(late);
+    if (w.performance && performance.now() > 3500) hurry = 4;                      /* a visitor on a slow connection has waited enough */
     if (t >= END || at !== null) (d.fonts ? d.fonts.ready : Promise.resolve()).then(settle);
+    else if (waiting) { waiting = false; last = 0; requestAnimationFrame(tick); }
   }
   function decoded(i) { return i.decode ? i.decode() : new Promise(function (yes, no) { if (i.complete) yes(); else { i.onload = yes; i.onerror = no; } }); }
   var plate = new Image(); plate.src = canvas.getAttribute('data-src');
-  Promise.all([decoded(img), decoded(plate)]).then(load, function () { t = END; plain(); });
+  function give() { t = END; plain(); }
+  late = setTimeout(give, 9000);                                                   /* a picture that never comes: the photograph alone */
+  Promise.all([decoded(img), decoded(plate)]).then(load, give);
   if (t < END && at === null) {
     /* the words are painted first, then the first line is cut */
     var begun = false, begin = function () { if (!begun) { begun = true; requestAnimationFrame(tick); } };
@@ -186,5 +198,6 @@
     setTimeout(begin, 350);
   }
   var pending;
-  w.addEventListener('resize', function () { if (!loaded || t < END) return; cancelAnimationFrame(pending); pending = requestAnimationFrame(function () { draw(t); }); });
+  function again() { if (!loaded || t < END || d.hidden) return; cancelAnimationFrame(pending); pending = requestAnimationFrame(function () { draw(t); }); }
+  w.addEventListener('resize', again); w.addEventListener('pageshow', function (e) { if (e.persisted) again(); }); d.addEventListener('visibilitychange', again);
 })(window, document);
