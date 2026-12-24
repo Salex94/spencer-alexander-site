@@ -107,7 +107,7 @@
     }, { rootMargin: "-84px 0px 0px 0px" }).observe(heading);
   }
   // The fixed call bar on phones steps aside while one of the page's own call buttons is on screen, and while the menu is open
-  var calls = document.querySelectorAll(".hero .btn--accent, .pagehero .btn[href^='tel:'], .rail-card .btn[href^='tel:'], .cta .btn[href^='tel:'], .close__call");
+  var calls = document.querySelectorAll("main .btn[href^='tel:'], .close__call");
   if (calls.length && "IntersectionObserver" in window) {
     var shown = [];
     var watch = new IntersectionObserver(function (entries) {

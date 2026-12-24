@@ -1146,7 +1146,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 /* 8. PRINT ================================================================= */
 @media print {
   .site-header, .mobile-menu, .mobile-bar, .skip-link, .exit, .rail, .cta, .site-footer, .hero__art, .pagehero__emblem, .room__fig, .article-callout, .reach:not(.reach--urgent), .find, .close, .jump, .faq-back,
-  .filters, .load-more, .article-foot, .article-toc, .hero__actions, .pagehero__actions, .resource-subscribe, .btn { display: none !important; }
+  .filters, .load-more, .article-foot, .article-toc, .hero__actions, .pagehero__actions, .resource-subscribe, .tick-note, .btn { display: none !important; }
   *, *::before, *::after { background: none !important; color: #111 !important; box-shadow: none !important; }
   body { padding: 0 !important; font-size: 11pt; }
   .hero, .pagehero, .section { min-height: 0; padding-block: 12pt; }
