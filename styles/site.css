@@ -666,7 +666,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .scope[open] .scope__ic svg { transform: rotate(45deg); }
 .scope__d { padding: 0 clamp(0px, 6vw - 24px, 44px) 24px 0; }
 .scope__d > * + * { margin-top: .8em; }
-.charges-block { overflow-x: auto; }
+.charges-block { overflow-x: auto; container-type: inline-size; }
 .charges { width: 100%; border-collapse: collapse; font: 400 1rem/1.5 var(--sans); font-variant-numeric: lining-nums tabular-nums; }
 .charges caption { padding-bottom: 14px; text-align: left; font: 500 var(--text-xs)/1.45 var(--sans); color: var(--wine); }
 .charges th, .charges td { padding: 12px 20px 12px 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; font-weight: 400; }
@@ -675,6 +675,11 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .charges .charges__group th { padding-top: 26px; text-align: left; white-space: normal; font: 400 1.1875rem/1.35 var(--serif); color: var(--wine-deep); }
 .charges__source, .charges__note { font-size: var(--text-sm); color: var(--stone); }
 .charges__source { max-width: 36rem; }
+/* where a visitor's text is so large that a charge and its amount no longer fit side by side, the amount goes beneath */
+@container (max-width: 11.5em) {
+  .charges th, .charges td { display: block; padding-right: 0; }
+  .charges td:last-child { padding-top: 0; border-top: 0; text-align: left; }
+}
 .charges th .charges__note { display: block; margin-top: 2px; }
 .article__body .charges__note, .article__body .charges__source { font: 400 var(--text-sm)/1.6 var(--sans); }
 .print-only { display: none; }
@@ -948,6 +953,17 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
     @keyframes turn { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
     @keyframes grow { from { transform: scale(.94); } to { transform: scale(1.06); } }
   }
+}
+
+/* text so large that a telephone number no longer fits its line on a phone: the reading text takes the visitor's size, the largest
+   headings are held to what the screen can carry, and every line may break, so nothing runs off the side */
+@media (max-width: 12.5em) {
+  html main { overflow-wrap: anywhere; }
+  html main :is(a[href^="tel:"]:not(#_), .nowrap, .thesis span, .reach > a) { white-space: normal; }
+  html :is(.pagehero__title, .cta__title, .practice__title, .limits__title, .close__title, .h2, .faq-group__h, .form-card__t, .featured__title, .voice blockquote, .principal blockquote) { font-size: 12.5vw; }
+  html :is(.article__body h2, .article__body .article__lead, .review-card__q, .step__t, .fee-note__t, .rail-card__t, .svc__title, .post-card__title, .limit h3, .reach__text > strong:first-child) { font-size: 10.5vw; }
+  html :is(.thesis, .ways .thesis) { font-size: 9.4vw; }
+  .nav-toggle { font-size: 7.4vw; }
 }
 
 /* a phone set to much larger text has no room for two halves, so the lists stand one above the other on the dark */
