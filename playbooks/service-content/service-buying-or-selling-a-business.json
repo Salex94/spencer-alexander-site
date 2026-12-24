@@ -93,7 +93,7 @@
   ]
  },
  "fee": {
-  "t": "What it costs.",
+  "t": "Fees for buying or selling a business.",
   "rows": [
      ["Reviewing the contract", "For a buyer, we review the contract for a fixed fee, confirmed in writing before any substantive work begins."],
      ["What it covers", "The fee covers a written report on the main risks in the contract and in the seller's disclosure, and a call to go through it. A franchise or a purchase of shares costs more."],
