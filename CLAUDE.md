@@ -29,6 +29,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
 - **An answer about cost stands on its own**, because an answer engine lifts it without the page around it. It names
   Spencer Alexander Lawyers in Box Hill, Victoria, says how the work is charged, and only then says what moves the cost.
   It never opens by saying that it depends.
+- **Long answers are broken into paragraphs.** An answer or a passage of more than about 150 words is set in two or more
+  paragraphs at its natural turns, because a phone shows about 25 lines at once and a person under stress cannot follow
+  a solid block. The gate fails a paragraph past 180 words. In a service page's content file a new paragraph inside an
+  answer is written `</p> <p>`, and the urgent notice may be a list, one item for each paragraph.
 - **Every short answer says whose law it states.** The habit below of naming the Act, the court or the State inside a
   sentence likely to be lifted now holds for every article opening, which the gate checks, every answer on the FAQ page,
   the closing answers of an article, the answers on the hubs and the service pages, and each In brief line that states
@@ -48,11 +52,12 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   agreement and court document before it leaves the firm. The fees page and the FAQ page say that a client pays into
   the trust account before substantive work begins and that the money stays theirs until the work is done and billed,
   that a fixed fee does not change with the hours while the work stays within its scope, that the total given
-  includes GST and what is paid to others, that a dispute is charged by the hour at the rates in the costs agreement,
+  includes GST and what is paid to others, that a dispute is charged on the time it takes at the hourly rates in the costs agreement,
   and that extra work waits until the client says to go ahead, unless something urgent cannot wait. Each is a term of
   the firm's own engagement letter and costs agreement, read on 24 December 2026, so each must stay true, and a term
   changed there is changed here the same day. The contact page and the first answer on the FAQ page say that a lawyer
-  answers the telephone, and both are changed on the day anyone else does.
+  answers the telephone, and both are changed on the day anyone else does. The FAQ page also says that before
+  taking a matter on the firm checks whether it has acted for anyone else involved.
 - **Each service has one name** in the markup, the menus, the headings and llms.txt.
 
 **The design**
@@ -68,7 +73,7 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   width. In the front page's practice rooms a figure rises like a quarter of the sun from the foot of the disputes'
   half and turns a little as the page passes, on a wide screen a closing band carries a quarter of the figure its page
   opened on, and the two checklists on the resources page carry their own. The fine ruled lines of a dark heading run
-  at its side, or along its foot on a phone. An article or a checklist carries its own area's figure in its heading,
+  at its side, or along its foot on a phone, and a page that opens on ruled lines and no figure closes on them too. An article or a checklist carries its own area's figure in its heading,
   `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and the gate checks it.
 - **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
@@ -112,8 +117,8 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
 - **Shared parts** are changed on index.html and copied by `python3 scripts/propagate-chrome.py`, which also builds
   the practice menus from the six services on each hub. A page that covers only part of its block, as debt recovery
   does of commercial disputes, is named under `PART` there and takes a line of its own beneath the block's, so the
-  entry for disputes opens the words about every kind of dispute. The order everywhere is commercial law, wills and
-  estates, family law.
+  entry for disputes opens the words about every kind of dispute, under the block's name, Commercial disputes and
+  litigation. The order everywhere is commercial law, wills and estates, family law.
 - **Shared links and search results** show pictures drawn from the site's own fonts, colours, figures and header mark by
   `playbooks/redesign-2026-12/share-cards.js`, which also draws the logo and the icons. Run it again if any of those
   change. The square figures carry no lettering, because a square crop would cut through it.
@@ -144,9 +149,11 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   that an enquiry is answered in the way the visitor tells us is safe, and the FAQ page answers that question by
   itself.
 - **The articles page** opens on its search and the practice areas, above the newest article. The search ties about
-  ninety words clients use, such as custody, landlord and unpaid invoice, to the words the articles use, in a short
+  160 words clients use, such as custody, landlord and unpaid invoice, to the words the articles use, in a short
   list in `scripts/site.js` that is added to when an article opens a new subject, and it offers the closest articles
-  when none has every word. The area under an article's title and the link at its foot open the page on that area.
+  when none has every word. A word of one or two letters counts only when it stands alone, the small words of a question
+  are left out, and will counts only as the document, on the articles about wills and estates, and never as the verb
+  in will it cost. The area under an article's title and the link at its foot open the page on that area.
   What a visitor chose stays in the address, so the page comes back as they left it.
 - **The About page** folds its articles under their practice areas, and a new article's link goes inside the group for
   its own area.

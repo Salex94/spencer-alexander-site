@@ -31,6 +31,14 @@ def text(h):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))).strip()
 
 
+def urgent_words(u):
+    """The words of the urgent notice: one passage, or one paragraph for each item where the content file gives a list."""
+    if isinstance(u["text"], str):
+        return '<span class="reach__text"><strong>%s</strong> %s</span>' % (u["strong"], u["text"])
+    return '<div class="reach__text"><strong>%s</strong>\n%s            </div>' % (
+        u["strong"], "".join("              <p>%s</p>\n" % p for p in u["text"]))
+
+
 def attr(s):
     return html.escape(s, quote=True)
 
@@ -175,10 +183,10 @@ def main(path, outdir=None):
     if c.get("urgent"):
         body.append('''          <div class="reach reach--urgent" style="margin-top:0;margin-bottom:clamp(24px,3vw,32px);">
             <span class="reach__mark" aria-hidden="true">!</span>
-            <span class="reach__text"><strong>%s</strong> %s</span>
+            %s
             <a href="tel:+61391258355">Call (03) 9125 8355</a>
           </div>
-''' % (c["urgent"]["strong"], c["urgent"]["text"]))
+''' % urgent_words(c["urgent"]))
     # The summary ends by saying who published it, when, and the legislation its statements rest on, so that
     # it can be quoted alone. The names are the page's own Sources, and the line is written here from the page's
     # date and "sources" under "brief" in the content file, each of which must be in the page's Sources line.

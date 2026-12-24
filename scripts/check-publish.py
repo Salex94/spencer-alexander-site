@@ -745,6 +745,18 @@ def main():
             quote_bad.append("%s: %s" % (f, " ".join(m.group(0).split())))
     check("quotation marks in the words of every page are curly", not quote_bad, "; ".join(quote_bad[:4]))
 
+    # A paragraph of 180 words is half a phone screen past what can be read at a glance (24 Dec 2026), so a long answer is
+    # broken at its natural turns, with the words unchanged.
+    long_bad = []
+    for f in sorted(glob.glob("*.html")):
+        if f.startswith("_"):
+            continue
+        for p in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", re.sub(r"<script.*?</script>", " ", read(f), flags=re.S), re.S):
+            n = len(re.sub(r"<[^>]+>", " ", p).split())
+            if n > 180:
+                long_bad.append("%s: %d words, %s" % (f, n, " ".join(re.sub(r"<[^>]+>", " ", p).split())[:60]))
+    check("no paragraph runs past 180 words", not long_bad, "; ".join(long_bad[:4]))
+
     # Firm voice (Spencer, 8 Sep 2026, confirmed 9 Nov 2026: "the wording on the website is to refer
     # to lawyers, not to myself"). The site speaks of the firm's lawyers and never calls the firm a
     # sole practice or Spencer its only lawyer. "One lawyer" is not matched, because the articles use

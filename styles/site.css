@@ -977,7 +977,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   html :is(.article__body h2, .article__body .article__lead, .review-card__q, .step__t, .fee-note__t, .rail-card__t, .svc__title, .post-card__title, .limit h3, .reach__text > strong:first-child) { font-size: 10.5vw; }
   html :is(.thesis, .ways .thesis) { font-size: 9.4vw; }
   .nav-toggle { font-size: 7.4vw; }
-  html .btn[href^="tel:"]:not(#_) { padding-inline: 8px; font-size: 7.6vw; white-space: nowrap; }
+  html .btn[href^="tel:"] { padding-inline: 8px; }
 }
 
 /* a phone set to much larger text has no room for two halves, so the lists stand one above the other on the dark */
@@ -1062,7 +1062,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 }
 
 /* How we work: three steps, each a little further down */
-@media (min-width: 47.5em) and (max-width: 56.1875em) { .work .process-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 47.5em) and (max-width: 56.1875em) { .process-row:not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 56.25em) {
   .work .process-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work:not(.work--level) .step:nth-child(2) { margin-top: clamp(56px, 7vw, 120px); }

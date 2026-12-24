@@ -53,8 +53,9 @@ sits, both from the firm's own engagement letter and costs agreement; each artic
 figure, and no figure anywhere runs behind the words; every photograph is offered at twice the size; the articles page
 opens on a search that knows the words clients use; the enquiry form holds an enquiry that cannot be answered safely, or
 whose number is missing a digit, and says why; family law pages put danger first and say how it is safe to reach us;
-Back closes the phone menu; the short pages and the side card fit a laptop's window; and text at twice its size, a
-keyboard, a screen reader, high contrast and paper lose nothing. The conventions are at the head of CLAUDE.md, and the
+Back closes the phone menu; the short pages and the side card fit a laptop's window; long answers are broken into
+paragraphs a phone can show; and text at twice its size, a keyboard, a screen reader, high contrast and paper lose
+nothing. The conventions are at the head of CLAUDE.md, and the
 gate checks those a machine can.
 
 **Speed.** The site was measured on a slow phone, a weak line and a laptop against the one it replaces. What came of it:
@@ -82,7 +83,19 @@ leaving a commercial lease early, from sections 60 to 62 of the Retail Leases Ac
 changing the locks over unpaid rent, from section 146 of the Property Law Act 1958 (Vic), version 142, section 85 of the
 Supreme Court Act 1986 (Vic), version 113, and section 89 of the Retail Leases Act; and changing the locks at home after
 separation, from section 114 of the Family Law Act 1975 (Cth), compilation 101, and sections 81 and 82 of the Family
-Violence Protection Act 2008 (Vic), version 071. No other page's law was read again for this.
+Violence Protection Act 2008 (Vic), version 071.
+
+The last independent reading, the same day, found these and each was put right from the authorised text. The guide to
+contesting a will now says in its opening, its section on time limits, its advice and its first question that a will
+whose validity is in doubt is challenged by a caveat before probate is granted, and that the six months run on a claim
+for provision, from sections 12, 58 and 99 of the Administration and Probate Act 1958 (Vic), version 130, and Orders 8
+and 11 of the Supreme Court (Administration and Probate) Rules 2023 (Vic). The will disputes page says who may inspect
+and copy a will, from section 50 of the Wills Act 1997 (Vic), version 036. The answer on leaving a commercial lease early
+says usually, because a retail tenant can also end the lease by its own notice, and ties the release on an assignment to
+a business that will carry on, from sections 17, 57 and 60 to 62 of the Retail Leases Act. The answer on a landlord
+changing the locks says that section 146 of the Property Law Act covers most other breaches and not every one. The
+family law page no longer says that parenting has a time limit, which it does not, from sections 44, 65C and 65D of the
+Family Law Act. No other page's law was read again for this, so no currency line moved.
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.

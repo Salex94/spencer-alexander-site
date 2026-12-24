@@ -16,6 +16,9 @@
       var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|clauses?|part|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; });
       if (kept !== n.data) n.data = kept;
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".btn[href^='tel:']"), function (el) {
+      texts(el, /\d/).forEach(function (n) { n.data = n.data.replace(/\(0\d\) \d{4} \d{4}/, function (all) { return all.replace(/ /g, "\u00a0"); }); });
+    });
     Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, main a"), function (el) {
       texts(el, /[a-z]-[a-z]/i).forEach(function (n) {
         var line = document.createElement("span");
