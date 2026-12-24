@@ -778,7 +778,22 @@ def main():
             # the sibling may be one width among several in the source's srcset (28 Sep 2026)
             if not os.path.exists(sib) or not re.search(r'srcset="(?:[^"]*, )?%s(?: \d+w)?[",]' % re.escape(sib), before):
                 webp_bad.append("%s %s" % (f, src))
+            # an article's photograph also has a copy at 1280 pixels, so it stays sharp on a dense screen (24 Dec 2026)
+            big = src.rsplit(".", 1)[0] + "-1280.webp"
+            if src.startswith("assets/photos/") and not (os.path.exists(big) and big + " 1280w" in before):
+                webp_bad.append("%s %s has no 1280 pixel copy: python3 scripts/make-webp.py --photo" % (f, src))
     check("every in-page photograph has a WebP sibling", not webp_bad, "; ".join(webp_bad[:3]))
+
+    # An article's or a checklist's heading carries its practice area's figure (24 Dec 2026)
+    FIGURES = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
+    figure_bad = []
+    for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html")):
+        h = read(f)
+        area = re.search(r'<span class="post-cat[^"]*">([^<]+)</span>', h)
+        want = FIGURES.get(area.group(1).strip() if area else "")
+        if not want or 'pagehero__emblem--%s" src="assets/emblems/%s.svg"' % (want, want) not in h:
+            figure_bad.append(f)
+    check("article headings carry their area's figure", not figure_bad, "; ".join(figure_bad[:3]))
 
     # Google rating markup: every page that shows the rating must show the same
     # number, in the shape scripts/refresh-google-rating.py rewrites, and no

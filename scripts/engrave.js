@@ -33,7 +33,7 @@
     'float P(vec2 p,float n){return texture2D(plate,vec2(p.x,(clamp(p.y,.003,.997)+n)/3.)).r;}',
     'void main(){',
     '  vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),uv=(f-box.xy)/box.zw,cu=clamp(uv,0.,1.);',
-    '  float asp=box.z/box.w,soft=P(cu,0.),man=P(cu,1.),weight=P(cu,2.);',
+    '  float asp=box.z/box.w,soft=P(cu,0.),man=S(.06,.94,P(cu,1.)),weight=P(cu,2.);',
     /* the line: ruled, then alive, then bent around the head and over the relief of the picture */
     '  vec2 q=(uv-head)/vec2(.29,.37);float round_=exp(-dot(q,q)*1.15);',
     '  float rest=sin(uv.x*3.1+.3)*.017+sin(uv.x*8.2+uv.y*3.1)*.0046;',
@@ -55,13 +55,14 @@
     '  float far=length((uv-head)*vec2(asp,1.));',
     '  float back=(1.-S(.18,.70,far))*S(.06,.6,g)*.58;',
     '  float tone=mix(back,S(.02,.80,c)*weight,man);',
+    '  float hair=man*(1.-S(.14,.34,soft))*(1.-S(.40,.50,uv.y));tone=max(tone,hair*S(.035,.20,g+(g-soft)*.8)*.52);',
     '  float edge=S(lr.x,lr.y,uv.x)*S(lr.z,lr.w,uv.y)*(1.-S(foot.x,foot.y,f.y/res.y)),body=swell*edge;',
     '  float th=max(mix(.10,.05+.83*pow(tone,1.08),body),1.05*px);',
     '  float line=1.-S(th*.5-px*.7,th*.5+px*.7,e);',
     /* the second cut, across the first, only in the lights */
     '  float n2=(uv.x*asp*.80-uv.y*.62+(soft-.4)*.05)*lines*.92,e2=abs(fract(n2)-.5);',
     '  float px2=lines*.92*1.01/box.w,t2=max(.34*S(.62,1.,tone),px2);',
-    '  float cross_=(1.-S(t2*.5-px2*.7,t2*.5+px2*.7,e2))*S(.60,.92,tone)*man*body*.55*weight;',
+    '  float cross_=(1.-S(t2*.5-px2*.7,t2*.5+px2*.7,e2))*S(.60,.92,tone)*man*body*.55*weight*(1.-S(.60,.74,uv.y));',
     '  float a=max(line,cross_)*drawn*mix(mix(.26+.30*edge,1.,body),1.,tip*(.35+.5*edge));',
     '  a*=mix(1.,mix(.17,1.,edge),swell);',
     '  vec3 lit=mix(ink,vec3(1.,.97,.92),.22*tone*body);',
@@ -105,6 +106,7 @@
   var gl;
   try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }); } catch (e) { /* no-op */ }
   if (!gl) return plain();
+  gl.clearColor(26 / 255, 7 / 255, 12 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);   /* the page's own ground, never a black frame */
   gl.getExtension('OES_standard_derivatives');
   var prog = gl.createProgram(), ok = [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].every(function (z) {
     var s = gl.createShader(z[0]); gl.shaderSource(s, z[1]); gl.compileShader(s); gl.attachShader(prog, s);

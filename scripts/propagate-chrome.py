@@ -4,7 +4,7 @@
 Change any of them on index.html, run this, and commit the lot. The practice menus are built here from the six
 service blocks on each practice hub, so a service renamed on a hub is renamed in the menu on every page. A service
 that has a page of its own is linked to that page. On the home page alone the header lies over the first screen;
-that class stays behind when the header is copied.
+on every other page the copy takes the night ground of the heading beneath it.
 """
 import glob, html, os, re
 
@@ -61,7 +61,7 @@ nav = ('<nav class="site-nav" aria-label="Primary">\n        ' + "\n        ".jo
 new = re.sub(r'<nav class="site-nav" aria-label="Primary">.*?</nav>', lambda m: nav, home, count=1, flags=re.S)
 write("index.html", new, home)
 
-header = re.search(r'<header class="site-header.*?</header>', new, re.S).group(0).replace("site-header site-header--over", "site-header", 1)
+header = re.search(r'<header class="site-header.*?</header>', new, re.S).group(0).replace("site-header site-header--over", "site-header site-header--night", 1)
 footer = re.search(r'<footer class="site-footer">.*?</footer>', new, re.S).group(0)
 bar = re.search(r'<div class="mobile-bar".*?</div>', new, re.S).group(0)
 

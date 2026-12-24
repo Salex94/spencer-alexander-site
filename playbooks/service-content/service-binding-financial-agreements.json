@@ -96,7 +96,12 @@
  },
  "fee": {
   "t": "Fees for financial agreements.",
-  "p": "We draft a binding financial agreement, or advise on one the other party's lawyer has drafted, for a fixed fee for the person we act for, confirmed in writing before any substantive work begins. For a binding financial agreement we draft, it covers the advice the law requires for the agreement to be binding, drafting from terms you have agreed, one round of changes with the other party's lawyer, the certificate of independent legal advice and signing. A business, company or trust, more than two properties or negotiating the terms costs more. For an agreement drafted by the other party's lawyer, it covers a review, the advice the law requires before you sign, a meeting to go through it and the certificate. Negotiating changes, or an agreement involving a business, company or trust, costs more. Ending, enforcing or challenging an agreement, and any court proceedings, are estimated in writing first, and our <a href=\"/fees#fee-binding-financial-agreement\">fees page</a> explains how each kind of fee works."
+  "rows": [
+     ["How it is charged", "We draft a binding financial agreement, or advise on one the other party's lawyer has drafted, for a fixed fee for the person we act for, confirmed in writing before any substantive work begins."],
+     ["An agreement we draft", "The fee covers the advice the law requires for the agreement to be binding, drafting from terms you have agreed, one round of changes with the other party's lawyer, the certificate of independent legal advice and signing. A business, company or trust, more than two properties or negotiating the terms costs more."],
+     ["An agreement their lawyer drafted", "The fee covers a review, the advice the law requires before you sign, a meeting to go through it and the certificate. Negotiating changes, or an agreement involving a business, company or trust, costs more."],
+     ["What we estimate instead", "Ending, enforcing or challenging an agreement, and any court proceedings, are estimated in writing first, and our <a href=\"/fees#fee-binding-financial-agreement\">fees page</a> explains how each kind of fee works."]
+   ]
  },
  "related": [
   {

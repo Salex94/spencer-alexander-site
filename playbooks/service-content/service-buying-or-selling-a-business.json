@@ -94,7 +94,11 @@
  },
  "fee": {
   "t": "What it costs.",
-  "p": "For a buyer, we review the contract for a fixed fee, confirmed in writing before any substantive work begins. It covers a written report on the main risks in the contract and in the seller's disclosure, and a call to go through it. A franchise or a purchase of shares costs more. Acting on a purchase through to settlement, acting for a seller and any dispute are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-review-of-a-contract-to-buy-a-business\">fees page</a> explains."
+  "rows": [
+     ["Reviewing the contract", "For a buyer, we review the contract for a fixed fee, confirmed in writing before any substantive work begins."],
+     ["What it covers", "The fee covers a written report on the main risks in the contract and in the seller's disclosure, and a call to go through it. A franchise or a purchase of shares costs more."],
+     ["What we estimate instead", "Acting on a purchase through to settlement, acting for a seller and any dispute are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-review-of-a-contract-to-buy-a-business\">fees page</a> explains."]
+   ]
  },
  "related": [
   {"href": "/insight-buying-a-business-victoria", "label": "Buying a business in Victoria: what to check before you sign"},

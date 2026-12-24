@@ -5,7 +5,8 @@
 
 For a page the Monday routine adds to main before the new design is published. Run it on that page once main has been
 merged, then run scripts/propagate-chrome.py, take out any sentence that gives a price of the firm's, add the page's
-card to index.html and insights.html as playbooks/article.md sets out, and run the gate. Safe to run twice.
+card to index.html and insights.html as playbooks/article.md sets out, make the larger copy of its photograph with
+scripts/make-webp.py --photo, and run the gate. Safe to run twice.
 """
 import os, re, sys
 
@@ -35,6 +36,15 @@ def convert(s):
     m = m.replace("Call (03) 9125 8355 &rarr;</a>", "Call (03) 9125 8355</a>")
     m = m.replace('<div class="container pagehero">', '<div class="container pagehero pagehero--article">', 1)
     m = re.sub(r'(<h1 class="pagehero__title") style="[^"]*"', r"\1", m)
+    # the heading carries its practice area's figure
+    area = re.search(r'<span class="post-cat[^"]*">([^<]+)</span>', m)
+    figure = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}.get(area.group(1).strip() if area else "")
+    if figure and "pagehero__emblem" not in m:
+        m = m.replace('<div class="container pagehero pagehero--article">\n', '<div class="container pagehero pagehero--article">\n'
+                      '        <img class="pagehero__emblem pagehero__emblem--small pagehero__emblem--%s" src="assets/emblems/%s.svg" alt="" width="800" height="800" decoding="async">\n' % (figure, figure), 1)
+    # its photograph is offered at two sizes; make the larger with scripts/make-webp.py --photo, which its notes explain
+    m = re.sub(r'(<figure class="article-figure"><picture>)<source type="image/webp" srcset="assets/photos/([^".]+)\.webp">',
+               r'\1<source type="image/webp" srcset="assets/photos/\2.webp 800w, assets/photos/\2-1280.webp 1280w" sizes="(min-width: 62.5em) 46rem, 90vw">', m)
     m = m.replace('<span class="post-meta" style="color:var(--wine-200);">', '<span class="post-meta">')
     m = m.replace('<a href="/about" style="color:inherit;">', '<a href="/about">')
     s = s[:i] + m + s[j:]

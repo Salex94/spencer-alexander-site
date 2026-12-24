@@ -9,9 +9,26 @@ files that are missing or older than their JPEG. check-publish.py's
 "every in-page photograph has a WebP sibling" check fails until they exist.
 Quality 78, method 6: measured indistinguishable from the JPEG crops on the
 principal's portrait at 2x.
+
+A new article photograph is downloaded once, at 1280 by 800, looked at, and then
+    python3 scripts/make-webp.py --photo DOWNLOAD.jpg ID
+writes its three files: assets/photos/ID.jpg at 800 by 500, which the schema, the
+share picture and older browsers use, its WebP sibling, and ID-1280.webp for the
+dense screens most laptops and phones now have (added 24 Dec 2026).
 """
-import glob, os, re
+import glob, os, re, sys
 from PIL import Image
+
+if len(sys.argv) == 4 and sys.argv[1] == "--photo":
+    picture, stem = Image.open(sys.argv[2]).convert("RGB"), "assets/photos/" + sys.argv[3]
+    if picture.size != (1280, 800):
+        raise SystemExit("the photograph is %d by %d; download it at 1280 by 800" % picture.size)
+    small = picture.resize((800, 500), Image.LANCZOS)
+    small.save(stem + ".jpg", quality=82, optimize=True)
+    small.save(stem + ".webp", "WEBP", quality=78, method=6)
+    picture.save(stem + "-1280.webp", "WEBP", quality=62, method=6)
+    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp")))
+    raise SystemExit
 
 refs = set()
 for f in glob.glob("*.html"):

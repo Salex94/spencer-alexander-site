@@ -99,7 +99,12 @@
  },
  "fee": {
   "t": "Fixed fees for powers of attorney.",
-  "p": "We prepare an enduring power of attorney for a fixed fee for each person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires. An appointment of a medical treatment decision maker has a fixed fee as well. With a will, the three documents make up an <a href=\"/service-wills-and-estate-planning\">estate plan</a>, which costs less than the same documents prepared one at a time. An advance care directive and any VCAT application are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-enduring-power-of-attorney\">fees page</a> explains."
+  "rows": [
+     ["An enduring power of attorney", "We prepare an enduring power of attorney for a fixed fee for each person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires."],
+     ["A medical decision maker", "An appointment of a medical treatment decision maker has a fixed fee as well."],
+     ["Together with a will", "With a will, the three documents make up an <a href=\"/service-wills-and-estate-planning\">estate plan</a>, which costs less than the same documents prepared one at a time."],
+     ["What we estimate instead", "An advance care directive and any VCAT application are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-enduring-power-of-attorney\">fees page</a> explains."]
+   ]
  },
  "related": [
   {

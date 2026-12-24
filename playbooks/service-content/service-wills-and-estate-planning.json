@@ -62,7 +62,12 @@
  },
  "fee": {
   "t": "Fixed fees for wills and estate plans.",
-  "p": "An estate plan, with a will, an enduring power of attorney and an appointment of a medical treatment decision maker, has a fixed fee for one person or for a couple, and includes an advice meeting and a signing appointment. Any of the three documents can be prepared on its own for a fixed fee too, although together they cost less than one at a time. A will on its own leaves your estate to the people you name, with up to two specific gifts, your executors and a guardian for young children if you need one, and its fee covers one round of changes and a signing appointment. The fee for a couple is for two wills that mirror each other. The fee for a will with a testamentary trust depends on what the trust has to do. The free first call tells you what yours is likely to cost, and we confirm it in writing before we draft the will. Anything else, such as an advance care directive, is estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-single-will\">fees page</a> explains."
+  "rows": [
+     ["An estate plan", "An estate plan, with a will, an enduring power of attorney and an appointment of a medical treatment decision maker, has a fixed fee for one person or for a couple, and includes an advice meeting and a signing appointment. Any of the three documents can be prepared on its own for a fixed fee too, although together they cost less than one at a time."],
+     ["A will on its own", "A will on its own leaves your estate to the people you name, with up to two specific gifts, your executors and a guardian for young children if you need one, and its fee covers one round of changes and a signing appointment. The fee for a couple is for two wills that mirror each other."],
+     ["With a testamentary trust", "The fee for a will with a testamentary trust depends on what the trust has to do. The free first call tells you what yours is likely to cost, and we confirm it in writing before we draft the will."],
+     ["What we estimate instead", "Anything else, such as an advance care directive, is estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-single-will\">fees page</a> explains."]
+   ]
  },
  "related": [
   {"href": "/insight-making-a-valid-will", "label": "How to make a valid will in Victoria"},

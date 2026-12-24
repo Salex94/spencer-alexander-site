@@ -89,7 +89,13 @@
  },
  "fee": {
   "t": "What agreed arrangements cost.",
-  "p": "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before any substantive work begins. It covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into. If you have agreed how to divide your property as well, one application can cover both, for less than two separate ones. We also draw up parenting plans for a fixed fee, from arrangements you have already agreed, with one round of changes included. A disputed matter, court proceedings and anything else are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">fees page</a> explains, and the court's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."
+  "rows": [
+     ["Consent orders", "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before any substantive work begins. It covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into."],
+     ["With property as well", "If you have agreed how to divide your property as well, one application can cover both, for less than two separate ones."],
+     ["A parenting plan", "We also draw up parenting plans for a fixed fee, from arrangements you have already agreed, with one round of changes included."],
+     ["What the Court charges", "The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."],
+     ["What we estimate instead", "A disputed matter, court proceedings and anything else are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">fees page</a> explains."]
+   ]
  },
  "related": [
   {

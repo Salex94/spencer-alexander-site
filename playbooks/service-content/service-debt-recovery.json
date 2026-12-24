@@ -95,7 +95,11 @@
  },
  "fee": {
   "t": "Fees for debt recovery.",
-  "p": "For an undisputed debt owed by one debtor, we write the letter of demand for a fixed fee. The letter sets out what is owed, any interest your contract allows and a deadline to pay. Statutory demands, court proceedings, applications to set a demand aside and enforcement are each estimated in writing before any substantive work begins, with the cost weighed against what you stand to recover, as our <a href=\"/fees#fee-letter-of-demand\">fees page</a> explains. Your <a href=\"/insight-terms-and-conditions-template-or-lawyer\">terms of trade</a> decide much of what you can recover, and we draft those too."
+  "rows": [
+     ["A letter of demand", "For an undisputed debt owed by one debtor, we write the letter of demand for a fixed fee. The letter sets out what is owed, any interest your contract allows and a deadline to pay."],
+     ["What we estimate instead", "Statutory demands, court proceedings, applications to set a demand aside and enforcement are each estimated in writing before any substantive work begins, with the cost weighed against what you stand to recover, as our <a href=\"/fees#fee-letter-of-demand\">fees page</a> explains."],
+     ["Before the next debt", "Your <a href=\"/insight-terms-and-conditions-template-or-lawyer\">terms of trade</a> decide much of what you can recover, and we draft those too."]
+   ]
  },
  "related": [
   {

@@ -57,14 +57,29 @@
     }, { rootMargin: "0px 0px -35% 0px" });
     Array.prototype.forEach.call(document.querySelectorAll("[data-room]"), function (r) { rooms.observe(r); });
   }
-  // The fixed call bar on phones steps aside while the hero's own call button is on screen, and while the menu is open
-  var heroCta = document.querySelector(".hero .btn--accent, .pagehero .btn[href^='tel:']");
-  if (heroCta && "IntersectionObserver" in window) {
+  // On every other page the header takes the heading's night ground while the heading is on screen. The class is in the page,
+  // so the first paint is right and nothing changes for a visitor without script.
+  var night = document.querySelector(".site-header--night"), heading = document.querySelector("main > section.field-dark:first-child");
+  if (night && heading && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
+      night.classList.toggle("site-header--night", entries[0].isIntersecting);
+    }, { rootMargin: "-84px 0px 0px 0px" }).observe(heading);
+  }
+  // The fixed call bar on phones steps aside while one of the page's own call buttons is on screen, and while the menu is open
+  var calls = document.querySelectorAll(".hero .btn--accent, .pagehero .btn[href^='tel:'], .cta .btn[href^='tel:'], .close__call");
+  if (calls.length && "IntersectionObserver" in window) {
+    var shown = [];
+    var watch = new IntersectionObserver(function (entries) {
       // The whole button must be on screen: a button cut off at the bottom edge never hides the bar (23 Nov 2026,
       // when a short phone screen showed three quarters of the button and no bar)
-      document.body.classList.toggle("cta-visible", entries[0].isIntersecting && entries[0].intersectionRatio >= 0.98);
-    }, { threshold: [0, 0.5, 0.98, 1] }).observe(heroCta);
+      entries.forEach(function (e) {
+        var i = shown.indexOf(e.target), whole = e.isIntersecting && e.intersectionRatio >= 0.98;
+        if (whole && i < 0) shown.push(e.target);
+        if (!whole && i > -1) shown.splice(i, 1);
+      });
+      document.body.classList.toggle("cta-visible", shown.length > 0);
+    }, { threshold: [0, 0.5, 0.98, 1] });
+    Array.prototype.forEach.call(calls, function (c) { watch.observe(c); });
   }
   // Current year in footer
   var y = document.querySelector("[data-year]");
@@ -165,6 +180,7 @@
     var el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
+    if (el.tagName === "DETAILS") el.open = true;
     // On phones the Quick exit strip sits above the sticky header, so the landing point moves down by its height
     var qe = document.querySelector(".exit");
     var off = 84 + (qe && getComputedStyle(qe).position === "sticky" ? qe.offsetHeight : 0);

@@ -180,10 +180,12 @@ the legitimate photo, from anywhere on the internet"). Preference order:
    are stale; `pixabay.com`, `pexels.com` and `openverse.org` were still
    blocked when last tested). Unsplash's licence permits free commercial use
    and is the site's existing photo source. Process that works without an API
-   key: construct `https://images.unsplash.com/photo-<id>?q=80&w=800&h=500&fit=crop&fm=jpg`,
+   key: construct `https://images.unsplash.com/photo-<id>?q=85&w=1280&h=800&fit=crop&fm=jpg`,
    confirm HTTP 200 (a wrong id 404s), download, and **visually inspect the
    image before use** — confirm the subject genuinely suits the article and is
-   professional in tone. Never commit an image you have not looked at.
+   professional in tone. Never commit an image you have not looked at. Then run
+   `python3 scripts/make-webp.py --photo <download> <id>`, which writes the
+   800 by 500 JPEG, its WebP and the 1280 pixel copy that dense screens use.
 3. If neither works (hosts blocked again, nothing suitable), **stop without
    publishing and notify the owner** — never reuse an existing article's
    photograph.

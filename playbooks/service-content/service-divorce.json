@@ -95,7 +95,13 @@
  },
  "fee": {
   "t": "Fixed fees for a divorce application.",
-  "p": "We prepare a divorce application for a fixed fee, confirmed in writing before any substantive work begins. For a joint application it covers checking that you can apply, preparing the application, helping you both sign it, filing it and dealing with the Federal Circuit and Family Court of Australia until the order is made, and it assumes at least 12 months of separation without living under one roof. A sole application costs a little more, because the fee also covers arranging service, the affidavit proving it and attending the hearing if the Court requires it, and it assumes your spouse can be served in Australia and does not oppose the divorce. The Court's own filing fee is separate, and under the Commonwealth's notice of family law fees it has been $1,170 since 1 July 2026, or $390 for people who qualify for the reduced fee. Where an assumption does not hold, or for anything else, such as a property or parenting dispute, we give you a written estimate before any substantive work begins, as our <a href=\"/fees#fee-divorce-application-joint\">fees page</a> explains."
+  "rows": [
+     ["How it is charged", "We prepare a divorce application for a fixed fee, confirmed in writing before any substantive work begins."],
+     ["A joint application", "The fee covers checking that you can apply, preparing the application, helping you both sign it, filing it and dealing with the Federal Circuit and Family Court of Australia until the order is made. It assumes at least 12 months of separation without living under one roof."],
+     ["A sole application", "A sole application costs a little more, because the fee also covers arranging service, the affidavit proving it and attending the hearing if the Court requires it. It assumes your spouse can be served in Australia and does not oppose the divorce."],
+     ["What the Court charges", "The Federal Circuit and Family Court of Australia's filing fee is separate. Under the Commonwealth's notice of family law fees it has been $1,170 since 1 July 2026, or $390 for people who qualify for the reduced fee, and in a joint application both of you must qualify."],
+     ["What we estimate instead", "Where an assumption does not hold, or for anything else, such as a property or parenting dispute, we give you a written estimate before any substantive work begins, as our <a href=\"/fees#fee-divorce-application-joint\">fees page</a> explains."]
+   ]
  },
  "related": [
   {

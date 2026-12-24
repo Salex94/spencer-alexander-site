@@ -57,7 +57,10 @@ def main(path, outdir=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import fees as fee_tool
     if "fee" in fee_tool.note_kinds(path):      # a note left with only a court or ASIC charge is not the firm's fee
-        c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
+        if c["fee"].get("rows"):
+            c["fee"]["rows"][0][1] = fees_line + " " + c["fee"]["rows"][0][1]
+        else:
+            c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
     kinds = fee_tool.answer_kinds(path)
     for n, q in enumerate(c["faqs"]):
         a = q["a"].rstrip()
@@ -220,6 +223,12 @@ def main(path, outdir=None):
               <div class="step__d">%s</div>
             </div>
 ''' % (i + 1, s["t"], s["d"]) for i, s in enumerate(c["process"]["steps"]))
+    # the fee note: one paragraph, or, where it has several parts, a ruled row for each, so a careful reader finds theirs
+    if c["fee"].get("rows"):
+        fee_note = '<dl class="fee-rows">\n%s            </dl>' % "".join(
+            "              <div><dt>%s</dt><dd>%s</dd></div>\n" % (k, v) for k, v in c["fee"]["rows"])
+    else:
+        fee_note = '<p class="fee-note__d">%s</p>' % c["fee"]["p"]
     out.append('''
     <section class="section section--sunken">
       <div class="container">
@@ -232,12 +241,12 @@ def main(path, outdir=None):
         <div class="fee-note">
           <div>
             <h3 class="fee-note__t">%s</h3>
-            <p class="fee-note__d">%s</p>
+            %s
           </div>
         </div>
       </div>
     </section>
-''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, c["fee"]["t"], c["fee"]["p"]))
+''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, c["fee"]["t"], fee_note))
 
     # related reading and questions
     rel = "".join('            <a class="related__link" href="%s">%s %s</a>\n' % (r["href"], r["label"], ARROW) for r in c["related"])

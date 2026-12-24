@@ -93,7 +93,12 @@
  },
  "fee": {
   "t": "Fees for companies and shareholder agreements.",
-  "p": "Setting up a company has a fixed fee, which covers registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed. ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost. A shareholder agreement has a fixed fee too, which depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins, and anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees#fee-shareholders-agreement\">fees page</a> explains."
+  "rows": [
+     ["Setting up a company", "Setting up a company has a fixed fee, which covers registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed."],
+     ["What ASIC charges", "ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost."],
+     ["A shareholder agreement", "A shareholder agreement has a fixed fee too, which depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins."],
+     ["What we estimate instead", "Anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees#fee-shareholders-agreement\">fees page</a> explains."]
+   ]
  },
  "related": [
   {

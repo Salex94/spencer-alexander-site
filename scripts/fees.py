@@ -758,7 +758,8 @@ def note_kinds(content_path):
     opens the note with the sentence that dates the firm's fees only where one of the figures is the firm's fee."""
     text = open(content_path, encoding="utf-8").read()
     kind_at = figure_kinds(content_path, text)
-    m = re.search(r'"fee":\s*\{(?:[^{}"]|"(?:[^"\\]|\\.)*")*?"p":\s*"((?:[^"\\]|\\.)*)"', text)
+    # the note is one paragraph, "p", or labelled rows, "rows"; either way it is everything inside the braces
+    m = re.search(r'"fee":\s*\{((?:[^{}"]|"(?:[^"\\]|\\.)*")*)\}', text)
     return [kind_at.get(m.start(1) + f.start()) for f in AMOUNT.finditer(m.group(1))] if m else []
 
 

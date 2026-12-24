@@ -50,7 +50,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Header -->
-  <header class="site-header" data-header>
+  <header class="site-header site-header--night" data-header>
     <div class="container site-header__inner">
       <a class="sa-logo" href="/" aria-label="Spencer Alexander Lawyers home">
         <span class="sa-logo__name">SPENCER ALEXANDER</span>
@@ -122,6 +122,7 @@
   <main id="main">
     <section class="field-dark">
       <div class="container pagehero pagehero--article">
+        <img class="pagehero__emblem pagehero__emblem--small pagehero__emblem--{{FIGURE}}" src="assets/emblems/{{FIGURE}}.svg" alt="" width="800" height="800" decoding="async">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -146,7 +147,7 @@
           <div class="article__body">
             <p class="article__lead">{{LEAD}}</p>
             <!-- Photograph: directly after the lead, inside the article body, so the answer is the first thing a reader sees on every screen. The article's own 800 by 500 photograph, never used by another article, with descriptive alt text matching the listing cards; no fetchpriority and no lazy loading. -->
-            <figure class="article-figure"><picture><source type="image/webp" srcset="assets/photos/{{PHOTO}}.webp"><img src="assets/photos/{{PHOTO}}.jpg" alt="{{PHOTO_ALT}}" width="800" height="500"></picture></figure>
+            <figure class="article-figure"><picture><source type="image/webp" srcset="assets/photos/{{PHOTO}}.webp 800w, assets/photos/{{PHOTO}}-1280.webp 1280w" sizes="(min-width: 62.5em) 46rem, 90vw"><img src="assets/photos/{{PHOTO}}.jpg" alt="{{PHOTO_ALT}}" width="800" height="500"></picture></figure>
             <!-- Contents list: keep this nav directly after the photograph whenever the article has four or more h2 headings, one entry per h2 in order, and give every h2 a matching id that is a lowercase slug of its text using letters, digits and hyphens, for example <h2 id="who-can-apply">Who can apply?</h2>. Remove the whole nav when there are fewer than four h2 headings. -->
             <details class="article-toc"><summary class="sa-eyebrow">In this article</summary>
               <ol>
