@@ -439,3 +439,17 @@
     });
   });
 })();
+
+// A page is made ready in the background while the visitor is still pointing at its link or pressing it, so it opens
+// almost at once. Only browsers that know the instruction do it, and they leave it out when the visitor is saving data.
+// The front page is fetched and never drawn ahead, so its opening is not spent before anyone sees it.
+(function () {
+  if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) return;
+  var rules = document.createElement("script"), page = { href_matches: "/*" }, file = { href_matches: "/*.*" }, home = { href_matches: "/" };
+  rules.type = "speculationrules";
+  rules.textContent = JSON.stringify({
+    prerender: [{ where: { and: [page, { not: file }, { not: home }] }, eagerness: "moderate" }],
+    prefetch: [{ where: home, eagerness: "moderate" }]
+  });
+  document.body.appendChild(rules);
+})();
