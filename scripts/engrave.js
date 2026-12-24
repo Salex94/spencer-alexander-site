@@ -131,11 +131,12 @@
   var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = {};
   function u(n) { return U[n] || (U[n] = gl.getUniformLocation(prog, n)); }
+  /* the two pictures lie in the third and fourth places, because Safari's engine sometimes mixes up the first two */
   ['photo', 'plate'].forEach(function (name, n) {
-    gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (z) { gl.texParameteri(gl.TEXTURE_2D, z[0], z[1]); });
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([90, 90, 90]));
-    gl.uniform1i(u(name), n);
+    gl.uniform1i(u(name), n + 2);
   });
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); plain(); });
 
@@ -157,11 +158,20 @@
   if (location.hash.length > 1) seen = true;
   var t = at !== null ? at : (calm || seen ? END : 0), loaded = false, waiting = false, late, last = 0, frames = 0, slow = 0, hurry = 1;
 
-  function settle() { draw(t); d.documentElement.setAttribute('data-ready', ''); }
+  /* the finished picture is looked at once: a spot on the cheek that is not the colour of skin means the two were mixed up
+     all the same, and then the photograph stands alone */
+  function sound() {
+    var b = frame(canvas.clientWidth, canvas.clientHeight).box, D = canvas.width / canvas.clientWidth, p = new Uint8Array(4);
+    var x = Math.round((b[0] + b[2] * .5) * D), y = canvas.height - Math.round((b[1] + b[3] * .42) * D);
+    if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return true;
+    gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p);
+    return p[0] > 110 && p[0] < 248 && p[0] - p[2] > 25;
+  }
+  function settle() { draw(t); d.documentElement.setAttribute('data-ready', ''); if (t >= END && loaded && !sound()) plain(); }
   /* the finished picture comes up out of the dark, for a visitor who has seen the opening and for a computer that cannot draw it */
   function rise() {
     settle();
-    if (still || at !== null || !canvas.animate) return;
+    if (still || at !== null || !canvas.animate || art.classList.contains('is-plain')) return;
     img.style.opacity = 0;                                                         /* the photograph beneath never shows through */
     var up = canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
     up.onfinish = up.oncancel = function () { img.style.opacity = ''; };
@@ -186,8 +196,8 @@
   function load() {
     try {
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-      gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, plate);
+      gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, plate);
     } catch (e) { return plain(); }
     loaded = true; clearTimeout(late);
     if (w.performance && performance.now() > 3500) hurry = 4;                      /* a visitor on a slow connection has waited enough */

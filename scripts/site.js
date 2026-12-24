@@ -2,6 +2,28 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
+  // A number stays on the line with its unit, so 21 never parts from days, and a heading or a link never breaks inside a
+  // hyphenated word. The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
+  var body = document.getElementById("main");
+  if (body && document.createTreeWalker) {
+    var units = /(\d) (?=(?:business )?(?:days?|weeks?|months?|years?|hours?|minutes?|per cent|million|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)\b)/g;
+    var texts = function (el, test) {
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n, found = [];
+      while ((n = walk.nextNode())) if (test.test(n.data)) found.push(n);
+      return found;
+    };
+    texts(body, /\d /).forEach(function (n) { var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }); if (kept !== n.data) n.data = kept; });
+    Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, .related__link"), function (el) {
+      texts(el, /[a-z]-[a-z]/i).forEach(function (n) {
+        var line = document.createElement("span");
+        n.data.split(/([a-z]+(?:-[a-z]+)+)/i).forEach(function (part, i) {
+          if (i % 2) { var whole = document.createElement("span"); whole.className = "nowrap"; whole.textContent = part; line.appendChild(whole); }
+          else if (part) line.appendChild(document.createTextNode(part));
+        });
+        n.parentNode.replaceChild(line, n);
+      });
+    });
+  }
   // Mobile menu toggle
   var toggle = document.querySelector("[data-nav-toggle]");
   var menu = document.getElementById("mobile-menu");
@@ -29,6 +51,7 @@
       if (!a) return;
       setMenu(false);
       if (a.origin === location.origin && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && stepped()) { e.preventDefault(); location.replace(a.href); }
+      else if (/^(tel|mailto):/.test(a.href) && stepped()) history.back();
     });
     // A window widened past the phone layout closes it
     window.matchMedia("(min-width: 68.75em)").addEventListener("change", function (e) { if (e.matches && menu.classList.contains("is-open")) shutMenu(); });
@@ -193,8 +216,7 @@
     e.preventDefault();
     if (el.tagName === "DETAILS") el.open = true;
     // On phones the Quick exit strip sits above the sticky header, so the landing point moves down by its height
-    var qe = document.querySelector(".exit");
-    var off = 84 + (qe && getComputedStyle(qe).position === "sticky" ? qe.offsetHeight : 0);
+    var off = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84;
     var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
     if (top < 0) top = 0;
     try { history.pushState(null, "", "#" + id); } catch (err) { /* no-op */ }
@@ -211,7 +233,7 @@
   if (filters && grid && find && told) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card")), was = new URLSearchParams(location.search);
     // The newest article stands above the grid, so it joins the grid whenever a visitor searches or chooses an area
-    var top = document.querySelector(".featured"), lead = null;
+    var top = document.querySelector(".featured"), lead = null, head2 = document.querySelector(".section-head--filters");
     if (top && cards.length) {
       lead = cards[0].cloneNode(true);
       [["picture", "picture"], [".post-cat", ".post-cat"], [".post-card__title", ".featured__title"], [".post-card__excerpt", ".featured__excerpt"], [".post-card__meta", ".post-meta"]].forEach(function (p) {
@@ -219,26 +241,43 @@
         if (to && from) to.innerHTML = from.innerHTML;
       });
     }
+    // The words clients use beside the words the articles use. Each word is looked for at the start of a word, so ivo
+    // no longer finds divorce, and the small words of a question are left out.
+    var small = " a an and are as at be been by can could do does for from had has have how i if in is it me my of on or our should that the their they to was what when where which who whom whose why with would you your lawyer lawyers ",
+      same = { custody: "parenting children", kids: "children", kid: "children", child: "children child", access: "parenting", avo: "intervention", dvo: "intervention", ivo: "intervention", avos: "intervention", ivos: "intervention", violence: "intervention", violent: "intervention", abuse: "intervention misuse", unsafe: "intervention", separated: "separation", separating: "separation", separate: "separation", split: "separation divided", breakup: "separation", ex: "ex separation", husband: "divorce separation", wife: "divorce separation", alimony: "maintenance", prenuptial: "prenup binding", bfa: "binding", house: "property", home: "property", mortgage: "property",
+        intestate: "dying", intestacy: "dying", died: "dying executor", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
+        landlord: "lease leases", tenant: "lease leases tenants", tenancy: "lease leases", rent: "lease leases", lease: "lease leases", insolvent: "restructuring", insolvency: "restructuring", bankrupt: "restructuring", bankruptcy: "restructuring", liquidation: "restructuring demand", liquidator: "restructuring", winding: "demand", owed: "debts", owe: "debts", owes: "debts", invoice: "debts", invoices: "debts", unpaid: "debts unpaid", debt: "debts debt", debtor: "debts", partnership: "partner partnership", shareholders: "shareholder", cofounder: "shareholder partner", founder: "shareholder", contract: "contracts terms", contracts: "contracts terms", sell: "buying", selling: "buying", sale: "buying", franchise: "buying", startup: "structure", abn: "structure" };
+    var plain = function (t) { return " " + t.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ") + " "; };
     var area = was.get("area") || "all", every = was.has("every");
+    if (!Array.prototype.some.call(filters.querySelectorAll("button"), function (b) { return b.getAttribute("data-cat") === area; })) area = "all";
     find.value = was.get("find") || "";
     var show = function () {
-      var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), some = area !== "all" || words.length > 0, n = 0;
+      var words = plain(find.value).split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
+      var some = area !== "all" || words.length > 0, n = 0;
+      var pool = (lead ? [lead] : []).concat(cards), hits = pool.map(function (c) {
+        var text = plain(c.textContent);
+        return words.filter(function (w) { return (w + (same[w] ? " " + same[w] : "")).split(" ").some(function (x) { return text.indexOf(" " + x) > -1; }); }).length;
+      });
+      var inArea = pool.map(function (c) { return area === "all" || c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim() === area; });
+      var best = Math.max.apply(null, hits.map(function (h, i) { return inArea[i] ? h : 0; }));
       grid.classList.toggle("is-expanded", some || every);
       if (more) more.parentNode.hidden = some || every;
+      if (top) top.hidden = some;
+      if (head2) head2.hidden = some;
       if (lead && some) grid.insertBefore(lead, grid.firstChild); else if (lead && lead.parentNode) grid.removeChild(lead);
-      (lead ? [lead] : []).concat(cards).forEach(function (c) {
-        var cat = c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim(), text = c.textContent.toLowerCase();
-        var ok = (c !== lead || some) && (area === "all" || cat === area) && words.every(function (w) { return text.indexOf(w) > -1; });
+      pool.forEach(function (c, i) {
+        var ok = (c !== lead || some) && inArea[i] && (!words.length || (best > 0 && hits[i] === best));
         c.classList.toggle("is-hidden", !ok);
         if (ok) n++;
       });
       Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === area ? "true" : "false"); });
-      told.textContent = !some ? "" : n ? n + (n === 1 ? " article" : " articles") : "No article matches those words. Try fewer words, or call (03) 9125 8355.";
+      told.textContent = !some ? "" : !n ? "No article matches those words. Try fewer words, or call (03) 9125 8355." :
+        (words.length && best < words.length ? "No article has all of those words. The closest " + (n === 1 ? "is below." : n + " are below.") : n + (n === 1 ? " article" : " articles"));
       var u = new URLSearchParams();
       if (area !== "all") u.set("area", area);
       if (words.length) u.set("find", find.value.trim());
       if (every && !some) u.set("every", "1");
-      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (err) { /* no-op */ }
+      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch (err) { /* no-op */ }
     };
     filters.addEventListener("click", function (e) { var b = e.target.closest("button[data-cat]"); if (b) { area = b.getAttribute("data-cat"); show(); } });
     // Show more hands the keyboard to the first article it reveals, rather than dropping it at the top of the page
@@ -248,6 +287,13 @@
       if (next) next.querySelector("a").focus({ preventScroll: true });
     });
     find.addEventListener("input", show);
+    // The keyboard's own Search key puts the keyboard away and brings the articles up
+    find.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (window.matchMedia("(pointer: coarse)").matches) find.blur();
+      window.scrollTo({ top: find.parentNode.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84), behavior: "auto" });
+    });
     show();
   }
 
@@ -322,10 +368,12 @@
     if (f === phone) {
       if (!p && s.indexOf("Phone") === 0) return "You asked us to phone you, so please leave a phone number.";
       if (!p && !m && s !== "Email only") return "Please leave a phone number or an email address, so a lawyer can reply.";
-      return phone.validity.patternMismatch ? "Please check the phone number. It needs at least eight digits." : "";
+      if (phone.validity.patternMismatch) return "Please check the phone number. It needs at least eight digits.";
+      var d = p.replace(/^\+\s*61\D*0?/, "0").replace(/\D/g, "");
+      return d && /^0[23478]/.test(d) && d.length < 10 ? "Please check the phone number. A digit seems to be missing." : "";
     }
     if (!m && s === "Email only") return "You asked us to reply by email only, so please leave an email address.";
-    return email.validity.typeMismatch ? "Please check the email address. It should look like name@example.com." : "";
+    return email.validity.typeMismatch || (m && !/@[^@\s]+\.[^@\s.]{2,}$/.test(m)) ? "Please check the email address. It should look like name@example.com." : "";
   }
   function say(f) {
     var line = lines[f.id], words = fault(f);
@@ -431,6 +479,12 @@
   if (!/resource-executor-first-steps/.test(location.pathname)) return;
   var boxes = Array.prototype.slice.call(document.querySelectorAll('main input[type="checkbox"]')), key = "sa-executor-ticks", kept = [];
   try { kept = JSON.parse(localStorage.getItem(key)) || []; } catch (err) { /* no-op */ }
+  try {
+    localStorage.setItem(key + "-try", "1"); localStorage.removeItem(key + "-try");
+    var note = document.createElement("p"); note.className = "tick-note";
+    note.textContent = "Your ticks stay on this device, so you can come back to the list.";
+    boxes[0].closest("ul").insertAdjacentElement("beforebegin", note);
+  } catch (err) { /* no-op */ }
   boxes.forEach(function (box, i) {
     if (kept.indexOf(i) > -1) box.checked = true;
     box.addEventListener("change", function () {

@@ -519,7 +519,7 @@ def main():
     for hub in svc_ids:
         svc_page[hub] = {}
         for blk_id, blk in re.findall(r'<div class="svc" id="(svc-[^"]+)">(.*?)</div>', read(hub + ".html"), re.S):
-            sp = re.search(r'href="(/service-[a-z0-9-]+)"', blk)
+            sp = re.search(r'href="(/insight-business-structures|/service-[a-z0-9-]+)"', blk)
             if sp:
                 svc_page[hub][blk_id] = sp.group(1)
     menu_bad = []
@@ -822,11 +822,14 @@ def main():
     figure_bad = []
     for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html")):
         h = read(f)
-        area = re.search(r'<span class="post-cat[^"]*">([^<]+)</span>', h)
+        area = re.search(r'<span class="post-cat[^"]*">(?:<a href="[^"]+">)?([^<]+)<', h)
         want = FIGURES.get(area.group(1).strip() if area else "")
         if not want or 'pagehero__emblem--%s" src="assets/emblems/%s.svg"' % (want, want) not in h:
             figure_bad.append(f)
-    check("article headings carry their area's figure", not figure_bad, "; ".join(figure_bad[:3]))
+        # the area's name under the title opens the articles page on that area
+        elif not re.search(r'<span class="post-cat[^"]*"><a href="/insights\?area=%s#articles">' % re.escape(area.group(1).strip().replace("&amp;", "%26").replace(" ", "+")), h):
+            figure_bad.append(f + " area link")
+    check("article headings carry their area's figure and link", not figure_bad, "; ".join(figure_bad[:3]))
 
     # Google rating markup: every page that shows the rating must show the same
     # number, in the shape scripts/refresh-google-rating.py rewrites, and no

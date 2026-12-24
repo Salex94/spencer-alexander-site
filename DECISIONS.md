@@ -44,13 +44,18 @@ can possibly be in every respect. A front page without a film looks more profess
 off. Its files stay in the repository and off the public site, so it can come back.
 
 **Tested against the best.** Independent reviewers compared the site with the best legal sites in the world for its
-words, its design, ease of use, enquiries, search, answer engines, access and speed, and what they found was put right
-before he saw it, twice over. The main changes: an answer about cost names the firm, the place and the way the work is
-charged; every article opening, FAQ answer, closing answer and In brief line that states the law says whose law it is; each article and checklist carries its area's
-figure; every photograph is offered at twice the size; the articles page has a search; the enquiry form holds an enquiry
-that cannot be answered safely and says why; family law pages put danger first; Back closes the phone menu; and text at
-twice its size, a keyboard, a screen reader, high contrast and paper lose nothing. The conventions are at the head of
-CLAUDE.md, and the gate checks those a machine can.
+words, its design, ease of use, enquiries, search, answer engines, access and speed. What they found was put right, a
+second set of reviewers then tested every fix and looked for what the first had missed, and what they found was put
+right as well, all before he saw it. The main changes: an answer about cost names the firm, the place and the way the
+work is charged; every article opening, FAQ answer, closing answer and In brief line that states the law says whose law
+it is; the front page and the About page say what overseeing a matter means, and the fees page where a client's money
+sits, both from the firm's own engagement letter and costs agreement; each article and checklist carries its area's
+figure, and no figure anywhere runs behind the words; every photograph is offered at twice the size; the articles page
+opens on a search that knows the words clients use; the enquiry form holds an enquiry that cannot be answered safely, or
+whose number is missing a digit, and says why; family law pages put danger first and say how it is safe to reach us;
+Back closes the phone menu; the short pages and the side card fit a laptop's window; and text at twice its size, a
+keyboard, a screen reader, high contrast and paper lose nothing. The conventions are at the head of CLAUDE.md, and the
+gate checks those a machine can.
 
 **Speed.** The site was measured on a slow phone, a weak line and a laptop against the one it replaces. What came of it:
 typeface files cut down to the characters the pages use, stand-in typefaces set to the same width so that nothing moves
@@ -66,9 +71,13 @@ because the page now explains rather than lists, and every practice page and the
 
 **Also changed.** The order of the practice areas everywhere is commercial law, wills and estates, family law. Two
 photographs that told a visitor nothing in the new treatment were replaced, on the first meeting article and the article
-on a child not returned. The quick exit sits in its own labelled region. The privacy page says what the opening stores in
-the browser. The current page and its practice area are marked in the menus on the service pages, for a visitor who uses
-a screen reader. No statement of law was added or changed, and no page's law was read again for this.
+on a child not returned. The quick exit sits in its own labelled region. The privacy page says what the opening stores
+in the browser. The current page and its practice area are marked in the menus on the service pages, for a visitor who
+uses a screen reader. A few statements of law were made exact, each read again on 24 December 2026 in the authorised
+version: when an enduring power of attorney has effect, sections 37 and 39 of the Powers of Attorney Act 2014 (Vic), and
+the Federal Circuit and Family Court's filing fees, sections 2.02 to 2.06 and Schedule 1 of the Family Law (Fees)
+Regulations 2022 (Cth), compilation 2, which now stand in the Sources lines of the pages that give them. No other page's
+law was read again for this.
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.

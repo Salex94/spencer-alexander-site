@@ -37,7 +37,7 @@ def services(hub):
     def block(m):
         label = plain(m.group(2))
         sid = "svc-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
-        own = re.search(r'href="/(service-[a-z0-9-]+)"', m.group(3))
+        own = re.search(r'href="/(insight-business-structures|service-[a-z0-9-]+)"', m.group(3))
         found.append((label, "/" + own.group(1) if own else f"/{hub}#{sid}"))
         return f'<div class="svc" id="{sid}">{m.group(1)}{m.group(2)}{m.group(3)}'
 

@@ -43,6 +43,15 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   copies are still quoted elsewhere. Between the halves and the rows, three steps say how a visitor finds out the cost,
   the free first call, the fee in writing and their own decision, and the class `work--level` keeps them on one line. A
   service page and a hub set their fee note out in labelled rows.
+- **What the principal's oversight means, and where a client's money sits.** The front page and the About page say
+  that the engagement letter names Spencer Alexander as the principal responsible and that he reads every advice,
+  agreement and court document before it leaves the firm. The fees page and the FAQ page say that a client pays into
+  the trust account before substantive work begins and that the money stays theirs until the work is done and billed,
+  that a fixed fee does not change with the hours while the work stays within its scope, and that the total given
+  includes GST and what is paid to others. Each is a term of the firm's own engagement letter and costs agreement,
+  read on 24 December 2026, so each must stay true, and a term changed there is changed here the same day. The contact
+  page and the first answer on the FAQ page say that a lawyer answers the telephone, and both are changed on the day
+  anyone else does.
 - **Each service has one name** in the markup, the menus, the headings and llms.txt.
 
 **The design**
@@ -53,11 +62,13 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   first screen, the page headings and the footer. Wine red is kept for time limits, so a visitor learns what it means.
   Deep wine is a closing band, and ivory and linen are for reading. `styles/styles.css` holds the fonts, colours and
   scale, and `styles/site.css` every component in the order a page uses them.
-- **The figures** are drawn by `scripts/make-emblems.py`: the rosette for commercial law, the rings of a tree for wills
-  and estates and the two strands for family law. They sit beside the words and never behind them, at every width, and
-  the fine ruled lines of a dark heading run at its side, or along its foot on a phone. An article or a checklist
-  carries its own area's figure in its heading, `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and
-  the gate checks it.
+- **The figures** are drawn by `scripts/make-emblems.py`: the rosette for commercial law, the rings of a tree for
+  wills and estates and the two strands for family law. They sit beside the words and never behind them, at every
+  width. In the front page's practice rooms a figure rises like a quarter of the sun from the foot of the disputes'
+  half and turns a little as the page passes, on a wide screen a closing band carries a quarter of the figure its page
+  opened on, and the two checklists on the resources page carry their own. The fine ruled lines of a dark heading run
+  at its side, or along its foot on a phone. An article or a checklist carries its own area's figure in its heading,
+  `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and the gate checks it.
 - **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
   page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
@@ -73,22 +84,26 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   ones arrive.
 - **The opening** on the home page is drawn by `scripts/engrave.js`: lines are ruled across the dark, swell into his
   portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
-  plays once a visit. The firm's name, the headline and the telephone number are on the screen from the first paint and
-  never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the finished
-  picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores. Never put
-  anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the first
-  screen has been scrolled past, waits without drawing while a picture is still on its way, leaves the photograph alone
-  after nine seconds without one. On a return in the same visit, and on a computer with no graphics card, the finished
-  portrait comes up out of the dark in half a second. To look at the opening on such a computer, add `?play` to the
-  address, or `?at=1400` to hold it at that many thousandths of a second.
+  plays once a visit. The firm's name, the headline and the telephone number are on the screen from the first paint
+  and never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the
+  finished picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores.
+  Never put anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the
+  first screen has been scrolled past, waits without drawing while a picture is still on its way, leaves the
+  photograph alone after nine seconds without one. On a return in the same visit, and on a computer with no graphics
+  card, the finished portrait comes up out of the dark in half a second. To look at the opening on such a computer,
+  add `?play` to the address, or `?at=1400` to hold it at that many thousandths of a second. Its two pictures lie in
+  the third and fourth texture places, and one spot on the finished cheek is read back, because Safari's engine
+  sometimes mixed up the first two and drew the portrait without a face. Any change to the drawing is tested in WebKit
+  over at least forty loads.
 - **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
   practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
   words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate, and
   one client's words alone are set very large.
 - **Page headings.** Every page opens under the dark header, which turns ivory once the heading has passed. A practice
   or service page carries its area's figure. A short page such as contact or fees sets its lead and buttons beside the
-  heading, with the class `pagehero--side`. An article or checklist carries `pagehero--article`. The contact page opens
-  on the form itself. The free first call stands in one line above the buttons.
+  heading, with the class `pagehero--side`. An article or checklist carries `pagehero--article`. The contact page
+  opens on the form itself. The free first call stands in one line above the buttons. On a laptop these short headings
+  close up, so the form, the first question and the first article are in sight on the first screen.
 - **The film** is no longer on the site. Its files stay in `assets/video`, which `_config.yml` keeps off the public
   site, so it can return if Spencer asks.
 - **Shared parts** are changed on index.html and copied by `python3 scripts/propagate-chrome.py`, which also builds
@@ -106,22 +121,32 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   with the words Your first call is free. The bar steps aside while one of the page's own call buttons is wholly on
   screen and while the menu is open. On a phone held sideways the bar goes, and the header carries the number.
 - **On a phone** the three practice areas stand in a row at the foot of the first screen, the header returns once the
-  headline has passed, and Back closes the menu and leaves the page where it was.
-- **The enquiry form** holds an enquiry that cannot be answered safely, being one with neither a number nor an address,
-  one that asks for a call and leaves no number, and one that asks for email only and leaves no address. Each fault is
-  one lasting sentence between the label and its field, tied to the field, and it goes as soon as the fault is mended. A
-  visitor who names no matter is recorded as Not stated, so it may be family law, and the automatic reply in the
-  business development repository writes to that visitor only when they say email is safe, so the words of that option
-  and the four safety answers are changed only together with `emailSafe_` there. These join the behaviours of
-  23 November 2026.
+  headline has passed, and Back closes the menu and leaves the page where it was. The menu scrolls beneath the firm's
+  name and never through it, and where it is taller than the phone its call button rests at the foot of the screen.
+- **The enquiry form** holds an enquiry that cannot be answered safely, being one with neither a number nor an
+  address, one that asks for a call and leaves no number, one that asks for email only and leaves no address, and one
+  whose Australian number is missing a digit or whose address has no ending. Each fault is one lasting sentence
+  between the label and its field, tied to the field, and it goes as soon as the fault is mended. A visitor who names
+  no matter is recorded as Not stated, so it may be family law, and the automatic reply in the business development
+  repository writes to that visitor only when they say email is safe, so the words of that option and the four safety
+  answers are changed only together with `emailSafe_` there. These join the behaviours of 23 November 2026.
 - **The quick exit** sits in its own labelled region, `<aside class="exit">`, straight after the skip link on every
   family law page, the FAQ page, the contact page and both thank you pages. It is an upright tab at the side of a wide
-  screen and a strip across the top of a phone. On the intervention orders page the first line of the urgent strip is
-  what to do in danger.
-- **The articles page** has a search beside the practice areas. What a visitor chose stays in the address, so the page
-  comes back as they left it.
-- **The executor's checklist** keeps its ticks on the visitor's own device, and the privacy page says so. The separation
-  checklist never does, because a device in that home may be shared.
+  screen and a strip across the top of a phone. On the intervention orders page and the family hub the first thing the
+  urgent strip says is what to do in danger. Every family law article and the separation checklist close by saying
+  that an enquiry is answered in the way the visitor tells us is safe, and the FAQ page answers that question by
+  itself.
+- **The articles page** opens on its search and the practice areas, above the newest article. The search ties about
+  ninety words clients use, such as custody, landlord and unpaid invoice, to the words the articles use, in a short
+  list in `scripts/site.js` that is added to when an article opens a new subject, and it offers the closest articles
+  when none has every word. The area under an article's title and the link at its foot open the page on that area.
+  What a visitor chose stays in the address, so the page comes back as they left it.
+- **The About page** folds its articles under their practice areas, and a new article's link goes inside the group for
+  its own area.
+- **The side card** on a hub, a service page or an article fits whole in a laptop's window, by closer settings for
+  windows under 800 and under 640 pixels tall, so its text is kept short and its title to one line.
+- **The executor's checklist** keeps its ticks on the visitor's own device, and both the page and the privacy page say
+  so. The separation checklist never does, because a device in that home may be shared.
 - **The next page** is made ready in the background while a visitor points at its link or presses it, by a few lines at
   the end of `scripts/site.js`, in browsers that know how. The front page is only fetched and never drawn ahead, so its
   opening is not spent unseen.
@@ -133,6 +158,9 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
+- **A number stays on the line with its unit**, so 21 never parts from days, and a heading or a link never breaks
+  inside a hyphenated word. A few lines at the top of `scripts/site.js` see to both, so the pages themselves keep
+  plain spaces and hyphens.
 - **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
   the whole card, so a screen reader hears the title and Google reads it as the words of the link. The gate checks
   that, and that every id is used once.

@@ -13,7 +13,9 @@ the steps for publishing it and for undoing it.
      `python3 playbooks/redesign-2026-12/convert-article.py` with its file name. Take out any sentence that gives a
      price of the firm's, as `playbooks/article.md` now sets out.
    - `index.html` and `insights.html` keep the branch's version, and the new article's cards are added by hand, the
-     newest first. On the front page the day in a card's last line sits inside `<span class="nowrap">`.
+     newest first, each copied from the card beside it, whose last line has the dot after the area in
+     `<span class="dot">` and the day and the reading time each in `<span class="nowrap">`.
+   - `about.html` keeps the branch's version, and the new article's link goes inside the folded group for its area.
    - A photograph that came with an article from main has only its 800 pixel files. Download it again at 1280 by 800
      from the address in the article's `og:image`, look at it, and run `python3 scripts/make-webp.py --photo` with the
      download and its number, which writes all four sizes. Take its row out of `playbooks/photographs.md` if it is there.
@@ -22,7 +24,9 @@ the steps for publishing it and for undoing it.
    - `playbooks/fees.json` and `playbooks/fees-renditions.json` keep the branch's version, and
      `python3 scripts/fees.py snapshot` is run once every sentence the check prints has been read.
    - `scripts/content-backlog.md` keeps main's version. Any row whose angle asks for the firm's prices is reworded to
-     ask what moves the cost and how the fee is settled.
+     ask what moves the cost and how the fee is settled. Three questions that people often ask and no page yet answers
+     are added to it as article items, each for its own practice area: leaving a commercial lease early, a landlord
+     changing the locks over unpaid rent, and changing the locks at home after separation.
 2. Run `python3 scripts/propagate-chrome.py`, then `python3 scripts/check-publish.py`,
    `python3 scripts/check-article-images.py` and `python3 scripts/refresh-google-rating.py`. All must pass.
 3. Read the merged pages once more for law and for price, and look at the front page, a hub, a service page, an article

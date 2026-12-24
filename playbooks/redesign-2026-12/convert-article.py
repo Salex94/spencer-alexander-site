@@ -44,6 +44,16 @@ def convert(s):
     if figure and "pagehero__emblem" not in m:
         m = m.replace('<div class="container pagehero pagehero--article">\n', '<div class="container pagehero pagehero--article">\n'
                       '        <img class="pagehero__emblem pagehero__emblem--small pagehero__emblem--%s" src="assets/emblems/%s.svg" alt="" width="800" height="800" decoding="async">\n' % (figure, figure), 1)
+    # the area under the title, and the link at the foot, open the articles page on that area
+    if figure:
+        name = area.group(1).strip()
+        find = name.replace("&amp;", "%26").replace(" ", "+")
+        m = m.replace(area.group(0), area.group(0).replace(">" + area.group(1) + "<", '><a href="/insights?area=%s#articles">%s</a><' % (find, name)), 1)
+        m = re.sub(r'<a class="card-link" href="/insights">(%s) All insights</a>' % SVG,
+                   lambda x: '<a class="card-link" href="/insights?area=%s#articles">%s More on %s</a>' % (find, x.group(1), name.replace("&amp;", "and").lower()), m, flags=re.S)
+    # a family law page closes by saying that the reply can be made safe
+    if figure == "family":
+        m = m.replace('<div class="cta__meta">Enquiries are answered within one business day.</div>', '<div class="cta__meta">Enquiries are answered within one business day, in the way you tell us is safe.</div>')
     # its photograph is offered at two sizes; make the larger with scripts/make-webp.py --photo, which its notes explain
     m = re.sub(r'(<figure class="article-figure"><picture>)<source type="image/webp" srcset="assets/photos/([^".]+)\.webp">',
                r'\1<source type="image/webp" srcset="assets/photos/\2.webp 800w, assets/photos/\2-1280.webp 1280w" sizes="(min-width: 62.5em) 46rem, 90vw">', m)
