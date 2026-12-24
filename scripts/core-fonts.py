@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts")
 # the same list stands in styles/styles.css, as the unicode-range of each core file
 CORE = list(range(0x20, 0x7F)) + [0xA0, 0xA9, 0xB7, 0x2018, 0x2019, 0x201A, 0x201C, 0x201D, 0x2026, 0x2212]
-JOBS = [("spectral-latin-200", CORE), ("spectral-latin-300", CORE), ("spectral-latin-400", CORE), ("spectral-latin-600", CORE),
+JOBS = [("spectral-latin-200", CORE), ("spectral-latin-300", CORE), ("spectral-latin-400", CORE), ("spectral-latin-400i", CORE), ("spectral-latin-600", CORE),
         ("librefranklin-latin-var", CORE), ("spectral-latin-500", [ord(c) for c in "SPENCER ALEXANDER"])]
 
 for name, wanted in JOBS:

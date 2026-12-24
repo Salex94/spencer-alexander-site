@@ -61,9 +61,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   AVIF first, which `scripts/make-plate.py` writes, and WebP after.
 - **Typeface files.** A page fetches a core file for each weight, holding the characters the pages use, and the full
   file only for a sign outside it. `scripts/core-fonts.py` writes the core files and is run again after a full file is
-  replaced. Spectral 600 is there for bold words in the reading text, because a browser given no bold thickens the
-  letters itself and smears them. The stand-in typefaces in `styles/styles.css` are set to the width of the site's own
-  words, weight by weight, so nothing moves when the real ones arrive.
+  replaced. Spectral 600 is there for bold words in the reading text and the italic for a case name or a stressed word,
+  because a browser given neither thickens or slants the letters itself and spoils them. The stand-in typefaces in
+  `styles/styles.css` are set to the width of the site's own words, weight by weight, so nothing moves when the real
+  ones arrive.
 - **The opening** on the home page is drawn by `scripts/engrave.js`: lines are ruled across the dark, swell into his
   portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
   plays once a visit. The firm's name, the headline and the telephone number are on the screen from the first paint and
