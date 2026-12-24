@@ -117,8 +117,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
 - **Shared links and search results** show pictures drawn from the site's own fonts, colours, figures and header mark by
   `playbooks/redesign-2026-12/share-cards.js`, which also draws the logo and the icons. Run it again if any of those
   change. The square figures carry no lettering, because a square crop would cut through it.
-- **Apostrophes.** The site's fonts draw the keyboard apostrophe as a curly one, by `scripts/set-apostrophe.py`, so
-  the pages, the schema and the checks keep the plain character and a reader never sees it.
+- **Apostrophes and quotation marks.** The site's fonts draw the keyboard apostrophe as a curly one, by
+  `scripts/set-apostrophe.py`, so the pages, the schema and the checks keep the plain character and a reader never sees
+  it. A font cannot tell an opening quotation mark from a closing one, so those are typed as the curly pair, in the page
+  and in its markup, and the gate fails a straight one in the words of any page.
 
 **How it works in the hand**
 

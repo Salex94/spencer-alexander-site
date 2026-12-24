@@ -733,6 +733,18 @@ def main():
             ai_bad.append("%s mentions %r" % (f, m.group(0)))
     check("no mention of AI anywhere on the site", not ai_bad, "; ".join(ai_bad[:4]))
 
+    # Quotation marks (24 Dec 2026). The site's fonts draw the keyboard apostrophe as a curly one, but a font cannot tell an
+    # opening quotation mark from a closing one, so the words themselves carry the curly pair.
+    quote_bad = []
+    for f in sorted(glob.glob("*.html")):
+        if f.startswith("_"):
+            continue
+        words = re.sub(r"<[^>]*>", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", read(f), flags=re.S))
+        m = re.search(r'.{0,30}(?:"|&quot;|&#34;).{0,30}', words)
+        if m:
+            quote_bad.append("%s: %s" % (f, " ".join(m.group(0).split())))
+    check("quotation marks in the words of every page are curly", not quote_bad, "; ".join(quote_bad[:4]))
+
     # Firm voice (Spencer, 8 Sep 2026, confirmed 9 Nov 2026: "the wording on the website is to refer
     # to lawyers, not to myself"). The site speaks of the firm's lawyers and never calls the firm a
     # sole practice or Spencer its only lawyer. "One lawyer" is not matched, because the articles use
