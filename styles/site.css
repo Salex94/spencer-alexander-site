@@ -217,7 +217,7 @@ a.sa-logo { padding: 8px 0; }
 /* 3. PAGE HEADINGS ========================================================= */
 /* Night ground, with the engraver's ruled lines beside the words and never through them */
 section.field-dark:has(> .pagehero), section.field-dark.cta { position: relative; overflow: hidden; }
-section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; opacity: .42; pointer-events: none; -webkit-mask-image: var(--clear); mask-image: var(--clear); --clear: linear-gradient(90deg, transparent 52%, #000 100%); }
+section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; opacity: .42; pointer-events: none; -webkit-mask-image: var(--clear); mask-image: var(--clear); --clear: linear-gradient(90deg, transparent 62%, #000 100%); }
 section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#000, transparent 118px, transparent calc(100% - 96px), #000); }
 @media (max-width: 999px) { section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { --clear: linear-gradient(transparent calc(100% - 84px), #000); } }
 .pagehero { position: relative; padding-block: clamp(28px, 3vw, 48px) clamp(56px, 6.6vw, 112px); }
@@ -262,17 +262,24 @@ section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#00
 .article-meta .post-cat { color: var(--brass); }
 .article-meta .post-meta { font-size: inherit; color: inherit; }
 
-/* A practice area's figure, cut in brass and cropped by the edge of the page */
-.pagehero__emblem { position: absolute; z-index: 0; pointer-events: none; right: calc(-1 * var(--fig) * var(--cut, .24)); top: 50%; width: var(--fig); height: var(--fig); translate: 0 -50%; --fig: clamp(420px, 56vw, 980px); opacity: .9; }
-.pagehero__emblem--estates { --fig: clamp(520px, 66vw, 1140px); --cut: .38; opacity: .74; }
-.pagehero__emblem--small { --fig: clamp(300px, 40vw, 680px); opacity: .5; }
-.pagehero__emblem--small.pagehero__emblem--estates { --fig: clamp(360px, 48vw, 800px); opacity: .42; }
+/* A practice area's figure, cut in brass and cropped by the edge of the page. It starts where the words stop, at every
+   width: --words is how far the longest line of the heading reaches, in ems of the heading, and 51rem is how far the two
+   lists below it reach, so the figure can only take the room that is left. */
+.pagehero__emblem { position: absolute; z-index: 0; pointer-events: none; opacity: .9; top: 50%; translate: 0 -50%; width: var(--fig); height: var(--fig);
+  --words: 9.05; --cap: clamp(420px, 56vw, 980px);
+  --from: calc(max(var(--words) * var(--text-page), 51rem) + var(--m) + 22px);
+  --fig: min(var(--cap), (100vw - var(--from)) / .58);
+  left: max(var(--from), 100% - var(--fig) * .76); }
+.pagehero__emblem--estates { --words: 10.2; --cap: clamp(520px, 62vw, 1100px); opacity: .8; }
+.pagehero__emblem--small { --words: 11.35; --cap: clamp(300px, 40vw, 680px); opacity: .62; }
+.pagehero__emblem--small.pagehero__emblem--estates { --words: 10.6; opacity: .56; }
 .pagehero > :not(.pagehero__emblem) { position: relative; z-index: 1; }
-/* Narrower than a laptop, the words need the whole width, so the figure sits smaller in the corner above them */
+/* Narrower than a laptop the words need the whole width, so a quarter of the figure is set in the corner above them */
 @media (max-width: 1099px) {
-  .pagehero__emblem, .pagehero__emblem--small { top: 0; translate: 0 -46%; opacity: .74; --fig: clamp(236px, 58vw, 560px); --cut: .4; }
-  .pagehero__emblem--estates, .pagehero__emblem--small.pagehero__emblem--estates { translate: 0 -50%; opacity: .62; --fig: clamp(280px, 66vw, 640px); --cut: .46; }
+  .pagehero__emblem { --half: max(118px, 23vw - 10px); --fig: calc(2 * var(--half)); left: auto; right: calc(-1 * var(--half)); top: calc(-1 * var(--half)); translate: none; opacity: .84; }
+  .pagehero__emblem--small { --half: max(112px, 18.5vw - 12px); opacity: .7; }
 }
+@media (max-width: 699px) { .crumbs a ~ a ~ svg, .crumbs a ~ a ~ span { display: none; } }
 
 /* What a practice area covers, advice on one side and disputes on the other */
 .both { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--g); margin-top: clamp(48px, 6vw, 104px); }
@@ -835,4 +842,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .reveal { opacity: 1 !important; transform: none !important; }
   .print-only { display: block !important; margin-top: 18px; font-size: 11pt; }
   img { max-height: 90mm; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  li, figure, .svc, .author-card, .fee, .charges tr, .limit, .step { break-inside: avoid; }
 }
+@page { margin: 16mm 15mm; }
