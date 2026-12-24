@@ -22,8 +22,10 @@ def keys():
 
 def convert(s):
     s = s.replace('<meta name="theme-color" content="#6E1F2E">', '<meta name="theme-color" content="#1A070C">')
-    font = '  <link rel="preload" href="/assets/fonts/spectral-latin-%s.woff2" as="font" type="font/woff2" crossorigin>\n'
-    s = s.replace(font % 300 + font % 400, font % 200 + font % 300)
+    # the typefaces a page asks for first, copied as they stand from a page in the present design
+    fonts = r'(?:[ \t]*<link rel="preload" href="/assets/fonts/[^"]+"[^>]*>\n)+'
+    present = re.search(fonts, open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()).group(0)
+    s = re.sub(fonts, lambda x: present, s, count=1)
     for name, version in keys().items():
         s = re.sub(re.escape(name) + r"\?v=\d+", "%s?v=%s" % (name, version), s)
     i, j = s.index("<main"), s.index("</main>")
