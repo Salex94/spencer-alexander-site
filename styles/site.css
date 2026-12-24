@@ -832,8 +832,9 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .post-card__title { font: 300 clamp(1.5rem, 1.3rem + .7vw, 1.875rem)/1.18 var(--serif); letter-spacing: -.014em; color: var(--wine-deep); }
 .post-card__excerpt { margin-top: 12px; font-size: 1rem; line-height: 1.58; color: var(--ink-soft); }
 .post-card__meta { display: block; margin-top: 12px; font-size: var(--text-sm); color: var(--stone); text-wrap: balance; }
-/* on a phone the area takes one line and the date the next, with no dot left hanging */
-@media (max-width: 90em) { .post-card__meta .dot { display: block; height: 0; overflow: hidden; } }
+/* the photograph carries the area; where it is too small for that, on a phone, the area takes one line and the date the next, with no dot left hanging */
+.post-card__media + .post-card__body .post-card__area { display: none; }
+.post-card__area .dot { display: block; height: 0; overflow: hidden; }
 .post-card--text { padding-top: 18px; border-top: 1px solid var(--hair-strong); }
 .post-card--text .post-card__title { display: flex; justify-content: space-between; gap: 24px; }
 .post-card--text .post-card__title svg { flex: none; margin-top: .3em; stroke-width: 1.4; transition: transform .25s var(--ease); }
@@ -851,6 +852,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
   [data-insights-grid] .post-card.is-hidden { display: none; }
   [data-insights-grid] .post-card__media picture { aspect-ratio: 1; }
   [data-insights-grid] .post-card__media .post-cat, [data-insights-grid] .post-card__excerpt { display: none; }
+  [data-insights-grid] .post-card .post-card__area { display: inline; }
   [data-insights-grid] .post-card__body { padding-top: 0; }
   [data-insights-grid] .post-card__title { font-size: 1.3125rem; }
 }
@@ -1111,6 +1113,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .home-insights .post-card:not(:first-child) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hair); }
   .home-insights .post-card:not(:first-child) .post-card__media picture { aspect-ratio: 1; }
   .home-insights .post-card:not(:first-child) .post-card__media .post-cat { display: none; }
+  .home-insights .post-card:not(:first-child) .post-card__area { display: inline; }
   .home-insights .post-card:not(:first-child) .post-card__body { padding-top: 0; }
   .home-insights .post-card:not(:first-child) .post-card__title { font-size: 1.3125rem; }
 }

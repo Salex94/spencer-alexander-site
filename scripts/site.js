@@ -250,6 +250,7 @@
         var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
         if (to && from) to.innerHTML = from.innerHTML;
       });
+      lead.querySelector(".post-card__meta").insertAdjacentHTML("afterbegin", '<span class="post-card__area">' + top.querySelector(".post-cat").innerHTML + '<span class="dot"> \u00b7 </span></span>');
     }
     // The words clients use beside the words the articles use. Each word is looked for at the start of a word, so ivo
     // no longer finds divorce, a word of two letters only whole, so ex no longer finds executor, and the small words of a

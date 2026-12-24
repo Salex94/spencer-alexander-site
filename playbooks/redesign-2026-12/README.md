@@ -13,8 +13,8 @@ the steps for publishing it and for undoing it.
      `python3 playbooks/redesign-2026-12/convert-article.py` with its file name. Take out any sentence that gives a
      price of the firm's, as `playbooks/article.md` now sets out.
    - `index.html` and `insights.html` keep the branch's version, and the new article's cards are added by hand, the
-     newest first, each copied from the card beside it, whose last line has the dot after the area in
-     `<span class="dot">` and the day and the reading time each in `<span class="nowrap">`.
+     newest first, each copied from the card beside it, whose last line has the area and the dot after it in
+     `<span class="post-card__area">` and the day and the reading time each in `<span class="nowrap">`.
    - `about.html` keeps the branch's version, and the new article's link goes inside the folded group for its area.
    - A photograph that came with an article from main has only its 800 pixel files. Download it again at 1280 by 800
      from the address in the article's `og:image`, look at it, and run `python3 scripts/make-webp.py --photo` with the
