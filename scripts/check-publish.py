@@ -520,7 +520,8 @@ def main():
             # each menu entry is the hub anchor, or the service page its hub block links (28 Sep 2026)
             want = [svc_page[hub].get(i, "/%s#%s" % (hub, i)) for i in ids]
             menu = re.search(r'<div class="site-nav__group"><a href="/%s"[^>]*>[^<]*</a>\s*<div class="site-nav__menu"><strong>[^<]*</strong>(.*?)<a class="site-nav__all"' % hub, nav.group(0) if nav else "", re.S)
-            links = re.findall(r'<a href="([^"]+)">', menu.group(1)) if menu else []
+            # a service page marks its own entry as the current page, so an entry may carry a class and aria-current
+            links = re.findall(r'<a href="([^"]+)"(?: class="is-active" aria-current="page")?>', menu.group(1)) if menu else []
             if len(ids) != 6 or links != want:
                 menu_bad.append("%s %s %d" % (f, hub, len(links)))
     check("practice menus list six services on every page", not menu_bad, "; ".join(menu_bad[:3]))

@@ -108,7 +108,17 @@ STILL = []           # (fee id, file, sentence) for each sentence a change of ki
 
 
 def load():
-    return json.load(open(SOURCE, encoding="utf-8"))
+    data = json.load(open(SOURCE, encoding="utf-8"))
+    for f in data.get("fees", []):
+        lacks = [k for k in ("id", "name", "terms") if not f.get(k)]
+        if data.get("prices") == "withheld":
+            f.setdefault("from", False)      # a fee with no price has no kind either, and check refuses one with a total
+        else:
+            lacks += [k for k in ("total", "from", "scope") if k not in f]
+        if lacks:
+            sys.exit("STOPPED, nothing read or written. The fee %r in playbooks/fees.json has no %s."
+                     % (f.get("id") or f.get("name") or "without an id", " and no ".join(lacks)))
+    return data
 
 
 def withheld(data):

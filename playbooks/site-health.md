@@ -35,12 +35,13 @@ live site and correcting it, and does the structural audit once a month.
   follow every house style rule, and never touch styles or layout.
 
 **From 26 September 2026.** After any push that changes a page, run `python3 scripts/indexnow.py`
-with the .html path of every page changed, as the article playbook sets out. Never change a price,
-its scope or its exclusions: the prices are Spencer's, they live in `playbooks/fees.json` and reach
-the pages only through `python3 scripts/fees.py apply`, so a price that looks wrong goes in the report
-for him, never into the page. What the courts and ASIC charge is different, from 23 November 2026:
-those amounts sit in the same file under `charges`, with the day they were read and the last day they
-are current, and they are corrected from the source like any other statement of law. In June each
+with the .html path of every page changed, as the article playbook sets out. The site gives none of
+the firm's own prices, on Spencer's decision, so a page that states one, or that says a price is
+published or listed, is a fault: take it out as a correction and report it. Only Spencer decides
+whether prices return, and what the fees page says about scope and terms is his. What the courts and
+ASIC charge is different: those amounts sit in `playbooks/fees.json` under `charges`, with the day
+they were read and the last day they are current, and they are corrected from the source like any
+other statement of law. In June each
 year, when the gate first gives notice, read the Supreme Court's Probate Office fee list, the
 Commonwealth's notice of family law fees for the year that follows and ASIC's fee list, whose
 addresses are under `sources` in the same file, and put what will change in the report. At the first
@@ -55,10 +56,10 @@ It does not rewrite a band's thresholds, so if the Court changes where a band be
 hand each sentence that states a threshold. The gate shows a notice from three weeks before
 `valid_to` and fails a fortnight after it, so the reading is never left to a later routine. Any
 other statement about court or registry fees that the law has overtaken goes in the report for him.
-From 23 November 2026 the fee check also holds every sentence that quotes a fee or a charge against
+From 23 November 2026 the fee check also holds every sentence that quotes a charge against
 `playbooks/fees-renditions.json`. When it reports a sentence as new or changed, read the sentence
-with each figure beside the fee it was tied to, and when each is right run
-`python3 scripts/fees.py snapshot`. A dollar figure that is no fee or charge, such as a statutory
+with each figure beside the charge it was tied to, and when each is right run
+`python3 scripts/fees.py snapshot`. A dollar figure that is not a charge, such as a statutory
 threshold, is added to `other_amounts` in `playbooks/fees.json` in the same commit. A date moved
 into a new month also moves a page's currency line, which says when its law was read, so
 `apply` and `stamp` refuse it unless `--law-read` is given: give it only when the law on those

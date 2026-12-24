@@ -149,7 +149,8 @@ promised an outcome. So every time limit on the page comes with its extension or
 rule, and a time limit that is neither statutory nor verifiable is not stated at all. Every test
 has every limb. Every "only", "always", "cannot" and "must" has a provision behind it or is
 softened. No page says that anyone will be paid, will win, will be protected or will be finished by
-a certain time. No court or registry fee figure appears, and no figure that is indexed each year.
+a certain time. A court, registry or ASIC charge appears only where `playbooks/fees.json` holds it under
+`charges`, and no other figure that is indexed each year.
 
 ## Build the page
 
@@ -195,24 +196,13 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
 - **Sources,** in the content file's "sources" value, each Act linked to its authorised version with the
   sections or Part the page relies on, except that an Act relied on for more than eight provisions is named
   alone, with no section list, under Spencer's rule of 26 September 2026, which the gate enforces.
-- **Fees,** copied word for word from the live site and never paraphrased, using only the
-  sentences named here for each page, and no fee sentence of the run's own. Any FAQ about cost
-  answers only in these words.
-  - Every page carries the faq.html answer that begins "After we understand what you need".
-  - Every page except the contesting and defending wills page also carries the paragraph of its
-    hub's fee note, the `fee-note__d` text, without the note's heading. The family hub's note
-    serves the property, divorce and parenting pages; the wills hub's note serves the probate,
-    wills and powers of attorney pages; the commercial hub's note serves the business sale and
-    leasing pages.
-  - Only the wills and testamentary trusts page may also carry the wills hub's answer to "How
-    much does a will cost?", and only the commercial pages may also carry the commercial hub's
-    answer to "How much does commercial legal work cost?", each with its question, because each
-    is about that service. No family page uses a hub cost answer, because the family hub has none.
-  - The contesting and defending wills page carries the faq.html answer alone, because no hub
-    sentence is written about the cost of an estate dispute.
-
-  Never state a rate or a price, and never state or imply that a fixed fee applies to probate,
-  estate administration, a contested estate, any other dispute or litigation.
+- **Fees.** The site gives none of the firm's own prices, on Spencer's decision, and the gate fails a
+  page that does. The fee note says whether the work is done for a fixed fee, what that fee covers and
+  assumes, what takes a matter outside it, and that the fee is confirmed in writing before any
+  substantive work begins, and it links to /fees. An FAQ about cost says the same in a sentence or
+  two, then what the court or ASIC charges where the page needs it, exactly as `playbooks/fees.json`
+  has it. Never state or imply that a fixed fee applies to a contested estate, any other dispute or
+  litigation.
 - **Five FAQs** in the hub's `details` and `summary` pattern, each answering a question people ask
   about this service, with an FAQPage node whose question and answer text equals the visible text
   word for word and which carries author, publisher and a dateModified equal to the page's

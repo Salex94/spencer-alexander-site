@@ -120,8 +120,10 @@ def main(path, outdir=None):
            "mainEntity": [{"@type": "Question", "name": text(q["q"]), "acceptedAnswer": {"@type": "Answer", "text": text(q["a"])}} for q in c["faqs"]]}
     ld = "".join('  <script type="application/ld+json">\n  %s\n  </script>\n' % json.dumps(o, ensure_ascii=False) for o in (service, crumbs, faq))
 
-    # ---- chrome from the hub, no link active
-    chrome = re.search(r'<body>.*?</header>\n', hub, re.S).group(0).replace(' class="is-active"', "")
+    # ---- chrome from the hub, marked as propagate-chrome.py marks it: this page, and the practice area it belongs to
+    chrome = re.search(r'<body>.*?</header>\n', hub, re.S).group(0).replace(' class="is-active" aria-current="page"', "").replace(' class="is-active"', "")
+    chrome = chrome.replace('<a href="/%s">' % c["hub"], '<a href="/%s" class="is-active">' % c["hub"])
+    chrome = chrome.replace('<a href="/%s">' % slug, '<a href="/%s" class="is-active" aria-current="page">' % slug)
     if c["hub"] == "family-law" and "data-quick-exit" not in chrome:
         chrome = chrome.replace('<a class="skip-link" href="#main">Skip to content</a>\n',
                                 '<a class="skip-link" href="#main">Skip to content</a>\n  <aside class="exit" aria-label="Quick exit"><a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a></aside>\n', 1)

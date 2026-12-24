@@ -55,6 +55,7 @@ def group(hub, name, every):
 
 
 home = read("index.html")
+AREA = {to: "/" + hub for hub, _, _ in HUBS for _, to in services(hub) if to.startswith("/service-")}
 nav = ('<nav class="site-nav" aria-label="Primary">\n        ' + "\n        ".join(group(*h) for h in HUBS)
        + "".join(f'\n        <a href="{to}">{label}</a>' for to, label in PAGES) + "\n      </nav>")
 new = re.sub(r'<nav class="site-nav" aria-label="Primary">.*?</nav>', lambda m: nav, home, count=1, flags=re.S)
@@ -71,12 +72,11 @@ for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         continue
     page = before = read(name)
     here = "/" + name[:-5]
-    section = "/insights" if re.match(r"/(insight-|resource|_article)", here) else here
+    section = "/insights" if re.match(r"/(insight-|resource|_article)", here) else AREA.get(here, here)
     top = header
     for to in {here, section}:
         mark = ' class="is-active"' + (' aria-current="page"' if to == here else "")
         top = top.replace(f'<a href="{to}">', f'<a href="{to}"{mark}>')
-    # the menu's list of an area's own services is not marked, only the area's name
     page, n = re.subn(r'(?:<div class="topbar".*?)?<header class="site-header.*?</header>', lambda m: top, page, count=1, flags=re.S)
     if not n:
         print("no header in", name)

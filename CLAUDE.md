@@ -5,6 +5,56 @@
 This repository **is** the live website (static HTML/CSS/JS, no build step,
 deployed by GitHub Pages from `main`). Anything merged to `main` is published.
 
+## The design, the front page and the fees from December 2026
+
+This section prevails over everything below it wherever the two differ. In December 2026 Spencer decided that the
+site leads with commercial law, wills and estates and family law equally, with the advice side and the disputes side of
+each, that it gives none of the firm's own prices, and that its design is made new throughout, so that what it sells is
+the quality of the service. DECISIONS.md records the change. The sections below that describe fee rows, an at a glance
+list, prices in a hero, dated price sentences, the four out of ten rule, the home page film, photographs on the hubs,
+the practice cards, the proof bar, the top bar and icons describe the site as it was before.
+
+- **No price of the firm's own appears anywhere on the site**, in a page, a description, markup, llms.txt, the feed or
+  the contact card. The words that stand in their place are always the same: defined work has a fixed
+  fee, it is confirmed in writing before any substantive work begins, a dispute runs on a written estimate, and the
+  free first call tells you which applies and what the work is likely to cost. `playbooks/fees.json` says
+  `"prices": "withheld"` and holds only what the courts and ASIC charge, and `python3 scripts/fees.py check`, which the
+  gate runs, fails a dollar figure beside words about what the firm charges, a price in markup and any promise that a
+  price is published or listed. The schedule itself is private and is kept outside this repository. Only Spencer
+  decides whether prices return, and reverting the commit that withheld them puts everything back.
+- **Four things make the design**: two typefaces, a hairline, five grounds and the engraved figures. There are no
+  cards, shadows, rounded corners or icons, and anything new is made from the same four. Spectral 200
+  carries headings, 300 the leads and 400 the reading text; Libre Franklin carries everything small. Night is the
+  first screen, the page headings and the footer. Wine red is kept for time limits, so a visitor learns what it means.
+  Deep wine is a closing band, and ivory and linen are for reading. `styles/styles.css` holds the fonts, colours and
+  scale, and `styles/site.css` every component in the order a page uses them.
+- **The figures** are drawn by `scripts/make-emblems.py`: the rosette for commercial law, the rings of a tree for wills
+  and estates and the two strands for family law. They sit beside the words and never behind them, at every width.
+- **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
+  chosen for its light and shade. Spencer's portrait is large on the home page and the About page and small beside the
+  buttons on a service page, and appears nowhere else without his word.
+- **The opening** on the home page is drawn by `scripts/engrave.js`: lines are ruled across the dark, swell into his
+  portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
+  plays once a visit. The headline, the telephone number and the photograph are on the screen from the first paint and
+  never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the finished
+  picture. The privacy page says what it stores. Never put anything in front of the words, and never make it longer.
+- **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
+  practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
+  words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate.
+- **Page headings.** A practice or service page carries its area's figure. A short page such as contact or fees sets
+  its lead and buttons beside the heading, with the class `pagehero--side`. An article or checklist carries
+  `pagehero--article`. The contact page opens on the form itself.
+- **The film** is no longer on the site. Its files stay in `assets/video`, which `_config.yml` keeps off the public
+  site, so it can return if Spencer asks.
+- **Shared parts** are changed on index.html and copied by `python3 scripts/propagate-chrome.py`, which also builds
+  the practice menus from the six services on each hub. The order everywhere is commercial law, wills and estates,
+  family law.
+- **The quick exit** sits in its own labelled region, `<aside class="exit">`, straight after the skip link on the pages
+  that carry it. A phone held sideways shows the telephone number in the header in place of the bar at its foot.
+- **Apostrophes.** The site's fonts draw the keyboard apostrophe as a curly one, by `scripts/set-apostrophe.py`, so
+  the pages, the schema and the checks keep the plain character and a reader never sees it.
+- Version keys: styles.css v10, site.css v28, site.js v21 on every page, and engrave.js v1 on the home page.
+
 ## Before publishing anything, run the gate
 
 ```

@@ -13,6 +13,44 @@ Newest entries first.
 
 ---
 
+## 2026-12-24: The site made new, its own prices taken off, and the front page led by the three practice areas, on the branch for Spencer to see first
+
+Nothing in this entry is published until Spencer has seen the preview and says so. The day in this heading is moved to
+the day of publishing, by the steps in `playbooks/redesign-2026-12/README.md`.
+
+**What Spencer decided, in December 2026.** The front page leads with commercial law, wills and estates and family law,
+all three, with the transactional side and the litigious side of each. The site is to present as a premium firm, with a
+short graphical opening if it suits. What it sells is the quality of the service, so it gives none of the firm's own
+prices. Box Hill stays everywhere as it is, and the location is changed only when he says so. This overtakes his
+instructions of 26 September 2026 that the design stay untouched and that a list of fixed fees be published, the prices
+at four out of ten of 16 November 2026 as far as the website goes, and the six fees restored on 24 November 2026.
+
+**Prices.** Every price of the firm's own is off the pages, the descriptions, the markup, llms.txt and the feed. The
+fees page now explains how the firm charges: a fixed fee for defined work, confirmed in writing before any substantive
+work begins, a written estimate for a dispute, and a free first call that says which applies and what the work is likely
+to cost. What the courts and ASIC charge stays, dated and sourced as before. `playbooks/fees.json` is marked withheld,
+`scripts/fees.py` learned to check that no price and no promise of a published price appears anywhere, and the schedule
+itself is kept privately. The commit that did it can be reverted alone to put every price back.
+
+**The design.** Two typefaces, a hairline, five grounds and three engraved figures, one for each practice area, in place
+of cards, icons and shadows. The home page opens on Spencer's portrait drawn in engraved lines, which takes about three
+seconds, plays once a visit and never hides the headline or the telephone number. Photographs are shown in one
+treatment. Twenty five leading firms in Australia and sixty eight sites in several countries were looked at first, and
+of the twenty five Australian firms none puts a price on its front page. The conventions are at the head of CLAUDE.md.
+
+**The film** is off the site. Its files stay in the repository and off the public site, so it can come back.
+
+**Also changed.** The order of the practice areas everywhere is commercial law, wills and estates, family law. Two
+photographs that told a visitor nothing in the new treatment were replaced, on the first meeting article and the article
+on a child not returned. The quick exit sits in its own labelled region. The privacy page says what the opening stores in
+the browser. The current page and its practice area are marked in the menus on the service pages, for a visitor who uses
+a screen reader. No statement of law was added or changed, and no page's law was read again for this.
+
+**Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
+the firm's, and say how a question about cost is answered without one.
+
+---
+
 ## 2026-12-22: Site accuracy and health, five pages verified, all correct
 
 The Tuesday routine under `playbooks/site-health.md`. The first meeting with a family lawyer article of 21 Dec 2026
