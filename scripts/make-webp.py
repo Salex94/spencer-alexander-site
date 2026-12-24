@@ -12,9 +12,10 @@ principal's portrait at 2x.
 
 A new article photograph is downloaded once, at 1280 by 800, looked at, and then
     python3 scripts/make-webp.py --photo DOWNLOAD.jpg ID
-writes its three files: assets/photos/ID.jpg at 800 by 500, which the schema, the
-share picture and older browsers use, its WebP sibling, and ID-1280.webp for the
-dense screens most laptops and phones now have (added 24 Dec 2026).
+writes its four files: assets/photos/ID.jpg at 800 by 500, which the schema, the
+share picture and older browsers use, its WebP sibling, ID-1280.webp for the
+dense screens most laptops and phones now have, and ID-520.webp for the small
+photographs on the home page and the articles page (added 24 Dec 2026).
 """
 import glob, os, re, sys
 from PIL import Image
@@ -27,7 +28,8 @@ if len(sys.argv) == 4 and sys.argv[1] == "--photo":
     small.save(stem + ".jpg", quality=82, optimize=True)
     small.save(stem + ".webp", "WEBP", quality=78, method=6)
     picture.save(stem + "-1280.webp", "WEBP", quality=62, method=6)
-    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp")))
+    picture.resize((520, 325), Image.LANCZOS).save(stem + "-520.webp", "WEBP", quality=76, method=6)
+    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp", "-520.webp")))
     raise SystemExit
 
 refs = set()
@@ -48,4 +50,9 @@ for src in sorted(refs):
     Image.open(src).convert("RGB").save(dst, "WEBP", quality=78, method=6)
     made += 1
     print("%s  %d -> %d bytes" % (dst, os.path.getsize(src), os.path.getsize(dst)))
+for big in sorted(glob.glob("assets/photos/*-1280.webp")):
+    small = big[:-10] + "-520.webp"
+    if not os.path.exists(small):
+        Image.open(big).convert("RGB").resize((520, 325), Image.LANCZOS).save(small, "WEBP", quality=76, method=6)
+        made += 1
 print("webp files written:", made)

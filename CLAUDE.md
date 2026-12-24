@@ -50,8 +50,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   article or a checklist carries its own area's figure in its heading, `commercial`, `estates` or `family` in the
   template's `{{FIGURE}}`, and the gate checks it.
 - **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
-  chosen for its light and shade. Each is offered at 800 and at 1280 pixels, which
-  `python3 scripts/make-webp.py --photo` writes, and the gate checks for both. Spencer's portrait is large on the home
+  chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
+  page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
+  `playbooks/photographs.md` lists the photographs already chosen and ready to use, with what each suits and its alt
+  text, and an article takes one of those first. Spencer's portrait is large on the home
   page and the About page and small beside the buttons on a service page, and appears nowhere else without his word.
 - **The opening** on the home page is drawn by `scripts/engrave.js`: lines are ruled across the dark, swell into his
   portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
@@ -228,8 +230,8 @@ arrangements article.
 The owner has instructed runs to **source photographs autonomously** ("you find
 the legitimate photo, from anywhere on the internet"). Preference order:
 
-1. **Use a spare from `assets/photos/`** if `check-article-images.py` reports
-   one free (a pool of spares was committed 4 Aug 2026).
+1. **Use one from `playbooks/photographs.md`**, the list of photographs ready to
+   use, which `check-article-images.py` shows as free.
 2. **Download a new photo from Unsplash** (`images.unsplash.com` became
    reachable on 4 Aug 2026 — earlier notes saying all image hosts are blocked
    are stale; `pixabay.com`, `pexels.com` and `openverse.org` were still
@@ -240,7 +242,8 @@ the legitimate photo, from anywhere on the internet"). Preference order:
    image before use** — confirm the subject genuinely suits the article and is
    professional in tone. Never commit an image you have not looked at. Then run
    `python3 scripts/make-webp.py --photo <download> <id>`, which writes the
-   800 by 500 JPEG, its WebP and the 1280 pixel copy that dense screens use.
+   800 by 500 JPEG, its WebP, the 1280 pixel copy that dense screens use and the
+   520 pixel copy for the listing pages.
 3. If neither works (hosts blocked again, nothing suitable), **stop without
    publishing and notify the owner** — never reuse an existing article's
    photograph.

@@ -71,11 +71,14 @@ def main():
     on_disk = {os.path.basename(p) for p in glob.glob("insight-*.html")}
     missing = sorted(on_disk - articles)
 
-    spare = sorted(all_photos - set(used))
+    # A spare is ready only when every size a page asks for exists, and playbooks/photographs.md says what each one shows
+    # (24 Dec 2026). The others are older photographs that do not suit the present design.
+    ready = {x for x in all_photos if all(os.path.exists("assets/photos/%s%s" % (x, e)) for e in (".webp", "-520.webp", "-1280.webp"))}
+    spare = sorted(ready - set(used))
 
     print("photographs in assets/photos : %d" % len(all_photos))
     print("insight articles with a card : %d" % len(articles))
-    print("photographs free for reuse   : %d %s" % (len(spare), spare if spare else ""))
+    print("photographs ready to use     : %d %s" % (len(spare), spare if spare else ""))
     if missing:
         print("articles with no listing card: %s" % ", ".join(missing))
 

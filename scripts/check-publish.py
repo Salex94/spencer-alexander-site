@@ -782,6 +782,10 @@ def main():
             big = src.rsplit(".", 1)[0] + "-1280.webp"
             if src.startswith("assets/photos/") and not (os.path.exists(big) and big + " 1280w" in before):
                 webp_bad.append("%s %s has no 1280 pixel copy: python3 scripts/make-webp.py --photo" % (f, src))
+            # and on the home page and the articles page, where it is small, one at 520 pixels
+            wee = src.rsplit(".", 1)[0] + "-520.webp"
+            if src.startswith("assets/photos/") and f in ("index.html", "insights.html") and not (os.path.exists(wee) and wee + " 520w" in before):
+                webp_bad.append("%s %s has no 520 pixel copy: python3 scripts/make-webp.py --photo" % (f, src))
     check("every in-page photograph has a WebP sibling", not webp_bad, "; ".join(webp_bad[:3]))
 
     # A screen reader hears a card by its title, so every card names itself by its own article, and no page uses one id
