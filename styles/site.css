@@ -869,8 +869,8 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 @media (max-width: 29.9375em), (max-width: 43.6875em) and (max-aspect-ratio: 1/1) {
   .hero { display: block; min-height: 0; padding: 0 var(--m) 60px; }
   .hero__art { inset: 0 0 auto; height: min(100vh, 1100px); height: min(100svh, 1100px); min-height: 540px; }
-  .hero__head { height: min(100vh, 1100px); height: min(100svh, 1100px); min-height: 540px; padding-top: 78px; }
-  .hero__title { margin-top: 12px; font-size: calc((100vw - 2 * var(--m)) / 7.9); line-height: 1.02; }
+  .hero__head { height: min(100vh, 1100px); height: min(100svh, 1100px); min-height: 540px; padding-top: 78px; container-type: inline-size; }
+  .hero__title { margin-top: 12px; font-size: calc((100vw - 2 * var(--m)) / 7.9); font-size: calc(100cqi / 7.9); line-height: 1.02; }
   .hero__rest { width: auto; margin-top: 12px; }
   .hero__lead { font-size: 1.125rem; }
   .hero__actions .btn { flex: 1 1 100%; }
@@ -881,7 +881,9 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .hero__areas a { display: inline-flex; align-items: center; min-height: 52px; font-size: clamp(.8125rem, 3.85vw, .9375rem); white-space: nowrap; text-decoration-color: var(--brass-rule); }
   .hero__cap { top: calc(clamp(540px, 100vh, 1100px) - 112px); top: calc(clamp(540px, 100svh, 1100px) - 112px); translate: 0 -100%; bottom: auto; right: auto; left: 0; padding-left: var(--m); }
   .hero__cap { display: var(--cap, block); }
-  .hero__art img { top: auto; right: auto; left: 50%; bottom: 52px; height: 62%; transform: translateX(-51%); -webkit-mask-image: linear-gradient(transparent, #000 24% 62%, transparent 92%); mask-image: linear-gradient(transparent, #000 24% 62%, transparent 92%); -webkit-mask-composite: source-over; mask-composite: add; }
+  /* where a browser cannot draw the opening, the photograph sits where the drawing would: under the headline, its backdrop falling away into the dark */
+  .hero__art { --s: clamp(540px, 100vh, 1100px); --s: clamp(540px, 100svh, 1100px); --t: calc(109px + (100vw - 2 * var(--m)) * .5165); --h: clamp(min(100vw, (var(--s) - var(--t)) * 1.25), (var(--s) - 116px - var(--t)) / .72, 185vw); }
+  .hero__art img { top: max(var(--t) - var(--h) * .018, var(--s) - 116px - var(--h) * .8); right: auto; left: 50%; transform: translateX(-51.5%); -webkit-mask-image: radial-gradient(48.5% 47% at 51.5% 47%, #000 44%, transparent); mask-image: radial-gradient(48.5% 47% at 51.5% 47%, #000 44%, transparent); -webkit-mask-composite: source-over; mask-composite: add; }
 }
 
 /* a short laptop window keeps the whole of it, down to the rating */

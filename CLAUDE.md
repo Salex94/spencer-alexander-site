@@ -88,15 +88,16 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   portrait as an engraver would cut it, and the photograph comes up through them. It lasts about three seconds and
   plays once a visit. The firm's name, the headline and the telephone number are on the screen from the first paint
   and never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the
-  finished picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores.
-  Never put anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the
-  first screen has been scrolled past, waits without drawing while a picture is still on its way, and leaves
-  the photograph alone after nine seconds without one. On a return in the same visit, and on a computer with no graphics
-  card, the finished portrait comes up out of the dark in half a second. To look at the opening on such a computer,
-  add `?play` to the address, or `?at=1400` to hold it at that many thousandths of a second. Its two pictures lie in
-  the third and fourth texture places, and one spot on the finished cheek is read back, because Safari's engine
-  sometimes mixed up the first two and drew the portrait without a face. Any change to the drawing is tested in WebKit
-  over at least forty loads.
+  finished picture. Where a browser cannot draw it the photograph stands alone, below or beside the headline where the
+  drawing would be, its backdrop falling away into the dark. The privacy page says what it stores. Never put anything
+  in front of the words, and never make it longer. It draws only while it is seen: it ends when the first screen has
+  been scrolled past, waits without drawing while a picture is still on its way, and leaves the photograph alone after
+  nine seconds without one. On a return in the same visit, and on a computer with no graphics card, the finished
+  portrait comes up out of the dark in half a second. To look at the opening on such a computer, add `?play` to the
+  address, or `?at=1400` to hold it at that many thousandths of a second. Its two pictures lie in the third and fourth
+  texture places, and one spot on the finished cheek is read back, because Safari's engine sometimes mixed up the
+  first two and drew the portrait without a face. Any change to the drawing is tested in WebKit over at least forty
+  loads.
 - **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
   practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
   words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate, and
