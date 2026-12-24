@@ -1,4 +1,4 @@
-/* Spencer Alexander Lawyers, small site behaviours (v4) */
+/* Spencer Alexander Lawyers, small site behaviours. The home page's opening is separate, in engrave.js. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
@@ -6,19 +6,20 @@
   var toggle = document.querySelector("[data-nav-toggle]");
   var menu = document.getElementById("mobile-menu");
   if (toggle && menu) {
+    // The menu covers the page, so nothing behind it can be reached while it is open
+    var behind = document.querySelectorAll("main, .site-footer, .mobile-bar, .skip-link");
     var setMenu = function (open) {
       menu.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      Array.prototype.forEach.call(behind, function (el) { el.inert = open; });
     };
     toggle.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
     menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) setMenu(false);
     });
-    document.addEventListener("click", function (e) {
-      if (menu.classList.contains("is-open") && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
-    });
+    // A window widened past the phone layout closes it
+    window.matchMedia("(min-width: 1100px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       if (menu.classList.contains("is-open")) { setMenu(false); toggle.focus(); return; }
@@ -27,8 +28,24 @@
       if (group) document.activeElement.blur();
     });
   }
+  // The home page's header lies clear over the first screen, then comes back as a slim bar once that screen has passed
+  var head = document.querySelector(".site-header--over"), first = document.querySelector(".hero");
+  if (head && first && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      head.classList.toggle("site-header--over", !past);
+      head.classList.toggle("site-header--bar", past);
+    }, { rootMargin: "-68px 0px 0px 0px" }).observe(first);
+  }
+  // A practice area's figure deepens as its room arrives
+  if ("IntersectionObserver" in window) {
+    var rooms = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-lit"); rooms.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -35% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-room]"), function (r) { rooms.observe(r); });
+  }
   // The fixed call bar on phones steps aside while the hero's own call button is on screen, and while the menu is open
-  var heroCta = document.querySelector(".hero .btn--accent, .pagehero .btn--accent");
+  var heroCta = document.querySelector(".hero .btn--accent, .pagehero .btn[href^='tel:']");
   if (heroCta && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       // The whole button must be on screen: a button cut off at the bottom edge never hides the bar (23 Nov 2026,
@@ -60,11 +77,10 @@
 
   // Scroll reveal, a progressive enhancement; content is never hidden without JS + IO
   if ("IntersectionObserver" in window && !reduceMotion) {
+    // Headings, lists and pictures only. Prices, time limits, answers and anything a visitor came to read stay put.
     var revealSel = [
-      ".section-head", ".area-card", ".detail-card", ".svc", ".process .step",
-      ".faq-item", ".value", ".cred", ".post-card", ".fee-note", ".related__link", ".practice-card", ".urgent", ".process-row .step", ".brief", ".statement", ".author-card",
-      ".reach", ".intro-grid .prose", ".intro-grid .page-photo", ".process-grid .page-photo",
-      ".bio__media", ".bio__body", ".info-block", ".form-card", ".faq-group__h"
+      ".section-head", ".facts > div", ".practice__title", ".close__title", ".review-card", ".work .step", ".process-row .step", ".process .step",
+      ".post-card", ".featured", ".bio__media", ".bio__body", ".cred", ".author-card", ".principal__more > *"
     ].join(",");
     var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSel));
     if (revealEls.length) {
@@ -88,7 +104,7 @@
         el.classList.add("reveal");
         var i = 0, sib = el;
         while ((sib = sib.previousElementSibling)) { if (sib.classList.contains("reveal")) i++; }
-        el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+        el.style.transitionDelay = Math.min(i, 3) * 70 + "ms";
       });
       var ioFired = false;
       var io = new IntersectionObserver(function (entries) {
@@ -172,6 +188,18 @@
         c.classList.toggle("is-hidden", cat !== "all" && own !== cat);
       });
     });
+  }
+
+  // On the FAQ page the section menu marks the section being read
+  var jump = document.querySelector(".faq-page .jump");
+  if (jump && "IntersectionObserver" in window) {
+    var marks = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var link = jump.querySelector('a[href="#' + e.target.id + '"]');
+        if (link) { if (e.isIntersecting) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current"); }
+      });
+    }, { rootMargin: "-32% 0px -67% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".faq-group[id]"), function (g) { marks.observe(g); });
   }
 
   // FAQ answer entrance on open

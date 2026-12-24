@@ -22,15 +22,15 @@
   <meta name="twitter:title" content="Frequently Asked Questions, Spencer Alexander Lawyers">
   <meta name="twitter:description" content="Plain answers on wills and estates, family law and commercial law in Victoria: fees, time limits, property, contesting a will, probate and more.">
   <meta name="twitter:image" content="https://www.spenceralexander.com.au/assets/og-card.jpg">
-  <meta name="theme-color" content="#6E1F2E">
+  <meta name="theme-color" content="#1A070C">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="preload" href="/assets/fonts/spectral-latin-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/spectral-latin-300.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/spectral-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/librefranklin-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/styles.css?v=9">
-  <link rel="stylesheet" href="styles/site.css?v=27">
+  <link rel="stylesheet" href="styles/styles.css?v=10">
+  <link rel="stylesheet" href="styles/site.css?v=28">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -554,31 +554,22 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Header -->
-  <div class="topbar" role="region" aria-label="Opening hours and email">
-    <div class="container topbar__inner">
-      <span class="topbar__loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Box Hill, Melbourne &middot; Acting for clients across Victoria</span>
-      <span class="topbar__contact">
-        <span class="topbar__hours">Mon to Fri, 8am to 6pm</span>
-        <a href="mailto:contact@spenceralexander.com.au">contact@spenceralexander.com.au</a>
-      </span>
-    </div>
-  </div>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="sa-logo" href="/" aria-label="Spencer Alexander Lawyers home">
         <span class="sa-logo__name">SPENCER ALEXANDER</span>
         <span class="sa-logo__sub"><span>LAWYERS</span></span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <div class="site-nav__group"><a href="/family-law">Family Law</a>
-        <div class="site-nav__menu"><strong>Family Law</strong>
-          <a href="/service-divorce">Divorce and separation</a>
-          <a href="/service-parenting-arrangements">Parenting arrangements</a>
-          <a href="/service-property-settlement">Property and financial settlement</a>
-          <a href="/service-binding-financial-agreements">Binding financial agreements</a>
-          <a href="/family-law#svc-child-support-and-spousal-maintenance">Child support and spousal maintenance</a>
-          <a href="/service-intervention-orders">Family violence and intervention orders</a>
-          <a class="site-nav__all" href="/family-law">All family law services</a>
+        <div class="site-nav__group"><a href="/commercial-law">Commercial Law</a>
+        <div class="site-nav__menu"><strong>Commercial Law</strong>
+          <a href="/service-shareholder-agreements">Business structures and formation</a>
+          <a href="/commercial-law#svc-contracts-and-terms-of-trade">Contracts and terms of trade</a>
+          <a href="/service-buying-or-selling-a-business">Buying or selling a business</a>
+          <a href="/service-commercial-leases">Commercial and retail leasing</a>
+          <a href="/service-shareholder-agreements">Shareholder and partnership agreements</a>
+          <a href="/service-debt-recovery">Disputes, debt recovery and litigation</a>
+          <a class="site-nav__all" href="/commercial-law">All commercial law services</a>
         </div></div>
         <div class="site-nav__group"><a href="/wills-and-estates">Wills &amp; Estates</a>
         <div class="site-nav__menu"><strong>Wills &amp; Estates</strong>
@@ -590,53 +581,50 @@
           <a href="/wills-and-estates#svc-superannuation-and-death-benefits">Superannuation and death benefits</a>
           <a class="site-nav__all" href="/wills-and-estates">All wills and estates services</a>
         </div></div>
-        <div class="site-nav__group"><a href="/commercial-law">Commercial Law</a>
-        <div class="site-nav__menu"><strong>Commercial Law</strong>
-          <a href="/service-shareholder-agreements">Business structures and formation</a>
-          <a href="/commercial-law#svc-contracts-and-terms-of-trade">Contracts and terms of trade</a>
-          <a href="/service-buying-or-selling-a-business">Buying or selling a business</a>
-          <a href="/service-commercial-leases">Commercial and retail leasing</a>
-          <a href="/service-shareholder-agreements">Shareholder and partnership agreements</a>
-          <a href="/service-debt-recovery">Disputes, debt recovery and litigation</a>
-          <a class="site-nav__all" href="/commercial-law">All commercial law services</a>
+        <div class="site-nav__group"><a href="/family-law">Family Law</a>
+        <div class="site-nav__menu"><strong>Family Law</strong>
+          <a href="/service-divorce">Divorce and separation</a>
+          <a href="/service-parenting-arrangements">Parenting arrangements</a>
+          <a href="/service-property-settlement">Property and financial settlement</a>
+          <a href="/service-binding-financial-agreements">Binding financial agreements</a>
+          <a href="/family-law#svc-child-support-and-spousal-maintenance">Child support and spousal maintenance</a>
+          <a href="/service-intervention-orders">Family violence and intervention orders</a>
+          <a class="site-nav__all" href="/family-law">All family law services</a>
         </div></div>
         <a href="/insights">Insights</a>
-        <a href="/faq" class="is-active">FAQ</a>
-        <a href="/fees">Fees</a>
+        <a href="/faq" class="is-active" aria-current="page">FAQ</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </nav>
       <div class="header-right">
-        <a class="btn btn--outline" href="tel:+61391258355">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-          Call (03) 9125 8355
-        </a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
+        <a class="btn" href="tel:+61391258355">Call (03) 9125 8355</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu"><span class="nav-toggle__open">Menu</span><span class="nav-toggle__shut">Close</span></button>
       </div>
     </div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-      <div class="mobile-menu__h">Practice areas</div>
-      <a href="/family-law">Family Law</a>
-      <a href="/wills-and-estates">Wills &amp; Estates</a>
-      <a href="/commercial-law">Commercial Law</a>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+      <div class="mobile-menu__big">
+        <a href="/commercial-law">Commercial Law</a>
+        <a href="/wills-and-estates">Wills &amp; Estates</a>
+        <a href="/family-law">Family Law</a>
+      </div>
       <div class="mobile-menu__h">The firm</div>
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/insights">Insights</a>
-      <a href="/faq">FAQ</a>
-      <a href="/fees">Fees</a>
-      <a href="/contact">Contact</a>
+      <div class="mobile-menu__more">
+        <a href="/about">About</a>
+        <a href="/insights">Insights</a>
+        <a href="/faq" class="is-active" aria-current="page">FAQ</a>
+        <a href="/fees">How fees work</a>
+        <a href="/contact">Contact</a>
+        <a href="/">Home</a>
+      </div>
       <a class="btn btn--primary btn--block mobile-menu__call" href="tel:+61391258355">Call (03) 9125 8355</a>
-      <div class="mobile-menu__meta">Monday to Friday, 8am to 6pm &middot; Suite 10, 1 Main Street, Box Hill</div>
+      <div class="mobile-menu__meta">Monday to Friday, 8am to 6pm<br>Suite 10, 1 Main Street, Box Hill, Melbourne<br>Acting for clients across Victoria<br><a href="mailto:contact@spenceralexander.com.au">contact@spenceralexander.com.au</a></div>
     </nav>
   </header>
 
   <main id="main">
     <!-- Page hero -->
     <section class="field-dark">
-      <div class="container pagehero">
+      <div class="container pagehero pagehero--side">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -647,17 +635,14 @@
         <p class="pagehero__lead">These are our answers to the questions we are asked most about wills and estates, family law and commercial law in Victoria. Your situation will have details that change the answer, and a short call tells you plainly whether and how we can help. Your first call is free, and you speak with a lawyer.</p>
         <div class="pagehero__meta"><span>Published by Spencer Alexander, Principal</span><span>Last reviewed 18 December 2026</span></div>
         <div class="pagehero__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-            Call (03) 9125 8355
-          </a>
+          <a class="btn btn--accent btn--lg" href="tel:+61391258355">Call (03) 9125 8355</a>
           <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
         </div>
       </div>
     </section>
 
     <section class="section section--page">
-      <div class="container container--md">
+      <div class="container faq-page">
 
         <nav class="jump" id="faq-menu" aria-label="Jump to a section">
           <a href="#working-with-us">Working with us</a>
@@ -669,7 +654,6 @@
         <!-- Working with us -->
         <div class="faq-group" id="working-with-us">
           <div class="faq-group__h">
-            <span class="icon-chip icon-chip--44"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
             <h2>Working with us</h2>
           </div>
           <div class="faq-grid">
@@ -697,14 +681,13 @@
             <summary class="faq-q">Is my first conversation confidential?<span class="faq-q__ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
               <div class="faq-a"><p>Yes. What you tell us is confidential, whether or not you go on to engage us, subject only to the narrow exceptions the law places on every lawyer, such as where a court requires disclosure. That duty applies from the first phone call, so you can speak freely about your situation.</p></div>
             </details>
-          <p style="margin-top:14px;"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
+          <p class="faq-back"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
           </div>
         </div>
 
         <!-- Commercial Law -->
         <div class="faq-group" id="commercial-law">
           <div class="faq-group__h">
-            <span class="icon-chip icon-chip--44"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/></svg></span>
             <h2>Commercial Law</h2>
           </div>
           <div class="faq-grid">
@@ -768,14 +751,13 @@
             <summary class="faq-q">We own our company 50/50 and can no longer agree. What happens now?<span class="faq-q__ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
               <div class="faq-a"><p>When two equal owners cannot agree, neither can outvote the other, and decisions that need a majority of the directors or the shareholders can stall entirely. The first place to look is the company's constitution and any shareholder agreement, because <a href="/insight-shareholder-agreements">a well drafted agreement</a> sets out what happens in a deadlock, often a process for one owner to buy the other out at a value worked out in an agreed way. Without one, <a href="/insight-business-partner-disputes-victoria">most deadlocks end in a negotiated buyout</a> or a sale of the business, often with the help of mediation. If that fails, the Corporations Act allows the court to order that the company be wound up where it considers that just and equitable, and where the company's affairs are being conducted oppressively or unfairly against one owner, the court can make a wide range of orders instead, including that one owner buy the other's shares. Winding up ends the business for both owners, which is why taking advice early, while a negotiated exit is still possible, usually preserves far more of its value.</p></div>
             </details>
-          <p style="margin-top:14px;"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
+          <p class="faq-back"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
           </div>
         </div>
 
         <!-- Family Law -->
         <div class="faq-group" id="family-law">
           <div class="faq-group__h">
-            <span class="icon-chip icon-chip--44"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
             <h2>Family Law</h2>
           </div>
           <div class="faq-grid">
@@ -863,14 +845,13 @@
             <summary class="faq-q">What if I have been wrongly named as the respondent on an intervention order?<span class="faq-q__ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
               <div class="faq-a"><p>Raise it early, because it is far easier to deal with before final orders are made. Being wrongly identified as the person using family violence is a known problem, and it often happens where the person who has actually been experiencing violence was the one who called for help, or acted to protect themselves or their children. From 10 November 2026, police deciding whether to issue a safety notice, and courts deciding whether to make an intervention order, must consider as far as practicable whether the wrong person has been named as the respondent. In doing so, they must look at the incident in the context of the whole relationship, any history of family violence, whether the person named may have acted to protect themselves or someone else, and any characteristics, such as age, disability or being Aboriginal or Torres Strait Islander, that tend to increase the risk of being wrongly identified. From the same day, a court can also refuse to make a final order by consent if it believes the wrong person has been named. If it has happened to you, take advice before your next court date, and gather anything that shows the longer pattern, such as messages, photographs, medical records or the accounts of people who saw what happened. Comply with the order in the meantime, because breaching an order is a criminal offence whether or not you believe the order should have been made. An order can be contested, and a respondent can later ask the court to vary or revoke it, but first needs the court's leave, which is generally granted only where circumstances have changed since the order was made in a way that may justify a variation or revocation. Where an interim order was made in the respondent's absence, the court can instead grant leave if that is in the interests of justice, having regard to why they were not there, provided they seek it within 21 days after the order was served on them, a time the court can extend only in exceptional circumstances. Call us on <a href="tel:+61391258355">(03) 9125 8355</a> before your court date, and our guide to <a href="/insight-intervention-orders">intervention orders in Victoria</a> explains how to respond to an order.</p></div>
             </details>
-          <p style="margin-top:14px;"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
+          <p class="faq-back"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
           </div>
         </div>
 
         <!-- Wills & Estates -->
         <div class="faq-group" id="wills-and-estates">
           <div class="faq-group__h">
-            <span class="icon-chip icon-chip--44"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span>
             <h2>Wills &amp; Estates</h2>
           </div>
           <div class="faq-grid">
@@ -950,7 +931,7 @@
             <summary class="faq-q">Can I apply for probate myself without a lawyer?<span class="faq-q__ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
               <div class="faq-a"><p>Yes. The court's rules allow an executor to apply for probate without a lawyer, and where the will is clear, the original is in hand and the estate is simple, many executors do. Help is most worthwhile when the will is missing, damaged or not properly signed, when executors disagree or a claim against the estate is in view, and in the decisions after the grant about debts, tax and when to distribute, because an executor who distributes too early can be personally liable if a claim is later brought. Our guide to <a href="/insight-probate-victoria">how probate works in Victoria</a> sets out the steps, and our page on <a href="/service-probate">probate</a> explains how we help.</p></div>
             </details>
-          <p style="margin-top:14px;"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
+          <p class="faq-back"><a class="card-link" href="#faq-menu">Back to the section menu</a></p>
           </div>
         </div>
 
@@ -964,10 +945,7 @@
         <h2 class="cta__title">Still not sure? Call us and ask.</h2>
         <p class="cta__lead">Your first call is free, and you speak with a lawyer, who will tell you plainly whether and how we can help, what your options are and what the next step will cost.</p>
         <div class="cta__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-            Call (03) 9125 8355
-          </a>
+          <a class="btn btn--accent btn--lg" href="tel:+61391258355">Call (03) 9125 8355</a>
           <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
         </div>
         <div class="cta__meta">Enquiries are answered within one business day.</div>
@@ -979,28 +957,24 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <span class="sa-logo sa-logo--inverse">
-            <span class="sa-logo__name">SPENCER ALEXANDER</span>
-            <span class="sa-logo__sub"><span>LAWYERS</span></span>
-          </span>
-          <p>A Box Hill, Melbourne law firm for Family Law, Wills and Estates and Commercial Law, acting for individuals, families and businesses across Victoria.</p>
+          <p>A Box Hill, Melbourne law firm for Commercial Law, Wills and Estates and Family Law, acting for individuals, families and businesses across Victoria.</p>
           <div class="footer-social">
-            <a href="https://www.linkedin.com/company/spenceralexander" rel="noopener" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-            <a href="https://search.google.com/local/reviews?placeid=ChIJ55iT2dyWG2ERsUO1cPTNK2Y" rel="noopener" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 6.26 6.86.83-5.06 4.72 1.32 6.79L12 17.7l-6.06 3.4 1.32-6.79L2.2 9.59l6.86-.83z"/></svg>Reviews on Google</a>
+            <a href="https://www.linkedin.com/company/spenceralexander" rel="noopener" target="_blank">LinkedIn</a>
+            <a href="https://search.google.com/local/reviews?placeid=ChIJ55iT2dyWG2ERsUO1cPTNK2Y" rel="noopener" target="_blank">Reviews on Google</a>
           </div>
         </div>
         <div class="footer-cols">
           <div>
             <div class="footer-col__h">Get in touch</div>
             <a class="footer-num" href="tel:+61391258355">(03) 9125 8355</a>
-            <div class="footer-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spencer+Alexander+Lawyers%2C+Box+Hill+VIC+3128&amp;query_place_id=ChIJ55iT2dyWG2ERsUO1cPTNK2Y" rel="noopener" target="_blank">Suite 10, 1 Main Street<br>Box Hill VIC 3128</a><br><a href="mailto:contact@spenceralexander.com.au">contact@spenceralexander.com.au</a><br>Monday to Friday, 8am to 6pm</div>
+            <div class="footer-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spencer+Alexander+Lawyers%2C+Box+Hill+VIC+3128&amp;query_place_id=ChIJ55iT2dyWG2ERsUO1cPTNK2Y" rel="noopener" target="_blank">Suite 10, 1 Main Street<br>Box Hill VIC 3128</a><a href="mailto:contact@spenceralexander.com.au">contact@spenceralexander.com.au</a><span>Monday to Friday, 8am to 6pm</span></div>
           </div>
           <div>
             <div class="footer-col__h">Practice areas</div>
             <div class="footer-links">
-              <a href="/family-law">Family Law</a>
-              <a href="/wills-and-estates">Wills &amp; Estates</a>
               <a href="/commercial-law">Commercial Law</a>
+              <a href="/wills-and-estates">Wills &amp; Estates</a>
+              <a href="/family-law">Family Law</a>
             </div>
           </div>
           <div>
@@ -1010,7 +984,7 @@
               <a href="/insights">Insights</a>
               <a href="/resources">Free resources</a>
               <a href="/faq">FAQ</a>
-              <a href="/fees">Fixed fees</a>
+              <a href="/fees">How fees work</a>
               <a href="/referrals">For referrers</a>
               <a href="/contact">Contact</a>
               <a href="/privacy">Privacy</a>
@@ -1018,6 +992,10 @@
           </div>
         </div>
       </div>
+      <a class="sa-logo" href="/" aria-label="Spencer Alexander Lawyers home">
+        <span class="sa-logo__name">SPENCER ALEXANDER</span>
+        <span class="sa-logo__sub"><span>LAWYERS</span></span>
+      </a>
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> Spencer Alexander Lawyers. Liability limited by a scheme approved under Professional Standards Legislation.</span>
         <span>This website is general information, not legal advice.</span>
@@ -1026,13 +1004,10 @@
   </footer>
 
   <div class="mobile-bar" role="region" aria-label="Call or enquire">
-    <a class="mobile-call" href="tel:+61391258355">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-      Call (03) 9125 8355
-    </a>
+    <a class="mobile-call" href="tel:+61391258355">Call (03) 9125 8355</a>
     <a class="mobile-enquire" href="/contact#enquiry">Enquire</a>
   </div>
 
-  <script src="scripts/site.js?v=20"></script>
+  <script src="scripts/site.js?v=21"></script>
 </body>
 </html>

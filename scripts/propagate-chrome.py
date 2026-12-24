@@ -1,76 +1,86 @@
-"""Chrome propagation (8 Sep 2026). Build the practice menus into index.html's header, quieten the header call button and the top bar, add service ids to the hubs,
-then copy the top bar and header from index.html to every other page (chrome propagation rule).
+#!/usr/bin/env python3
+"""Copies the header, the menus, the footer and the call bar from index.html to every other page.
 
-Corrected 9 Sep 2026: the service pattern accepts a block that already carries its id. The first version matched
-<div class="svc"> exactly, so a second run found no services and propagated empty menus to every page."""
-import re, glob, html, os
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the checkout this script sits in
-HUBS={'commercial-law':('Commercial Law','All commercial law services'),'family-law':('Family Law','All family law services'),'wills-and-estates':('Wills &amp; Estates','All wills and estates services')}
-def slug(t): return re.sub(r'[^a-z0-9]+','-',html.unescape(re.sub('<[^>]+>','',t)).lower()).strip('-')
-menus={}
-SERVICE_PAGE={}
-def target(hub,sid): return SERVICE_PAGE.get(sid, f'/{hub}#{sid}')
-for hub in HUBS:
-    p=f'{ROOT}/{hub}.html'; s=open(p).read(); items=[]
-    def add_id(m):
-        title=re.sub('<[^>]+>','',m.group(2)).strip(); sid='svc-'+slug(title); items.append((sid,title))
-        head=m.group(1)
-        if ' id="' not in head.split('>')[0]:
-            head=head.replace('<div class="svc">', f'<div class="svc" id="{sid}">',1)
-        return head+m.group(2)+m.group(3)
-    s2=re.sub(r'(<div class="svc"(?: id="[^"]*")?>\s*<h3[^>]*>)(.*?)(</h3>)', add_id, s, flags=re.S)
-    assert len(items)==6, f'{hub}: expected six services, found {len(items)}'
-    if s2!=s: open(p,'w').write(s2)
-    menus[hub]=items
-    # a service with its own page (linked from its hub block) is linked to that page from the menus (28 Sep 2026)
-    for sid,_ in items:
-        blk=re.search(r'<div class="svc" id="%s">(.*?)</div>' % re.escape(sid), s2, re.S)
-        sp=blk and re.search(r'href="/(service-[a-z0-9-]+)"', blk.group(1))
-        if sp: SERVICE_PAGE[sid]='/'+sp.group(1)
-    print(hub, len(items), 'services')
-idx=open(f'{ROOT}/index.html').read()
-def group(hub, label, active=False):
-    name, allt = HUBS[hub]
-    links=''.join(f'\n          <a href="{target(hub,sid)}">{html.escape(t,quote=False)}</a>' for sid,t in menus[hub])
-    cls = ' class="is-active"' if active else ''
-    return (f'<div class="site-nav__group"><a href="/{hub}"{cls}>{name}</a>\n        <div class="site-nav__menu"><strong>{name}</strong>{links}\n          <a class="site-nav__all" href="/{hub}">{allt}</a>\n        </div></div>')
-old_nav=re.search(r'<nav class="site-nav" aria-label="Primary">.*?</nav>', idx, re.S).group(0)
-new_nav=('<nav class="site-nav" aria-label="Primary">\n        '+group('family-law','')+'\n        '+group('wills-and-estates','')+'\n        '+group('commercial-law','')+
-         '\n        <a href="/insights">Insights</a>\n        <a href="/faq">FAQ</a>\n        <a href="/fees">Fees</a>\n        <a href="/about">About</a>\n        <a href="/contact">Contact</a>\n      </nav>')
-idx=idx.replace(old_nav,new_nav)
-idx=idx.replace('<a class="btn btn--primary" href="tel:+61391258355">','<a class="btn btn--outline" href="tel:+61391258355">',1)
-idx=idx.replace('        <a class="topbar__tel" href="tel:+61391258355">(03) 9125 8355</a>\n','',1)
-open(f'{ROOT}/index.html','w').write(idx)
-# propagate: the top bar and header blocks, marking the active link per page
-top=re.search(r'<div class="topbar"[^>]*>.*?</div>\s*</div>\s*</div>', idx, re.S)
-hdr=re.search(r'<header class="site-header">.*?</header>', idx, re.S).group(0)
-tb=re.search(r'<div class="topbar".*?</header>', idx, re.S).group(0)   # top bar through header end
-count=0
-import os
-SKIP_ARTICLES = os.environ.get('SKIP_ARTICLES') == '1'
-for p in sorted(glob.glob(f'{ROOT}/*.html')):
-    if p.endswith('/index.html'): continue
-    if SKIP_ARTICLES and os.path.basename(p).startswith('insight-'): continue
-    s=open(p).read(); m=re.search(r'<div class="topbar".*?</header>', s, re.S)
-    if not m: print('no chrome in', p); continue
-    page=p.split('/')[-1][:-5]
-    block=tb.replace(' class="is-active"','')
-    active={'commercial-law':'/commercial-law','family-law':'/family-law','wills-and-estates':'/wills-and-estates','insights':'/insights','faq':'/faq','about':'/about','contact':'/contact','fees':'/fees'}
-    href=active.get(page) or ('/insights' if page.startswith('insight-') or page.startswith('resource') else None)
-    if href:
-        block=block.replace(f'<a href="{href}">', f'<a href="{href}" class="is-active">',1)
-    s=s[:m.start()]+block+s[m.end():]; open(p,'w').write(s); count+=1
-print('header propagated to', count, 'pages')
+Change any of them on index.html, run this, and commit the lot. The practice menus are built here from the six
+service blocks on each practice hub, so a service renamed on a hub is renamed in the menu on every page. A service
+that has a page of its own is linked to that page. On the home page alone the header lies over the first screen;
+that class stays behind when the header is copied.
+"""
+import glob, html, os, re
 
-# The footer as well (9 Nov 2026): the gate requires it identical on every page, so it is copied
-# from index.html in the same pass rather than by hand.
-foot = re.search(r'<footer class="site-footer">.*?</footer>', idx, re.S).group(0)
-fcount = 0
-for p in sorted(glob.glob(f'{ROOT}/*.html')):
-    if p.endswith('/index.html'): continue
-    if SKIP_ARTICLES and os.path.basename(p).startswith('insight-'): continue
-    s = open(p).read()
-    m = re.search(r'<footer class="site-footer">.*?</footer>', s, re.S)
-    if not m or m.group(0) == foot: continue
-    s = s[:m.start()] + foot + s[m.end():]; open(p, 'w').write(s); fcount += 1
-print('footer propagated to', fcount, 'pages')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HUBS = [("commercial-law", "Commercial Law", "All commercial law services"),
+        ("wills-and-estates", "Wills &amp; Estates", "All wills and estates services"),
+        ("family-law", "Family Law", "All family law services")]
+PAGES = [("/insights", "Insights"), ("/faq", "FAQ"), ("/about", "About"), ("/contact", "Contact")]
+
+
+def read(name):
+    return open(os.path.join(ROOT, name), encoding="utf-8").read()
+
+
+def write(name, text, before):
+    if text != before:
+        open(os.path.join(ROOT, name), "w", encoding="utf-8").write(text)
+    return text != before
+
+
+def plain(markup):
+    return html.unescape(re.sub(r"<[^>]+>", "", markup)).strip()
+
+
+def services(hub):
+    """The hub's six services as (label, address), giving each block its id where it has none."""
+    page = read(hub + ".html")
+    found = []
+
+    def block(m):
+        label = plain(m.group(2))
+        sid = "svc-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        own = re.search(r'href="/(service-[a-z0-9-]+)"', m.group(3))
+        found.append((label, "/" + own.group(1) if own else f"/{hub}#{sid}"))
+        return f'<div class="svc" id="{sid}">{m.group(1)}{m.group(2)}{m.group(3)}'
+
+    done = re.sub(r'<div class="svc"(?: id="[^"]*")?>(\s*<h3[^>]*>)(.*?)(</h3>.*?</div>)', block, page, flags=re.S)
+    if len(found) != 6:
+        raise SystemExit(f"{hub}: expected six services, found {len(found)}")
+    write(hub + ".html", done, page)
+    return found
+
+
+def group(hub, name, every):
+    links = "".join(f'\n          <a href="{to}">{html.escape(label, quote=False)}</a>' for label, to in services(hub))
+    return (f'<div class="site-nav__group"><a href="/{hub}">{name}</a>\n        <div class="site-nav__menu"><strong>{name}</strong>'
+            f'{links}\n          <a class="site-nav__all" href="/{hub}">{every}</a>\n        </div></div>')
+
+
+home = read("index.html")
+nav = ('<nav class="site-nav" aria-label="Primary">\n        ' + "\n        ".join(group(*h) for h in HUBS)
+       + "".join(f'\n        <a href="{to}">{label}</a>' for to, label in PAGES) + "\n      </nav>")
+new = re.sub(r'<nav class="site-nav" aria-label="Primary">.*?</nav>', lambda m: nav, home, count=1, flags=re.S)
+write("index.html", new, home)
+
+header = re.search(r'<header class="site-header.*?</header>', new, re.S).group(0).replace("site-header site-header--over", "site-header", 1)
+footer = re.search(r'<footer class="site-footer">.*?</footer>', new, re.S).group(0)
+bar = re.search(r'<div class="mobile-bar".*?</div>', new, re.S).group(0)
+
+changed = 0
+for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+    name = os.path.basename(path)
+    if name == "index.html":
+        continue
+    page = before = read(name)
+    here = "/" + name[:-5]
+    section = "/insights" if re.match(r"/(insight-|resource|_article)", here) else here
+    top = header
+    for to in {here, section}:
+        mark = ' class="is-active"' + (' aria-current="page"' if to == here else "")
+        top = top.replace(f'<a href="{to}">', f'<a href="{to}"{mark}>')
+    # the menu's list of an area's own services is not marked, only the area's name
+    page, n = re.subn(r'(?:<div class="topbar".*?)?<header class="site-header.*?</header>', lambda m: top, page, count=1, flags=re.S)
+    if not n:
+        print("no header in", name)
+    page = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer, page, count=1, flags=re.S)
+    page = re.sub(r'<div class="mobile-bar".*?</div>', lambda m: bar, page, count=1, flags=re.S)
+    changed += write(name, page, before)
+print("header, menus, footer and call bar copied;", changed, "pages changed")

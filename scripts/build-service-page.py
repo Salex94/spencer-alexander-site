@@ -19,11 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.spenceralexander.com.au/"
 ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')
-PHONE = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-         'stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 '
-         '2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>')
 CHEVRON = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>')
+# each practice area has its own engraved figure, set large on its hub and small on its service pages
+FIGURE = {"commercial-law": ("", "commercial"), "wills-and-estates": (" pagehero__emblem--estates", "estates"), "family-law": ("", "family")}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -128,13 +127,13 @@ def main(path, outdir=None):
                                 '<a class="skip-link" href="#main">Skip to content</a>\n  <a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a>\n', 1)
     tail = hub[hub.index("  <footer class=\"site-footer\">"):]
     rail_call = re.search(r'<div class="rail-card">.*?<p class="rail-card__meta">.*?</p>\n          </div>', hub, re.S).group(0)
-    fee_icon = re.search(r'<div class="fee-note">\s*(<span class="icon-chip icon-chip--44">.*?</span>)', hub, re.S).group(1)
 
     out = [head, ld, "</head>\n", chrome, "\n  <main id=\"main\">\n"]
     # hero
     meta = "".join("<span>%s</span>" % s for s in c["meta"])
     out.append('''    <section class="field-dark">
       <div class="container pagehero">
+        <img class="pagehero__emblem pagehero__emblem--small%s" src="assets/emblems/%s.svg" alt="" width="800" height="800" decoding="async">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           %s
@@ -146,10 +145,7 @@ def main(path, outdir=None):
         <h1 class="pagehero__title">%s</h1>
         <p class="pagehero__lead">%s</p>
         <div class="pagehero__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            %s
-            Call (03) 9125 8355
-          </a>
+          <a class="btn btn--accent btn--lg" href="tel:+61391258355">Call (03) 9125 8355</a>
           <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
           <div class="pagehero__who">
             <picture><source type="image/webp" srcset="assets/principal-portrait-240.webp"><img src="assets/principal-portrait-240.jpg" alt="Spencer Alexander" width="52" height="52"></picture>
@@ -159,8 +155,8 @@ def main(path, outdir=None):
         <div class="pagehero__meta">%s</div>
       </div>
     </section>
-''' % (CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"], c["hub_label"],
-       c["h1"].replace("Box Hill", '<span class="nowrap">Box Hill</span>'), c["lead"], PHONE, meta))
+''' % (*FIGURE[c["hub"]], CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"], c["hub_label"],
+       c["h1"].replace("Box Hill", '<span class="nowrap">Box Hill</span>'), c["lead"], meta))
 
     # main column
     body = ['    <section class="section section--page">\n      <div class="container hub">\n        <div class="hub__main">\n']
@@ -168,7 +164,7 @@ def main(path, outdir=None):
         body.append('''          <div class="reach reach--urgent" style="margin-top:0;margin-bottom:clamp(24px,3vw,32px);">
             <span class="reach__mark" aria-hidden="true">!</span>
             <span class="reach__text"><strong>%s</strong> %s</span>
-            <a href="tel:+61391258355">Call (03) 9125 8355 &rarr;</a>
+            <a href="tel:+61391258355">Call (03) 9125 8355</a>
           </div>
 ''' % (c["urgent"]["strong"], c["urgent"]["text"]))
     # The summary ends by saying who published it, when, and the legislation its statements rest on, so that
@@ -191,7 +187,6 @@ def main(path, outdir=None):
     for i, sec in enumerate(c["sections"]):
         body.append('''
           <div class="section-head svc-head"%s>
-            <hr class="sa-rule">
             <span class="sa-eyebrow">%s</span>
             <h2 class="h2">%s</h2>
           </div>
@@ -220,14 +215,12 @@ def main(path, outdir=None):
     <section class="section section--sunken">
       <div class="container">
         <div class="section-head">
-          <hr class="sa-rule">
           <span class="sa-eyebrow">%s</span>
           <h2 class="h2">%s</h2>
         </div>
         <div class="steps process-row">
 %s        </div>
         <div class="fee-note">
-          %s
           <div>
             <h3 class="fee-note__t">%s</h3>
             <p class="fee-note__d">%s</p>
@@ -235,7 +228,7 @@ def main(path, outdir=None):
         </div>
       </div>
     </section>
-''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, fee_icon, c["fee"]["t"], c["fee"]["p"]))
+''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, c["fee"]["t"], c["fee"]["p"]))
 
     # related reading and questions
     rel = "".join('            <a class="related__link" href="%s">%s %s</a>\n' % (r["href"], r["label"], ARROW) for r in c["related"])
@@ -257,7 +250,6 @@ def main(path, outdir=None):
         </div>
 
         <div class="section-head">
-          <hr class="sa-rule">
           <span class="sa-eyebrow">Good to know</span>
           <h2 class="h2">%s</h2>
         </div>
@@ -280,10 +272,7 @@ def main(path, outdir=None):
         <h2 class="cta__title">%s</h2>
         <p class="cta__lead">%s</p>
         <div class="cta__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            %s
-            Call (03) 9125 8355
-          </a>
+          <a class="btn btn--accent btn--lg" href="tel:+61391258355">Call (03) 9125 8355</a>
           <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
         </div>
         <div class="cta__meta">%s</div>
@@ -291,7 +280,7 @@ def main(path, outdir=None):
     </section>
   </main>
 
-''' % (c["cta"]["eyebrow"], c["cta"]["title"], c["cta"]["lead"], PHONE, promise))
+''' % (c["cta"]["eyebrow"], c["cta"]["title"], c["cta"]["lead"], promise))
     out.append(tail)
     page = "".join(out)
     open(os.path.join(outdir or ROOT, slug + ".html"), "w", encoding="utf-8").write(page)
