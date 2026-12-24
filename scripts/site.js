@@ -35,9 +35,17 @@
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       if (menu.classList.contains("is-open")) { shutMenu(); toggle.focus(); return; }
-      // Desktop practice menus open on focus within the group; blurring the link closes them
-      var group = document.activeElement && document.activeElement.closest && document.activeElement.closest(".site-nav__group");
-      if (group) document.activeElement.blur();
+      // A practice menu closes whether the pointer or the keyboard opened it. The keyboard stays on the area's name, and the
+      // menu opens again once the pointer or the keyboard has left it and come back.
+      var on = document.activeElement, group = document.querySelector(".site-nav__group:hover") || (on && on.closest && on.closest(".site-nav__group"));
+      if (!group) return;
+      if (group.contains(on)) group.querySelector("a").focus();
+      group.classList.add("is-shut");
+      var again = function (ev) {
+        if (ev.type === "focusout" && group.contains(ev.relatedTarget)) return;
+        group.classList.remove("is-shut"); group.removeEventListener("mouseleave", again); group.removeEventListener("focusout", again);
+      };
+      group.addEventListener("mouseleave", again); group.addEventListener("focusout", again);
     });
   }
   // The home page's header lies clear over the first screen, then comes back as a slim bar once that screen has passed,
@@ -208,6 +216,8 @@
         var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
         if (to && from) to.innerHTML = from.innerHTML;
       });
+      Array.prototype.forEach.call(lead.querySelectorAll("[id]"), function (x) { x.id += "-lead"; });
+      ["aria-labelledby", "aria-describedby"].forEach(function (k) { if (lead.hasAttribute(k)) lead.setAttribute(k, lead.getAttribute(k) + "-lead"); });
     }
     var area = was.get("area") || "all", every = was.has("every");
     find.value = was.get("find") || "";
@@ -272,8 +282,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("details.article-toc"), function (d) { d.open = true; });
   }
 
-// Enquiry form: a phone number or an email is enough, but the form needs one of them.
-// When neither is given, a lasting message appears under the two fields and both are marked, rather than a browser bubble that fades.
+// Enquiry form: a phone number or an email is enough, but the form needs one of them, and one that fits what the visitor says
+// is safe. Each fault is one lasting sentence between a field's label and the field, never a browser bubble that fades.
 (function () {
   var form = document.querySelector('form[name="contact"]');
   if (!form) return;
@@ -289,11 +299,6 @@
     var next = fields[fields.indexOf(e.target) + 1];
     if (next) next.focus();
   });
-  // A short phone number gets one plain sentence in every browser
-  phone.addEventListener("input", function () { phone.setCustomValidity(""); });
-  phone.addEventListener("invalid", function () {
-    if (phone.validity.patternMismatch) phone.setCustomValidity("Please check the phone number. It needs at least eight digits.");
-  });
   // The bar's Enquire button steps aside while the form is on screen
   var card = form.closest(".form-card") || form;
   if ("IntersectionObserver" in window) {
@@ -301,44 +306,41 @@
       document.body.classList.toggle("form-in-view", entries[0].isIntersecting);
     }).observe(card);
   }
-  // What the enquiry still needs before the firm can answer it: a way to reply, and one that fits what the visitor says
-  // is safe. Someone who asks to be phoned and leaves only an email address used to be sent on without a word.
-  var safe = form.querySelector("#safe");
-  var msg = document.createElement("p");
-  msg.className = "form__error";
-  msg.id = "contact-needs";
-  msg.setAttribute("role", "alert");
-  msg.hidden = true;
-  var need = function () {
+  // The sentence stands above the field it is about, where neither the call bar nor a phone's own keyboard can cover it, and
+  // is tied to that field, so a screen reader reads the two together. It goes as soon as the fault is mended.
+  var name = form.querySelector("#name"), safe = form.querySelector("#safe"), lines = {};
+  var checked = [name, phone, email].filter(Boolean);
+  form.noValidate = true;
+  checked.forEach(function (f) {
+    var p = document.createElement("p");
+    p.className = "form__error"; p.id = f.id + "-needs"; p.hidden = true;
+    f.parentNode.insertBefore(p, f); lines[f.id] = p;
+  });
+  function fault(f) {
     var p = phone.value.trim(), m = email.value.trim(), s = safe ? safe.value : "";
-    if (!p && !m) return [phone, "Please leave a phone number or an email address, so a lawyer can reply."];
-    if (!p && s.indexOf("Phone") === 0) return [phone, "You asked us to phone you, so please leave a phone number."];
-    if (!m && s === "Email only") return [email, "You asked us to reply by email only, so please leave an email address."];
-    return null;
-  };
-  function e_invalid() { return !!need(); }
-  // The message stands under the field that needs filling and is tied to it, so a screen reader reads the two together
-  var tie = function (field, on) {
-    var ids = (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== msg.id; });
-    if (on) ids.push(msg.id);
-    if (ids.length) field.setAttribute("aria-describedby", ids.join(" ")); else field.removeAttribute("aria-describedby");
-    if (on) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
-  };
-  var clear = function () { if (need()) return; msg.hidden = true; tie(phone, false); tie(email, false); };
-  phone.addEventListener("input", clear);
-  email.addEventListener("input", clear);
-  if (safe) safe.addEventListener("change", clear);
+    if (f === name) return name.value.trim() ? "" : "Please tell us your name.";
+    if (f === phone) {
+      if (!p && s.indexOf("Phone") === 0) return "You asked us to phone you, so please leave a phone number.";
+      if (!p && !m && s !== "Email only") return "Please leave a phone number or an email address, so a lawyer can reply.";
+      return phone.validity.patternMismatch ? "Please check the phone number. It needs at least eight digits." : "";
+    }
+    if (!m && s === "Email only") return "You asked us to reply by email only, so please leave an email address.";
+    return email.validity.typeMismatch ? "Please check the email address. It should look like name@example.com." : "";
+  }
+  function say(f) {
+    var line = lines[f.id], words = fault(f);
+    var ids = (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== line.id; });
+    line.textContent = words; line.hidden = !words;
+    if (words) { ids.unshift(line.id); f.setAttribute("aria-invalid", "true"); } else f.removeAttribute("aria-invalid");
+    if (ids.length) f.setAttribute("aria-describedby", ids.join(" ")); else f.removeAttribute("aria-describedby");
+  }
+  var mend = function () { checked.forEach(function (f) { if (!lines[f.id].hidden) say(f); }); };
+  form.addEventListener("input", mend);
+  form.addEventListener("change", mend);
   form.addEventListener("submit", function (e) {
-    var n = need();
-    if (!n) return;
-    e.preventDefault();
-    tie(phone, false); tie(email, false);
-    msg.textContent = n[1];
-    n[0].parentNode.appendChild(msg);
-    msg.hidden = false;
-    tie(n[0], true);
-    if (!phone.value.trim() && !email.value.trim()) email.setAttribute("aria-invalid", "true");
-    n[0].focus();
+    checked.forEach(say);
+    var first = checked.filter(fault)[0];
+    if (first) { e.preventDefault(); first.focus(); }
   });
   // One enquiry, one message: once a valid enquiry is on its way the button says so and a second press does
   // nothing. On a slow connection a second press used to send the same enquiry twice (23 Nov 2026).
@@ -374,7 +376,7 @@
   var subject = form.querySelector('input[name="_subject"]');
   var baseSubject = subject ? subject.value : "";
   form.addEventListener("submit", function (e) {
-    if (!subject || e.defaultPrevented || e_invalid()) return;
+    if (!subject || e.defaultPrevented) return;
     try {
       var when = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }).format(new Date());
       subject.value = baseSubject + ", " + when;
@@ -404,6 +406,13 @@
   }
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
+})();
+
+// Paper shows every answer, whatever was open on the screen. The stylesheet does this alone in newer browsers.
+(function () {
+  var shut = [];
+  window.addEventListener("beforeprint", function () { shut = Array.prototype.slice.call(document.querySelectorAll("details:not([open])")); shut.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
 })();
 
 // The rail's call card stops above the second card: the space kept beneath it is that card's height and the gap

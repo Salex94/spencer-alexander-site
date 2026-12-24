@@ -20,7 +20,7 @@ SITE = "https://www.spenceralexander.com.au/"
 ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')
 CHEVRON = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-           'stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>')
+           'stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>')
 # each practice area has its own engraved figure, set large on its hub and small on its service pages
 FIGURE = {"commercial-law": ("", "commercial"), "wills-and-estates": (" pagehero__emblem--estates", "estates"), "family-law": ("", "family")}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -219,7 +219,7 @@ def main(path, outdir=None):
     # process and fee note
     steps = "".join('''            <div class="step">
               <span class="step__n">%d</span>
-              <div class="step__t">%s</div>
+              <h3 class="step__t">%s</h3>
               <div class="step__d">%s</div>
             </div>
 ''' % (i + 1, s["t"], s["d"]) for i, s in enumerate(c["process"]["steps"]))

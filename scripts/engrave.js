@@ -80,19 +80,24 @@
     '  gl_FragColor=vec4(col,1.);',
     '}'].join('\n');
 
-  /* where the picture sits: on a phone under the headline, on a tablet and a desktop to the right of it */
-  var phone = w.matchMedia('(max-width: 43.6875em)'), tall = w.matchMedia('(max-width: 62.4375em) and (orientation: portrait), (max-aspect-ratio: 1/1)');
+  /* where the picture sits: on a phone under the headline, on a tablet, a desktop and a phone held sideways to the right of it.
+     It is never drawn so large in a short window that only the hair would show. */
+  var phone = w.matchMedia('(max-width: 29.9375em), (max-width: 43.6875em) and (max-aspect-ratio: 1/1)'), tall = w.matchMedia('(max-width: 62.4375em) and (orientation: portrait), (max-aspect-ratio: 1/1)');
   function frame(W, H) {
     var h, k, y, top, bar = 116;                                  /* the call bar and the row of practice areas above it */
     if (phone.matches) {
       top = title.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
-      h = clamp((H - bar - top) / .72, W, W * 1.85); k = h * .8; y = Math.max(top - h * .018, H - bar - h * .80);
+      h = clamp((H - bar - top) / .72, Math.min(W, (H - top) * 1.25), W * 1.85); k = h * .8; y = Math.max(top - h * .018, H - bar - h * .80);
       return { box: [W * .5 - k * .515, y, k, h], pitch: 4.3, line: [-2, -1, -.10, .20], photo: [.10, .26, -.02, .10], low: [.62, .82], foot: [.84, .99] };
     }
     if (tall.matches) {
       top = title.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
       h = clamp((H - top) / .80, W * .86, W * 1.12); k = h * .8;
       return { box: [W - k * .86, Math.max(top - h * .02, H - h * .92), k, h], pitch: 5, line: [.02, .44, -.12, .16], photo: [.17, .33, -.05, .10], low: [.64, .88], foot: [2, 3] };
+    }
+    if (W < 1000) {                                               /* a phone held sideways: the whole face, before anything is scrolled */
+      var V = Math.min(H, w.innerHeight * 1.24); h = Math.max(V * .95, W * .50); k = h * .8; y = V * .09;
+      return { box: [W - k * .90, y, k, h], pitch: 4.3, line: [-.12, .40, -.02, .15], photo: [.16, .33, -2, -1], low: [.62, .82], foot: [(y + h * .66) / H, (y + h * .97) / H] };
     }
     h = Math.max(H * .95, W * .545); k = h * .8;
     return { box: [W - k * clamp(1 - (1.6 - W / H) * .3, .82, 1), H * .092, k, h], pitch: Math.max(4.6, H / 180), line: [-.12, .40, -.02, .15], photo: [.16, .33, -2, -1], low: [.66, .90], foot: [2, 3] };

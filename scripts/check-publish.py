@@ -784,6 +784,21 @@ def main():
                 webp_bad.append("%s %s has no 1280 pixel copy: python3 scripts/make-webp.py --photo" % (f, src))
     check("every in-page photograph has a WebP sibling", not webp_bad, "; ".join(webp_bad[:3]))
 
+    # A screen reader hears a card by its title, so every card names itself by its own article, and no page uses one id
+    # twice or points at one it does not have (24 Dec 2026)
+    names_bad = []
+    for f in sorted(glob.glob("*.html")):
+        h = read(f)
+        ids = re.findall(r'\sid="([^"{]+)"', h)
+        twice = sorted({i for i in ids if ids.count(i) > 1})
+        lost = sorted({x for a in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"{]+)"', h) for x in a.split()} - set(ids))
+        if twice or lost:
+            names_bad.append("%s %s" % (f, " ".join((twice + lost)[:3])))
+        for slug, rest in re.findall(r'<a class="(?:post-card|featured)" href="/insight-([a-z0-9-]+)"([^>]*)>', h):
+            if 'aria-labelledby="t-%s" aria-describedby="m-%s"' % (slug, slug) not in rest:
+                names_bad.append("%s card %s" % (f, slug))
+    check("every id is used once and every card is named by its title", not names_bad, "; ".join(names_bad[:3]))
+
     # An article's or a checklist's heading carries its practice area's figure (24 Dec 2026)
     FIGURES = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
     figure_bad = []
