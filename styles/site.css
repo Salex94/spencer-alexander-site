@@ -954,8 +954,8 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 @media (min-width: 43.75em) and (max-width: 56.1875em) { .work .process-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 56.25em) {
   .work .process-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .work .step:nth-child(2) { margin-top: clamp(56px, 7vw, 120px); }
-  .work .step:nth-child(3) { margin-top: clamp(112px, 14vw, 240px); }
+  .work:not(.work--level) .step:nth-child(2) { margin-top: clamp(56px, 7vw, 120px); }
+  .work:not(.work--level) .step:nth-child(3) { margin-top: clamp(112px, 14vw, 240px); }
 }
 
 /* Insights: the newest at twice the width of the two before it; on a phone the two are a line each with a small picture */
