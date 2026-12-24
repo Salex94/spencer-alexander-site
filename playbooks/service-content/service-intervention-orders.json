@@ -91,7 +91,7 @@
  },
  "fee": {
   "t": "Costs, estimated in writing.",
-  "p": "Intervention order work is charged on a written estimate rather than a fixed fee, as our <a href=\"/fees#when-a-fixed-fee-does-not-fit\">fees page</a> explains. After we understand what you need, we provide an engagement letter and costs agreement setting out a clear fee estimate before any substantive work begins."
+  "p": "Intervention order work is charged on a written estimate rather than a fixed fee, as our <a href=\"/fees#when-a-fixed-fee-does-not-fit\">fees page</a> explains. After we understand what you need, an engagement letter and costs agreement set out a written estimate before any substantive work begins, and if the likely cost changes, we do not start the extra work until you tell us to go ahead, unless something urgent cannot wait."
  },
  "related": [
   {

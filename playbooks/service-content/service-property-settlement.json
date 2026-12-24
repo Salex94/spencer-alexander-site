@@ -8,7 +8,7 @@
  "title": "Property Settlement Lawyers Box Hill | Spencer Alexander Lawyers",
  "h1": "Property Settlement Lawyers in Box Hill, Melbourne",
  "description": "Property settlement lawyers in Box Hill for married and de facto couples, with a fixed fee for consent orders once you have agreed. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers help separated spouses and de facto partners divide property, superannuation and debts, make the settlement binding by consent orders or a binding financial agreement, and run the case in court when agreement is not possible. There is no automatic equal split.",
+ "lead": "From our Box Hill office, our lawyers help separated spouses and de facto partners divide a home, a business, superannuation and debts, make the settlement binding by consent orders or a binding financial agreement, and run the case in court when agreement is not possible. There is no automatic equal split.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
   "<a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">A fixed fee where the settlement is agreed</a>",
@@ -47,6 +47,10 @@
     {
      "t": "Disclosure and negotiation",
      "p": "Each of you owes the other full and frank disclosure while preparing for a property case. We gather and exchange the statements and valuations a fair outcome depends on, then negotiate, by letter or at mediation."
+    },
+    {
+     "t": "A business or a company",
+     "p": "A business either of you owns, or shares either of you holds in the company that runs it, counts in the property to be divided. Its value has to be agreed or worked out by a valuer, and the settlement has to deal with who keeps it and what the other receives in its place. We practise commercial law as well as family law, so the company, its loans and any shareholder agreement are dealt with in the same advice."
     },
     {
      "t": "Consent orders and financial agreements",
@@ -101,7 +105,7 @@
      ["With parenting as well", "If you have agreed the parenting arrangements as well, one application can cover both, for less than two separate ones."],
      ["A financial agreement instead", "A <a href=\"/service-binding-financial-agreements\">binding financial agreement</a> has its own fixed fee, for the person we act for, and the other party needs a lawyer of their own."],
      ["What the Court charges", "The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate."],
-     ["What we estimate instead", "Negotiation, a disputed settlement and court proceedings are estimated in writing before any substantive work begins, and our <a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">fees page</a> explains how each kind of fee works."]
+     ["What we estimate instead", "Negotiation, a settlement that involves a company, a trust or a business, a disputed settlement and court proceedings are estimated in writing before any substantive work begins, and our <a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">fees page</a> explains how each kind of fee works."]
    ]
  },
  "related": [

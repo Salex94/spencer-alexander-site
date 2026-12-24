@@ -1,6 +1,6 @@
 # Photographs ready to use
 
-Seventeen photographs chosen on 24 December 2026 for the present design, which prints every photograph in wine ink on
+Sixteen photographs, chosen on 24 December 2026 for the present design, which prints every photograph in wine ink on
 ivory paper. Each was looked at in that treatment, each is under the Unsplash licence, and each already has the four
 sizes a page asks for, so an article that takes one needs no download and no image tool. Take one that suits the subject,
 write the alt text below, and move its row to the foot of this file with the article's name in the same commit.
@@ -15,7 +15,6 @@ and add more by the procedure in CLAUDE.md, with a row for each here.
 | 1488972685288-c3fd157d7c7a | Commercial, disputes, contracts | Folded metal panels on the face of a modern building |
 | 1431540015161-0bf868a2d407 | Commercial, companies, partners | An empty boardroom with a long table and windows on two sides |
 | 1441974231531-c6227db76b6e | Wills and estates | A path through tall trees with light falling between them |
-| 1502082553048-f009c37129b9 | Wills and estates, families | A single broad tree standing in an open field |
 | 1516979187457-637abb4f9353 | Wills and estates, records | A stack of old books at the edge of a table |
 | 1470770841072-f978cf4d019e | Wills and estates, holiday homes | A timber cabin at the edge of a still lake below mountains |
 | 1468779036391-52341f60b55d | Any area, documents | White bound volumes stacked on their sides |
@@ -32,4 +31,14 @@ The first number is the file's name in `assets/photos`, and the whole of it is t
 
 ## Used
 
-None yet.
+| Photograph | Article | Alt text |
+|---|---|---|
+| 1502082553048-f009c37129b9 | Can you use a parent's power of attorney to move them into aged care? | A single broad tree standing in an open field |
+
+## Not for this design
+
+These stay in `assets/photos` and are never chosen again. The image check leaves them out of the list it prints.
+
+| Photograph | Why |
+|---|---|
+| 1493663284031 | In wine ink the bright window behind the sofa prints as bare paper and takes most of the cat with it |

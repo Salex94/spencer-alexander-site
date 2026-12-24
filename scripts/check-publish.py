@@ -516,6 +516,7 @@ def main():
     svc_ids = {hub: re.findall(r'<div class="svc" id="(svc-[^"]+)"', read(hub + ".html"))
                for hub in ("family-law", "wills-and-estates", "commercial-law")}
     svc_page = {}
+    part_pages = ("/service-debt-recovery",)
     for hub in svc_ids:
         svc_page[hub] = {}
         for blk_id, blk in re.findall(r'<div class="svc" id="(svc-[^"]+)">(.*?)</div>', read(hub + ".html"), re.S):
@@ -530,7 +531,11 @@ def main():
         nav = re.search(r'<nav class="site-nav".*?</nav>', h, re.S)
         for hub, ids in svc_ids.items():
             # each menu entry is the hub anchor, or the service page its hub block links (28 Sep 2026)
-            want = [svc_page[hub].get(i, "/%s#%s" % (hub, i)) for i in ids]
+            # and a page that covers only part of its block follows the block's own entry (PART in propagate-chrome.py)
+            want = []
+            for i in ids:
+                own, block = svc_page[hub].get(i), "/%s#%s" % (hub, i)
+                want += [block, own] if own in part_pages else [own or block]
             menu = re.search(r'<div class="site-nav__group"><a href="/%s"[^>]*>[^<]*</a>\s*<div class="site-nav__menu"><strong>[^<]*</strong>(.*?)<a class="site-nav__all"' % hub, nav.group(0) if nav else "", re.S)
             # a service page marks its own entry as the current page, so an entry may carry a class and aria-current
             links = re.findall(r'<a href="([^"]+)"(?: class="is-active" aria-current="page")?>', menu.group(1)) if menu else []

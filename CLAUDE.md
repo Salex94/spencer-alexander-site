@@ -47,11 +47,12 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   that the engagement letter names Spencer Alexander as the principal responsible and that he reads every advice,
   agreement and court document before it leaves the firm. The fees page and the FAQ page say that a client pays into
   the trust account before substantive work begins and that the money stays theirs until the work is done and billed,
-  that a fixed fee does not change with the hours while the work stays within its scope, and that the total given
-  includes GST and what is paid to others. Each is a term of the firm's own engagement letter and costs agreement,
-  read on 24 December 2026, so each must stay true, and a term changed there is changed here the same day. The contact
-  page and the first answer on the FAQ page say that a lawyer answers the telephone, and both are changed on the day
-  anyone else does.
+  that a fixed fee does not change with the hours while the work stays within its scope, that the total given
+  includes GST and what is paid to others, that a dispute is charged by the hour at the rates in the costs agreement,
+  and that extra work waits until the client says to go ahead, unless something urgent cannot wait. Each is a term of
+  the firm's own engagement letter and costs agreement, read on 24 December 2026, so each must stay true, and a term
+  changed there is changed here the same day. The contact page and the first answer on the FAQ page say that a lawyer
+  answers the telephone, and both are changed on the day anyone else does.
 - **Each service has one name** in the markup, the menus, the headings and llms.txt.
 
 **The design**
@@ -73,7 +74,8 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
   page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
   `playbooks/photographs.md` lists the photographs already chosen and ready to use, with what each suits and its alt
-  text, and an article takes one of those first. Spencer's portrait is large on the home page and the About page and
+  text, and an article takes one of those first. Its last section names any that failed in the treatment, which the
+  image check never offers again. Spencer's portrait is large on the home page and the About page and
   small beside the buttons on a service page, and appears nowhere else without his word. The front page offers it as
   AVIF first, which `scripts/make-plate.py` writes, and WebP after.
 - **Typeface files.** A page fetches a core file for each weight, holding the characters the pages use, and the full
@@ -88,8 +90,8 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   and never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for less motion sees the
   finished picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores.
   Never put anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the
-  first screen has been scrolled past, waits without drawing while a picture is still on its way, leaves the
-  photograph alone after nine seconds without one. On a return in the same visit, and on a computer with no graphics
+  first screen has been scrolled past, waits without drawing while a picture is still on its way, and leaves
+  the photograph alone after nine seconds without one. On a return in the same visit, and on a computer with no graphics
   card, the finished portrait comes up out of the dark in half a second. To look at the opening on such a computer,
   add `?play` to the address, or `?at=1400` to hold it at that many thousandths of a second. Its two pictures lie in
   the third and fourth texture places, and one spot on the finished cheek is read back, because Safari's engine
@@ -107,8 +109,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
 - **The film** is no longer on the site. Its files stay in `assets/video`, which `_config.yml` keeps off the public
   site, so it can return if Spencer asks.
 - **Shared parts** are changed on index.html and copied by `python3 scripts/propagate-chrome.py`, which also builds
-  the practice menus from the six services on each hub. The order everywhere is commercial law, wills and estates,
-  family law.
+  the practice menus from the six services on each hub. A page that covers only part of its block, as debt recovery
+  does of commercial disputes, is named under `PART` there and takes a line of its own beneath the block's, so the
+  entry for disputes opens the words about every kind of dispute. The order everywhere is commercial law, wills and
+  estates, family law.
 - **Shared links and search results** show pictures drawn from the site's own fonts, colours, figures and header mark by
   `playbooks/redesign-2026-12/share-cards.js`, which also draws the logo and the icons. Run it again if any of those
   change. The square figures carry no lettering, because a square crop would cut through it.

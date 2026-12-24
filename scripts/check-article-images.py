@@ -73,7 +73,9 @@ def main():
     # A spare is ready only when every size a page asks for exists, and playbooks/photographs.md says what each one shows
     # (24 Dec 2026). The others are older photographs that do not suit the present design.
     ready = {x for x in all_photos if all(os.path.exists("assets/photos/%s%s" % (x, e)) for e in (".webp", "-520.webp", "-1280.webp"))}
-    spare = sorted(ready - set(used))
+    listed = re.search(r"## Not for this design\n(.*?)(?=\n## |\Z)", open("playbooks/photographs.md", encoding="utf-8").read(), re.S)
+    unfit = set(re.findall(r"^\| (\d+)", listed.group(1), re.M)) if listed else set()
+    spare = sorted(ready - set(used) - unfit)
 
     print("photographs in assets/photos : %d" % len(all_photos))
     print("insight articles with a card : %d" % len(articles))

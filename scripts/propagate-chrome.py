@@ -3,7 +3,8 @@
 
 Change any of them on index.html, run this, and commit the lot. The practice menus are built here from the six
 service blocks on each practice hub, so a service renamed on a hub is renamed in the menu on every page. A service
-that has a page of its own is linked to that page. On the home page alone the header lies over the first screen;
+that has a page of its own is linked to that page, and a page that covers only part of its block has a line of its
+own beneath the block's. On the home page alone the header lies over the first screen;
 on every other page the copy takes the night ground of the heading beneath it.
 """
 import glob, html, os, re
@@ -12,6 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HUBS = [("commercial-law", "Commercial Law", "All commercial law services"),
         ("wills-and-estates", "Wills &amp; Estates", "All wills and estates services"),
         ("family-law", "Family Law", "All family law services")]
+# a page that covers only part of the block it stands in, with the name its own markup gives the service
+PART = {"/service-debt-recovery": "Debt recovery and statutory demands"}
 PAGES = [("/insights", "Insights"), ("/faq", "FAQ"), ("/about", "About"), ("/contact", "Contact")]
 
 
@@ -30,20 +33,24 @@ def plain(markup):
 
 
 def services(hub):
-    """The hub's six services as (label, address), giving each block its id where it has none."""
+    """The hub's services as (label, address), giving each of the six blocks its id where it has none."""
     page = read(hub + ".html")
-    found = []
+    found, blocks = [], []
 
     def block(m):
         label = plain(m.group(2))
         sid = "svc-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
         own = re.search(r'href="/(insight-business-structures|service-[a-z0-9-]+)"', m.group(3))
-        found.append((label, "/" + own.group(1) if own else f"/{hub}#{sid}"))
+        to = "/" + own.group(1) if own else ""
+        blocks.append(sid)
+        found.append((label, to if to and to not in PART else f"/{hub}#{sid}"))
+        if to in PART:
+            found.append((PART[to], to))
         return f'<div class="svc" id="{sid}">{m.group(1)}{m.group(2)}{m.group(3)}'
 
     done = re.sub(r'<div class="svc"(?: id="[^"]*")?>(\s*<h3[^>]*>)(.*?)(</h3>.*?</div>)', block, page, flags=re.S)
-    if len(found) != 6:
-        raise SystemExit(f"{hub}: expected six services, found {len(found)}")
+    if len(blocks) != 6:
+        raise SystemExit(f"{hub}: expected six services, found {len(blocks)}")
     write(hub + ".html", done, page)
     return found
 
