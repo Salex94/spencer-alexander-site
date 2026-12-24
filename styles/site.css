@@ -806,7 +806,6 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 @media (min-width: 62.5em) { .post-grid[data-insights-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .post-card.is-hidden { display: none; }
 .js .post-grid[data-insights-grid]:not(.is-expanded) .post-card:nth-child(n+10) { display: none; }
-html:not(.js) .load-more, html:not(.js) .finder { display: none; }
 .load-more { margin-top: clamp(40px, 4vw, 64px); text-align: center; }
 .is-expanded + .load-more { display: none; }
 @media (max-width: 39.9375em) {

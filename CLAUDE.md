@@ -158,7 +158,7 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
-- **A number stays on the line with its unit**, so 21 never parts from days, and a heading or a link never breaks
+- **A number stays on the line with its unit**, so 21 never parts from days, nor section from its number, and a heading or a link never breaks
   inside a hyphenated word. A few lines at the top of `scripts/site.js` see to both, so the pages themselves keep
   plain spaces and hyphens.
 - **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
