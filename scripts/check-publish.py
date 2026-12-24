@@ -964,6 +964,13 @@ def main():
             no_exit.append(f)
     check("family law pages carry the quick exit", not no_exit, ", ".join(no_exit[:4]))
 
+    # The site is this repository, so every working file is named in _config.yml or it is
+    # published with the pages (added 24 Dec 2026, after a script was found without its line).
+    kept = [l.strip()[2:].strip().rstrip("/") for l in read("_config.yml").splitlines() if l.strip().startswith("- ")]
+    shown = [f for f in sorted(glob.glob("scripts/*") + glob.glob("*.md") + glob.glob("playbooks") + glob.glob("assets/video"))
+             if f not in ("scripts/site.js", "scripts/engrave.js") and f not in kept]
+    check("working files kept off the public site", not shown, ", ".join(shown[:4]))
+
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))
     # cap raised from eight to twelve on Spencer's approval of the 9 Nov 2026 audit
