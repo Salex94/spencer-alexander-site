@@ -577,8 +577,8 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
   .cta:not(.cta--page) { overflow: hidden; }
   .cta:not(.cta--page)::after { content: ""; position: absolute; right: 0; bottom: 0; width: min(27vw, 520px); aspect-ratio: 1; pointer-events: none; opacity: .62; background: no-repeat 0 0 / 200% 200%; }
   body:has(.pagehero__emblem[src*="commercial"]) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/commercial.svg); }
-  body:has(.pagehero__emblem--estates) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/estates.svg); }
-  body:has(.pagehero__emblem--family) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/family.svg); }
+  body:has(.pagehero__emblem[src*="estates"]) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/estates.svg); }
+  body:has(.pagehero__emblem[src*="family"]) .cta:not(.cta--page)::after { background-image: url(../assets/emblems/family.svg); }
 }
 
 /* 5. ARTICLES AND READING PAGES ============================================ */
