@@ -993,6 +993,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .js-reveal .reveal.is-inview { opacity: 1; transform: none; }
+  @media (max-width: 39.9375em) { .js-reveal .reveal { transition-duration: .5s; } }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 

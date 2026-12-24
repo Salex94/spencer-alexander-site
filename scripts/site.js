@@ -136,12 +136,15 @@
         var r = el.getBoundingClientRect();
         return !(r.top < vh * 0.96 && r.bottom > 0);
       });
-      revealEls.forEach(function (el) {
+      // Blocks side by side in a row arrive a moment after each other. Blocks stacked down a phone come with the scroll.
+      var tops = revealEls.map(function (el) { return el.offsetTop; });
+      revealEls.forEach(function (el, n) {
         el.classList.add("reveal");
-        var i = 0, sib = el;
-        while ((sib = sib.previousElementSibling)) { if (sib.classList.contains("reveal")) i++; }
+        var i = 0, k = n - 1;
+        while (k >= 0 && revealEls[k].parentNode === el.parentNode && tops[k] === tops[n]) { i++; k--; }
         el.style.transitionDelay = Math.min(i, 3) * 70 + "ms";
       });
+      var narrow = window.matchMedia("(max-width: 39.9375em)").matches;
       var ioFired = false;
       var io = new IntersectionObserver(function (entries) {
         ioFired = true;
@@ -150,7 +153,7 @@
           io.unobserve(entry.target);
           finish(entry.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      }, narrow ? { threshold: 0 } : { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
       revealEls.forEach(function (el) { io.observe(el); });
       // A control reached by keyboard is never left transparent. The observer ignores the lowest strip of the
       // screen, so a link there could hold focus while still invisible; focus entering a block shows it at once
