@@ -1,5 +1,6 @@
 // Draws the pictures shown when someone shares a link to the site, one for the firm and one for each practice area,
-// with the logo and the two icon files that stand beside them. Everything is made from the site's own fonts, colours,
+// the square figure a search result may show beside a practice or service page, which carries no lettering because a
+// square crop would cut through it, and the logo and the two icon files that stand beside them. Everything is made from the site's own fonts, colours,
 // figures and header mark, so run it again if any of those change. It needs Node with Playwright, and the site served
 // at the address given:
 //   node playbooks/redesign-2026-12/share-cards.js http://127.0.0.1:8000 assets
@@ -27,6 +28,11 @@ const cards = {
   for (const [name, [kind, art, title, line]] of Object.entries(cards)) {
     await draw(page(css, ` class="${kind}"><div class="lines"></div>${art}${mark}<h1>${title}</h1><p>${line}</p>`), { width: 1200, height: 630 });
     await p.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 86 });
+  }
+  // the rings of the tree are the finest lines of the three, so they are laid down twice to read at a thumbnail's size
+  for (const [name, art, size, times] of [['commercial-law', 'commercial', 920, 1], ['wills-and-estates', 'estates', 960, 2], ['family-law', 'family', 960, 1]]) {
+    await draw(page(css + 'body{height:1200px}.lines{opacity:.34;-webkit-mask-image:radial-gradient(closest-side,transparent 72%,#000)}.fig{opacity:1}', `><div class="lines"></div>${fig(art, size, (1200 - size) / 2, (1200 - size) / 2).repeat(times)}`), { width: 1200, height: 1200 });
+    await p.screenshot({ path: path.join(out, 'cards', name + '-figure.jpg'), type: 'jpeg', quality: 82 });
   }
   await draw(page('html{font-size:60px}*{margin:0}body{width:1112px;height:234px;min-height:0;overflow:hidden;background:#FBF9F5;color:#6E1F2E;display:grid;place-items:center}.sa-logo{margin:0}.sa-logo__sub{margin-top:28px;gap:36px;color:#7D5F26}.sa-logo__sub::before,.sa-logo__sub::after{height:2px}', `>${mark}`), { width: 1112, height: 234 });
   await p.screenshot({ path: path.join(out, 'logo.png') });

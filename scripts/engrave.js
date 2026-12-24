@@ -80,9 +80,9 @@
     '}'].join('\n');
 
   /* where the picture sits: on a phone under the headline, on a tablet and a desktop to the right of it */
-  var phone = w.matchMedia('(max-width: 699px)'), tall = w.matchMedia('(max-width: 999px) and (orientation: portrait), (max-aspect-ratio: 1/1)');
+  var phone = w.matchMedia('(max-width: 43.6875em)'), tall = w.matchMedia('(max-width: 62.4375em) and (orientation: portrait), (max-aspect-ratio: 1/1)');
   function frame(W, H) {
-    var h, k, y, top, bar = 64;
+    var h, k, y, top, bar = 116;                                  /* the call bar and the row of practice areas above it */
     if (phone.matches) {
       top = title.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
       h = clamp((H - bar - top) / .72, W, W * 1.85); k = h * .8; y = Math.max(top - h * .018, H - bar - h * .80);

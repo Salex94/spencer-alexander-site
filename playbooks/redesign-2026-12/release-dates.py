@@ -6,7 +6,8 @@
 The FAQ page, the three practice hubs, the fees page and the service pages carry a visible or marked up date for their
 own words, so they are stamped. Articles, checklists and the other pages changed only in what they say about the firm,
 so their sitemap date moves and nothing says their law was read again. An article published within the last fortnight
-keeps the date it has, because the gate holds a new article's sitemap date to its dateModified.
+keeps the date it has, because the gate holds a new article's sitemap date to its dateModified. The privacy page says in
+words which day its version is dated, so that sentence moves too.
 """
 import glob, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
@@ -34,4 +35,11 @@ for command in (["stamp", DAY] + stamped, ["lastmod", DAY] + moved):
     done = subprocess.run([sys.executable, "-B", "scripts/fees.py"] + command)
     if done.returncode:
         sys.exit(done.returncode)
+privacy = open("privacy.html", encoding="utf-8").read()
+said = "This version is dated %d %s." % (int(DAY[8:10]), datetime.strptime(DAY, "%Y-%m-%d").strftime("%B %Y"))
+privacy, found = re.subn(r"This version is dated \d{1,2} [A-Z][a-z]+ \d{4}(?=[.,])", said[:-1], privacy)
+if found != 1:
+    sys.exit("privacy.html should say once which day its version is dated, and says it %d times" % found)
+open("privacy.html", "w", encoding="utf-8").write(privacy)
+print("privacy.html: %s" % said)
 print("kept as they are, published since %s: %s" % (recent, ", ".join(kept) or "none"))

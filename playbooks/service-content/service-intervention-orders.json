@@ -12,11 +12,12 @@
  "meta": [
   "Your first call is free, and you speak with a lawyer",
   "For people who need protection and people who must respond",
+  "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
   "strong": "In danger, or served with an interim order?",
-  "text": "Under the Family Violence Protection Act 2008 (Vic), a respondent to an interim order made when they were not present must generally seek the court's leave to have it varied or revoked within 21 days after it was served on them, a time the court can extend only in exceptional circumstances. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent. For confidential family violence counselling at any time, call <strong>1800RESPECT</strong> on <a href=\"tel:1800737732\">1800 737 732</a>."
+  "text": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. For confidential family violence counselling at any time, call <strong>1800RESPECT</strong> on <a href=\"tel:1800737732\">1800 737 732</a>. Otherwise call us now, including after hours, and tell us it is urgent. If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe. The Quick exit button leaves this site at once, though it does not clear your browsing history. Under the Family Violence Protection Act 2008 (Vic), a respondent to an interim order made when they were not present must generally seek the court's leave to have it varied or revoked within 21 days after it was served on them, a time the court can extend only in exceptional circumstances."
  },
  "brief": {
   "sources": [

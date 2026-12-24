@@ -12,11 +12,12 @@
  "meta": [
   "Your first call is free, and you speak with a lawyer",
   "<a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">A fixed fee where arrangements are agreed</a>",
+  "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
   "strong": "Children kept from you, or about to be taken overseas?",
-  "text": "Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent and make orders to stop a child being taken out of Australia, and it can excuse family dispute resolution where an application is urgent. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent."
+  "text": "Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent and make orders to stop a child being taken out of Australia, and it can excuse family dispute resolution where an application is urgent. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent. If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe."
  },
  "brief": {
   "sources": ["Family Law Act 1975 (Cth)", "Family Law Amendment Act 2023 (Cth)", "Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)"],

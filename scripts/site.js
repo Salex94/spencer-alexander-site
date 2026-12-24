@@ -14,22 +14,35 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       Array.prototype.forEach.call(behind, function (el) { el.inert = open; });
     };
-    toggle.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
+    // The open menu is a step in the history, so the phone's Back button closes it and leaves the page where it was.
+    // A page chosen from the menu takes that step's place, so one Back returns to where the visitor was reading.
+    var stepped = function () { return !!(history.state && history.state.menu); };
+    var shutMenu = function () { if (stepped()) history.back(); else setMenu(false); };
+    toggle.addEventListener("click", function () {
+      if (menu.classList.contains("is-open")) { shutMenu(); return; }
+      setMenu(true);
+      try { history.pushState({ menu: 1 }, ""); } catch (err) { /* no-op */ }
+    });
+    window.addEventListener("popstate", function () { setMenu(false); });
     menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
+      var a = e.target.closest("a");
+      if (!a) return;
+      setMenu(false);
+      if (a.origin === location.origin && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && stepped()) { e.preventDefault(); location.replace(a.href); }
     });
     // A window widened past the phone layout closes it
-    window.matchMedia("(min-width: 1100px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+    window.matchMedia("(min-width: 68.75em)").addEventListener("change", function (e) { if (e.matches && menu.classList.contains("is-open")) shutMenu(); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      if (menu.classList.contains("is-open")) { setMenu(false); toggle.focus(); return; }
+      if (menu.classList.contains("is-open")) { shutMenu(); toggle.focus(); return; }
       // Desktop practice menus open on focus within the group; blurring the link closes them
       var group = document.activeElement && document.activeElement.closest && document.activeElement.closest(".site-nav__group");
       if (group) document.activeElement.blur();
     });
   }
-  // The home page's header lies clear over the first screen, then comes back as a slim bar once that screen has passed
-  var head = document.querySelector(".site-header--over"), first = document.querySelector(".hero");
+  // The home page's header lies clear over the first screen, then comes back as a slim bar once that screen has passed,
+  // or on a phone as soon as the headline has, because the Menu is how a phone finds its way
+  var head = document.querySelector(".site-header--over"), first = document.querySelector(window.matchMedia("(max-width: 43.6875em)").matches ? ".hero h1" : ".hero");
   if (head && first && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
@@ -164,30 +177,52 @@
   });
 
 
-  // Insights category filter (progressive enhancement; the grid is complete without it)
-  var filters = document.querySelector("[data-filters]");
-  var grid = document.querySelector("[data-insights-grid]");
-  var more = document.querySelector("[data-load-more]");
-  if (more && grid) {
-    more.addEventListener("click", function () { grid.classList.add("is-expanded"); more.parentNode.hidden = true; });
-  }
-  if (filters && grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card"));
-    filters.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("button[data-cat]") : null;
-      if (!b) return;
-      var cat = b.getAttribute("data-cat");
-      grid.classList.add("is-expanded");
-      if (more) { more.parentNode.hidden = true; }
-      Array.prototype.forEach.call(filters.querySelectorAll("button[data-cat]"), function (x) {
-        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  // The articles page: a search, the practice areas and Show more. What a visitor chose is kept in the address, so the
+  // page comes back as it was left. The grid is complete without any of it.
+  var filters = document.querySelector("[data-filters]"), grid = document.querySelector("[data-insights-grid]");
+  var more = document.querySelector("[data-load-more]"), find = document.getElementById("find"), told = document.querySelector(".find__count");
+  if (filters && grid && find && told) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card")), was = new URLSearchParams(location.search);
+    // The newest article stands above the grid, so it joins the grid whenever a visitor searches or chooses an area
+    var top = document.querySelector(".featured"), lead = null;
+    if (top && cards.length) {
+      lead = cards[0].cloneNode(true);
+      lead.setAttribute("href", top.getAttribute("href"));
+      [["picture", "picture"], [".post-cat", ".post-cat"], [".post-card__title", ".featured__title"], [".post-card__excerpt", ".featured__excerpt"], [".post-card__meta", ".post-meta"]].forEach(function (p) {
+        var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
+        if (to && from) to.innerHTML = from.innerHTML;
       });
-      cards.forEach(function (c) {
-        var el = c.querySelector(".post-cat");
-        var own = el ? el.textContent.replace(/\s+/g, " ").trim() : "";
-        c.classList.toggle("is-hidden", cat !== "all" && own !== cat);
+    }
+    var area = was.get("area") || "all", every = was.has("every");
+    find.value = was.get("find") || "";
+    var show = function () {
+      var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), some = area !== "all" || words.length > 0, n = 0;
+      grid.classList.toggle("is-expanded", some || every);
+      if (more) more.parentNode.hidden = some || every;
+      if (lead && some) grid.insertBefore(lead, grid.firstChild); else if (lead && lead.parentNode) grid.removeChild(lead);
+      (lead ? [lead] : []).concat(cards).forEach(function (c) {
+        var cat = c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim(), text = c.textContent.toLowerCase();
+        var ok = (c !== lead || some) && (area === "all" || cat === area) && words.every(function (w) { return text.indexOf(w) > -1; });
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) n++;
       });
+      Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === area ? "true" : "false"); });
+      told.textContent = !some ? "" : n ? n + (n === 1 ? " article" : " articles") : "No article matches those words. Try fewer words, or call (03) 9125 8355.";
+      var u = new URLSearchParams();
+      if (area !== "all") u.set("area", area);
+      if (words.length) u.set("find", find.value.trim());
+      if (every && !some) u.set("every", "1");
+      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (err) { /* no-op */ }
+    };
+    filters.addEventListener("click", function (e) { var b = e.target.closest("button[data-cat]"); if (b) { area = b.getAttribute("data-cat"); show(); } });
+    // Show more hands the keyboard to the first article it reveals, rather than dropping it at the top of the page
+    if (more) more.addEventListener("click", function () {
+      var next = cards.filter(function (c) { return !c.offsetHeight; })[0];
+      every = true; show();
+      if (next) next.focus({ preventScroll: true });
     });
+    find.addEventListener("input", show);
+    show();
   }
 
   // On the FAQ page the section menu marks the section being read
@@ -217,7 +252,7 @@
 })();
 
   // Contents list: open on wide screens, collapsed on phones so the answer comes first
-  if (window.matchMedia("(min-width: 880px)").matches) {
+  if (window.matchMedia("(min-width: 55em)").matches) {
     Array.prototype.forEach.call(document.querySelectorAll("details.article-toc"), function (d) { d.open = true; });
   }
 
@@ -250,37 +285,44 @@
       document.body.classList.toggle("form-in-view", entries[0].isIntersecting);
     }).observe(card);
   }
+  // What the enquiry still needs before the firm can answer it: a way to reply, and one that fits what the visitor says
+  // is safe. Someone who asks to be phoned and leaves only an email address used to be sent on without a word.
+  var safe = form.querySelector("#safe");
   var msg = document.createElement("p");
   msg.className = "form__error";
   msg.id = "contact-needs";
   msg.setAttribute("role", "alert");
   msg.hidden = true;
-  msg.textContent = "Please leave a phone number or an email address, so a lawyer can reply.";
-  // under the phone field, which takes the focus, so the bar at the foot of a phone never covers it
-  phone.parentNode.appendChild(msg);
-  function e_invalid() { return !phone.value.trim() && !email.value.trim(); }
-  // The message is tied to both fields while it shows, so a screen reader reads it with the field (23 Nov 2026)
-  var describe = function (on) {
-    [phone, email].forEach(function (f) {
-      var ids = (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== msg.id; });
-      if (on) ids.push(msg.id);
-      if (ids.length) f.setAttribute("aria-describedby", ids.join(" ")); else f.removeAttribute("aria-describedby");
-    });
+  var need = function () {
+    var p = phone.value.trim(), m = email.value.trim(), s = safe ? safe.value : "";
+    if (!p && !m) return [phone, "Please leave a phone number or an email address, so a lawyer can reply."];
+    if (!p && s.indexOf("Phone") === 0) return [phone, "You asked us to phone you, so please leave a phone number."];
+    if (!m && s === "Email only") return [email, "You asked us to reply by email only, so please leave an email address."];
+    return null;
   };
-  var clear = function () {
-    if (!e_invalid()) { msg.hidden = true; phone.removeAttribute("aria-invalid"); email.removeAttribute("aria-invalid"); describe(false); }
+  function e_invalid() { return !!need(); }
+  // The message stands under the field that needs filling and is tied to it, so a screen reader reads the two together
+  var tie = function (field, on) {
+    var ids = (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== msg.id; });
+    if (on) ids.push(msg.id);
+    if (ids.length) field.setAttribute("aria-describedby", ids.join(" ")); else field.removeAttribute("aria-describedby");
+    if (on) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
   };
+  var clear = function () { if (need()) return; msg.hidden = true; tie(phone, false); tie(email, false); };
   phone.addEventListener("input", clear);
   email.addEventListener("input", clear);
+  if (safe) safe.addEventListener("change", clear);
   form.addEventListener("submit", function (e) {
-    if (e_invalid()) {
-      e.preventDefault();
-      msg.hidden = false;
-      phone.setAttribute("aria-invalid", "true");
-      email.setAttribute("aria-invalid", "true");
-      describe(true);
-      phone.focus();
-    }
+    var n = need();
+    if (!n) return;
+    e.preventDefault();
+    tie(phone, false); tie(email, false);
+    msg.textContent = n[1];
+    n[0].parentNode.appendChild(msg);
+    msg.hidden = false;
+    tie(n[0], true);
+    if (!phone.value.trim() && !email.value.trim()) email.setAttribute("aria-invalid", "true");
+    n[0].focus();
   });
   // One enquiry, one message: once a valid enquiry is on its way the button says so and a second press does
   // nothing. On a slow connection a second press used to send the same enquiry twice (23 Nov 2026).
@@ -356,4 +398,19 @@
   rest();
   window.addEventListener("load", rest);
   window.addEventListener("resize", rest);
+})();
+
+// The executor's checklist remembers its ticks on the visitor's own device, because the first steps take weeks. The
+// separation checklist never does, since a device in that home may be shared.
+(function () {
+  if (!/resource-executor-first-steps/.test(location.pathname)) return;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('main input[type="checkbox"]')), key = "sa-executor-ticks", kept = [];
+  try { kept = JSON.parse(localStorage.getItem(key)) || []; } catch (err) { /* no-op */ }
+  boxes.forEach(function (box, i) {
+    if (kept.indexOf(i) > -1) box.checked = true;
+    box.addEventListener("change", function () {
+      var on = boxes.map(function (x, n) { return x.checked ? n : -1; }).filter(function (n) { return n > -1; });
+      try { if (on.length) localStorage.setItem(key, JSON.stringify(on)); else localStorage.removeItem(key); } catch (err) { /* no-op */ }
+    });
+  });
 })();

@@ -117,6 +117,7 @@ def main(path, outdir=None):
         {"@type": "ListItem", "position": 3, "name": c["service_name"], "item": url}]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "dateModified": date,
            "author": {"@id": SITE + "about.html#spencer-alexander"}, "publisher": {"@id": SITE + "#firm"},
+           "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "assets/cards/%s-figure.jpg" % c["hub"], "width": 1200, "height": 1200},
            "mainEntity": [{"@type": "Question", "name": text(q["q"]), "acceptedAnswer": {"@type": "Answer", "text": text(q["a"])}} for q in c["faqs"]]}
     ld = "".join('  <script type="application/ld+json">\n  %s\n  </script>\n' % json.dumps(o, ensure_ascii=False) for o in (service, crumbs, faq))
 
