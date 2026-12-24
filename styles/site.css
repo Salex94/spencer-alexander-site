@@ -260,7 +260,7 @@ a.sa-logo { padding: 8px 0; }
 
 /* 3. PAGE HEADINGS ========================================================= */
 /* Night ground, with the engraver's ruled lines beside the words and never through them */
-section.field-dark:has(> .pagehero), section.field-dark.cta { position: relative; overflow: hidden; }
+main > section.field-dark:first-child, section.field-dark.cta { position: relative; overflow: hidden; }
 section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; --clear: linear-gradient(90deg, transparent 62%, #000 100%); }
 section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#000, transparent 118px, transparent calc(100% - 96px), #000); }
 /* on a phone and a tablet only the foot shows them, so only the foot is drawn, at one pitch on every page */
@@ -864,10 +864,10 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
   .hero__actions .btn { flex: 1 1 100%; }
   .hero__note { flex-direction: column; align-items: flex-start; margin-top: 16px; }
   /* the three areas stand above the call bar, so a phone can choose one without scrolling */
-  .hero__areas { position: absolute; left: 0; right: 0; top: calc(clamp(540px, 100svh, 1100px) - 60px); translate: 0 -100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 0 var(--m); background: var(--night); }
+  .hero__areas { position: absolute; left: 0; right: 0; top: calc(clamp(540px, 100vh, 1100px) - 60px); top: calc(clamp(540px, 100svh, 1100px) - 60px); translate: 0 -100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 0 var(--m); background: var(--night); }
   .hero__areas::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 61px; background: inherit; } /* the strip behind the call bar, seen once the page moves */
   .hero__areas a { display: inline-flex; align-items: center; min-height: 52px; font-size: clamp(.8125rem, 3.85vw, .9375rem); white-space: nowrap; text-decoration-color: var(--brass-rule); }
-  .hero__cap { top: calc(clamp(540px, 100svh, 1100px) - 112px); translate: 0 -100%; bottom: auto; right: auto; left: 0; padding-left: var(--m); }
+  .hero__cap { top: calc(clamp(540px, 100vh, 1100px) - 112px); top: calc(clamp(540px, 100svh, 1100px) - 112px); translate: 0 -100%; bottom: auto; right: auto; left: 0; padding-left: var(--m); }
   .hero__cap { display: var(--cap, block); }
   .hero__art img { top: auto; right: auto; left: 50%; bottom: 52px; height: 62%; transform: translateX(-51%); -webkit-mask-image: linear-gradient(transparent, #000 24% 62%, transparent 92%); mask-image: linear-gradient(transparent, #000 24% 62%, transparent 92%); -webkit-mask-composite: source-over; mask-composite: add; }
 }

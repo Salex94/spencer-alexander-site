@@ -142,7 +142,7 @@
 
   function draw(t) {
     var W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
-    var D = Math.min(w.devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (W * H))), Q = frame(W, H), b = Q.box, v = state(t);
+    var D = Math.min(w.devicePixelRatio || 1, soft ? 1 : 2, Math.sqrt(5.2e6 / (W * H))), Q = frame(W, H), b = Q.box, v = state(t);
     var cw = Math.round(W * D), ch = Math.round(H * D);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     gl.viewport(0, 0, cw, ch);
@@ -194,6 +194,7 @@
   function stop() { cues.forEach(function (c) { w.removeEventListener(c, skip); }); }
 
   function load() {
+    if (art.classList.contains('is-plain')) return;                                /* the photograph is already on the screen, and stays */
     try {
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
