@@ -42,21 +42,23 @@ def main(path, outdir=None):
     slug, url = c["slug"], SITE + c["slug"] + ".html"
     date = c["date"]
     y, m, d = (int(x) for x in date.split("-"))
-    month = "%s %d" % (MONTHS[m - 1], y)
+    # the month the page's law was read, kept apart from the day the page was updated, as on the hubs
+    law_y, law_m = (int(x) for x in c.get("law_month", date[:7]).split("-"))
+    month = "%s %d" % (MONTHS[law_m - 1], law_y)
     long_date = "%d %s %d" % (d, MONTHS[m - 1], y)
     # A fee note that quotes a price opens by saying whose fees these are, where, in what currency and as at
     # what day, so the paragraph can be quoted alone. It is written here and never in a content file.
     fees_line = ('These are the fees of Spencer Alexander Lawyers in Box Hill, Victoria, in Australian dollars, as at '
                  '<time class="fees-asat" datetime="%s">%s</time>, published by Spencer Alexander, Principal, at '
                  '<a href="/fees">spenceralexander.com.au/fees</a>.' % (date, long_date))
-    if re.search(r"\$\d", c["fee"]["p"]):
-        c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
     # An answer that quotes one of the firm's fees ends with the same sentence, in the page and in its markup,
     # because an answer is the passage most often lifted for a question about cost.
     # What each figure in an answer is comes from the fee tool, which reads the record of sentences, so a court
     # charge that comes to equal one of the firm's fees is still told from it.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import fees as fee_tool
+    if "fee" in fee_tool.note_kinds(path):      # a note left with only a court or ASIC charge is not the firm's fee
+        c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
     kinds = fee_tool.answer_kinds(path)
     for n, q in enumerate(c["faqs"]):
         a = q["a"].rstrip()

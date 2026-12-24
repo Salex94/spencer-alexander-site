@@ -66,6 +66,15 @@ def newest_article():
     return best[0]
 
 
+def service_law_month(page):
+    """The month a service page's law was read, as YYYY-MM, where its content file gives it apart from the day the
+    page was updated. None for any other page, and for a content file that does not give one."""
+    path = os.path.join("playbooks", "service-content", page[:-5] + ".json")
+    if not (page.startswith("service-") and os.path.exists(path)):
+        return None
+    return json.load(open(path, encoding="utf-8")).get("law_month")
+
+
 def main():
     if not os.path.exists("insights.html"):
         print("error: run from the repo root")
@@ -539,6 +548,8 @@ def main():
         h = read(f)
         cm = re.search(r"reflects the law applying in Victoria as at ([A-Z][a-z]+ \d{4})", h)
         dms = {"%s %s" % (months[int(mo) - 1], y) for y, mo in re.findall(r'"dateModified":\s*"(\d{4})-(\d{2})-\d{2}"', h)}
+        if service_law_month(f):
+            continue            # its content file says the month its law was read; held to the ledger further down
         if cm and dms and dms != {cm.group(1)}:
             cur_all.append("%s: line %s, dates %s" % (f, cm.group(1), ", ".join(sorted(dms))))
     check("currency line month matches dateModified on every page", not cur_all, "; ".join(cur_all[:3]))
@@ -720,10 +731,22 @@ def main():
             voice_bad.append("%s says %r" % (f, m.group(0)))
     check("firm voice: never a sole practice or an only lawyer (site-wide)", not voice_bad, "; ".join(voice_bad[:4]))
 
+    # Whether the site gives the firm's own fees is said once, in playbooks/fees.json. With prices withheld
+    # (Spencer, 24 Dec 2026) the page explains how the firm charges, and this gate holds it to that in its own
+    # words, apart from scripts/fees.py, so that a fault in one reading does not let a price through the other.
+    withheld = json.load(open(os.path.join("playbooks", "fees.json"), encoding="utf-8")).get("prices") == "withheld"
+    fees_html = read("fees.html")
+    if withheld:
+        body = re.sub(r"<table class=\"charges\">.*?</table>", " ", fees_html, flags=re.S)
+        left = sorted(set(re.findall(r"\$\s?\d[\d,.]*\d|\$\d", body)))
+        rows = re.findall(r'<tr id="charge-', fees_html)
+        check("fees page gives no price of the firm's, and the table of court and ASIC charges",
+              not left and len(rows) >= 5 and 'class="fee"' not in fees_html and "OfferCatalog" not in fees_html,
+              "figures outside the table: %s; %d charges" % (", ".join(left[:4]) or "none", len(rows)))
     # Each price on fees.html shows the total including GST and, beneath it and less prominent, the
     # amount before GST (Spencer, 28 Sep 2026); the two must agree, so a price change moves both.
     from decimal import Decimal, ROUND_HALF_UP
-    gst_bad = []
+    gst_bad = [] if withheld or re.search(r'<p class="fee__price">', fees_html) else ["fees.html shows no price"]
     for fid, total, before in re.findall(r'<div class="fee" id="(fee-[^"]+)">.*?<p class="fee__price">([^<]+)</p>(?:<p class="fee__gst">([^<]+)</p>)?', read("fees.html"), re.S):
         if fid == "fee-company-set-up":
             continue
@@ -734,7 +757,8 @@ def main():
         want_s = ("from " if total.startswith("from") else "") + ("${:,.0f}".format(want) if want == want.to_integral() else "${:,.2f}".format(want)) + " plus GST"
         if before != want_s:
             gst_bad.append("%s shows %r, expected %r" % (fid, before, want_s))
-    check("fees page amounts before GST match the totals", not gst_bad, "; ".join(gst_bad[:3]))
+    if not withheld:
+        check("fees page amounts before GST match the totals", not gst_bad, "; ".join(gst_bad[:3]))
 
     # Every inline photograph is served as WebP with the JPEG as fallback
     # (9 Sep 2026: about half the image bytes above the fold). scripts/make-webp.py
@@ -812,7 +836,7 @@ def main():
     fee_amounts = set(re.findall(r"\$[\d,]+", re.sub(r"<[^>]+>", " ", read("fees.html"))))
     stray_fee = []
     for f in sorted(glob.glob("*.html")):
-        if f == "fees.html":
+        if f == "fees.html" or withheld:
             continue
         text = re.sub(r"<[^>]+>", " ", read(f))
         for sent in re.split(r"(?<=[.!?])\s+", text):
@@ -820,7 +844,32 @@ def main():
                 for amt in re.findall(r"\$[\d,]*\d", sent):
                     if amt not in fee_amounts:
                         stray_fee.append("%s %s" % (f, amt))
-    check("prices quoted elsewhere match fees.html", not stray_fee, ", ".join(stray_fee[:4]))
+    if not withheld:
+        check("prices quoted elsewhere match fees.html", not stray_fee, ", ".join(stray_fee[:4]))
+
+    # While prices are withheld, no page, description, markup, feed item, llms.txt line, contact card, caption,
+    # script or article template gives one. A dollar figure passes only where its own sentence is about a court,
+    # a government body, a threshold in an Act or an example, and says nothing of what the firm charges.
+    if withheld:
+        ours = re.compile(r"\bfixed[- ]fees?\b|\bfixed price|\bour (?:\w+ ){0,2}(?:fee|fees|price|prices|rate|rates|charge|charges)\b(?! page)|\bwe charge\b"
+                          r"|\bgst\b|\ban hour\b|\bper hour\b|\bhourly\b|\bper person\b|\bper party\b|\bpriceRange\b|\bminimum fee\b", re.I)
+        given, seen_figures = [], 0
+        for f in sorted(glob.glob("*.html") + glob.glob("assets/*.vcf") + glob.glob("assets/video/*.vtt")
+                        + ["llms.txt", "feed.xml", "scripts/site.js"]):
+            raw = read(f)
+            for key in re.findall(r'"(price|minPrice|maxPrice|lowPrice|highPrice|priceRange|priceSpecification)"', raw):
+                given.append("%s has %s in its markup" % (f, key))
+            # a tag ends a sentence only where it ends a block, so a figure cannot hide behind a line break or a link
+            text = re.sub(r"</(?:p|li|h[1-6]|td|th|tr|title|item|description|figcaption|summary|a class)[^>]*>|\\n|\"[,}\]]", ". ", raw)
+            text = html_mod.unescape(re.sub(r"<[^>]+>", " ", text))
+            for sent in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", text)):
+                figures = re.findall(r"(?:\$|AUD\s?)\s?\d[\d,.]*|\b\d[\d,]* dollars\b", sent)
+                seen_figures += len(figures)
+                if figures and ours.search(sent):
+                    given.append("%s: %s" % (f, sent.strip()[:120]))
+        # the table of court charges alone holds figures, so a reading that finds none has stopped reading
+        check("no page gives one of the firm's fees while prices are withheld", not given and seen_figures > 10,
+              "; ".join(given[:3]) or "%d figures read" % seen_figures)
 
     # One maintained fee source (added 23 Nov 2026): playbooks/fees.json holds each fee once, and
     # scripts/fees.py ties every quoted figure on every page, in every meta description and JSON-LD
@@ -929,9 +978,22 @@ def main():
                 svc_bad.append("%s: FAQ schema differs from the visible questions" % f)
             if "author" not in fq or "publisher" not in fq or (lm and fq.get("dateModified") != lm.group(1)):
                 svc_bad.append("%s: FAQPage author, publisher or dateModified" % f)
-            mon = re.search(r"as at (\w+ \d{4})\.", h)
-            if not mon or not fq.get("dateModified") or mon.group(1) != __import__("datetime").date.fromisoformat(fq["dateModified"]).strftime("%B %Y"):
-                svc_bad.append("%s: currency line month" % f)
+            # The closing line makes two statements: the day the page was updated and the month its law was read.
+            # A content file with no law_month makes them one and the same month, as before 24 Dec 2026. One that
+            # gives it may be updated later than its law was read, and the month it gives must be the page's, no
+            # later than the page's day and no later than the ledger's own record of when the page was verified.
+            mon = re.search(r"reflects the law applying in Victoria as at ([A-Z][a-z]+) (\d{4})\.", h)
+            day = fq.get("dateModified") or ""
+            read_m = "%s-%02d" % (mon.group(2), months.index(mon.group(1)) + 1) if mon and mon.group(1) in months else ""
+            own = service_law_month(f)
+            verified = re.search(r"(?m)^\| %s \| (\d{4}-\d{2})-\d{2} \|" % re.escape(f), read("scripts/accuracy-ledger.md"))
+            if not read_m or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                svc_bad.append("%s: needs one closing line with its updated day and the month its law was read" % f)
+            elif own is None and read_m != day[:7]:
+                svc_bad.append("%s: currency line month %s, updated %s" % (f, read_m, day))
+            elif own is not None and (own != read_m or read_m > day[:7] or not verified or read_m > verified.group(1)):
+                svc_bad.append("%s: law read in %s on the page and %s in its content file, updated %s, verified %s in the ledger"
+                               % (f, read_m, own, day, verified.group(1) if verified else "never"))
         if "It is general information only, not legal advice" not in h:
             svc_bad.append("%s: general information sentence" % f)
         if re.search(r"[–—]| - |specialis|specialt|speciality|accredited|expert", h, re.I):

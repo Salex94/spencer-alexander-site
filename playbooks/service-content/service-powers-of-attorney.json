@@ -4,14 +4,14 @@
  "hub_label": "Wills &amp; Estates",
  "crumb": "Powers of attorney",
  "service_name": "Powers of attorney and medical treatment decision makers",
- "date": "2026-11-24",
+ "date": "2026-11-24", "law_month": "2026-11",
  "title": "Power of Attorney Lawyers Box Hill | Spencer Alexander Lawyers",
  "h1": "Power of Attorney Lawyers in Box Hill, Melbourne",
- "description": "Enduring powers of attorney and medical treatment decision maker appointments, prepared and witnessed at our Box Hill office. Each is $495 including GST.",
- "lead": "From our Box Hill office, our lawyers prepare enduring powers of attorney and appointments of medical treatment decision makers, and oversee their signing. An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both for you, from the day it is made unless it says otherwise, and keeps working if you lose capacity. Each document is a fixed fee of $495 including GST.",
+ "description": "Enduring powers of attorney and medical treatment decision maker appointments, prepared, signed and witnessed at our Box Hill office, each for a fixed fee.",
+ "lead": "From our Box Hill office, our lawyers prepare enduring powers of attorney and appointments of medical treatment decision makers, and oversee their signing. An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both for you, from the day it is made unless it says otherwise, and keeps working if you lose capacity. Each document is a fixed fee.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees#fee-enduring-power-of-attorney\">Enduring power of attorney $495, fixed fee</a>",
+  "<a href=\"/fees\">Fixed fees, confirmed in writing before we start</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -99,7 +99,7 @@
  },
  "fee": {
   "t": "Fixed fees for powers of attorney.",
-  "p": "An <a href=\"/fees#fee-enduring-power-of-attorney\">enduring power of attorney</a> is a fixed fee of $495 including GST per person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires. An <a href=\"/fees#fee-appointment-of-a-medical-treatment-decision-maker\">appointment of a medical treatment decision maker</a> is a fixed fee of $495 including GST per person. With a will, the three documents together are an <a href=\"/fees#fee-estate-plan-for-one-person\">estate plan</a>, a fixed fee of $995 for one person or $1,595 for a couple. An advance care directive and any VCAT application are not priced on our fees page, so each is estimated in writing before substantive work begins."
+  "p": "We prepare an enduring power of attorney for a fixed fee for each person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires. An appointment of a medical treatment decision maker is a fixed fee as well. With a will, the three documents make up an <a href=\"/service-wills-and-estate-planning\">estate plan</a>, which costs less than the same documents prepared one at a time. An advance care directive and any VCAT application are estimated in writing before substantive work begins, as our <a href=\"/fees\">fees page</a> explains."
  },
  "related": [
   {
@@ -147,7 +147,7 @@
   },
   {
    "q": "How much does a power of attorney cost?",
-   "a": "An enduring power of attorney is a fixed fee of $495 including GST per person, and an appointment of a medical treatment decision maker is a fixed fee of $495 including GST per person. With a will, the three documents together are a fixed fee of $995 for one person or $1,595 for a couple, and our <a href=\"/fees#fee-enduring-power-of-attorney\">fees page</a> sets out what each covers."
+   "a": "Each document is a fixed fee per person, which we can give you on the first call and confirm in writing before we start. For an enduring power of attorney, the fee covers advice on choosing your attorneys and when their power starts, the document itself and a signing appointment at which it is signed and witnessed as the law requires. Prepared together with a will and an appointment of a medical treatment decision maker, the three documents cost less than they would one at a time."
   }
  ],
  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/powers-attorney-regulations-2025\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Regulations 2025 (Vic)</a>, regulation 6; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/medical-treatment-planning-and-decisions-act-2016\" rel=\"noopener\" target=\"_blank\">Medical Treatment Planning and Decisions Act 2016 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/guardianship-and-administration-act-2019\" rel=\"noopener\" target=\"_blank\">Guardianship and Administration Act 2019 (Vic)</a>, sections 22, 23, 30 and 31.",
@@ -156,16 +156,6 @@
   "title": "Speak with a power of attorney lawyer.",
   "lead": "Your first call is free, and you speak with a lawyer. Tell us what you have in mind, and we will tell you plainly whether and how we can help."
  },
- "offers": [
-  {
-   "name": "Enduring power of attorney, per person",
-   "price": "495"
-  },
-  {
-   "name": "Appointment of a medical treatment decision maker, per person",
-   "price": "495"
-  }
- ],
  "rail_quiet": {
   "t": "Read before you decide.",
   "d": "Our guides explain how an enduring power works, and what can be done when one is misused.",

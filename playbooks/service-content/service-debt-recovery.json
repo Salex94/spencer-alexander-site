@@ -4,14 +4,14 @@
  "hub_label": "Commercial Law",
  "crumb": "Debt recovery",
  "service_name": "Debt recovery and statutory demands",
- "date": "2026-11-24",
+ "date": "2026-11-24", "law_month": "2026-11",
  "title": "Debt Recovery Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
  "h1": "Debt Recovery Lawyers in Box Hill, Melbourne",
  "description": "Box Hill debt recovery lawyers for businesses: letters of demand, court claims and statutory demands, and help when your company is served with a demand.",
- "lead": "From our Box Hill office, our lawyers recover unpaid debts for businesses, by letter of demand, court proceedings or statutory demand, and act for companies served with a statutory demand. A company served with one has 21 days to pay, secure or compromise the debt, or to apply to set the demand aside, so call us the day it arrives. A letter of demand is a fixed fee of $495 including GST.",
+ "lead": "From our Box Hill office, our lawyers recover unpaid debts for businesses, by letter of demand, court proceedings or statutory demand, and act for companies served with a statutory demand. A company served with one has 21 days to pay, secure or compromise the debt, or to apply to set the demand aside, so call us the day it arrives. We write a letter of demand for a fixed fee.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees#fee-letter-of-demand\">Letter of demand $495, fixed fee</a>",
+  "<a href=\"/fees\">A fixed fee for a letter of demand</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -95,7 +95,7 @@
  },
  "fee": {
   "t": "Fees for debt recovery.",
-  "p": "Our fixed fee for a <a href=\"/fees#fee-letter-of-demand\">letter of demand</a> to one debtor for an undisputed debt is $495 including GST. The letter sets out what is owed, any interest your contract allows and a deadline to pay. Statutory demands, court proceedings, applications to set a demand aside and enforcement are not priced on our fees page, so each is estimated in writing before substantive work begins, with the cost weighed against what you stand to recover. <a href=\"/fees#fee-terms-of-trade\">Terms of trade</a>, which decide much of what you can recover, are from $1,195 including GST."
+  "p": "We write a letter of demand to one debtor for an undisputed debt for a fixed fee. The letter sets out what is owed, any interest your contract allows and a deadline to pay. Statutory demands, court proceedings, applications to set a demand aside and enforcement are each estimated in writing before substantive work begins, with the cost weighed against what you stand to recover, as our <a href=\"/fees\">fees page</a> explains. Your <a href=\"/insight-terms-and-conditions-template-or-lawyer\">terms of trade</a> decide much of what you can recover, and we draft those too."
  },
  "related": [
   {
@@ -139,7 +139,7 @@
   },
   {
    "q": "How much does debt recovery cost?",
-   "a": "A letter of demand for an undisputed debt is a fixed fee of $495 including GST. Statutory demands, court proceedings and enforcement are estimated in writing before substantive work begins, and at every stage we weigh the cost of pursuing the debt against the realistic prospect of recovering it."
+   "a": "A letter of demand for an undisputed debt is a fixed fee, which we can give you on the first call. Statutory demands, court proceedings and enforcement are estimated in writing before substantive work begins, and at every stage we weigh the cost of pursuing the debt against the realistic prospect of recovering it."
   }
  ],
  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2001B00274/latest\" rel=\"noopener\" target=\"_blank\">Corporations Regulations 2001 (Cth)</a>, regulation 5.4.01AAA; <a href=\"https://www.legislation.gov.au/C1966A00033/latest\" rel=\"noopener\" target=\"_blank\">Bankruptcy Act 1966 (Cth)</a>, sections 5, 40, 41 and 44; <a href=\"https://www.legislation.gov.au/F2021L00261/latest\" rel=\"noopener\" target=\"_blank\">Bankruptcy Regulations 2021 (Cth)</a>, section 10A; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/limitation-actions-act-1958\" rel=\"noopener\" target=\"_blank\">Limitation of Actions Act 1958 (Vic)</a>, sections 5, 24 and 25; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/magistrates-court-act-1989\" rel=\"noopener\" target=\"_blank\">Magistrates' Court Act 1989 (Vic)</a>, sections 3 and 100.",
@@ -148,12 +148,6 @@
   "title": "Speak with a debt recovery lawyer.",
   "lead": "Your first call is free, and you speak with a lawyer. Tell us what is owed or what has arrived, and we will tell you plainly whether and how we can help."
  },
- "offers": [
-  {
-   "name": "Letter of demand",
-   "price": "495"
-  }
- ],
  "rail_quiet": {
   "t": "Served with a statutory demand?",
   "d": "What to do in the first days, before the 21 days run out.",
