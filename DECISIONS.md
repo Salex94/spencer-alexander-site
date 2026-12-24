@@ -55,9 +55,10 @@ CLAUDE.md, and the gate checks those a machine can.
 **Speed.** The site was measured on a slow phone, a weak line and a laptop against the one it replaces. What came of it:
 typeface files cut down to the characters the pages use, stand-in typefaces set to the same width so that nothing moves
 when the real ones arrive, a lighter portrait, a smaller copy of each photograph for the two listing pages, an opening
-that never draws unseen, and the next page made ready while a visitor points at its link. Seventeen photographs that
-suit the new treatment were chosen and saved in every size, and `playbooks/photographs.md` lists them, because the old
-spares did not suit it and the weekly article would have been held up for want of one.
+that never draws unseen, and the next page made ready while a visitor points at its link. An article's card became a
+block whose title is its one link, because a link round the whole card was read out in full by a screen reader.
+Seventeen photographs that suit the new treatment were chosen and saved in every size, and `playbooks/photographs.md`
+lists them, because the old spares did not suit it and the weekly article would have been held up for want of one.
 
 **Not done, and why.** The suggestion to call the practice one for Melbourne's eastern suburbs in more places was left,
 because Spencer said to change no location wording for now. A link to the fees page in the main navigation was left out,

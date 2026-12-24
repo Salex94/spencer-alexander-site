@@ -48,9 +48,10 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   Deep wine is a closing band, and ivory and linen are for reading. `styles/styles.css` holds the fonts, colours and
   scale, and `styles/site.css` every component in the order a page uses them.
 - **The figures** are drawn by `scripts/make-emblems.py`: the rosette for commercial law, the rings of a tree for wills
-  and estates and the two strands for family law. They sit beside the words and never behind them, at every width. An
-  article or a checklist carries its own area's figure in its heading, `commercial`, `estates` or `family` in the
-  template's `{{FIGURE}}`, and the gate checks it.
+  and estates and the two strands for family law. They sit beside the words and never behind them, at every width, and
+  the fine ruled lines of a dark heading run at its side, or along its foot on a phone. An article or a checklist
+  carries its own area's figure in its heading, `commercial`, `estates` or `family` in the template's `{{FIGURE}}`, and
+  the gate checks it.
 - **Photographs** are shown in one treatment, wine ink on ivory paper, whatever their own colours, so a new one is
   chosen for its light and shade. Each is offered at 800 and at 1280 pixels, and at 520 on the home page and the articles
   page, where it is small. `python3 scripts/make-webp.py --photo` writes them all and the gate checks for them.
@@ -70,8 +71,9 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   picture. Where a browser cannot draw it the photograph stands alone. The privacy page says what it stores. Never put
   anything in front of the words, and never make it longer. It draws only while it is seen: it ends when the first
   screen has been scrolled past, waits without drawing while a picture is still on its way, leaves the photograph alone
-  after nine seconds without one, and gives a computer with no graphics card the finished picture at once. To look at
-  it on such a computer, add `?play` to the address, or `?at=1400` to hold it at that many thousandths of a second.
+  after nine seconds without one. On a return in the same visit, and on a computer with no graphics card, the finished
+  portrait comes up out of the dark in half a second. To look at the opening on such a computer, add `?play` to the
+  address, or `?at=1400` to hold it at that many thousandths of a second.
 - **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
   practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
   words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate, and
