@@ -809,7 +809,7 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 /* a short laptop window keeps the whole of it, down to the rating */
 @media (min-width: 62.5em) and (max-height: 720px) { .hero { padding-top: 92px; padding-bottom: 18px; } .hero__title { margin-top: 10px; font-size: min(7vw, max(3.25rem, 8.6vh)); } .hero__rest { margin-top: 14px; } .hero__lead { font-size: 1.0625rem; line-height: 1.5; } .hero__note { margin-top: 4px; } }
 @media (max-width: 43.6875em) and (max-height: 820px) { .hero { --cap: none; } }
-@media (min-width: 30em) and (max-width: 62.4375em) and (min-aspect-ratio: 1.001) and (max-height: 480px) { .hero__cap { display: none; } }
+@media (min-width: 30em) and (max-width: 62.4375em) and (min-aspect-ratio: 1001/1000) and (max-height: 480px) { .hero__cap { display: none; } }
 @media (max-width: 19em) { .hero__areas { display: none; } } /* text made much larger: the same three links stand in the paragraph beneath */
 @media (max-height: 480px) and (orientation: landscape) { .hero__title { margin-top: 8px; font-size: min(5.6vw, 12vh); } }
 @media (min-width: 30em) and (max-height: 480px) and (orientation: landscape) { .hero { padding-top: 80px; } }
