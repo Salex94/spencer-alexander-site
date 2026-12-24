@@ -28,8 +28,14 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
   an application for a grant, because the grant is the court's to make.
 - **An answer about cost stands on its own**, because an answer engine lifts it without the page around it. It names
   Spencer Alexander Lawyers in Box Hill, Victoria, says how the work is charged, and only then says what moves the cost.
-  It never opens by saying that it depends. The habit below of naming the Act, the court or the State inside a sentence
-  likely to be lifted now holds for every article opening and every answer on the FAQ page.
+  It never opens by saying that it depends.
+- **Every short answer says whose law it states.** The habit below of naming the Act, the court or the State inside a
+  sentence likely to be lifted now holds for every article opening, which the gate checks, every answer on the FAQ page,
+  the closing answers of an article, the answers on the hubs and the service pages, and each In brief line that states
+  the law. Use a name the page's own Sources line or text already carries, once in each answer, in the plainest form
+  that settles it: In Victoria, In Australia, or Under the Family Law Act 1975 (Cth). A practical answer that states no
+  law, such as what to bring to a first meeting, needs none. The FAQ page ends with a line naming the Acts its answers
+  name, which the Tuesday routine replaces with a full Sources line once it has read each answer against its Act.
 - **The fees page** opens on two halves, a fixed fee and a written estimate, and a line in them opens its row beneath.
   Each row says in whole sentences what the fixed fee covers and what would add to it. The same scopes stand in the
   private schedule, so a change to one is made to the other the same day. The page says that the fee in the engagement

@@ -45,8 +45,8 @@ off. Its files stay in the repository and off the public site, so it can come ba
 
 **Tested against the best.** Independent reviewers compared the site with the best legal sites in the world for its
 words, its design, ease of use, enquiries, search, answer engines, access and speed, and what they found was put right
-before he saw it. The main changes: an answer about cost names the firm, the place and the way the work is charged; every
-article opening and FAQ answer names its Act, its court or the State; each article and checklist carries its area's
+before he saw it, twice over. The main changes: an answer about cost names the firm, the place and the way the work is
+charged; every article opening, FAQ answer, closing answer and In brief line that states the law says whose law it is; each article and checklist carries its area's
 figure; every photograph is offered at twice the size; the articles page has a search; the enquiry form holds an enquiry
 that cannot be answered safely and says why; family law pages put danger first; Back closes the phone menu; and text at
 twice its size, a keyboard, a screen reader, high contrast and paper lose nothing. The conventions are at the head of

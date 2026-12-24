@@ -130,7 +130,7 @@
  "faqs": [
   {
    "q": "Do we need a shareholder agreement if the company has a constitution?",
-   "a": "Usually, yes. The constitution sets the company's internal rules and binds every member, but it is commonly a standard document that says little about what the owners have agreed between themselves, such as what happens in a deadlock or when one of them wants to leave. A shareholder agreement deals with those questions in detail and binds the shareholders who sign it."
+   "a": "Usually, yes. In Australia, the constitution sets a company's internal rules and binds every member, but it is commonly a standard document that says little about what the owners have agreed between themselves, such as what happens in a deadlock or when one of them wants to leave. A shareholder agreement deals with those questions in detail and binds the shareholders who sign it."
   },
   {
    "q": "Does a shareholder agreement override the constitution?",
@@ -138,7 +138,7 @@
   },
   {
    "q": "What happens if co-owners fall out and there is no agreement?",
-   "a": "The constitution and the Corporations Act decide, and equal owners can find that neither can outvote the other. If the dispute cannot be negotiated, the court can make orders where the company's affairs are conducted oppressively or unfairly against a member, or against the interests of the members as a whole, including that one owner buy the other's shares, and it can order the company to be wound up where that is just and equitable."
+   "a": "The constitution and the Corporations Act 2001 (Cth) decide, and equal owners can find that neither can outvote the other. If the dispute cannot be negotiated, the court can make orders where the company's affairs are conducted oppressively or unfairly against a member, or against the interests of the members as a whole, including that one owner buy the other's shares, and it can order the company to be wound up where that is just and equitable."
   },
   {
    "q": "How many directors and shareholders does a company need?",

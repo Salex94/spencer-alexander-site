@@ -427,6 +427,17 @@ def main():
             long_lead.append("%s (%d)" % (f, words))
     check("article lead at most 70 words (site-wide)", not long_lead, ", ".join(long_lead[:4]))
 
+    # Each article opening is lifted whole by answer engines, which fill a gap
+    # with another country's law, so it names Victoria, Australia, a court or an
+    # Act with its year (added 24 Dec 2026, when every opening already did).
+    whose = re.compile(r"Victoria|Australia|(?:Act|Rules|Regulations) (?:19|20)\d\d|(?:Supreme|Family) Court|VCAT")
+    unnamed = []
+    for f in sorted(glob.glob("insight-*.html")):
+        m = re.search(r'<p class="article__lead">(.*?)</p>', read(f), re.S)
+        if m and not whose.search(re.sub(r"<[^>]+>", " ", m.group(1))):
+            unnamed.append(f)
+    check("article lead says whose law it states (site-wide)", not unnamed, ", ".join(unnamed[:4]))
+
     # The About page carries an archive of every article (added 8 Sep 2026):
     # a new article must be added to its practice area list there.
     about = read("about.html")
