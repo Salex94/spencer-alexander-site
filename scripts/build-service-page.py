@@ -129,10 +129,14 @@ def main(path, outdir=None):
                                 '<a class="skip-link" href="#main">Skip to content</a>\n  <aside class="exit" aria-label="Quick exit"><a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a></aside>\n', 1)
     tail = hub[hub.index("  <footer class=\"site-footer\">"):]
     rail_call = re.search(r'<div class="rail-card">.*?<p class="rail-card__meta">.*?</p>\n          </div>', hub, re.S).group(0)
+    # the side card speaks to this page's own visitor, in the closing band's first sentence after the free call
+    ask = [s for s in re.split(r"(?<=\.)\s+", c["cta"]["lead"]) if not s.startswith("Your first call is free")][0]
+    rail_call = re.sub(r'(<p class="rail-card__d">).*?(</p>)', lambda m: m.group(1) + ask + m.group(2), rail_call, count=1, flags=re.S)
 
     out = [head, ld, "</head>\n", chrome, "\n  <main id=\"main\">\n"]
     # hero
-    meta = "".join("<span>%s</span>" % s for s in c["meta"])
+    # the free call has its own line above the buttons, so it is on the first screen; the rest sits beneath them
+    meta = "".join("<span>%s</span>" % s for s in c["meta"] if not s.startswith("Your first call is free"))
     out.append('''    <section class="field-dark">
       <div class="container pagehero">
         <img class="pagehero__emblem pagehero__emblem--small%s" src="assets/emblems/%s.svg" alt="" width="800" height="800" decoding="async">
@@ -146,6 +150,7 @@ def main(path, outdir=None):
         <span class="eyebrow-light eyebrow-light--repeat">%s</span>
         <h1 class="pagehero__title">%s</h1>
         <p class="pagehero__lead">%s</p>
+        <p class="pagehero__free">Your first call is free, and you speak with a lawyer</p>
         <div class="pagehero__actions">
           <a class="btn btn--accent btn--lg" href="tel:+61391258355">Call (03) 9125 8355</a>
           <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
@@ -157,7 +162,7 @@ def main(path, outdir=None):
         <div class="pagehero__meta">%s</div>
       </div>
     </section>
-''' % (*FIGURE[c["hub"]], CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"], c["hub_label"],
+''' % (FIGURE[c["hub"]][0] + (" pagehero__emblem--long" if len(c["h1"].split(" in Box Hill")[0]) > 28 else ""), FIGURE[c["hub"]][1], CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"], c["hub_label"],
        c["h1"].replace("Box Hill", '<span class="nowrap">Box Hill</span>'), c["lead"], meta))
 
     # main column

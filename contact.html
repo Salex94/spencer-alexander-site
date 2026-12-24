@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Spencer Alexander Lawyers | Box Hill, Melbourne</title>
-  <meta name="description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your family, estate or business matter. Call (03) 9125 8355.">
+  <meta name="description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your commercial, estate or family matter. Call (03) 9125 8355.">
   <link rel="canonical" href="https://www.spenceralexander.com.au/contact.html">
   <link rel="alternate" type="application/rss+xml" title="Spencer Alexander Lawyers Insights" href="https://www.spenceralexander.com.au/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact Spencer Alexander Lawyers, Melbourne">
-  <meta property="og:description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your family, estate or business matter. Call (03) 9125 8355.">
+  <meta property="og:description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your commercial, estate or family matter. Call (03) 9125 8355.">
   <meta property="og:url" content="https://www.spenceralexander.com.au/contact.html">
   <meta property="og:site_name" content="Spencer Alexander Lawyers">
   <meta property="og:locale" content="en_AU">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Spencer Alexander Lawyers, Melbourne">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Spencer Alexander Lawyers, Melbourne">
-  <meta name="twitter:description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your family, estate or business matter. Call (03) 9125 8355.">
+  <meta name="twitter:description" content="Contact Spencer Alexander Lawyers in Box Hill, Melbourne. Speak directly with a lawyer about your commercial, estate or family matter. Call (03) 9125 8355.">
   <meta name="twitter:image" content="https://www.spenceralexander.com.au/assets/og-card.jpg">
   <meta name="theme-color" content="#1A070C">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -289,7 +289,7 @@
         <div class="contact-grid">
           <div class="form-card" id="enquiry">
             <h2 class="form-card__t">Send an enquiry</h2>
-            <p class="form-card__d">Tell us a little about your matter, and a lawyer will reply within one business day, in the way you tell us is safe. <span id="enquiry-hint">A phone number or an email is enough, whichever suits you.</span> If it is urgent, please call <a href="tel:+61391258355">(03)&nbsp;9125&nbsp;8355</a>.</p>
+            <p class="form-card__d">A lawyer will reply within one business day, in the way you tell us is safe. <span id="enquiry-hint">A phone number or an email is enough.</span> If it is urgent, please call <a href="tel:+61391258355">(03)&nbsp;9125&nbsp;8355</a>.</p>
             <form class="form" name="contact" method="POST" action="https://formsubmit.co/contact@spenceralexander.com.au">
               <input type="hidden" name="_subject" value="New website enquiry, spenceralexander.com.au">
               <input type="hidden" name="_template" value="table">
@@ -323,10 +323,10 @@
               <div class="field">
                 <label for="matter">What is your matter about? <span class="opt">Optional</span></label>
                 <select id="matter" name="matter">
-                  <option value="" selected disabled>Please choose</option>
-                  <option value="Family Law">Family Law</option>
-                  <option value="Wills &amp; Estates">Wills &amp; Estates</option>
+                  <option value="Not stated, so it may be family law" selected>Please choose</option>
                   <option value="Commercial Law">Commercial Law</option>
+                  <option value="Wills &amp; Estates">Wills &amp; Estates</option>
+                  <option value="Family Law">Family Law</option>
                   <option value="Another matter">Another matter</option>
                 </select>
               </div>
@@ -342,7 +342,8 @@
               </div>
               <div class="field">
                 <label for="message">How can we help? <span class="opt">Optional</span></label>
-                <textarea id="message" name="message"></textarea>
+                <p class="field__hint" id="message-hint">A few lines are enough: what has happened or what you need done, who else is involved, and any date that matters, such as a hearing, a settlement or the day a demand arrived.</p>
+                <textarea id="message" name="message" aria-describedby="message-hint"></textarea>
               </div>
               <button class="btn btn--primary btn--md btn--block" type="submit">Send enquiry</button>
               <p class="form__note">Your enquiry is confidential. Sending it does not yet make us your lawyers, so a short summary is enough for now and the detail can wait for our first conversation. By sending it you agree that we may contact you about your matter. Your details are handled in line with our <a href="/privacy">privacy policy</a>.</p>
@@ -366,7 +367,7 @@
               <div class="contact-next__t">What happens next</div>
               <ol>
                 <li>A lawyer reads your enquiry and replies within one business day, in the way you told us is safe. If you did not say, we call you if you left a number, and otherwise we email you.</li>
-                <li>We talk through what has happened, flag anything urgent, and tell you plainly whether and how we can help.</li>
+                <li>We talk through what has happened, flag anything urgent, and tell you plainly whether and how we can help. The call is free and carries no obligation.</li>
                 <li>If you decide to proceed, we send an engagement letter and costs agreement before any substantive work begins, with your fixed fee or a written estimate, and our <a href="/fees">fees page</a> explains how each works.</li>
               </ol>
             </div>
@@ -427,7 +428,7 @@
   </footer>
 
   <div class="mobile-bar" role="region" aria-label="Call or enquire">
-    <a class="mobile-call" href="tel:+61391258355">Call (03) 9125 8355</a>
+    <a class="mobile-call" href="tel:+61391258355">Call (03) 9125 8355 <small>Your first call is free</small></a>
     <a class="mobile-enquire" href="/contact#enquiry">Enquire</a>
   </div>
 

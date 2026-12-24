@@ -8,10 +8,10 @@
  "title": "Property Settlement Lawyers Box Hill | Spencer Alexander Lawyers",
  "h1": "Property Settlement Lawyers in Box Hill, Melbourne",
  "description": "Property settlement lawyers in Box Hill for married and de facto couples, with a fixed fee for consent orders once you have agreed. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers help separated spouses and de facto partners divide property, superannuation and debts, make the settlement binding by consent orders or a binding financial agreement, and run the case in court when agreement is not possible. There is no automatic equal split. Married couples generally have 12 months from the divorce order taking effect to apply, and de facto partners two years from separation.",
+ "lead": "From our Box Hill office, our lawyers help separated spouses and de facto partners divide property, superannuation and debts, make the settlement binding by consent orders or a binding financial agreement, and run the case in court when agreement is not possible. There is no automatic equal split.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">A fixed fee where the settlement is agreed</a>",
+  "<a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">A fixed fee where the settlement is agreed</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -94,7 +94,7 @@
  },
  "fee": {
   "t": "What it costs to make an agreement final.",
-  "p": "We prepare consent orders for an agreed property settlement for a fixed fee, confirmed in writing before we start. It covers advice on your agreement, the application and proposed orders, including one super split and one property transfer, the notice to the super fund, filing and the sealed orders, and it assumes full financial disclosure has been exchanged and no company, trust or business is involved. If you have agreed the parenting arrangements as well, one application can cover both, for less than two separate ones. A <a href=\"/service-binding-financial-agreements\">binding financial agreement</a> has its own fee, for the person we act for, and the other party needs a lawyer of their own. Negotiation, a disputed settlement and court proceedings are estimated in writing before any substantive work begins, and the court's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate. Our <a href=\"/fees\">fees page</a> explains how each kind of fee works."
+  "p": "We prepare consent orders for an agreed property settlement for a fixed fee, confirmed in writing before any substantive work begins. It covers advice on your agreement, the application and proposed orders, including one super split and one property transfer, the notice to the super fund, filing and the sealed orders, and it assumes full financial disclosure has been exchanged and no company, trust or business is involved. If you have agreed the parenting arrangements as well, one application can cover both, for less than two separate ones. A <a href=\"/service-binding-financial-agreements\">binding financial agreement</a> has its own fixed fee, for the person we act for, and the other party needs a lawyer of their own. Negotiation, a disputed settlement and court proceedings are estimated in writing before any substantive work begins, and the court's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate. Our <a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">fees page</a> explains how each kind of fee works."
  },
  "related": [
   {
@@ -145,6 +145,6 @@
  "cta": {
   "eyebrow": "After separation",
   "title": "Speak with a property settlement lawyer.",
-  "lead": "One call tells you plainly whether and how we can help, which deadline applies to you and how an agreement is made binding. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
+  "lead": "One call tells you plainly whether and how we can help, which deadline applies to you, how an agreement is made binding and what it is likely to cost. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
  }
 }

@@ -8,10 +8,10 @@
  "title": "Prenup Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
  "h1": "Financial Agreement Lawyers in Box Hill, Melbourne",
  "description": "Prenups and binding financial agreements drafted at our Box Hill office, or reviewed before you sign one drafted by the other side. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers draft binding financial agreements, often called prenups, for couples before or during a marriage or de facto relationship and after separation, and advise people asked to sign one drafted by their partner's lawyer. An agreement generally binds only if each of you has independent legal advice before signing. Your fee is confirmed in writing before any substantive work begins.",
+ "lead": "From our Box Hill office, our lawyers draft binding financial agreements, often called prenups, for couples before or during a marriage or de facto relationship and after separation, and advise people asked to sign one drafted by their partner's lawyer. An agreement generally binds only if each of you has independent legal advice before signing.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">Your fee confirmed in writing before we start</a>",
+  "<a href=\"/fees#fee-binding-financial-agreement\">Your fee confirmed in writing</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -95,7 +95,7 @@
  },
  "fee": {
   "t": "Fees for financial agreements.",
-  "p": "Our fee is for the person we act for, and we confirm it in writing before any substantive work begins. For a binding financial agreement we draft, it covers the advice the law requires for the agreement to be binding, drafting from terms you have agreed, one round of changes with the other party's lawyer, the certificate of independent legal advice and signing. A business, company or trust, more than two properties or negotiating the terms costs more. For an agreement drafted by the other party's lawyer, it covers a review, the advice the law requires before you sign, a meeting to go through it and the certificate. Ending, enforcing or challenging an agreement, and any court proceedings, are estimated in writing first, and our <a href=\"/fees\">fees page</a> explains how each kind of fee works."
+  "p": "We draft a binding financial agreement, or advise on one the other party's lawyer has drafted, for a fixed fee for the person we act for, confirmed in writing before any substantive work begins. For a binding financial agreement we draft, it covers the advice the law requires for the agreement to be binding, drafting from terms you have agreed, one round of changes with the other party's lawyer, the certificate of independent legal advice and signing. A business, company or trust, more than two properties or negotiating the terms costs more. For an agreement drafted by the other party's lawyer, it covers a review, the advice the law requires before you sign, a meeting to go through it and the certificate. Negotiating changes, or an agreement involving a business, company or trust, costs more. Ending, enforcing or challenging an agreement, and any court proceedings, are estimated in writing first, and our <a href=\"/fees#fee-binding-financial-agreement\">fees page</a> explains how each kind of fee works."
  },
  "related": [
   {
@@ -146,7 +146,7 @@
  "cta": {
   "eyebrow": "Before you sign",
   "title": "Speak with a financial agreement lawyer.",
-  "lead": "Your first call is free, and you speak with a lawyer. Tell us where things stand, and we will tell you plainly whether and how we can help. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
+  "lead": "Your first call is free, and you speak with a lawyer. Tell us where things stand, and we will tell you plainly whether and how we can help and what it is likely to cost. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
  },
  "rail_quiet": {
   "t": "Agreed how to split everything?",

@@ -7,11 +7,11 @@
  "date": "2026-11-24", "law_month": "2026-11",
  "title": "Wills and Estate Planning Lawyers Box Hill | Spencer Alexander Lawyers",
  "h1": "Wills and Estate Planning Lawyers in Box Hill, Melbourne",
- "description": "Wills and estate planning lawyers in Box Hill for wills, testamentary trusts and powers of attorney that work together. Your first call is free, with a lawyer.",
- "lead": "From our Box Hill office we prepare wills, testamentary trusts, enduring powers of attorney and medical treatment decision maker appointments. Your will decides who receives your estate, and the other documents decide who can act for you while you are alive. Your fee is confirmed in writing before we start.",
+ "description": "Wills and estate planning lawyers in Box Hill for wills, testamentary trusts and powers of attorney that work together. Your first call is free.",
+ "lead": "From our Box Hill office we prepare wills, testamentary trusts, enduring powers of attorney and medical treatment decision maker appointments. Your will decides who receives your estate, and the other documents decide who can act for you while you are alive. Your fee is confirmed in writing before any substantive work begins.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">Fixed fees, confirmed in writing before we start</a>",
+  "<a href=\"/fees#fee-single-will\">Fixed fees, confirmed in writing</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "brief": {
@@ -62,7 +62,7 @@
  },
  "fee": {
   "t": "Fixed fees for wills and estate plans.",
-  "p": "An estate plan, with a will, an enduring power of attorney and an appointment of a medical treatment decision maker, is a fixed fee for one person or for a couple, and includes an advice meeting and a signing appointment. Any of the three documents can be prepared on its own for a fixed fee too, although together they cost less than one at a time. The fee for a will with a testamentary trust depends on what the trust has to do, so we confirm it in writing after the first meeting. Anything else, such as an advance care directive, is estimated in writing before substantive work begins, as our <a href=\"/fees\">fees page</a> explains."
+  "p": "An estate plan, with a will, an enduring power of attorney and an appointment of a medical treatment decision maker, has a fixed fee for one person or for a couple, and includes an advice meeting and a signing appointment. Any of the three documents can be prepared on its own for a fixed fee too, although together they cost less than one at a time. A will on its own leaves your estate to the people you name, with up to two specific gifts, your executors and a guardian for young children if you need one, and its fee covers one round of changes and a signing appointment. The fee for a couple is for two wills that mirror each other. The fee for a will with a testamentary trust depends on what the trust has to do. The free first call tells you what yours is likely to cost, and we confirm it in writing before we draft the will. Anything else, such as an advance care directive, is estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-single-will\">fees page</a> explains."
  },
  "related": [
   {"href": "/insight-making-a-valid-will", "label": "How to make a valid will in Victoria"},
@@ -73,7 +73,7 @@
  ],
  "faq_h2": "Common questions about wills and estate planning.",
  "faqs": [
-  {"q": "How much does a will cost?", "a": "It depends on your family and what you own. A will leaving your estate to the people you name is a fixed fee, and so is an estate plan that adds an enduring power of attorney and an appointment of a medical treatment decision maker, which costs less than the same documents prepared one at a time. A will with a testamentary trust costs more, because the trust has to be drafted for your family. Your first call is free and tells you what yours is likely to cost, and we confirm the fee in writing before we start."},
+  {"q": "How much does a will cost?", "a": "It depends on your family and what you own. A will leaving your estate to the people you name has a fixed fee, and so does an estate plan that adds an enduring power of attorney and an appointment of a medical treatment decision maker, which costs less than the same documents prepared one at a time. A will with a testamentary trust costs more, because the trust has to be drafted for your family. Your first call is free and tells you what yours is likely to cost, and we confirm the fee in writing before any substantive work begins."},
   {"q": "Can a parent who is losing capacity still make a power of attorney?", "a": "Possibly, if they act early. The law presumes capacity unless there is evidence otherwise and judges it decision by decision, so a diagnosis such as early dementia does not by itself rule one out, but both witnesses must certify that your parent appeared to have capacity. If it has gone, the family may need to ask VCAT to appoint a guardian or administrator."},
   {"q": "Who can witness my will?", "a": "Two people present together who can see you sign, who each then sign in your presence. The Wills Act sets no minimum age, and a witness who is a beneficiary keeps their gift, but independent adult witnesses remove an easy argument for anyone who later disputes the will."},
   {"q": "Does getting married or divorced change my will?", "a": "Often, yes. In Victoria, marriage generally revokes an earlier will unless it was made in contemplation of that marriage, and divorce generally revokes gifts to a former spouse and their appointment as executor, unless it appears you wanted them to stand. Separation alone does neither, so review your will after any of these changes."},
@@ -83,6 +83,6 @@
  "cta": {
   "eyebrow": "Planning ahead",
   "title": "Speak with a wills and estate planning lawyer.",
-  "lead": "Tell us what you want to put in place, and we will tell you plainly whether and how we can help and what each document will cost."
+  "lead": "Tell us what you want to put in place, and we will tell you plainly whether and how we can help and what each document is likely to cost."
  }
 }

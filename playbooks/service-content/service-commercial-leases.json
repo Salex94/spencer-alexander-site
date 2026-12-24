@@ -11,7 +11,7 @@
  "lead": "From our Box Hill office, our lawyers act for tenants and landlords of shops, offices and other business premises on new leases, renewals, assignments and disputes. The best time to call is before you sign. Many Victorian business leases are retail leases, and the Retail Leases Act 2003 gives their tenants protections that no lease clause can remove.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">Your fee confirmed in writing before we start</a>",
+  "<a href=\"/fees#fee-lease-review-for-a-tenant\">Your fee confirmed in writing</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -95,7 +95,7 @@
  },
  "fee": {
   "t": "Fees for lease work.",
-  "p": "For a tenant, our fee for reviewing a lease covers a written summary of the terms that matter, and of the disclosure statement for a retail lease, with our recommended changes and a call to go through it, and we confirm that fee in writing before we start. A non-standard lease or more than one premises costs more. Leases for landlords, negotiations, assignments and disputes are each estimated in writing before substantive work begins, as our <a href=\"/fees\">fees page</a> explains."
+  "p": "For a tenant, we review a lease for a fixed fee, confirmed in writing before any substantive work begins. It covers a written summary of the terms that matter, and of the disclosure statement for a retail lease, with our recommended changes and a call to go through it. A non-standard lease or more than one premises costs more. Leases for landlords, negotiations, assignments and disputes are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-lease-review-for-a-tenant\">fees page</a> explains."
  },
  "related": [
   {
@@ -146,6 +146,6 @@
  "cta": {
   "eyebrow": "Before you sign, and after",
   "title": "Speak with a commercial lease lawyer.",
-  "lead": "Call with the lease in front of you, and we will tell you what a review covers and what it will cost."
+  "lead": "Call with the lease in front of you, and we will tell you what a review covers and what it is likely to cost."
  }
 }

@@ -256,8 +256,8 @@
   msg.setAttribute("role", "alert");
   msg.hidden = true;
   msg.textContent = "Please leave a phone number or an email address, so a lawyer can reply.";
-  var row = email.closest(".form-row") || email.parentNode;
-  row.parentNode.insertBefore(msg, row.nextSibling);
+  // under the phone field, which takes the focus, so the bar at the foot of a phone never covers it
+  phone.parentNode.appendChild(msg);
   function e_invalid() { return !phone.value.trim() && !email.value.trim(); }
   // The message is tied to both fields while it shows, so a screen reader reads it with the field (23 Nov 2026)
   var describe = function (on) {

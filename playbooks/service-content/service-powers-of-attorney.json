@@ -8,10 +8,10 @@
  "title": "Power of Attorney Lawyers Box Hill | Spencer Alexander Lawyers",
  "h1": "Power of Attorney Lawyers in Box Hill, Melbourne",
  "description": "Enduring powers of attorney and medical treatment decision maker appointments, prepared, signed and witnessed at our Box Hill office, each for a fixed fee.",
- "lead": "From our Box Hill office, our lawyers prepare enduring powers of attorney and appointments of medical treatment decision makers, and oversee their signing. An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both for you, from the day it is made unless it says otherwise, and keeps working if you lose capacity. Each document is a fixed fee.",
+ "lead": "From our Box Hill office, our lawyers prepare enduring powers of attorney and appointments of medical treatment decision makers, and oversee their signing. An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both for you, from the day it is made unless it says otherwise, and keeps working if you lose capacity. Each document has a fixed fee.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">Fixed fees, confirmed in writing before we start</a>",
+  "<a href=\"/fees#fee-enduring-power-of-attorney\">Fixed fees, confirmed in writing</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -99,7 +99,7 @@
  },
  "fee": {
   "t": "Fixed fees for powers of attorney.",
-  "p": "We prepare an enduring power of attorney for a fixed fee for each person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires. An appointment of a medical treatment decision maker is a fixed fee as well. With a will, the three documents make up an <a href=\"/service-wills-and-estate-planning\">estate plan</a>, which costs less than the same documents prepared one at a time. An advance care directive and any VCAT application are estimated in writing before substantive work begins, as our <a href=\"/fees\">fees page</a> explains."
+  "p": "We prepare an enduring power of attorney for a fixed fee for each person, covering advice on choosing your attorneys and when their power starts, the document for financial and personal matters, and a signing appointment at which it is signed and witnessed as the law requires. An appointment of a medical treatment decision maker has a fixed fee as well. With a will, the three documents make up an <a href=\"/service-wills-and-estate-planning\">estate plan</a>, which costs less than the same documents prepared one at a time. An advance care directive and any VCAT application are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-enduring-power-of-attorney\">fees page</a> explains."
  },
  "related": [
   {
@@ -147,14 +147,14 @@
   },
   {
    "q": "How much does a power of attorney cost?",
-   "a": "Each document is a fixed fee per person, which we can give you on the first call and confirm in writing before we start. For an enduring power of attorney, the fee covers advice on choosing your attorneys and when their power starts, the document itself and a signing appointment at which it is signed and witnessed as the law requires. Prepared together with a will and an appointment of a medical treatment decision maker, the three documents cost less than they would one at a time."
+   "a": "Each document has a fixed fee for each person, which we can give you on the first call and confirm in writing before any substantive work begins. For an enduring power of attorney, the fee covers advice on choosing your attorneys and when their power starts, the document itself and a signing appointment at which it is signed and witnessed as the law requires. Prepared together with a will and an appointment of a medical treatment decision maker, the three documents cost less than they would one at a time."
   }
  ],
  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/powers-attorney-regulations-2025\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Regulations 2025 (Vic)</a>, regulation 6; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/medical-treatment-planning-and-decisions-act-2016\" rel=\"noopener\" target=\"_blank\">Medical Treatment Planning and Decisions Act 2016 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/guardianship-and-administration-act-2019\" rel=\"noopener\" target=\"_blank\">Guardianship and Administration Act 2019 (Vic)</a>, sections 22, 23, 30 and 31.",
  "cta": {
   "eyebrow": "Planning ahead",
   "title": "Speak with a power of attorney lawyer.",
-  "lead": "Your first call is free, and you speak with a lawyer. Tell us what you have in mind, and we will tell you plainly whether and how we can help."
+  "lead": "Your first call is free, and you speak with a lawyer. Tell us what you have in mind, and we will tell you plainly whether and how we can help and what each document is likely to cost."
  },
  "rail_quiet": {
   "t": "Read before you decide.",

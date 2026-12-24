@@ -8,10 +8,10 @@
  "title": "Probate Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
  "h1": "Probate Lawyers in Box Hill, Melbourne",
  "description": "Probate lawyers in Box Hill for executors and families, with a fixed fee for the application in a straightforward estate. Your first call is free.",
- "lead": "We act for executors and families in deceased estates from our Box Hill office, preparing applications for probate and letters of administration and guiding or taking on the administration that follows. In a straightforward estate we prepare the application for either grant for a fixed fee, confirmed in writing before we start.",
+ "lead": "We act for executors and families in deceased estates from our Box Hill office, preparing applications for probate and letters of administration and guiding or taking on the administration that follows. In a straightforward estate we prepare the application for either grant for a fixed fee, confirmed in writing before any substantive work begins.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">A fixed fee for a straightforward application</a>",
+  "<a href=\"/fees#fee-probate-application\">A fixed fee for a straightforward application</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -94,7 +94,7 @@
  },
  "fee": {
   "t": "Fixed fees for a straightforward grant.",
-  "p": "In a straightforward estate we apply for probate, or for letters of administration where there is no will, for a fixed fee confirmed in writing before we start. For probate, straightforward means a properly signed original will, executors able to apply, assets in Victoria and no caveat or challenge, and for administration an applicant with the first right to apply, no dispute about who inherits and no surety guarantee required by the court. The fee covers preparing and filing the application, publishing the notice of intention to apply and paying its fee, answering the Probate Office's routine questions and sending you the grant. The Supreme Court of Victoria's filing fee is separate and depends on the gross value of the estate's assets in Victoria: nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with <a href=\"/fees#court-and-government-charges\">higher fees from $2 million</a>, as the Court's fee list has stood since 1 July 2026. Estate administration after the grant, disputes, litigation and anything else are estimated in writing before substantive work begins, and how our fee will be met is confirmed in writing before we begin."
+  "p": "In a straightforward estate we prepare and file the application for probate, or for letters of administration where there is no will, for a fixed fee, confirmed in writing before any substantive work begins. For probate, straightforward means a properly signed original will, executors able to apply, assets in Victoria and no caveat or challenge, and for administration an applicant with the first right to apply, no dispute about who inherits and no surety guarantee required by the court. The fee covers preparing and filing the application, publishing the notice of intention to apply and paying its fee, answering the Probate Office's routine questions and sending you the grant. The Supreme Court of Victoria's filing fee is separate and depends on the gross value of the estate's assets in Victoria: nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with <a href=\"/fees#court-and-government-charges\">higher fees from $2 million</a>, as the Court's fee list has stood since 1 July 2026. Estate administration after the grant, disputes, litigation and anything else are estimated in writing before any substantive work begins, and how our fee will be met is confirmed in writing at the start."
  },
  "related": [
   {
@@ -130,7 +130,7 @@
   },
   {
    "q": "How much does probate cost?",
-   "a": "There are two costs, the court's and ours. The court's filing fee depends on the gross value of the estate's assets in Victoria. Since 1 July 2026 the Supreme Court of Victoria has charged nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with higher fees from $2 million. In a straightforward estate we prepare and file the application for a fixed fee, which includes the fee for publishing the notice of intention to apply, and which we can give you on the first call and confirm in writing before we start. The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant. A lawyer's charge for the ordinary work of obtaining the grant is different, because the Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it."
+   "a": "There are two costs, the court's and ours. The court's filing fee depends on the gross value of the estate's assets in Victoria. Since 1 July 2026 the Supreme Court of Victoria has charged nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with higher fees from $2 million. In a straightforward estate we prepare and file the application for a fixed fee, which includes the fee for publishing the notice of intention to apply, and which we can give you on the first call and confirm in writing before any substantive work begins. The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant. A lawyer's charge for the ordinary work of obtaining the grant is different, because the Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it."
   },
   {
    "q": "Do I have to act as executor?",

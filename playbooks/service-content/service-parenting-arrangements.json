@@ -11,7 +11,7 @@
  "lead": "From our Box Hill office, our lawyers help separated parents settle where the children live, their time with each parent and how major decisions are made, then record it in a parenting plan or consent orders. Where agreement is not possible, we put your case to the court. An application for parenting orders generally needs a family dispute resolution certificate, unless the court grants an exemption.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">A fixed fee where arrangements are agreed</a>",
+  "<a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">A fixed fee where arrangements are agreed</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "urgent": {
@@ -55,7 +55,7 @@
     },
     {
      "t": "Court and urgent orders",
-     "p": "Where agreement is not possible, we apply for or respond to interim and final parenting orders, changes to final orders, recovery orders and orders to stop a child being taken out of Australia. If you are in immediate danger, call <a href=\"tel:000\">000</a>."
+     "p": "Where agreement is not possible, we apply for or respond to interim and final parenting orders, orders about one parent moving away with the children, changes to final orders, recovery orders and orders to stop a child being taken out of Australia. If you are in immediate danger, call <a href=\"tel:000\">000</a>."
     }
    ]
   },
@@ -63,7 +63,7 @@
    "eyebrow": "Your first call",
    "h2": "What to have with you when you call.",
    "paras": [
-    "Whatever you have to hand: any parenting plan or court orders, any intervention order, letters from the other parent or their lawyer, a note of the current arrangements, and your questions. If you have little on paper, that is fine too. The first conversation is about understanding your situation, not testing your paperwork.",
+    "Whatever you have to hand: any parenting plan or court orders, any <a href=\"/service-intervention-orders\">intervention order</a>, letters from the other parent or their lawyer, a note of the current arrangements, and your questions. If you have little on paper, that is fine too. The first conversation is about understanding your situation, not testing your paperwork.",
     "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
    ]
   }
@@ -88,7 +88,7 @@
  },
  "fee": {
   "t": "What agreed arrangements cost.",
-  "p": "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before we start. It covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into. If you have agreed how to divide your property as well, one application can cover both, for less than two separate ones. We also draw up parenting plans from arrangements you have already agreed, with one round of changes included. A disputed matter, court proceedings and anything else are estimated in writing before substantive work begins, as our <a href=\"/fees\">fees page</a> explains, and the court's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."
+  "p": "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before any substantive work begins. It covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into. If you have agreed how to divide your property as well, one application can cover both, for less than two separate ones. We also draw up parenting plans for a fixed fee, from arrangements you have already agreed, with one round of changes included. A disputed matter, court proceedings and anything else are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">fees page</a> explains, and the court's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."
  },
  "related": [
   {
@@ -147,7 +147,7 @@
  "cta": {
   "eyebrow": "Talk to us early",
   "title": "Speak with a parenting lawyer.",
-  "lead": "Tell us how the children's time is shared now and what you want to change, and we will tell you plainly whether and how we can help and what the next step will cost. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
+  "lead": "Tell us how the children's time is shared now and what you want to change, and we will tell you plainly whether and how we can help and what it is likely to cost. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
  },
  "rail_quiet": {
   "t": "Free checklist: your first 30 days after separation.",

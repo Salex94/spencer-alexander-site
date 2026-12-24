@@ -11,7 +11,7 @@
  "lead": "From our Box Hill office, our lawyers set up companies and draft shareholder agreements for founders, family businesses and co-owners, settling how decisions are made, how a deadlock is broken and how an owner leaves, while everyone is still on good terms. Your fee is confirmed in writing before any substantive work begins.",
  "meta": [
   "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees\">Your fee confirmed in writing before we start</a>",
+  "<a href=\"/fees#fee-shareholders-agreement\">Your fee confirmed in writing</a>",
   "Suite 10, 1 Main Street, Box Hill"
  ],
  "brief": {
@@ -93,7 +93,7 @@
  },
  "fee": {
   "t": "Fees for companies and shareholder agreements.",
-  "p": "Setting up a company is a fixed fee, for registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed. ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost. The fee for a shareholder agreement depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins, and anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees\">fees page</a> explains."
+  "p": "Setting up a company has a fixed fee, which covers registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed. ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost. A shareholder agreement has a fixed fee too, which depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins, and anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees#fee-shareholders-agreement\">fees page</a> explains."
  },
  "related": [
   {
@@ -141,14 +141,14 @@
   },
   {
    "q": "How much does it cost to set up a company and a shareholder agreement?",
-   "a": "Setting up a company is a fixed fee, with ASIC's registration fee passed on at cost. That registration fee has been $636 on ASIC's fee list since 1 July 2026. The fee for a shareholder agreement depends on the number of owners and how much they have already settled, so it is lowest for a private company with up to three shareholders who have agreed the commercial terms. Your first call is free and tells you what both are likely to cost, and we confirm the fee in writing before we start."
+   "a": "Setting up a company has a fixed fee, with ASIC's registration fee passed on at cost. That registration fee has been $636 on ASIC's fee list since 1 July 2026. A shareholder agreement has a fixed fee too, which depends on the number of owners and how much they have already settled, so it is lowest for a private company with up to three shareholders who have agreed the commercial terms. Your first call is free and tells you what both are likely to cost, and we confirm the fee in writing before any substantive work begins."
   }
  ],
  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2006A00169/latest\" rel=\"noopener\" target=\"_blank\">Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth)</a>, sections 6 and 28.",
  "cta": {
   "eyebrow": "Going into business together",
   "title": "Speak with a shareholder agreement lawyer.",
-  "lead": "Your first call is free, and you speak with a lawyer. Tell us about the business and its owners, and we will tell you plainly whether and how we can help."
+  "lead": "Your first call is free, and you speak with a lawyer. Tell us about the business and its owners, and we will tell you plainly whether and how we can help and what it is likely to cost."
  },
  "rail_quiet": {
   "t": "Owners already at odds?",

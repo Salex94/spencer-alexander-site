@@ -170,17 +170,6 @@
         ]
       },
       {
-        "id": "probate-notice",
-        "group": "probate",
-        "label": "Posting the notice of intention to apply on the Court's online probate system",
-        "amount": "38",
-        "note": "included in our probate and administration fees",
-        "terms": [
-          "notice of intention",
-          "notice fee"
-        ]
-      },
-      {
         "id": "divorce-filing",
         "group": "family",
         "label": "Divorce application",
