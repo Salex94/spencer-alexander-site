@@ -49,9 +49,10 @@
     menu.addEventListener("click", function (e) {
       var a = e.target.closest("a");
       if (!a) return;
+      // A call or an email leaves the menu as it is, so nothing here can get in the way of the phone, and Back still closes it
+      if (/^(tel|mailto):/.test(a.href)) return;
       setMenu(false);
       if (a.origin === location.origin && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && stepped()) { e.preventDefault(); location.replace(a.href); }
-      else if (/^(tel|mailto):/.test(a.href) && stepped()) history.back();
     });
     // A window widened past the phone layout closes it
     window.matchMedia("(min-width: 68.75em)").addEventListener("change", function (e) { if (e.matches && menu.classList.contains("is-open")) shutMenu(); });

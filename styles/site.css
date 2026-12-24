@@ -806,7 +806,7 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 @media (min-width: 62.5em) { .post-grid[data-insights-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .post-card.is-hidden { display: none; }
 .js .post-grid[data-insights-grid]:not(.is-expanded) .post-card:nth-child(n+10) { display: none; }
-html:not(.js) .load-more, html:not(.js) .filters, html:not(.js) .find { display: none; }
+html:not(.js) .load-more, html:not(.js) .finder { display: none; }
 .load-more { margin-top: clamp(40px, 4vw, 64px); text-align: center; }
 .is-expanded + .load-more { display: none; }
 @media (max-width: 39.9375em) {
@@ -931,8 +931,8 @@ html:not(.engrave) .hero__art canvas, .hero__art.is-plain canvas { display: none
 .room__side--dim { padding-inline: clamp(20px, 4vw, 72px) var(--m); }
 /* the figure rises from the foot of the disputes' half like a quarter of the sun, clear of every word, and turns as the page passes */
 .room > .room__fig { position: absolute; z-index: 0; left: 50%; right: 0; top: 0; bottom: 0; overflow: hidden; overflow: clip; pointer-events: none; }
-.room__fig img { --d: min(calc(var(--cw) * .92 - 580px), calc(var(--cw) * .52), 1000px); position: absolute; top: 100%; left: 100%; width: var(--d); height: var(--d); max-width: none; translate: -50% -50%; opacity: .4; transition: opacity 1.6s ease; }
-.room--2 .room__fig img { --d: min(calc(var(--cw) * .92 - 710px), calc(var(--cw) * .45), 860px); opacity: .36; }
+.room__fig img { --d: min(calc(var(--cw) * .92 - 36.25rem), calc(var(--cw) * .47), 1000px); position: absolute; top: 100%; left: 100%; width: var(--d); height: var(--d); max-width: none; translate: -50% -50%; opacity: .4; transition: opacity 1.6s ease; }
+.room--2 .room__fig img { --d: min(calc(var(--cw) * .92 - 44.375rem), calc(var(--cw) * .45), 860px); opacity: .36; }
 .room--3 .room__fig img { left: 108%; opacity: .46; }
 .is-lit .room__fig img { opacity: .74; }
 .room--2.is-lit .room__fig img { opacity: .7; }
