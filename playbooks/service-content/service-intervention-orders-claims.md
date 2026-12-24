@@ -12,7 +12,7 @@ Read today on legislation.vic.gov.au, in the Word copy of the authorised version
   ss 1 and 61.
 
 Every statement of law on the page is one the site's intervention orders article already makes, or follows the words
-of a section read today. The page quotes no fee, because intervention order work is charged on a written estimate.
+of a section read today. The page quotes no fee, because intervention order work runs on a written estimate.
 
 | Where | Statement | Authority |
 |---|---|---|

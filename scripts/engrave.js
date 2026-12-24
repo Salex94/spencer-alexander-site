@@ -82,13 +82,13 @@
     '}'].join('\n');
 
   /* where the picture sits: on a phone under the headline, on a tablet, a desktop and a phone held sideways to the right of it.
-     It is never drawn so large in a short window that only the hair would show. */
+     It is never drawn so large in a short window that only the hair would show, nor the face without its mouth and chin. */
   var phone = w.matchMedia('(max-width: 29.9375em), (max-width: 43.6875em) and (max-aspect-ratio: 1/1)'), tall = w.matchMedia('(max-width: 62.4375em) and (orientation: portrait), (max-aspect-ratio: 1/1)');
   function frame(W, H) {
     var h, k, y, top, bar = 116;                                  /* the call bar and the row of practice areas above it */
     if (phone.matches) {
       top = title.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
-      h = clamp((H - bar - top) / .72, Math.min(W, (H - top) * 1.25), W * 1.85); k = h * .8; y = Math.max(top - h * .018, H - bar - h * .80);
+      h = clamp((H - bar - top) / .72, Math.min(W, (H - top) * 1.25, (H - bar - top) / .64), W * 1.85); k = h * .8; y = Math.max(top - h * .018, H - bar - h * .80);
       return { box: [W * .5 - k * .515, y, k, h], pitch: 4.3, line: [-2, -1, -.10, .20], photo: [.10, .26, -.02, .10], low: [.62, .82], foot: [.84, .99] };
     }
     if (tall.matches) {

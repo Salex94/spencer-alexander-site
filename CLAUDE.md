@@ -109,10 +109,13 @@ the practice cards, the proof bar, the top bar, scroll margins and icons describ
 - **The front page** runs in this order: the first screen, a client's words with what stands behind them, the three
   practice areas each split between advice and disputes, the time limits, the other reviews, the principal in his own
   words, how we work, the newest articles, the telephone number and the footer. Light and dark grounds alternate, and
-  one client's words alone are set very large.
+  one client's words alone are set very large. On a laptop the first screen is seen whole, down to the rating and his
+  name, in every window from 590 pixels tall, and on a phone his whole face shows on the smallest iPhone, so anything
+  added to it is measured again in windows 600, 730, 768 and 860 pixels tall and at 375 by 553.
 - **Page headings.** Every page opens under the dark header, which turns ivory once the heading has passed. A practice
   or service page carries its area's figure. A short page such as contact or fees sets its lead and buttons beside the
-  heading, with the class `pagehero--side`. An article or checklist carries `pagehero--article`. The contact page
+  heading, with the class `pagehero--side`, and where what follows starts at the middle of the page, as on the fees,
+  About and resources pages, `pagehero--half` as well, so the two columns share one left edge. An article or checklist carries `pagehero--article`. The contact page
   opens on the form itself. The free first call stands in one line above the buttons. On a laptop these short headings
   close up, so the form, the first question and the first article are in sight on the first screen.
 - **The film** is no longer on the site. Its files stay in `assets/video`, which `_config.yml` keeps off the public

@@ -23,7 +23,7 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 | Who we act for 2 | Split in two: "Unless the court orders otherwise, the beneficiaries bear the cost of any provision it orders for a claimant, in proportion to the value of their interests" | APA s 97(2) |
 | Challenging block | Split; "a will that was not properly signed, which the Supreme Court can admit to probate if it is satisfied the person intended it to be their will" | Wills Act s 9(1)(a) |
 | What to have with you | Heading changed; address now names Box Hill | Practice facts, CLAUDE.md |
-| Fee note | "An estate dispute is charged on a written estimate rather than a fixed fee", linked to /fees#when-a-fixed-fee-does-not-fit | fees.html |
+| Fee note | "An estate dispute runs on a written estimate rather than a fixed fee", linked to /fees#when-a-fixed-fee-does-not-fit | fees.html |
 | FAQ 2 | Answers first: a grandchild can claim, as can a household member or registered caring partner, if dependent | APA s 90 paras (h), (i), (k); s 91(2)(b) |
 | FAQ 3 | Question recast as "Can I distribute the estate if a claim has been threatened?" and opened "Not before you have taken advice"; the rest unchanged | APA s 99A(3) |
 | FAQ 4 | The two sentences swapped so the answer comes first, words unchanged | Supreme Court Act s 24(1); County Court Act s 78A(1), not re-read today, wording unchanged |
@@ -71,7 +71,7 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 
 ## Fees
 
-No figure appears. fees.html lists no fixed fee for an estate dispute, and its "When a fixed fee does not fit" section says a dispute is charged on a written estimate set out before substantive work begins. The fee note uses the faq.html answer beginning "After we understand what you need" in substance. No offers in schema. No no win no fee wording.
+No figure appears. fees.html lists no fixed fee for an estate dispute, and its "When a fixed fee does not fit" section says a dispute runs on a written estimate set out before substantive work begins and is charged on the time it takes. The fee note uses the faq.html answer beginning "After we understand what you need" in substance. No offers in schema. No no win no fee wording.
 
 ## What to bring to the first call
 
