@@ -4,9 +4,10 @@
     pip install opencv-python-headless numpy pillow
     python3 scripts/make-plate.py                     reads assets/principal-portrait.jpg
 
-The photograph itself is never altered. The script writes two things beside it:
+The photograph itself is never altered. The script writes these beside it:
 
-assets/principal-portrait-1200.webp   the same photograph at the size a desktop needs
+assets/principal-portrait-1200.webp   the same photograph at the size a desktop needs, and in .avif, a third smaller, for
+assets/principal-portrait-880.avif    the browsers that read it, with the size a phone needs
 assets/principal-plate.webp           what the engraver works from, three grey pictures one above the other:
                                       1  the soft relief of the photograph, which the lines bend over
                                       2  the figure without its backdrop, white where the figure is
@@ -70,7 +71,9 @@ def main():
     Image.fromarray((np.clip(plate, 0, 1) * 255).astype(np.uint8)).save(
         os.path.join(ROOT, "assets", "principal-plate.webp"), quality=88, method=6)
     im.resize((1200, 1500), Image.LANCZOS).save(os.path.join(ROOT, "assets", "principal-portrait-1200.webp"), quality=82, method=6)
-    for f in ("principal-plate.webp", "principal-portrait-1200.webp"):
+    for w, h in ((880, 1100), (1200, 1500)):
+        im.resize((w, h), Image.LANCZOS).save(os.path.join(ROOT, "assets", "principal-portrait-%d.avif" % w), quality=60, speed=3)
+    for f in ("principal-plate.webp", "principal-portrait-1200.webp", "principal-portrait-1200.avif", "principal-portrait-880.avif"):
         print(f, os.path.getsize(os.path.join(ROOT, "assets", f)), "bytes")
     if "--check" in sys.argv:
         out = sys.argv[sys.argv.index("--check") + 1]
