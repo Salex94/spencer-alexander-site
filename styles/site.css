@@ -255,7 +255,8 @@ a.sa-logo { padding: 8px 0; }
 section.field-dark:has(> .pagehero), section.field-dark.cta { position: relative; overflow: hidden; }
 section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { content: ""; position: absolute; inset: 0; background: #DDBE98; opacity: .42; pointer-events: none; --lines: url(../assets/emblems/lines.svg) 50% 50% / cover no-repeat; -webkit-mask: var(--clear), var(--lines); -webkit-mask-composite: source-in; mask: var(--clear), var(--lines); mask-composite: intersect; --clear: linear-gradient(90deg, transparent 62%, #000 100%); }
 section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#000, transparent 118px, transparent calc(100% - 96px), #000); }
-@media (max-width: 62.4375em) { section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { --clear: linear-gradient(transparent calc(100% - 84px), #000); } }
+/* on a phone and a tablet only the foot shows them, so only the foot is drawn, at one pitch on every page */
+@media (max-width: 62.4375em) { section.field-dark:has(> .pagehero)::before, section.field-dark.cta::before { inset: auto 0 0; height: 64px; --lines: url(../assets/emblems/lines.svg) 50% 100% / auto 560px no-repeat; --clear: linear-gradient(transparent, #000); } }
 .pagehero { position: relative; padding-block: clamp(28px, 3vw, 48px) clamp(56px, 6.6vw, 112px); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-bottom: clamp(44px, 6.4vw, 108px); font-size: var(--text-xs); line-height: 1.5; color: var(--light-soft); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
