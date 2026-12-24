@@ -16,10 +16,10 @@ Both downloaded today from api.prod.legislation.gov.au, each listed by the Regis
 |---|---|---|
 | Brief bullet 1, FAQ 4 | A proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and can have no more than 50 shareholders who are not employees. | ss 114, 201A(1) and 113(1). A company with crowd sourced funding shareholders needs two directors, s 201A(1A); "at least one" remains true. |
 | FAQ 4 | Every director must be at least 18, and a proprietary company does not need a secretary. | ss 201B(1) and 204A(1). |
-| Brief bullet 2, process step 1, FAQ 4 | Every director needs a director identification number, or must have applied for one, before being appointed. | s 1272C(1) and (2)(a)(i), with s 1272B(1)(a); no regulation prescribes a later application period. |
-| Process step 1 | Each director signs a consent to act before appointment. | s 201D(1) and, on registration, s 117(5). |
-| Process step 1 | Before we begin, the AML/CTF Act requires us to verify the identity of our client and of the people who will direct, own or control the company. | AML/CTF Act s 6(5B), Table 6, item 6, under which creating a company is a designated service whose customers include the company's beneficial owners and directors, and s 28(1) to (3). It matches the verified B2 wording for privacy.html. |
-| Setting up block, process step 2 | The company exists from the start of the day it is registered, with the members, directors and any secretary named in the application. | ss 117(1), 118(1), 119 and 120(1). |
+| Brief bullet 2, process step 2, FAQ 4 | Every director needs a director identification number, or must have applied for one, before being appointed. | s 1272C(1) and (2)(a)(i), with s 1272B(1)(a); no regulation prescribes a later application period. |
+| Process step 2 | Each director signs a consent to act before appointment. | s 201D(1) and, on registration, s 117(5). |
+| Process step 1 | Before we set up a new company, the AML/CTF Act requires us to verify the identity of our client and of the people who will direct, own or control it. | AML/CTF Act s 6(5B), Table 6, item 6, under which creating a company is a designated service whose customers include the company's beneficial owners and directors, and s 28(1) to (3). It matches the verified B2 wording for privacy.html. |
+| Setting up block | The company exists from the start of the day it is registered, with the members, directors and any secretary named in the application. | ss 117(1), 118(1), 119 and 120(1). |
 | Process step 3 | Each member agrees in writing to the constitution before the application is lodged, so the company adopts it on registration. | s 136(1)(a). |
 | Brief bullet 3, agreement and constitution section, FAQ 2 | The constitution, with any replaceable rules that apply, is a contract between the company and each member and between the members; it can be changed by special resolution, passed by at least 75 per cent of the votes cast by members entitled to vote. | ss 140(1)(a), (c), 136(2) and 250MA(b). |
 | Constitutions block | Without its own constitution, a company's internal management is generally governed by the replaceable rules, under which the directors of a proprietary company can refuse to register a share transfer for any reason, and new shares must be offered first to existing holders of that class in proportion to their holdings unless the members resolve otherwise. | ss 134, 135(1), (2), 1072G and 254D(1), (4). "Generally" covers s 135(1)'s exclusion of a company whose sole director is its sole shareholder, and companies registered before 1 July 1998 that kept their constitution. |
@@ -73,3 +73,12 @@ the page builder writes: whose fees they are, where, in Australian dollars, the 
 is a statement about the firm's own fees and not a statement of law.
 \n\nThe answer about cost now gives the firm's two fees first and ASIC's registration fee after them, so that the sentence
 dating the firm's fees cannot be read as covering ASIC's.\n
+
+## The steps, 24 December 2026
+
+What to expect described how a company is registered, although the page is found and read as the page for shareholder
+agreements. Its three steps now follow the agreement from the first call to signing, with what a new company adds in
+each. No statement of law is new: the identity check, the consent, the director identification number and the agreement
+to the constitution before lodgement are the statements in the rows above, in the same words or nearly. The sentence
+that the company exists from the start of the day it is registered stands in the block on setting up a company and is no
+longer repeated in the steps.

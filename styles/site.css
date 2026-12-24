@@ -294,6 +294,12 @@ section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#00
   .pagehero--side > .hero-rating { grid-row: 7; justify-self: start; }
   .field-dark:has(> .pagehero--side) + .section { padding-top: clamp(52px, 5.4vw, 104px); }
 }
+/* on a laptop the enquiry form begins on the contact page's first screen */
+@media (min-width: 61.25em) and (max-height: 899px) {
+  .pagehero--form { padding-bottom: 36px; }
+  .pagehero--form > .crumbs { margin-bottom: 26px; }
+  .field-dark:has(> .pagehero--form) + .section { padding-top: 44px; }
+}
 
 /* An article's or a checklist's heading is a sentence, so it is set smaller, and it keeps to a measure that leaves its area's
    figure the rest of the width */
@@ -382,7 +388,8 @@ section.field-dark:has(> .pagehero--side)::before { --clear: linear-gradient(#00
 .reach__mark { display: none; }
 .reach__text { font-size: 1rem; line-height: 1.6; }
 .reach__text strong { display: block; margin-bottom: 8px; font: 300 clamp(1.5rem, 1.25rem + .9vw, 2rem)/1.2 var(--serif); letter-spacing: -.012em; }
-.reach__text > strong ~ strong { display: inline; margin: 0; font: inherit; font-weight: 600; letter-spacing: 0; }
+.reach__text > strong ~ strong, .reach__text p strong { display: inline; margin: 0; font: inherit; font-weight: 600; letter-spacing: 0; }
+.reach__text p + p { margin-top: 12px; }
 .reach > a { align-self: center; justify-self: start; display: inline-flex; align-items: center; min-height: 48px; font-weight: 500; white-space: nowrap; }
 .hub__main .reach { margin-bottom: clamp(48px, 5vw, 80px); }
 .article__body .reach { margin: clamp(24px, 3vw, 36px) 0; }
@@ -446,6 +453,26 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
   .rail > .rail-card:first-child { position: sticky; top: 108px; margin-bottom: var(--rail-rest, 260px); }
   .rail > .rail-card:only-child { margin-bottom: 0; }
   .rail > .rail-card + .rail-card { margin-top: auto; }
+}
+/* and on a window as short as a laptop's, a closer setting keeps its last line in view */
+@media (min-width: 62.5em) and (max-height: 799px) {
+  .rail > .rail-card:first-child { top: 92px; padding-top: 14px; }
+  .rail > .rail-card:first-child .rail-card__t { font-size: 1.5rem; }
+  .rail > .rail-card:first-child .rail-card__d { margin: 8px 0 14px; font-size: 1rem; line-height: 1.45; }
+  .rail > .rail-card:first-child .btn { min-height: 48px; padding-block: 0; }
+  .rail > .rail-card:first-child .btn + .btn { margin-top: 8px; }
+  .rail > .rail-card:first-child .rail-list { margin-top: 10px; }
+  .rail > .rail-card:first-child .rail-list li { padding-block: 8px; line-height: 1.4; }
+  .rail > .rail-card:first-child .rail-card__meta { margin-top: 10px; line-height: 1.45; }
+}
+@media (min-width: 62.5em) and (max-height: 639px) {
+  .rail > .rail-card:first-child { top: 84px; padding-top: 10px; }
+  .rail > .rail-card:first-child .rail-card__t { font-size: 1.375rem; }
+  .rail > .rail-card:first-child .rail-card__d { margin: 6px 0 12px; font-size: .9375rem; line-height: 1.4; }
+  .rail > .rail-card:first-child .btn { min-height: 44px; }
+  .rail > .rail-card:first-child .rail-list { margin-top: 6px; font-size: .9375rem; }
+  .rail > .rail-card:first-child .rail-list li { padding-block: 5px; }
+  .rail > .rail-card:first-child .rail-card__meta { margin-top: 8px; line-height: 1.4; }
 }
 
 /* Steps, numbered in large light figures */
@@ -690,8 +717,11 @@ a.pill:hover { color: var(--wine); text-decoration-color: currentColor; }
 .container > .about-archive { display: block; margin-top: var(--air); }
 .about-archive__title { margin-top: 14px; }
 .about-archive__lead { margin-top: 16px; max-width: 40rem; }
-.about-archive__h { margin-top: clamp(48px, 5vw, 80px); font: 500 var(--text-xs)/1.45 var(--sans); color: var(--wine); }
-@media (min-width: 56.25em) { .about-archive .related__links { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); margin-top: 6px !important; } }
+/* the articles fold under their practice areas, so the closing words are near and every link stays in the page */
+.about-archive__lead + .about-archive__group { margin-top: clamp(28px, 3vw, 44px); }
+.about-archive__group:last-child { border-bottom: 1px solid var(--hair); }
+.about-archive .related__links { margin-top: 0; padding-bottom: clamp(22px, 2.4vw, 34px); }
+@media (min-width: 56.25em) { .about-archive .related__links { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); } }
 
 .post-cat { font: 500 var(--text-xs)/1.45 var(--sans); color: var(--wine); }
 .post-meta { font-size: var(--text-sm); color: var(--stone); }

@@ -14,7 +14,7 @@ Each Victorian Act was read in the authorised Word version linked from its legis
 
 | Where | Statement | Authority read |
 |---|---|---|
-| Lead, brief bullet 1, FAQ 1 | An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both, and can be used from the day it is made unless it says otherwise. | POA ss 22(1), (2) and 39(1), (2). |
+| Lead, brief bullet 1, FAQ 1 | An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both, and once the attorney has signed a witnessed acceptance it can be used from the day it is made, unless it says otherwise. | POA ss 22(1), (2), 37(1) and 39(1), (2), sections 37 and 39 read again on 24 December 2026. |
 | Lead, brief bullet 2 | It keeps working if you lose capacity, and making one does not take away your own power to decide. | POA ss 22(3) and 42. |
 | Urgent strip, time limits | It can be made only by an adult who has the capacity to make it. | POA s 23(1)(a), (b); MTPD s 26(1) for the medical appointment. The strip's "while they can still understand what they are signing" follows the audit's verified W9 wording. |
 | Brief bullet 3, medical block | A power made today does not cover medical treatment; that needs an appointed medical treatment decision maker. | POA s 3, definition of personal matter, which excludes medical treatment; MTPD s 26. "Made today" because MTPD s 103 and POA s 155 keep medical powers in some older instruments. |

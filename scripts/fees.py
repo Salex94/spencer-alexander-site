@@ -259,8 +259,7 @@ def charges_block(data):
     src = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
     return ('<div class="charges-block"><table class="charges"><caption>Court and government charges from %s</caption>'
             '<thead><tr><th scope="col">Charge</th><th scope="col">Amount</th></tr></thead>%s</table>'
-            '<p class="charges__source">Read on %s from %s. These charges are set by regulation, not by us, '
-            'and usually change on 1 July.</p></div>'
+            '<p class="charges__source">Read on %s from %s. These charges are set by regulation, not by us.</p></div>'
             % (long_date(ch["valid_from"]), "".join(bodies), long_date(ch["read"]), src))
 
 
