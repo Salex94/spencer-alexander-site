@@ -1,168 +1,178 @@
 {
- "slug": "service-shareholder-agreements",
- "hub": "commercial-law",
- "hub_label": "Commercial Law",
- "crumb": "Shareholder agreements",
- "service_name": "Shareholder agreements and company set up",
- "date": "2026-11-24", "law_month": "2026-11",
- "title": "Shareholder Agreement Lawyers Box Hill | Spencer Alexander Lawyers",
- "h1": "Shareholder Agreement Lawyers in Box Hill, Melbourne",
- "description": "Shareholder agreements and company set up at our Box Hill office, for founders, family businesses and co-owners across Victoria. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers set up companies and draft shareholder agreements for founders, family businesses and co-owners, settling how decisions are made, how a deadlock is broken and how an owner leaves, while everyone is still on good terms. Your fee is confirmed in writing before any substantive work begins.",
- "meta": [
-  "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees#fee-shareholders-agreement\">Your fee confirmed in writing</a>",
-  "Suite 10, 1 Main Street, Box Hill"
- ],
- "brief": {
-  "sources": [
-   "Corporations Act 2001 (Cth)"
+  "slug": "service-shareholder-agreements",
+  "hub": "commercial-law",
+  "hub_label": "Commercial Law",
+  "crumb": "Shareholder agreements",
+  "service_name": "Shareholder and partnership agreements",
+  "date": "2026-12-25",
+  "law_month": "2026-12",
+  "title": "Shareholder Agreement Lawyers Box Hill | Spencer Alexander Lawyers",
+  "h1": "Shareholder Agreement Lawyers in Box Hill, Melbourne",
+  "description": "Shareholder agreements, constitutions and company set up at our Box Hill office, for founders, family businesses and co-owners across Victoria.",
+  "lead": "Our lawyers set up companies and draft shareholder agreements for founders, family businesses and co-owners, while everyone is still on good terms.",
+  "meta": [
+    "<a href=\"/fees#fee-shareholders-agreement\">Your fee confirmed in writing</a>",
+    "Suite 10, 1 Main Street, Box Hill"
   ],
-  "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm setting up companies and drafting shareholder agreements and constitutions for founders, family businesses and co-owners, and acting when co-owners fall out, with the principal overseeing every matter.",
-  "bullets": [
-   "Under the Corporations Act 2001 (Cth), a proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and can have no more than 50 shareholders who are not employees.",
-   "Every director needs a director identification number, or must have applied for one, before being appointed.",
-   "A company's constitution, with any replaceable rules of the Corporations Act that apply to it, is a contract between the company and each member and between the members themselves, and the constitution can be changed by a special resolution passed by at least 75 per cent of the votes cast.",
-   "A shareholder agreement binds only those who sign it, so it works alongside the constitution rather than replacing it."
-  ]
- },
- "sections": [
-  {
-   "eyebrow": "Who we act for",
-   "h2": "When owners call us.",
-   "paras": [
-    "We act for founders starting a company together, families bringing the next generation or an investor into the business, owners whose company was set up years ago with nothing agreed between them, and co-owners who have started to disagree. The best time to agree the rules is before anyone needs them, while everyone is still on good terms.",
-    "Many of the disputes that end businesses begin between co-owners who never agreed in writing how decisions are made and how one of them can leave, and our guide to <a href=\"/insight-shareholder-agreements\">shareholder agreements</a> explains what a good one covers."
-   ]
+  "brief": {
+    "sources": [
+      "Corporations Act 2001 (Cth)"
+    ],
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm setting up companies and drafting shareholder agreements and constitutions for founders, family businesses and co-owners, and acting when co-owners fall out, with the principal overseeing every matter.",
+    "bullets": [
+      "Under the Corporations Act 2001 (Cth), a proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and can have no more than 50 shareholders who are not employees.",
+      "Every director needs a director identification number, or must have applied for one, before being appointed.",
+      "A company's constitution, with any replaceable rules of the Corporations Act that apply to it, is a contract between the company and each member and between the members themselves, and the constitution can be changed by a special resolution passed by at least 75 per cent of the votes cast.",
+      "A shareholder agreement binds only those who sign it, so it works alongside the constitution rather than replacing it."
+    ]
   },
-  {
-   "eyebrow": "How we help",
-   "h2": "What we do for owners.",
-   "items": [
+  "sections": [
     {
-     "t": "Setting up a company",
-     "p": "We register a proprietary company with ASIC, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed, working alongside your accountant so the legal and tax positions pull in the same direction. The company exists from the start of the day it is registered."
+      "eyebrow": "Who we act for",
+      "h2": "When owners come to us",
+      "paras": [
+        "We act for founders starting a company together, families bringing the next generation or an investor into the business, owners whose company was set up years ago with nothing agreed between them, and co-owners who have started to disagree. The best time to agree the rules is before anyone needs them, while everyone is still on good terms.",
+        "Many of the disputes that end businesses begin between co-owners who never agreed in writing how decisions are made and how one of them can leave, and our guide to <a href=\"/insight-shareholder-agreements\">shareholder agreements</a> explains what a good one covers."
+      ]
     },
     {
-     "t": "Shareholder agreements",
-     "p": "We draft the agreement around what the owners have agreed: which decisions need everyone's consent, how shares can be sold or transferred, what breaks a deadlock, how an owner leaves or is bought out and at what value, any restraints, and how disputes are resolved."
+      "eyebrow": "How we help",
+      "h2": "What we do for owners",
+      "items": [
+        {
+          "t": "Setting up a company",
+          "p": "We register a proprietary company with ASIC, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed, working alongside your accountant so the legal and tax positions pull in the same direction. The company exists from the start of the day it is registered."
+        },
+        {
+          "t": "Shareholder agreements",
+          "p": "We draft the agreement around what the owners have agreed: which decisions need everyone's consent, how shares can be sold or transferred, what breaks a deadlock, how an owner leaves or is bought out and at what value, any restraints, and how disputes are resolved."
+        },
+        {
+          "t": "Constitutions that match",
+          "p": "Without a constitution of its own, a company's internal management is generally governed by the Corporations Act's replaceable rules. Under them, for example, the directors of a proprietary company can refuse to register a share transfer for any reason, and new shares must be offered first to existing holders of that class in proportion to their holdings unless the members resolve otherwise. We draft the constitution and the agreement to work together."
+        },
+        {
+          "t": "When co-owners fall out",
+          "p": "Where a company's affairs are conducted against the interests of the members as a whole, or in a way that is oppressive, unfairly prejudicial or unfairly discriminatory to a member, the court can make a wide range of orders, including that one owner buy the other's shares or that the company be wound up. We act for owners on either side, and a good agreement sets out a way through a deadlock before it comes to that."
+        }
+      ]
     },
     {
-     "t": "Constitutions that match",
-     "p": "Without a constitution of its own, a company's internal management is generally governed by the Corporations Act's replaceable rules. Under them, for example, the directors of a proprietary company can refuse to register a share transfer for any reason, and new shares must be offered first to existing holders of that class in proportion to their holdings unless the members resolve otherwise. We draft the constitution and the agreement to work together."
+      "eyebrow": "The agreement and the constitution",
+      "h2": "How the two documents work together",
+      "paras": [
+        "The constitution binds the company and every member, and can be changed by special resolution. A shareholder agreement is a contract, so it binds only those who sign it, and it cannot change the constitution by itself. A well drafted agreement usually provides that it prevails between the shareholders who sign it, and obliges them to change the constitution to remove any conflict.",
+        "Equal owners need this most. When two owners each hold half the shares, neither can outvote the other, and decisions that need a majority of the directors or the shareholders can stall entirely, so the agreement should say what happens next, often a process for one owner to buy the other out at a value worked out in an agreed way."
+      ]
     },
     {
-     "t": "When co-owners fall out",
-     "p": "Where a company's affairs are conducted against the interests of the members as a whole, or in a way that is oppressive, unfairly prejudicial or unfairly discriminatory to a member, the court can make a wide range of orders, including that one owner buy the other's shares or that the company be wound up. We act for owners on either side, and a good agreement sets out a way through a deadlock before it comes to that."
+      "eyebrow": "How a matter begins",
+      "h2": "What to have ready when you contact us",
+      "paras": [
+        "Whatever you have to hand: if the company already exists, its constitution, an ASIC company extract, any agreement between the owners and the latest financial statements, and if it does not exist yet, the names of the proposed directors and shareholders and how the shares will be held, with your questions. If little of this is settled yet, that is fine too, and we can begin from what you have in mind. We can speak by phone or video, or meet at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
+      ]
     }
-   ]
+  ],
+  "process": {
+    "eyebrow": "What to expect",
+    "h2": "From the first conversation to a signed agreement",
+    "steps": [
+      {
+        "t": "What the owners have agreed",
+        "d": "We go through who decides what, how shares can be sold, what breaks a deadlock and how an owner leaves, and point out what is still to be settled. Before we set up a new company, the Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) requires us to verify the identity of our client and of the people who will direct it, control it or own a quarter or more of it."
+      },
+      {
+        "t": "The draft, and the company if it is new",
+        "d": "We draft the agreement and check that the constitution matches it, and the owners read it before anything is signed. For a new company, each director signs a consent to act and needs a director identification number, or an application for one, before being appointed, and we lodge the registration with ASIC."
+      },
+      {
+        "t": "Signing",
+        "d": "The shareholders sign the agreement once its terms are settled. In a new company, each member also agrees in writing to the constitution before the application is lodged, so that the company adopts it on registration."
+      }
+    ]
   },
-  {
-   "eyebrow": "The agreement and the constitution",
-   "h2": "How the two documents work together.",
-   "paras": [
-    "The constitution binds the company and every member, and can be changed by special resolution. A shareholder agreement is a contract, so it binds only those who sign it, and it cannot change the constitution by itself. A well drafted agreement usually provides that it prevails between the shareholders who sign it, and obliges them to change the constitution to remove any conflict.",
-    "Equal owners need this most. When two owners each hold half the shares, neither can outvote the other, and decisions that need a majority of the directors or the shareholders can stall entirely, so the agreement should say what happens next, often a process for one owner to buy the other out at a value worked out in an agreed way."
-   ]
+  "fee": {
+    "t": "Fees for companies and shareholder agreements",
+    "rows": [
+      [
+        "Setting up a company",
+        "Setting up a company has a fixed fee, which covers registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed."
+      ],
+      [
+        "What ASIC charges",
+        "ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost."
+      ],
+      [
+        "A shareholder agreement",
+        "A shareholder agreement has a fixed fee too, which depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins."
+      ],
+      [
+        "What we estimate instead",
+        "Anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees#fee-shareholders-agreement\">fees page</a> explains."
+      ]
+    ]
   },
-  {
-   "eyebrow": "Your first call",
-   "h2": "What to have with you when you call.",
-   "paras": [
-    "Whatever you have to hand: if the company already exists, its constitution, an ASIC company extract, any agreement between the owners and the latest financial statements, and if it does not exist yet, the names of the proposed directors and shareholders and how the shares will be held, with your questions. If you have little on paper, that is fine too. The first conversation is about understanding your situation, not testing your paperwork. We can speak by phone or video, or meet at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-   ]
+  "related": [
+    {
+      "href": "/insight-shareholder-agreements",
+      "label": "Shareholder agreements: the document that saves business partnerships"
+    },
+    {
+      "href": "/insight-business-structures",
+      "label": "Choosing a business structure in Victoria: sole trader, partnership, company or trust"
+    },
+    {
+      "href": "/insight-business-partner-disputes-victoria",
+      "label": "Falling out with a business partner: what happens when the owners of a company cannot agree"
+    },
+    {
+      "href": "/insight-shareholder-dispute-lawyer",
+      "label": "Do I need a lawyer for a shareholder dispute, and what will it cost?"
+    },
+    {
+      "href": "/insight-directors-duties-victoria",
+      "label": "Directors' duties in Victoria: what every business owner must know"
+    },
+    {
+      "href": "/commercial-law",
+      "label": "All commercial law services"
+    }
+  ],
+  "faq_h2": "Common questions about shareholder agreements",
+  "faqs": [
+    {
+      "q": "Do we need a shareholder agreement if the company has a constitution?",
+      "a": "Usually, yes. In Australia, the constitution sets a company's internal rules and binds every member, but it is commonly a standard document that says little about what the owners have agreed between themselves, such as what happens in a deadlock or when one of them wants to leave. A shareholder agreement deals with those questions in detail and binds the shareholders who sign it."
+    },
+    {
+      "q": "Does a shareholder agreement override the constitution?",
+      "a": "Not by itself. As a contract, it binds only those who sign it, and it cannot change the constitution, which under the Corporations Act 2001 (Cth) needs a special resolution passed by at least 75 per cent of the votes cast. A well drafted agreement usually provides that it prevails between the parties and obliges them to change the constitution to remove any conflict."
+    },
+    {
+      "q": "What happens if co-owners fall out and there is no agreement?",
+      "a": "The constitution and the Corporations Act 2001 (Cth) decide, and equal owners can find that neither can outvote the other. If the dispute cannot be negotiated, the court can make orders where the company's affairs are conducted oppressively or unfairly against a member, or against the interests of the members as a whole, including that one owner buy the other's shares, and it can order the company to be wound up where that is just and equitable."
+    },
+    {
+      "q": "How many directors and shareholders does a company need?",
+      "a": "Under the Corporations Act 2001 (Cth), a proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and every director must be at least 18. It does not need a company secretary, although it can have one, and it can have no more than 50 shareholders who are not employees. Every director also needs a director identification number."
+    },
+    {
+      "q": "How much does it cost to set up a company and a shareholder agreement?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, sets up a company for a fixed fee, with ASIC's registration fee passed on at cost. That registration fee has been $636 on ASIC's fee list since 1 July 2026. A shareholder agreement has a fixed fee too, which depends on the number of owners and how much they have already settled, so it is lowest for a private company with up to three shareholders who have agreed the commercial terms. We confirm each fee in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. Tell us how many owners there are and what they have settled, and we will say what both are likely to cost."
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2006A00169/latest\" rel=\"noopener\" target=\"_blank\">Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth)</a>, sections 5, 6 and 28.",
+  "cta": {
+    "lead": "Tell us about the business and its owners, and we will tell you plainly whether and how we can help and what it is likely to cost."
+  },
+  "rail_quiet": {
+    "t": "Owners already at odds?",
+    "d": "What happens when the owners of a company cannot agree, and the ways through it.",
+    "links": [
+      {
+        "href": "/insight-business-partner-disputes-victoria",
+        "label": "Read the guide"
+      }
+    ]
   }
- ],
- "process": {
-  "eyebrow": "What to expect",
-  "h2": "From the first call to a signed agreement.",
-  "steps": [
-   {
-    "t": "What the owners have agreed",
-    "d": "We go through who decides what, how shares can be sold, what breaks a deadlock and how an owner leaves, and point out what is still to be settled. Before we set up a new company, the Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) requires us to verify the identity of our client and of the people who will direct, own or control it."
-   },
-   {
-    "t": "The draft, and the company if it is new",
-    "d": "We draft the agreement and check that the constitution matches it, and the owners read it before anything is signed. For a new company, each director signs a consent to act and needs a director identification number, or an application for one, before being appointed, and we lodge the registration with ASIC."
-   },
-   {
-    "t": "Signing",
-    "d": "The shareholders sign the agreement once its terms are settled. In a new company, each member also agrees in writing to the constitution before the application is lodged, so that the company adopts it on registration."
-   }
-  ]
- },
- "fee": {
-  "t": "Fees for companies and shareholder agreements.",
-  "rows": [
-     ["Setting up a company", "Setting up a company has a fixed fee, which covers registering one proprietary company with up to two directors and shareholders, with its constitution, consents, register of members, share certificates and first resolutions, and an ABN and GST registration if needed."],
-     ["What ASIC charges", "ASIC's registration fee, $636 on ASIC's fee list since 1 July 2026, is passed on at cost."],
-     ["A shareholder agreement", "A shareholder agreement has a fixed fee too, which depends on how many owners there are and how much they have already settled. For one private company with up to three shareholders who have agreed the commercial terms, it covers the agreement and one round of changes, and more shareholders, investors or employee shares cost more. We confirm either fee in writing before any substantive work begins."],
-     ["What we estimate instead", "Anything else, including a dispute between owners, is estimated in writing first, as our <a href=\"/fees#fee-shareholders-agreement\">fees page</a> explains."]
-   ]
- },
- "related": [
-  {
-   "href": "/insight-shareholder-agreements",
-   "label": "Shareholder agreements: the document that saves business partnerships"
-  },
-  {
-   "href": "/insight-business-structures",
-   "label": "Choosing a business structure in Victoria: sole trader, partnership, company or trust"
-  },
-  {
-   "href": "/insight-business-partner-disputes-victoria",
-   "label": "Falling out with a business partner: what happens when the owners of a company cannot agree"
-  },
-  {
-   "href": "/insight-shareholder-dispute-lawyer",
-   "label": "Do I need a lawyer for a shareholder dispute, and what will it cost?"
-  },
-  {
-   "href": "/insight-directors-duties-victoria",
-   "label": "Directors' duties in Victoria: what every business owner must know"
-  },
-  {
-   "href": "/commercial-law",
-   "label": "All commercial law services"
-  }
- ],
- "faq_h2": "Common questions about shareholder agreements.",
- "faqs": [
-  {
-   "q": "Do we need a shareholder agreement if the company has a constitution?",
-   "a": "Usually, yes. In Australia, the constitution sets a company's internal rules and binds every member, but it is commonly a standard document that says little about what the owners have agreed between themselves, such as what happens in a deadlock or when one of them wants to leave. A shareholder agreement deals with those questions in detail and binds the shareholders who sign it."
-  },
-  {
-   "q": "Does a shareholder agreement override the constitution?",
-   "a": "Not by itself. As a contract, it binds only those who sign it, and it cannot change the constitution, which under the Corporations Act 2001 (Cth) needs a special resolution passed by at least 75 per cent of the votes cast. A well drafted agreement usually provides that it prevails between the parties and obliges them to change the constitution to remove any conflict."
-  },
-  {
-   "q": "What happens if co-owners fall out and there is no agreement?",
-   "a": "The constitution and the Corporations Act 2001 (Cth) decide, and equal owners can find that neither can outvote the other. If the dispute cannot be negotiated, the court can make orders where the company's affairs are conducted oppressively or unfairly against a member, or against the interests of the members as a whole, including that one owner buy the other's shares, and it can order the company to be wound up where that is just and equitable."
-  },
-  {
-   "q": "How many directors and shareholders does a company need?",
-   "a": "Under the Corporations Act 2001 (Cth), a proprietary company needs at least one member and at least one director who ordinarily resides in Australia, and every director must be at least 18. It does not need a company secretary, although it can have one, and it can have no more than 50 shareholders who are not employees. Every director also needs a director identification number."
-  },
-  {
-   "q": "How much does it cost to set up a company and a shareholder agreement?",
-   "a": "Spencer Alexander Lawyers in Box Hill, Victoria, sets up a company for a fixed fee, with ASIC's registration fee passed on at cost. That registration fee has been $636 on ASIC's fee list since 1 July 2026. A shareholder agreement has a fixed fee too, which depends on the number of owners and how much they have already settled, so it is lowest for a private company with up to three shareholders who have agreed the commercial terms. Your first call is free and tells you what both are likely to cost, and we confirm the fee in writing before any substantive work begins."
-  }
- ],
- "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2006A00169/latest\" rel=\"noopener\" target=\"_blank\">Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth)</a>, sections 6 and 28.",
- "cta": {
-  "eyebrow": "Going into business together",
-  "title": "Speak with a shareholder agreement lawyer.",
-  "lead": "Your first call is free, and you speak with a lawyer. Tell us about the business and its owners, and we will tell you plainly whether and how we can help and what it is likely to cost."
- },
- "rail_quiet": {
-  "t": "Owners already at odds?",
-  "d": "What happens when the owners of a company cannot agree, and the ways through it.",
-  "links": [
-   {
-    "href": "/insight-business-partner-disputes-victoria",
-    "label": "Read the guide"
-   }
-  ]
- }
 }

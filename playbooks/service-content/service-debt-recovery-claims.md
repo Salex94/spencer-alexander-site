@@ -39,7 +39,7 @@ Commonwealth texts were downloaded today from api.prod.legislation.gov.au, each 
 
 ## Fees
 
-Copied from fees.html: letter of demand $495 including GST, a fixed fee, with its scope from the row, linked to `/fees#fee-letter-of-demand`; terms of trade from $1,815 including GST, linked to `/fees#fee-terms-of-trade`, never called a fixed fee. Statutory demands, court proceedings, applications to set a demand aside and enforcement are not on the fees page and are said to be estimated in writing. The schema carries one offer, the $495 letter.
+Until December 2026 the page gave the fee for a letter of demand, a fixed fee, and for terms of trade, never called one. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. Statutory demands, court proceedings, applications to set a demand aside and enforcement are said to be estimated in writing.
 
 The $10,000 bankruptcy figure first tripped the gate's "prices quoted elsewhere match fees.html" check, because in the FAQPage JSON-LD the answer's closing sentence ran straight into the cost answer that follows it. The answer now ends with a further sentence, so the figure no longer shares a sentence with a fee phrase. The figure is a statutory threshold, not a price.
 

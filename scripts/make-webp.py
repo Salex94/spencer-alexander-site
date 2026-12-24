@@ -12,10 +12,11 @@ principal's portrait at 2x.
 
 A new article photograph is downloaded once, at 1280 by 800, looked at, and then
     python3 scripts/make-webp.py --photo DOWNLOAD.jpg ID
-writes its four files: assets/photos/ID.jpg at 800 by 500, which the schema, the
-share picture and older browsers use, its WebP sibling, ID-1280.webp for the
-dense screens most laptops and phones now have, and ID-520.webp for the small
-photographs on the home page and the articles page (added 24 Dec 2026).
+writes its five files: assets/photos/ID.jpg at 800 by 500, which older browsers
+use, its WebP sibling, ID-1280.webp for the dense screens most laptops and phones
+now have, ID-520.webp for the small photographs on the home page and the articles
+page, and ID-1200.jpg at 1200 by 630, the picture the article names for a shared
+link and in its markup (added 24 Dec 2026).
 """
 import glob, os, re, sys
 from PIL import Image
@@ -29,7 +30,8 @@ if len(sys.argv) == 4 and sys.argv[1] == "--photo":
     small.save(stem + ".webp", "WEBP", quality=78, method=6)
     picture.save(stem + "-1280.webp", "WEBP", quality=62, method=6)
     picture.resize((520, 325), Image.LANCZOS).save(stem + "-520.webp", "WEBP", quality=76, method=6)
-    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp", "-520.webp")))
+    picture.crop((0, 64, 1280, 736)).resize((1200, 630), Image.LANCZOS).save(stem + "-1200.jpg", quality=80, optimize=True, progressive=True)
+    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp", "-520.webp", "-1200.jpg")))
     raise SystemExit
 
 refs = set()

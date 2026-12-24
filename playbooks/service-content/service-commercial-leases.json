@@ -1,155 +1,164 @@
 {
- "slug": "service-commercial-leases",
- "hub": "commercial-law",
- "hub_label": "Commercial Law",
- "crumb": "Commercial leases",
- "service_name": "Commercial and retail leasing",
- "date": "2026-11-24", "law_month": "2026-11",
- "title": "Commercial Lease Lawyers Box Hill | Spencer Alexander Lawyers",
- "h1": "Commercial Lease Lawyers in Box Hill, Melbourne",
- "description": "Commercial and retail lease lawyers in Box Hill for tenants and landlords, on new leases, renewals, assignments and disputes. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers act for tenants and landlords of shops, offices and other business premises on new leases, renewals, assignments and disputes. The best time to call is before you sign. Many Victorian business leases are retail leases, and the Retail Leases Act 2003 gives their tenants protections that no lease clause can remove.",
- "meta": [
-  "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees#fee-lease-review-for-a-tenant\">Your fee confirmed in writing</a>",
-  "Suite 10, 1 Main Street, Box Hill"
- ],
- "urgent": {
-  "strong": "Option to renew coming up?",
-  "text": "Under the Retail Leases Act 2003 (Vic), the landlord of a retail lease must, at least three months before the last date to exercise the option, give you written notice of that date, the rent for the first 12 months of the new term and the other details the Act lists. If it does not, the last date moves to three months after the landlord gives you a notice with everything the Act requires."
- },
- "brief": {
-  "sources": ["Retail Leases Act 2003 (Vic)"],
-  "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for tenants and landlords of shops, offices and other business premises on commercial and retail leases, with the principal overseeing every matter.",
-  "bullets": [
-   "Many Victorian business leases are retail leases, and the Retail Leases Act 2003 prevails over any clause in them that conflicts with it.",
-   "In Victoria, the landlord must give a retail tenant the disclosure statement and proposed lease at least 14 days before the lease is entered into.",
-   "Most retail lease disputes cannot go to VCAT until Victoria's Small Business Commission certifies that mediation has failed or is unlikely to resolve them."
-  ]
- },
- "sections": [
-  {
-   "eyebrow": "Who we act for",
-   "h2": "Leases for shops, offices and business premises.",
-   "paras": [
-    "We act for tenants taking premises for the first time, businesses renewing or moving, owners selling a business with its lease, and landlords letting premises. People usually call when a lease arrives to sign, an option date is close, a rent review or outgoings bill looks wrong, or a dispute has started over repairs, rent or the end of the lease.",
-    "Whether the Retail Leases Act applies is the first question in any lease. A lease it does not cover is governed mainly by its own terms, without most of the protections on this page, which our guide to <a href=\"/insight-retail-leases-victoria\">retail leases in Victoria</a> explains."
-   ]
+  "slug": "service-commercial-leases",
+  "hub": "commercial-law",
+  "hub_label": "Commercial Law",
+  "crumb": "Commercial leases",
+  "service_name": "Commercial and retail leasing",
+  "date": "2026-12-25",
+  "law_month": "2026-12",
+  "title": "Commercial Lease Lawyers Box Hill | Spencer Alexander Lawyers",
+  "h1": "Commercial Lease Lawyers in Box Hill, Melbourne",
+  "description": "Commercial and retail lease lawyers in Box Hill, Melbourne for tenants and landlords, on new leases, renewals, rent reviews, assignments and disputes.",
+  "lead": "Our lawyers act for tenants and landlords of shops, offices and other business premises, on new leases, renewals, assignments and disputes. The time for advice is before you sign.",
+  "meta": [
+    "<a href=\"/fees#fee-lease-review-for-a-tenant\">Your fee confirmed in writing</a>",
+    "Suite 10, 1 Main Street, Box Hill"
+  ],
+  "urgent": {
+    "strong": "Option to renew coming up?",
+    "text": "Under the Retail Leases Act 2003 (Vic), the landlord of a retail lease must, at least three months before the last date to exercise the option, give you written notice of that date, the rent for the first 12 months of the new term and the other details the Act lists. If it does not, the last date moves to three months after the landlord gives you a notice with everything the Act requires."
   },
-  {
-   "eyebrow": "How we help",
-   "h2": "What we do on a lease.",
-   "items": [
+  "brief": {
+    "sources": [
+      "Retail Leases Act 2003 (Vic)"
+    ],
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for tenants and landlords of shops, offices and other business premises on commercial and retail leases, with the principal overseeing every matter.",
+    "bullets": [
+      "Many Victorian business leases are retail leases, and the Retail Leases Act 2003 prevails over any clause in them that conflicts with it.",
+      "In Victoria, the landlord must give a retail tenant the disclosure statement and proposed lease at least 14 days before the lease is entered into.",
+      "Most retail lease disputes cannot go to VCAT until Victoria's Small Business Commission certifies that mediation has failed or is unlikely to resolve them."
+    ]
+  },
+  "sections": [
     {
-     "t": "Reviewing a lease before you sign",
-     "p": "We read the lease with any disclosure statement, tell you in writing what its rent, outgoings, option, make good and guarantee clauses commit you to and what to change, and negotiate the changes if you want us to."
+      "eyebrow": "Who we act for",
+      "h2": "Leases for shops, offices and business premises",
+      "paras": [
+        "We act for tenants taking premises for the first time, businesses renewing or moving, owners selling a business with its lease, and landlords letting premises. People usually come to us when a lease arrives to sign, an option date is close, a rent review or outgoings bill looks wrong, or a dispute has started over repairs, rent or the end of the lease.",
+        "Whether the Retail Leases Act applies is the first question in any lease. A lease it does not cover is governed mainly by its own terms, without most of the protections on this page, which our guide to <a href=\"/insight-retail-leases-victoria\">retail leases in Victoria</a> explains."
+      ]
     },
     {
-     "t": "Leases for landlords",
-     "p": "We prepare leases and, for retail premises, the disclosure statement the Act requires, and we draft them to comply with the Act, because a clause that conflicts with it is void to that extent."
+      "eyebrow": "How we help",
+      "h2": "What we do on a lease",
+      "items": [
+        {
+          "t": "Reviewing a lease before you sign",
+          "p": "We read the lease with any disclosure statement, tell you in writing what its rent, outgoings, option, make good and guarantee clauses commit you to and what to change, and negotiate the changes if you want us to."
+        },
+        {
+          "t": "Leases for landlords",
+          "p": "We prepare leases and, for retail premises, the disclosure statement the Act requires, and we draft them to comply with the Act, because a clause that conflicts with it is void to that extent."
+        },
+        {
+          "t": "Assigning a lease when a business is sold",
+          "p": "We prepare the assignment, the request for the landlord's consent and the seller's disclosure statement, and our <a href=\"/service-buying-or-selling-a-business\">business sale page</a> explains how we act on the sale itself. Under a retail lease the landlord can refuse consent only on grounds the Act lists, such as a buyer it considers lacks the financial resources or business experience to meet the lease's obligations. Where the business carries on, the seller and its guarantors are not liable for the buyer's obligations if the seller gives the landlord and the buyer an accurate and complete disclosure statement."
+        },
+        {
+          "t": "Renewals, rent reviews and disputes",
+          "p": "We check the landlord's notices before an option date and act on market rent reviews, where an experienced retail valuer sets the rent if landlord and tenant cannot agree. When a dispute starts, we act for you at the Small Business Commission, at VCAT and in court."
+        }
+      ]
     },
     {
-     "t": "Assigning a lease when a business is sold",
-     "p": "We prepare the assignment, the request for the landlord's consent and the seller's disclosure statement, and our <a href=\"/service-buying-or-selling-a-business\">business sale page</a> explains how we act on the sale itself. Under a retail lease the landlord can refuse consent only on grounds the Act lists, such as a buyer it considers lacks the financial resources or business experience to meet the lease's obligations. Where the business carries on, the seller and its guarantors are not liable for the buyer's obligations if the seller gives the landlord and the buyer an accurate and complete disclosure statement."
+      "eyebrow": "Time limits",
+      "h2": "The dates that matter in a retail lease",
+      "paras": [
+        "The 14 days for disclosure are counted back from the day the lease is entered into, which under the Act is the earliest of the day everyone has signed, the day you move in with the landlord's consent and the day you start paying rent. If the statement and proposed lease arrive less than 14 days before that day, the lease term is taken to start 14 days after you receive them.",
+        "If you enter into the lease without having been given a disclosure statement, you can give the landlord written notice of that between 7 and 90 days afterwards. You then owe no rent from the day of your notice until the statement arrives, and you can give notice ending the lease at any time until 7 days after it arrives. If the statement is misleading, false or materially incomplete, or you were not given the proposed lease as the Act requires, you can give notice ending the lease within 28 days of the latest of receiving the statement, receiving the proposed lease and entering into the lease.",
+        "Either notice ends the lease 14 days after you give it, unless within those 14 days the landlord objects that it acted honestly and reasonably and ought fairly to be excused, and that you are substantially as well off as if it had complied. If you do not tell the landlord in writing within 14 days of its objection whether you accept it, you are taken to have accepted it and the lease continues. The Retail Leases Act gives no way to extend any of these periods, so if you have signed without a disclosure statement, or the one you were given was wrong, send us the lease and the date you signed it while there is still time to act."
+      ]
     },
     {
-     "t": "Renewals, rent reviews and disputes",
-     "p": "We check the landlord's notices before an option date and act on market rent reviews, where an experienced retail valuer sets the rent if landlord and tenant cannot agree. When a dispute starts, we act for you at the Small Business Commission, at VCAT and in court."
+      "eyebrow": "How a matter begins",
+      "h2": "What to have ready when you contact us",
+      "paras": [
+        "Whatever you have to hand: the lease or the draft you have been sent, any disclosure statement, and any letters or notices from the other side or an agent, with your questions. If all you have is the lease, that is enough to begin with. We can speak by phone or video, or meet at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
+      ]
     }
-   ]
+  ],
+  "process": {
+    "eyebrow": "What to expect",
+    "h2": "How a retail lease is entered into",
+    "steps": [
+      {
+        "t": "The draft lease",
+        "d": "When negotiations begin, the landlord must give you a copy of the proposed lease, which need not yet show the rent or the term, and any information brochure on retail leases the Small Business Commission publishes."
+      },
+      {
+        "t": "Disclosure, 14 days ahead",
+        "d": "At least 14 days before the lease is entered into, the landlord must give you the disclosure statement and the proposed lease with the rent, the term and your details filled in, and tell you of any changes from the copy you were given before."
+      },
+      {
+        "t": "Your signed copy",
+        "d": "Within 28 days of receiving the lease signed by you, the landlord must give you a copy signed by both of you, unless you agree another period in writing."
+      }
+    ]
   },
-  {
-   "eyebrow": "Time limits",
-   "h2": "The dates that matter in a retail lease.",
-   "paras": [
-    "The 14 days for disclosure are counted back from the day the lease is entered into, which under the Act is the earliest of the day everyone has signed, the day you move in with the landlord's consent and the day you start paying rent. If the statement and proposed lease arrive less than 14 days before that day, the lease term is taken to start 14 days after you receive them.",
-    "If you enter into the lease without having been given a disclosure statement, you can give the landlord written notice of that between 7 and 90 days afterwards. You then owe no rent from the day of your notice until the statement arrives, and you can give notice ending the lease at any time until 7 days after it arrives. If the statement is misleading, false or materially incomplete, or you were not given the proposed lease as the Act requires, you can give notice ending the lease within 28 days of the latest of receiving the statement, receiving the proposed lease and entering into the lease.",
-      "Either notice ends the lease 14 days after you give it, unless within those 14 days the landlord objects that it acted honestly and reasonably and ought fairly to be excused, and that you are substantially as well off as if it had complied. If you do not tell the landlord in writing within 14 days of its objection whether you accept it, you are taken to have accepted it and the lease continues. The Retail Leases Act gives no way to extend any of these periods, so if you have signed without a disclosure statement, or the one you were given was wrong, call us now."
-   ]
+  "fee": {
+    "t": "Fees for lease work",
+    "rows": [
+      [
+        "Reviewing a lease",
+        "For a tenant, we review a lease for a fixed fee, confirmed in writing before any substantive work begins. A price quoted for us anywhere else may be out of date."
+      ],
+      [
+        "What it covers",
+        "The fee covers a written summary of the terms that matter, and of the disclosure statement for a retail lease, with our recommended changes and a call to go through it. A non-standard lease or more than one premises costs more."
+      ],
+      [
+        "What we estimate instead",
+        "Leases for landlords, negotiations, assignments and disputes are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-lease-review-for-a-tenant\">fees page</a> explains."
+      ]
+    ]
   },
-  {
-   "eyebrow": "Your first call",
-   "h2": "What to have with you when you call.",
-   "paras": [
-    "Whatever you have to hand: the lease or the draft you have been sent, any disclosure statement, and any letters or notices from the other side or an agent, with your questions. If you have little on paper, that is fine too. The first conversation is about understanding your situation, not testing your paperwork. We can speak by phone or video, or meet at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-   ]
+  "related": [
+    {
+      "href": "/insight-retail-leases-victoria",
+      "label": "Retail leases in Victoria: what tenants must check before signing"
+    },
+    {
+      "href": "/insight-make-good-end-of-commercial-lease",
+      "label": "What do I have to do to make good when my commercial lease ends?"
+    },
+    {
+      "href": "/insight-buying-a-business-victoria",
+      "label": "Buying a business in Victoria: what to check before you sign"
+    },
+    {
+      "href": "/insight-contracts-for-business",
+      "label": "The contracts every Victorian business should have"
+    },
+    {
+      "href": "/commercial-law",
+      "label": "All commercial law services"
+    }
+  ],
+  "faq_h2": "Common questions about commercial leases",
+  "faqs": [
+    {
+      "q": "Is my lease a retail lease?",
+      "a": "The Retail Leases Act 2003 (Vic) treats it as one if, under the lease, the premises are used wholly or mainly for selling or hiring goods, or providing services, by retail, which can include clinics and offices. Exceptions include tenants that are listed companies or their subsidiaries, occupancy costs above a limit set by regulation and most leases for less than a year."
+    },
+    {
+      "q": "What am I signing on the disclosure statement?",
+      "a": "In the form the Retail Leases Regulations 2023 (Vic) set, your signature only acknowledges that you received it, and the statements in it are the landlord's. Read it with the proposed lease before you sign either, because the lease can make you pay towards the fit out only if the statement disclosed that cost."
+    },
+    {
+      "q": "Can a retail lease be shorter than five years?",
+      "a": "Generally not. Under the Retail Leases Act 2003 (Vic), a retail lease must run for at least five years, counting the options it gives you from the start, and a shorter one is extended to meet that minimum. The main exception is a waiver certificate you obtain from the Small Business Commission and give to the landlord."
+    },
+    {
+      "q": "Can my landlord charge me land tax?",
+      "a": "Under a retail lease in Victoria, generally not. A clause passing on the landlord's land tax or commercial and industrial property tax is void, and so is one charging its depreciation or the interest on its borrowings. The landlord's capital costs are excluded too, apart from capital works you agree to carry out yourself and some essential safety measure costs."
+    },
+    {
+      "q": "Who pays the legal costs of preparing the lease?",
+      "a": "Under a retail lease in Victoria, the landlord cannot recover its own legal or other costs of negotiating, preparing or signing the lease from you, although it can recover its reasonable costs of an assignment or sub-lease, including checking the incoming tenant."
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulations 6 and 7 and Schedules 1 and 2.",
+  "cta": {
+    "lead": "Send us the lease, or tell us what has gone wrong with it, and we will tell you plainly whether and how we can help and what the work is likely to cost."
   }
- ],
- "process": {
-  "eyebrow": "What to expect",
-  "h2": "How a retail lease is entered into.",
-  "steps": [
-   {
-    "t": "The draft lease",
-    "d": "When negotiations begin, the landlord must give you a copy of the proposed lease, which need not yet show the rent or the term, and any information brochure on retail leases the Small Business Commission publishes."
-   },
-   {
-    "t": "Disclosure, 14 days ahead",
-    "d": "At least 14 days before the lease is entered into, the landlord must give you the disclosure statement and the proposed lease with the rent, the term and your details filled in, and tell you of any changes from the copy you were given before."
-   },
-   {
-    "t": "Your signed copy",
-    "d": "Within 28 days of receiving the lease signed by you, the landlord must give you a copy signed by both of you, unless you agree another period in writing."
-   }
-  ]
- },
- "fee": {
-  "t": "Fees for lease work.",
-  "rows": [
-     ["Reviewing a lease", "For a tenant, we review a lease for a fixed fee, confirmed in writing before any substantive work begins."],
-     ["What it covers", "The fee covers a written summary of the terms that matter, and of the disclosure statement for a retail lease, with our recommended changes and a call to go through it. A non-standard lease or more than one premises costs more."],
-     ["What we estimate instead", "Leases for landlords, negotiations, assignments and disputes are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-lease-review-for-a-tenant\">fees page</a> explains."]
-   ]
- },
- "related": [
-  {
-   "href": "/insight-retail-leases-victoria",
-   "label": "Retail leases in Victoria: what tenants must check before signing"
-  },
-  {
-   "href": "/insight-make-good-end-of-commercial-lease",
-   "label": "What do I have to do to make good when my commercial lease ends?"
-  },
-  {
-   "href": "/insight-buying-a-business-victoria",
-   "label": "Buying a business in Victoria: what to check before you sign"
-  },
-  {
-   "href": "/insight-contracts-for-business",
-   "label": "The contracts every Victorian business should have"
-  },
-  {
-   "href": "/commercial-law",
-   "label": "All commercial law services"
-  }
- ],
- "faq_h2": "Common questions about commercial leases.",
- "faqs": [
-  {
-   "q": "Is my lease a retail lease?",
-   "a": "The Retail Leases Act 2003 (Vic) treats it as one if, under the lease, the premises are used wholly or mainly for selling or hiring goods, or providing services, by retail, which can include clinics and offices. Exceptions include tenants that are listed companies or their subsidiaries, occupancy costs above a limit set by regulation and most leases for less than a year."
-  },
-  {
-   "q": "What am I signing on the disclosure statement?",
-   "a": "In the form the Retail Leases Regulations 2023 (Vic) set, your signature only acknowledges that you received it, and the statements in it are the landlord's. Read it with the proposed lease before you sign either, because the lease can make you pay towards the fit out only if the statement disclosed that cost."
-  },
-  {
-   "q": "Can a retail lease be shorter than five years?",
-   "a": "Generally not. Under the Retail Leases Act 2003 (Vic), a retail lease must run for at least five years, counting the options it gives you from the start, and a shorter one is extended to meet that minimum. The main exception is a waiver certificate you obtain from the Small Business Commission and give to the landlord."
-  },
-  {
-   "q": "Can my landlord charge me land tax?",
-   "a": "Under a retail lease in Victoria, generally not. A clause passing on the landlord's land tax or commercial and industrial property tax is void, and so is one charging its depreciation or the interest on its borrowings. The landlord's capital costs are excluded too, apart from capital works you agree to carry out yourself and some essential safety measure costs."
-  },
-  {
-   "q": "Who pays the legal costs of preparing the lease?",
-   "a": "Under a retail lease in Victoria, the landlord cannot recover its own legal or other costs of negotiating, preparing or signing the lease from you, although it can recover its reasonable costs of an assignment or sub-lease, including checking the incoming tenant."
-  }
- ],
- "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulations 6 and 7 and Schedules 1 and 2.",
- "cta": {
-  "eyebrow": "Before you sign, and after",
-  "title": "Speak with a commercial lease lawyer.",
-  "lead": "Call with the lease in front of you, and we will tell you what a review covers and what it is likely to cost."
- }
 }

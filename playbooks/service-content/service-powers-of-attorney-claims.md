@@ -44,7 +44,7 @@ Each Victorian Act was read in the authorised Word version linked from its legis
 
 ## Fees
 
-Copied from fees.html as the central pass of 9 November 2026 leaves it: enduring power of attorney $495 per person and appointment of a medical treatment decision maker $495 per person, each a fixed fee, with the enduring power's scope sentence copied from its row; estate plan $1,089 for one person and $1,980 for a couple. Links go to `/fees#fee-enduring-power-of-attorney`, `/fees#fee-appointment-of-a-medical-treatment-decision-maker` and `/fees#fee-estate-plan-for-one-person`. The advance care directive and VCAT applications are said to be estimated in writing, so the page does not imply a directive is in the estate plan price, which the content review raised. Schema offers carry the two $495 fees only.
+Until December 2026 the page gave the fees for an enduring power of attorney, the appointment of a medical treatment decision maker and an estate plan. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. The advance care directive and VCAT applications are said to be estimated in writing, so the page does not imply that a directive is part of an estate plan, which the content review raised.
 
 ## The brief asked for six questions; the gate requires five
 

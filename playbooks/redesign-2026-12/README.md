@@ -11,7 +11,8 @@ the steps for publishing it and for undoing it.
    bring an article, answers on the FAQ page, a corrected page or a new backlog.
    - A page changed only on main is taken as main has it, then converted: for an article or a checklist run
      `python3 playbooks/redesign-2026-12/convert-article.py` with its file name. Take out any sentence that gives a
-     price of the firm's, as `playbooks/article.md` now sets out.
+     price of the firm's, reword its two call prompts as callouts, and see that no line Spencer withdrew on 25 December
+     2026 is left, all as `playbooks/article.md` now sets out. The gate names any that is.
    - `index.html` and `insights.html` keep the branch's version, and the new article's cards are added by hand, the
      newest first, each copied from the card beside it, whose last line has the area and the dot after it in
      `<span class="post-card__area">` and the day and the reading time each in `<span class="nowrap">`.
@@ -39,7 +40,7 @@ the steps for publishing it and for undoing it.
 2. Set the day in the heading of the DECISIONS.md entry, commit, and push the branch to main as one merge.
 3. When GitHub Pages has finished, open the front page, a hub, a service page, an article, the fees page and the
    contact page on the live address, on a phone width and a laptop width, and send no form.
-4. Run `python3 scripts/indexnow.py` with the .html path of every page that changed, and `/sitemap.xml`.
+4. Run `python3 scripts/indexnow.py --both` with the .html path of every page that changed, and `/sitemap.xml`.
 
 What changes the same day outside this repository is listed in the firm's private repository, in `fees/README.md`.
 

@@ -34,7 +34,7 @@ Page: Binding financial agreements, built on 9 November 2026 (Melbourne) after S
 
 ## Fees
 
-Copied from fees.html as the central pass of 9 November 2026 leaves it: binding financial agreement from $3,025 per party including GST, with its scope and "costs more" sentence copied from the row, linked to `/fees#fee-binding-financial-agreement`; advice on a binding financial agreement drafted by the other party from $1,100 including GST, with its scope, linked to the central pass's new row id `/fees#fee-advice-on-a-binding-financial-agreement`. Neither is called a fixed fee, and the schema carries no offers because neither is a single figure. Ending, enforcing or challenging an agreement and court proceedings are estimated in writing.
+Until December 2026 the fee note gave two amounts from fees.html, for a binding financial agreement and for advice on one the other party drafted, each with its scope and neither called a fixed fee. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. Ending, enforcing or challenging an agreement and court proceedings are estimated in writing.
 
 ## The brief asked for six questions; the gate requires five
 

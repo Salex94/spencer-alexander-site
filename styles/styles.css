@@ -2,9 +2,10 @@
    Spencer Alexander Lawyers: fonts, colours, scale and base styles.
    One file, no imports. The components are in site.css.
 
-   The site is drawn with four things only: two typefaces, a hairline, a small set of
-   grounds, and the engraved figures in assets/emblems. There are no cards, shadows,
-   rounded corners or icons, so anything new is made from the same four.
+   The site is one morning. It opens before dawn over Melbourne, the sun comes up at the end of Collins Street, and the
+   page runs on into daylight. So there are two grounds, the night and the ivory of the morning after it, one metal,
+   which is the light itself, and two typefaces. Everything stands on the middle line, where the street of light is.
+   There are no cards, shadows, rounded corners or icons, so anything new is made from the same few things.
    ========================================================================== */
 
 /* Fonts are served from this site, so no visitor's address goes to a font service. Spectral and Libre Franklin are
@@ -43,34 +44,31 @@
 @font-face { font-family: 'Libre Franklin Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto'); size-adjust: 104.3%; ascent-override: 92.6%; descent-override: 23.6%; line-gap-override: 0%; }
 
 :root {
-  /* Grounds, dark to light. Night is the first screen, the page headings and the footer; the wine red is kept for
-     time limits, so that a visitor learns what it means; deep wine is the closing band. */
-  --night: #1A070C;
-  --night-2: #260A11;
-  --wine-deep: #3A0F18;
-  --wine: #6E1F2E;
-  --ivory: #F5F1E9;
-  --paper: #FBF9F5;
-  --linen: #ECE6DA;
+  /* Grounds. Night is the sky before dawn, ivory the page in daylight and linen the shade beside it */
+  --night: #1B0A10;
+  --night-2: #2B0D17;
+  --ivory: #F6F1E8;
+  --paper: #FBF8F3;
+  --linen: #EEE7DB;
+  --wine: #6B1A2B;
+  --wine-deep: #4A0F1D;
 
-  /* Inks. Brass is for dark grounds, brass-ink is the same metal dark enough to read on ivory. */
-  --ink: #1A1916;
-  --ink-soft: #3B3731;
-  --stone: #5A5246;
-  --brass: #DDBE98;
-  --brass-rule: #A8843E;
+  /* Inks. Gold is for words and numerals on the night, brass draws lines, and brass-ink is dark enough to read on ivory */
+  --ink: #2A181B;
+  --ink-soft: #57453F;
+  --stone: #6A5A50;
+  --brass: #B98F45;
   --brass-ink: #7A5C27;
-  --rose: #D49AA4;
-  --light: #FBF9F5;
-  --light-soft: #E9DFD3;
-  --hair: rgba(58, 15, 24, .20);
-  --hair-strong: rgba(58, 15, 24, .46);
-  --hair-light: rgba(251, 249, 245, .22);
+  --gold: #E9CF9F;
+  --light: #FBF6EE;
+  --light-soft: #E6D8CA;
+  --hair: rgba(107, 26, 43, .17);
+  --hair-strong: rgba(107, 26, 43, .38);
+  --hair-light: rgba(233, 207, 159, .26);
 
   /* Older names, still used by a few inline styles in the pages */
-  --wine-950: var(--night); --wine-900: var(--night-2); --wine-800: var(--wine-deep); --wine-700: var(--wine);
-  --wine-300: var(--rose); --wine-200: var(--light-soft); --wine-100: var(--light);
-  --brass-800: var(--brass-ink); --brass-600: var(--brass-rule); --brass-300: var(--brass);
+  --wine-950: var(--wine-deep); --wine-900: var(--wine-deep); --wine-800: var(--wine-deep); --wine-700: var(--wine);
+  --brass-800: var(--brass-ink); --brass-600: var(--brass); --brass-300: var(--gold);
   --paper-50: var(--paper); --paper-100: var(--ivory); --paper-200: var(--linen);
   --text-strong: var(--ink); --text-body: var(--ink); --text-muted: var(--stone); --text-subtle: var(--stone);
 
@@ -81,18 +79,22 @@
 
   --text-xs: .8125rem;                              /* 13 */
   --text-sm: .9375rem;                              /* 15: notes, sources, captions */
-  --text-base: clamp(1.0625rem, .98rem + .22vw, 1.1875rem);   /* 17 to 19 */
-  --text-read: clamp(1.1875rem, 1.1rem + .3vw, 1.3125rem);    /* 19 to 21: Spectral, for reading */
-  --text-lead: clamp(1.25rem, 1.06rem + .72vw, 1.75rem);      /* 20 to 28 */
-  --text-mid: clamp(1.625rem, 1.2rem + 1.5vw, 2.75rem);       /* 26 to 44 */
-  --text-big: clamp(2.25rem, 1.3rem + 3.9vw, 5.5rem);         /* 36 to 88 */
-  --text-page: clamp(2.5rem, 1.1rem + 5.4vw, 6.75rem);        /* 40 to 108: the heading of an inner page */
+  --text-base: clamp(1.0625rem, 1.02rem + .16vw, 1.125rem);   /* 17 to 18 */
+  --text-read: clamp(1.1875rem, 1.13rem + .2vw, 1.25rem);     /* 19 to 20: Spectral, for reading */
+  --text-row: clamp(1.125rem, 1.05rem + .3vw, 1.3125rem);     /* 18 to 21: names and links that stand in rows */
+  --text-lead: clamp(1.25rem, 1.12rem + .5vw, 1.5625rem);     /* 20 to 25: opening lines and questions */
+  --text-name: clamp(1.4375rem, 1.2rem + .6vw, 1.75rem);      /* 23 to 28: steps, reviews, cards and people */
+  --text-mid: clamp(1.75rem, 1.3rem + 1.35vw, 2.625rem);      /* 28 to 42: a service, a note, a heading inside a text */
+  --text-big: min(clamp(2.125rem, 1.45rem + 2.4vw, 4rem), 11vw);   /* 34 to 64: a section's heading */
+  --text-page: min(clamp(2.375rem, 1.6rem + 2.7vw, 4.5rem), 12vw); /* 38 to 72: the heading of an inner page */
+  --text-figure: min(clamp(3.5rem, 5.3vw, 5.125rem), 18vw);   /* 56 to 82: days, months and the numbers of steps */
 
   /* Space */
-  --m: max(clamp(20px, 5vw, 96px), (100vw - 1520px) / 2);
-  --g: clamp(16px, 1.9vw, 32px);
-  --air: clamp(76px, 9vw, 168px);
-  --max: 1520px;
+  --m: max(clamp(20px, 5vw, 80px), (100vw - 1360px) / 2);
+  --g: clamp(16px, 2vw, 36px);
+  --air: clamp(72px, 8.4vw, 144px);
+  --line: clamp(56px, 5.6vw, 96px);                 /* how far the line of light runs before a heading */
+  --max: 1360px;
 
   --ease: cubic-bezier(.2, .7, .2, 1);
 }

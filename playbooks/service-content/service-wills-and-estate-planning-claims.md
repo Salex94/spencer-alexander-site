@@ -21,9 +21,7 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 | Medical block | Opens with what we prepare; "If you appoint nobody" | POA s 3, personal matter; MTPD ss 26(1), 55(1) to (3) |
 | Who we act for 2 | The repeat of the lead removed; a call prompt for a parent whose memory is failing, "while they may still be able to make these documents" | POA s 23(1)(b), MTPD s 26(1); "may" because capacity is judged decision by decision, POA s 4 |
 | Who we act for 1 | The office address names Box Hill | CLAUDE.md office facts |
-| Lead, fee note | "Our fixed fee for an estate plan for one person is $1,089"; fee note linked to /fees#fee-estate-plan-for-one-person | Fee list approved 9 Nov 2026, unchanged prices |
-| Description, og, JSON-LD, hero meta | The $495 single will and $1,089 estate plan; linked price on the first screen | Fee list |
-| FAQ 1 | "What is the difference between a power of attorney and a medical treatment decision maker?" replaced by "How much does a will cost?", which the playbook allows on this page; the difference stays explained in the two service blocks | Fee list: single will $495, couple $880, estate plan $1,089, testamentary trust from $1,650; "from" never called a fixed fee |
+| FAQ 1 | "What is the difference between a power of attorney and a medical treatment decision maker?" replaced by "How much does a will cost?", which the playbook allows on this page; the difference stays explained in the two service blocks | The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | What to have with you | Eyebrow and heading changed to the first call | Practice |
 | Sources | Unchanged. The Powers of Attorney Act stays named alone, because the page relies on more than eight of its provisions, the rule recorded in DECISIONS.md on 26 Sep 2026; the witnessing change relies on ss 35 and 36 of that Act and s 36 of the MTPD Act, which the line already names | DECISIONS.md, 26 Sep 2026 |
 | Call to action | "we will tell you plainly whether and how we can help and what each document will cost", replacing "One call tells you which documents your family needs" | Rule 36 check B5 in the audit |
@@ -74,7 +72,7 @@ Each was downloaded today as the authorised Word version linked from its legisla
 
 ## Fees
 
-Every figure is copied from fees.html as it stands on 29 Sep 2026, after Spencer's repricing that day: estate plan for one person $1,089 and for a couple $1,980, single will $495, wills for a couple $880, enduring power of attorney $495 per person, medical treatment decision maker appointment $495 per person, will with a testamentary trust from $1,650 and for a couple from $3,025. Only the six single figure fees are in the schema offers. The fee note says that anything fees.html does not list, naming the advance care directive the page mentions, is estimated in writing before substantive work begins.
+Until December 2026 the page gave the fees for a will, a will with a testamentary trust, an estate plan, an enduring power of attorney and the appointment of a medical treatment decision maker, for one person and for a couple. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. The fee note says that anything fees.html does not list, naming the advance care directive the page mentions, is estimated in writing before substantive work begins.
 
 ## Found wrong in law elsewhere on the site
 

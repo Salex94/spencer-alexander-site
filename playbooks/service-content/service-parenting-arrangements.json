@@ -1,169 +1,188 @@
 {
- "slug": "service-parenting-arrangements",
- "hub": "family-law",
- "hub_label": "Family Law",
- "crumb": "Parenting arrangements",
- "service_name": "Parenting arrangements",
- "date": "2026-11-24", "law_month": "2026-11",
- "title": "Parenting and Custody Lawyers Box Hill | Spencer Alexander Lawyers",
- "h1": "Parenting Lawyers in Box Hill, Melbourne",
- "description": "Parenting lawyers in Box Hill for what many still call custody, from parenting plans and consent orders to contested hearings. Your first call is free.",
- "lead": "From our Box Hill office, our lawyers help separated parents settle where the children live, their time with each parent and how major decisions are made, then record it in a parenting plan or consent orders. Where agreement is not possible, we put your case to the court. In Australia, an application for parenting orders generally needs a family dispute resolution certificate, unless the court grants an exemption.",
- "meta": [
-  "Your first call is free, and you speak with a lawyer",
-  "<a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">A fixed fee where arrangements are agreed</a>",
-  "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
-  "Suite 10, 1 Main Street, Box Hill"
- ],
- "urgent": {
-  "strong": "Children kept from you, or about to be taken overseas?",
-  "text": "Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent and make orders to stop a child being taken out of Australia, and it can excuse family dispute resolution where an application is urgent. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent. If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe."
- },
- "brief": {
-  "sources": ["Family Law Act 1975 (Cth)", "Family Law Amendment Act 2023 (Cth)", "Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)"],
-  "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for parents and grandparents in parenting plans, consent orders and court proceedings about children, with the principal overseeing every matter.",
-  "bullets": [
-   "Under the Family Law Act 1975 (Cth), a court making a parenting order treats the child's best interests as the paramount consideration, and there is no presumption of equal shared parental responsibility.",
-   "Each parent has parental responsibility for a child under 18, and separation alone does not change that.",
-   "In Australia, an application for parenting orders generally needs a family dispute resolution certificate, unless the court grants an exemption."
-  ]
- },
- "sections": [
-  {
-   "eyebrow": "Who we act for",
-   "h2": "When families call us about the children.",
-   "paras": [
-    "Most people call soon after separating, when the children are moving between two homes on an arrangement nobody has written down, or one parent wants a pattern the other will not accept. Others have agreed and want it recorded, have orders that no longer fit, or face a move that would make it much harder for the children to see a parent.",
-    "Many people still call these arrangements custody. The law now speaks of parenting orders, which can set out who a child lives with, the time the child spends with other people and who is responsible for making decisions about the child.",
-    "We act for mothers and fathers, and for <a href=\"/insight-grandparents-rights-victoria\">grandparents</a> and others concerned with a child's care, who can apply for parenting orders themselves."
-   ]
+  "slug": "service-parenting-arrangements",
+  "hub": "family-law",
+  "hub_label": "Family Law",
+  "crumb": "Parenting arrangements",
+  "service_name": "Parenting arrangements",
+  "date": "2026-12-25",
+  "law_month": "2026-12",
+  "title": "Parenting and Custody Lawyers Box Hill | Spencer Alexander Lawyers",
+  "h1": "Parenting Lawyers in Box Hill, Melbourne",
+  "description": "Parenting lawyers in Box Hill, Melbourne for what many still call custody, from parenting plans and consent orders to contested hearings and urgent orders.",
+  "lead": "Our lawyers help separated parents settle where the children live and how decisions are made, by agreement where that is possible and in court where it is not.",
+  "meta": [
+    "<a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">A fixed fee where arrangements are agreed</a>",
+    "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
+    "Suite 10, 1 Main Street, Box Hill"
+  ],
+  "urgent": {
+    "strong": "Children kept from you, or about to be taken overseas?",
+    "text": "Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent and make orders to stop a child being taken out of Australia, and it can excuse family dispute resolution where an application is urgent. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent. If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe."
   },
-  {
-   "eyebrow": "How we help",
-   "h2": "What we do in parenting matters.",
-   "items": [
+  "brief": {
+    "sources": [
+      "Family Law Act 1975 (Cth)",
+      "Family Law Amendment Act 2023 (Cth)",
+      "Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)"
+    ],
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for parents and grandparents in parenting plans, consent orders and court proceedings about children, with the principal overseeing every matter.",
+    "bullets": [
+      "Under the Family Law Act 1975 (Cth), a court making a parenting order treats the child's best interests as the paramount consideration, and there is no presumption of equal shared parental responsibility.",
+      "Each parent has parental responsibility for a child under 18, and separation alone does not change that.",
+      "In Australia, an application for parenting orders generally needs a family dispute resolution certificate, unless the court grants an exemption."
+    ]
+  },
+  "sections": [
     {
-     "t": "Parenting plans",
-     "p": "We draft parenting plans, which are written agreements between the parents about where the children live, their time with each parent, holidays and decisions. A plan must be signed and dated, and made free of any threat, duress or coercion. It cannot be enforced as orders can, but a court making orders has regard to the latest plan where that is in the children's best interests."
+      "eyebrow": "Who we act for",
+      "h2": "When families come to us about the children",
+      "paras": [
+        "Most people come to us soon after separating, when the children are moving between two homes on an arrangement nobody has written down, or one parent wants a pattern the other will not accept. Others have agreed and want it recorded, have orders that no longer fit, or face a move that would make it much harder for the children to see a parent.",
+        "Many people still call these arrangements custody. The law now speaks of parenting orders, which can set out who a child lives with, the time the child spends with other people and who is responsible for making decisions about the child.",
+        "We act for mothers and fathers, and for <a href=\"/insight-grandparents-rights-victoria\">grandparents</a> and others concerned with a child's care, who can apply for parenting orders themselves."
+      ]
     },
     {
-     "t": "Consent orders",
-     "p": "Once you agree, we prepare the application and the proposed orders. In the application, each of you tells the court of any concern about abuse, family violence or risk. Consent orders have the same force as orders made after a hearing."
+      "eyebrow": "How we help",
+      "h2": "What we do in parenting matters",
+      "items": [
+        {
+          "t": "Parenting plans",
+          "p": "We draft parenting plans, which are written agreements between the parents about where the children live, their time with each parent, holidays and decisions. A plan must be signed and dated, and made free of any threat, duress or coercion. It cannot be enforced as orders can, but a court making orders has regard to the latest plan where that is in the children's best interests."
+        },
+        {
+          "t": "Consent orders",
+          "p": "Once you agree, we prepare the application and the proposed orders. In the application, each of you tells the court of any concern about abuse, family violence or risk. Consent orders have the same force as orders made after a hearing."
+        },
+        {
+          "t": "Family dispute resolution",
+          "p": "We advise whether you need a certificate or can ask the court for an exemption, prepare you for mediation, and turn any agreement into terms precise enough to work."
+        },
+        {
+          "t": "Court, relocation and urgent orders",
+          "p": "Where agreement is not possible, we apply for or respond to interim and final parenting orders, orders about one parent's <a href=\"/insight-parenting-arrangements#relocation-new-partners-and-grandparents\">relocation</a> with the children, changes to final orders, <a href=\"/insight-child-not-returned\">recovery orders</a> and orders to stop a child being taken out of Australia. If you are in immediate danger, call <a href=\"tel:000\">000</a>.",
+          "id": "court"
+        }
+      ]
     },
     {
-     "t": "Family dispute resolution",
-     "p": "We advise whether you need a certificate or can ask the court for an exemption, prepare you for mediation, and turn any agreement into terms precise enough to work."
-    },
-    {
-     "t": "Court, relocation and urgent orders",
-     "p": "Where agreement is not possible, we apply for or respond to interim and final parenting orders, orders about one parent's <a href=\"/insight-parenting-arrangements#relocation-new-partners-and-grandparents\">relocation</a> with the children, changes to final orders, <a href=\"/insight-child-not-returned\">recovery orders</a> and orders to stop a child being taken out of Australia. If you are in immediate danger, call <a href=\"tel:000\">000</a>."
+      "eyebrow": "How a matter begins",
+      "h2": "What to have ready when you contact us",
+      "paras": [
+        "Whatever you have to hand: any parenting plan or court orders, any <a href=\"/service-intervention-orders\">intervention order</a>, letters from the other parent or their lawyer, a note of the current arrangements, and your questions. If you have little on paper, that is fine too, and you can tell us in your own words how the children's time is shared now.",
+        "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
+      ]
     }
-   ]
+  ],
+  "process": {
+    "eyebrow": "What to expect",
+    "h2": "How a parenting matter moves forward",
+    "steps": [
+      {
+        "t": "Family dispute resolution first",
+        "d": "Where it is safe, you try family dispute resolution first, since an application needs the practitioner's certificate or an exemption from the court."
+      },
+      {
+        "t": "Agreement made formal",
+        "d": "An agreement is recorded in a parenting plan or filed as an application for consent orders, which the court can make, seek more information about, or dismiss."
+      },
+      {
+        "t": "A decision by the court",
+        "d": "Otherwise the application is filed with the certificate or an exemption request and the Notice of Child Abuse, Family Violence or Risk that every parenting application needs, and the court decides, treating the children's best interests as paramount."
+      }
+    ]
   },
-  {
-   "eyebrow": "Your first call",
-   "h2": "What to have with you when you call.",
-   "paras": [
-    "Whatever you have to hand: any parenting plan or court orders, any <a href=\"/service-intervention-orders\">intervention order</a>, letters from the other parent or their lawyer, a note of the current arrangements, and your questions. If you have little on paper, that is fine too. The first conversation is about understanding your situation, not testing your paperwork.",
-    "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-   ]
+  "fee": {
+    "t": "A fixed fee for agreed arrangements",
+    "rows": [
+      [
+        "Consent orders",
+        "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. The fee covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into."
+      ],
+      [
+        "With property as well",
+        "If you have agreed how to divide your property as well, one application can cover both."
+      ],
+      [
+        "A parenting plan",
+        "We also draw up parenting plans for a fixed fee, from arrangements you have already agreed, with one round of changes included."
+      ],
+      [
+        "What the Court charges",
+        "The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."
+      ],
+      [
+        "What we estimate instead",
+        "A disputed matter, court proceedings and anything else are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">fees page</a> explains."
+      ]
+    ]
+  },
+  "related": [
+    {
+      "href": "/insight-parenting-arrangements",
+      "label": "Parenting arrangements after separation: how the law decides what is best"
+    },
+    {
+      "href": "/insight-parenting-consent-orders",
+      "label": "We agree on the children. Do we need a lawyer for consent orders?"
+    },
+    {
+      "href": "/insight-child-not-returned",
+      "label": "My ex will not return the children. What can I do?"
+    },
+    {
+      "href": "/insight-grandparents-rights-victoria",
+      "label": "Grandparents' rights in Victoria: can you apply to see your grandchildren?"
+    },
+    {
+      "href": "/insight-intervention-orders",
+      "label": "Intervention orders in Victoria: protection, process and your options"
+    },
+    {
+      "href": "/insight-child-support-australia",
+      "label": "How is child support calculated in Australia?"
+    },
+    {
+      "href": "/family-law",
+      "label": "All family law services"
+    }
+  ],
+  "faq_h2": "Common questions about parenting arrangements",
+  "faqs": [
+    {
+      "q": "Do the children have to spend equal time with each of us?",
+      "a": "No. The Family Law Act 1975 (Cth) does not start from equal time or any other split, and since May 2024 there has been no presumption of equal shared parental responsibility. The court weighs the matters the Act lists for the particular child, starting with the safety of the child and their carers, and equal time remains possible where it is in the child's best interests."
+    },
+    {
+      "q": "Do we have to try mediation before going to court?",
+      "a": "Usually. Under the Family Law Act 1975 (Cth), unless the court grants an exemption, an application for parenting orders needs a family dispute resolution certificate, which a practitioner can also give if the other parent refuses or fails to attend. Exemptions are available for urgent applications and applications made by consent, among others. The court can also grant one where it is satisfied there are reasonable grounds to believe that a party has committed family violence or abused the child, that there is a risk of family violence by a party, or that the child would be at risk of abuse if the application were delayed. If you are in immediate danger, call <a href=\"tel:000\">000</a>."
+    },
+    {
+      "q": "Is there a time limit for parenting orders?",
+      "a": "The Family Law Act 1975 (Cth) sets no deadline, but no parenting order can be made for a child who is 18 or over, is or has been married, or is in a de facto relationship. Before filing, the court's rules expect you, where it is safe, to try family dispute resolution and, if that fails, to give written notice of the orders you will seek, with a genuine offer and at least 14 days to reply."
+    },
+    {
+      "q": "Can I move away with the children?",
+      "a": "You should not, without the other parent's agreement or a court order, if the move would make it significantly harder for the children to spend time with that parent. The Family Law Act 1975 (Cth) treats that as a major long-term issue. Where it is safe, parents are encouraged to consult each other about it, and where a parenting order provides for joint decision-making, they must consult and genuinely try to decide together. Moving first and asking later can seriously damage your case."
+    },
+    {
+      "q": "What if the other parent is keeping the children from me?",
+      "a": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise, contact us the day it happens. Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent, deal with a breach of existing orders, and excuse family dispute resolution where an application is urgent."
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2023A00087/latest\" rel=\"noopener\" target=\"_blank\">Family Law Amendment Act 2023 (Cth)</a>, Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 2.04, 4.01, 4.02, 10.04, 10.05 and 10.07, and Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, section 2.02 and Schedule 1, item 6.",
+  "cta": {
+    "lead": "Tell us how the children's time is shared now and what you want to change, and we will tell you plainly whether and how we can help and what it is likely to cost.",
+    "safe": true
+  },
+  "rail_quiet": {
+    "t": "Checklist: your first 30 days after separation",
+    "d": "Safety, finances, the children, your will, and the deadlines to diarise, in one printable guide.",
+    "links": [
+      {
+        "href": "/resource-separation-first-30-days",
+        "label": "Get the checklist"
+      }
+    ]
   }
- ],
- "process": {
-  "eyebrow": "What to expect",
-  "h2": "How a parenting matter moves forward.",
-  "steps": [
-   {
-    "t": "Family dispute resolution first",
-    "d": "Where it is safe, you try family dispute resolution first, since an application needs the practitioner's certificate or an exemption from the court."
-   },
-   {
-    "t": "Agreement made formal",
-    "d": "An agreement is recorded in a parenting plan or filed as an application for consent orders, which the court can make, seek more information about, or dismiss."
-   },
-   {
-    "t": "A decision by the court",
-    "d": "Otherwise the application is filed with the certificate or an exemption request and the Notice of Child Abuse, Family Violence or Risk that every parenting application needs, and the court decides, treating the children's best interests as paramount."
-   }
-  ]
- },
- "fee": {
-  "t": "A fixed fee for agreed arrangements.",
-  "rows": [
-     ["Consent orders", "We prepare consent orders for agreed parenting arrangements for a fixed fee, confirmed in writing before any substantive work begins. It covers advice on what you have agreed, the application and proposed orders, filing and the sealed orders, where there are no family violence or child safety concerns for the court to look into."],
-     ["With property as well", "If you have agreed how to divide your property as well, one application can cover both, for less than two separate ones."],
-     ["A parenting plan", "We also draw up parenting plans for a fixed fee, from arrangements you have already agreed, with one round of changes included."],
-     ["What the Court charges", "The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is paid to it directly."],
-     ["What we estimate instead", "A disputed matter, court proceedings and anything else are estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-consent-orders-for-agreed-parenting-arrangements\">fees page</a> explains."]
-   ]
- },
- "related": [
-  {
-   "href": "/insight-parenting-arrangements",
-   "label": "Parenting arrangements after separation: how the law decides what is best"
-  },
-  {
-   "href": "/insight-parenting-consent-orders",
-   "label": "We agree on the children. Do we need a lawyer for consent orders?"
-  },
-  {
-   "href": "/insight-child-not-returned",
-   "label": "My ex will not return the children. What can I do?"
-  },
-  {
-   "href": "/insight-grandparents-rights-victoria",
-   "label": "Grandparents' rights in Victoria: can you apply to see your grandchildren?"
-  },
-  {
-   "href": "/insight-intervention-orders",
-   "label": "Intervention orders in Victoria: protection, process and your options"
-  },
-  {
-   "href": "/insight-child-support-australia",
-   "label": "How is child support calculated in Australia?"
-  },
-  {
-   "href": "/family-law",
-   "label": "All family law services"
-  }
- ],
- "faq_h2": "Common questions about parenting arrangements.",
- "faqs": [
-  {
-   "q": "Do the children have to spend equal time with each of us?",
-   "a": "No. The Family Law Act 1975 (Cth) does not start from equal time or any other split, and since May 2024 there has been no presumption of equal shared parental responsibility. The court weighs the matters the Act lists for the particular child, starting with the safety of the child and their carers, and equal time remains possible where it is in the child's best interests."
-  },
-  {
-   "q": "Do we have to try mediation before going to court?",
-   "a": "Usually. Under the Family Law Act 1975 (Cth), unless the court grants an exemption, an application for parenting orders needs a family dispute resolution certificate, which a practitioner can also give if the other parent refuses or fails to attend. Exemptions are available for urgent applications and applications made by consent, among others. The court can also grant one where it is satisfied there are reasonable grounds to believe that a party has committed family violence or abused the child, that there is a risk of family violence by a party, or that the child would be at risk of abuse if the application were delayed. If you are in immediate danger, call <a href=\"tel:000\">000</a>."
-  },
-  {
-   "q": "Is there a time limit for parenting orders?",
-   "a": "The Family Law Act 1975 (Cth) sets no deadline, but no parenting order can be made for a child who is 18 or over, is or has been married, or is in a de facto relationship. Before filing, the court's rules expect you, where it is safe, to try family dispute resolution and, if that fails, to give written notice of the orders you will seek, with a genuine offer and at least 14 days to reply."
-  },
-  {
-   "q": "Can I move away with the children?",
-   "a": "You should not, without the other parent's agreement or a court order, if the move would make it significantly harder for the children to spend time with that parent. The Family Law Act 1975 (Cth) treats that as a major long-term issue. Where it is safe, parents are encouraged to consult each other about it, and where a parenting order provides for joint decision-making, they must consult and genuinely try to decide together. Moving first and asking later can seriously damage your case."
-  },
-  {
-   "q": "What if the other parent is keeping the children from me?",
-   "a": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us the day it happens. Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent, deal with a breach of existing orders, and excuse family dispute resolution where an application is urgent."
-  }
- ],
- "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2023A00087/latest\" rel=\"noopener\" target=\"_blank\">Family Law Amendment Act 2023 (Cth)</a>, Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 2.04, 4.01, 4.02, 10.04, 10.05 and 10.07, and Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, section 2.02 and Schedule 1, item 6.",
- "cta": {
-  "eyebrow": "Talk to us early",
-  "title": "Speak with a parenting lawyer.",
-  "lead": "Tell us how the children's time is shared now and what you want to change, and we will tell you plainly whether and how we can help and what it is likely to cost. If it is not safe for us to email you or leave a message, the enquiry form lets you say so, and we reply only in the way you tell us is safe."
- },
- "rail_quiet": {
-  "t": "Free checklist: your first 30 days after separation.",
-  "d": "Safety, finances, the children, your will, and the deadlines to diarise, in one printable guide.",
-  "links": [
-   {
-    "href": "/resource-separation-first-30-days",
-    "label": "Get the checklist"
-   }
-  ]
- }
 }

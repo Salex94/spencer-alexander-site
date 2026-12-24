@@ -19,9 +19,8 @@ Read today on legislation.vic.gov.au, each the version marked In force:
 | Acting for sellers | The fourth statement of the seller's release from the lease removed; it stays in the In brief box and FAQ 3 | RLA s 62, unchanged wording elsewhere |
 | Transferring the lease | Split into steps for a seller and for a buyer, linking the commercial leases page | RLA ss 60, 61 |
 | Who we act for 1 | Split; "In each case it is better to speak with us before anything is signed, because a signed contract binds you" | Practice |
-| Fee note | "Our fee for reviewing a contract to buy a business is from $1,210 including GST", with "the seller's disclosure" for "the vendor's", linked to /fees#fee-review-of-a-contract-to-buy-a-business | Fee list approved 9 Nov 2026, price unchanged; never called a fixed fee |
+| Fee note | How a review of a contract to buy a business is charged, with "the seller's disclosure" for "the vendor's" | Fee list approved 9 Nov 2026. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | FAQ 5 | The fees page link points to the review's own row | fees.html |
-| Description, og, JSON-LD, hero meta | The $1,210 review price, linked on the first screen | Fee list |
 | What to have with you | Heading changed | Practice |
 | Call to action | "we will tell you plainly whether and how we can help and what it is likely to cost", replacing "what needs checking", which read as advice on the free call | Rule 36 check B5 in the audit |
 
@@ -71,7 +70,7 @@ Read today on legislation.vic.gov.au, each the version marked In force:
 
 ## Fees
 
-Only fees.html's "Review of a contract to buy a business, from $1,210", with its scope and "A franchise or a purchase of shares costs more". It is never called a fixed fee. Settlement work, anything for a seller and any dispute are stated as estimated in writing before substantive work begins, matching fees.html's closing line for the commercial section. No offers in schema, because there is no single figure fee.
+Until December 2026 the page gave the fee for reviewing a contract to buy a business, with its scope and "A franchise or a purchase of shares costs more", and never called it a fixed fee. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. Settlement work, anything for a seller and any dispute are stated as estimated in writing before substantive work begins.
 
 ## The In brief line, 23 November 2026
 

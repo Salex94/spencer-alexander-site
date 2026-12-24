@@ -4,10 +4,12 @@
     python3 playbooks/redesign-2026-12/release-dates.py            today in Melbourne
 
 The FAQ page, the three practice hubs, the fees page and the service pages carry a visible or marked up date for their
-own words, so they are stamped. Articles, checklists and the other pages changed only in what they say about the firm,
-so their sitemap date moves, with the About page's date in its markup, and nothing says their law was read again. An
-article published within the last fortnight keeps the date it has, because the gate holds a new article's sitemap date to
-its dateModified. The privacy page says in words which day its version is dated, so that sentence moves too.
+own words, so they are stamped, and the month their law was read stays as it is. The articles and checklists whose
+statements of law were made exact on 25 December 2026 carry that day already. The others, and the other pages, changed only
+in what they say about the firm, so their sitemap date moves, with the About page's date in its markup, and nothing says
+their law was read again. An article dated within the last fortnight keeps the date it has, because the gate holds a new
+article's sitemap date to its dateModified. The privacy page says in words which day its version is dated, so that sentence
+moves too.
 """
 import glob, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone

@@ -24,8 +24,8 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 | Consent orders block | "In the application, each of you tells the court of any concern about abuse, family violence or risk", separated from the force of consent orders | Rules r 10.05(3), (4), (6)(c) |
 | FAQ 2 | The exemptions sentence split in two, every limb kept | FLA s 60I(9)(a)(i), (b)(i) to (iv), (d) |
 | What to have with you | Heading changed; the repeated free call sentence removed | Practice |
-| Fee note and schema offers | "Our fixed fee for consent orders for agreed parenting arrangements is $3,025"; new: "Consent orders for property and parenting arrangements together are $3,850 including GST, on the same assumptions as the two separate fees"; parenting plan from $1,452 "with one round of changes"; link to /fees#fee-consent-orders-for-agreed-parenting-arrangements; an Offer for 3850 | Fee list Spencer approved on 9 Nov 2026 and the central pass's fees.html, whose new row reads "with everything the two prices above include and on the same assumptions as each" |
-| Description, og, JSON-LD, hero meta | "what many still call custody" and the $3,025 consent orders fee, linked on the first screen | Fee list; FLA s 111B(2) |
+| Fee note | That consent orders for agreed parenting arrangements and a parenting plan are charged as fees.html explains | Fee list approved 9 Nov 2026. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
+| Description, og, JSON-LD | "what many still call custody" | FLA s 111B(2) |
 | Call to action | "we will tell you plainly whether and how we can help and what the next step will cost", replacing "One call tells you where you stand" | Rule 36 check B5 in the audit |
 | Sources | Unchanged: the Family Law Act stays named alone under the more than eight provisions rule | DECISIONS.md, 26 Sep 2026 |
 
@@ -75,7 +75,7 @@ The Sources line names the Family Law Act alone, because the page relies on more
 | FAQ 5 | The court can order a child's return to a parent. | FLA s 67Q(a)(i), s 67U, with best interests paramount under s 67V |
 | FAQ 5 | The court can deal with a breach of existing orders. | FLA Part VII, Division 13A |
 | FAQ 5 | The court can excuse family dispute resolution where an application is urgent. | FLA s 60I(9)(d) |
-| Fee paragraph | Consent orders for agreed parenting arrangements $3,025 including GST, consent orders for property and parenting together $3,850 including GST (added 9 Nov 2026), and a parenting plan from $1,452 including GST with one round of changes, with the scope and assumptions fees.html gives. | fees.html as at 28 Sep 2026 and the fee list approved 9 Nov 2026; only the single figure fees are in `offers` |
+| Fee paragraph | How consent orders for agreed parenting arrangements, consent orders for property and parenting together and a parenting plan are charged, with their scope and assumptions | The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | Fee paragraph | The court's filing fee is separate and paid to it directly. | Family Law (Fees) Regulations 2022 Sch 1 item 6. From 23 Nov 2026 the page states the fee, $215 since 1 July 2026, from gazette notice C2026G00343 as recorded in `charges` in playbooks/fees.json |
 
 ## Advice and practice statements, not law

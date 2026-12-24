@@ -161,8 +161,8 @@ def main():
     check("article linked from its practice page",
           bool(hub) and ('href="%s"' % purl) in read(hub), hub or "unknown section")
 
-    teaser = idx[idx.find("Guidance you can use."):]
-    teaser = teaser[:teaser.find("Read all insights")]
+    teaser = re.search(r'<section class="home-insights" id="home-insights".*?</section>', idx, re.S)
+    teaser = teaser.group(0) if teaser else ""
     check("homepage teaser has exactly 3 cards", teaser.count('class="post-card"') == 3,
           str(teaser.count('class="post-card"')))
     cards = re.findall(r'href="(/insight-[^"#?]+)"', teaser)
@@ -263,6 +263,16 @@ def main():
     rc = os.system("python3 scripts/check-article-images.py >/dev/null 2>&1")
     check("every article has its own photograph", rc == 0,
           "run scripts/check-article-images.py for detail")
+
+    # A page marked as changed after it was published shows readers the same day (25 Dec 2026)
+    unseen = []
+    for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html")):
+        h = read(f)
+        first, last = [re.search(r'"%s":\s*"([^"]+)"' % k, h).group(1) for k in ("datePublished", "dateModified")]
+        said = re.search(r'updated <time datetime="([^"]+)"', h)
+        if (said.group(1) if said else first) != last:
+            unseen.append(f)
+    check("articles and checklists show the day they were updated", not unseen, "; ".join(unseen[:3]))
 
     # ---- resource pages (added 1 Sep 2026: the gate was blind to them) ---
     for rf in sorted(glob.glob("resource-*.html")):
@@ -510,38 +520,26 @@ def main():
                         sdrift.append("%s differs: %s" % (f, name[:30]))
     check("FAQ schema answers match the visible answers (site-wide)", not sdrift, "; ".join(sdrift[:3]))
 
-    # The header practice menus list each hub's six services on every page
-    # (the propagation script once matched a pattern the hubs no longer had
-    # and pushed empty menus to every page; nobody noticed for a day).
-    svc_ids = {hub: re.findall(r'<div class="svc" id="(svc-[^"]+)"', read(hub + ".html"))
-               for hub in ("family-law", "wills-and-estates", "commercial-law")}
-    svc_page = {}
-    part_pages = ("/service-debt-recovery",)
-    for hub in svc_ids:
-        svc_page[hub] = {}
-        for blk_id, blk in re.findall(r'<div class="svc" id="(svc-[^"]+)">(.*?)</div>', read(hub + ".html"), re.S):
-            sp = re.search(r'href="(/insight-business-structures|/service-[a-z0-9-]+)"', blk)
-            if sp:
-                svc_page[hub][blk_id] = sp.group(1)
+    # The header's practice menus carry the two lists that open each practice page, advice and disputes, on every page
+    # (the propagation script once matched a pattern the hubs no longer had and pushed empty menus to every page;
+    # nobody noticed for a day). Each hub still has its six services beneath them.
     menu_bad = []
+    lists = {}
+    for hub in ("family-law", "wills-and-estates", "commercial-law"):
+        h = read(hub + ".html")
+        both = re.search(r'<div class="both">.*?</section>', h, re.S)
+        lists[hub] = [("/" + hub if to.startswith("#") else "") + to
+                      for ul in re.findall(r"<ul>.*?</ul>", both.group(0) if both else "", re.S) for to in re.findall(r'<li><a href="([^"]+)">', ul)]
+        if len(re.findall(r'<div class="svc" id="svc-[^"]+"', h)) != 6 or len(lists[hub]) != 10:
+            menu_bad.append("%s has %d entries" % (hub, len(lists[hub])))
     for f in sorted(glob.glob("*.html")):
-        h = read(f)
-        if '<nav class="site-nav"' not in h:
-            continue
-        nav = re.search(r'<nav class="site-nav".*?</nav>', h, re.S)
-        for hub, ids in svc_ids.items():
-            # each menu entry is the hub anchor, or the service page its hub block links (28 Sep 2026)
-            # and a page that covers only part of its block follows the block's own entry (PART in propagate-chrome.py)
-            want = []
-            for i in ids:
-                own, block = svc_page[hub].get(i), "/%s#%s" % (hub, i)
-                want += [block, own] if own in part_pages else [own or block]
-            menu = re.search(r'<div class="site-nav__group"><a href="/%s"[^>]*>[^<]*</a>\s*<div class="site-nav__menu"><strong>[^<]*</strong>(.*?)<a class="site-nav__all"' % hub, nav.group(0) if nav else "", re.S)
-            # a service page marks its own entry as the current page, so an entry may carry a class and aria-current
-            links = re.findall(r'<a href="([^"]+)"(?: class="is-active" aria-current="page")?>', menu.group(1)) if menu else []
-            if len(ids) != 6 or links != want:
+        nav = re.search(r'<nav class="site-nav site-nav--work".*?</nav>', read(f), re.S)
+        for hub, want in lists.items():
+            menu = re.search(r'<div class="site-nav__group"><a href="/%s"[^>]*>[^<]*</a>\s*<div class="site-nav__menu">(.*?)<a class="site-nav__all"' % hub, nav.group(0) if nav else "", re.S)
+            links = re.findall(r'<a href="([^"]+)"(?: class="is-active"(?: aria-current="page")?)?>', menu.group(1)) if menu else []
+            if links != want:
                 menu_bad.append("%s %s %d" % (f, hub, len(links)))
-    check("practice menus list six services on every page", not menu_bad, "; ".join(menu_bad[:3]))
+    check("practice menus show both sides of each practice area on every page", not menu_bad, "; ".join(menu_bad[:3]))
 
     # Any other "as at Month YYYY" inside an article must agree with its
     # currency line (the child support article once carried two months).
@@ -613,10 +611,34 @@ def main():
     key_bad = [f for f in sorted(glob.glob("*.html")) if keys_of(read(f)) != home_keys]
     check("every page carries the home page's stylesheet and script keys", len(home_keys) == 3 and not key_bad,
           ", ".join(key_bad[:4]))
-    rail = re.search(r'<p class="rail-card__meta">(.*?)</p>', read("_article-template.html"), re.S)
-    rail_bad = [f for f in sorted(glob.glob("*.html"))
-                if any(t != rail.group(1) for t in re.findall(r'<p class="rail-card__meta">(.*?)</p>', read(f), re.S))] if rail else ["_article-template.html"]
-    check("every rail card ends with the template's line", not rail_bad, ", ".join(rail_bad[:4]))
+
+    # Every page that asks for an enquiry ends in the same few lines, the number, the button and its own sentence, over the
+    # scene it opened on, now in the morning (25 Dec 2026). A page of the older design has none of them and fails.
+    SCENES = {"commercial": "city", "estates": "estates", "family": "family", "firm": "firm"}
+    close_bad = []
+    for f in sorted(glob.glob("*.html")):
+        h = read(f)
+        if "aside class=\"rail" in h or "rail-card" in h or "pagehero__emblem" in h:
+            close_bad.append(f + " keeps part of the older design")
+        if f in ("404.html", "thank-you.html", "thank-you-subscribe.html"):
+            continue
+        end = re.search(r'<(section|div) class="close(?: close--bare)?".*?</\1>\s*</main>', h, re.S)
+        if not end:
+            close_bad.append(f + " has no close")
+            continue
+        end = end.group(0)
+        if "close--bare" not in end and ('href="tel:+61391258355" aria-label="Call (03) 9125 8355">(03) 9125 8355</a>' not in end
+                                         or not re.search(r'<a class="btn btn--outline" href="(?:(?:/contact)?#enquiry">Send an enquiry|mailto:[^"]+">Email a referral)</a>', end)
+                                         or end.count('<p class="lead">') != 1):
+            close_bad.append(f + " closes without the number, the enquiry button or its one sentence")
+        # the picture the page opens on and the picture it closes on are the same scene at two hours of one morning
+        top = re.search(r'<div class="masthead__pic">.*?assets/dawn/([a-z{}A-Z]+)-(?:wide|low|tall)-', h, re.S)
+        low = re.search(r'assets/dawn/([a-z{}A-Z]+)-morning-', end)
+        opens = top.group(1) if top else "commercial" if f == "index.html" else ""
+        if not low or SCENES.get(opens, opens) != low.group(1):
+            close_bad.append("%s opens on %s and closes on %s" % (f, opens or "nothing", low.group(1) if low else "nothing"))
+    check("every page opens and closes on its own scene, with the number and the enquiry button", not close_bad,
+          "; ".join(close_bad[:4]))
 
     # One firm entity: every JSON-LD object carrying the #firm @id must agree
     # with the full node on index.html on every property it repeats.
@@ -733,6 +755,59 @@ def main():
             ai_bad.append("%s mentions %r" % (f, m.group(0)))
     check("no mention of AI anywhere on the site", not ai_bad, "; ".join(ai_bad[:4]))
 
+    # Nothing sells (Spencer, 25 December 2026). No page, content file, llms.txt, feed, script or contact card says that a
+    # call or a meeting with the firm is free or carries no obligation, that a visitor speaks with a lawyer, or that a reply
+    # comes by a promised time. Each sentence is read by itself, in the page and in its markup, so that ordinary words pass:
+    # a period of business days in a statement of law, what happens at a first meeting with a lawyer, a tax-free lump sum,
+    # the duty lawyer at a court, and a helpline that is free to call.
+    MEET = r"\b(?:call|conversation|consultation|meeting|appointment|chat|discussion)s?\b"
+    LAWYER = r"(?:a|an|our|one of our|the firm's|senior)\s+(?!(?:duty|independent|separate|different|legal aid)\b)(?:\w+\s+){0,2}?lawyers?\b(?!\s+of\s+(?:your|their)\s+own\b)"
+    FREE = [re.compile(x, re.I) for x in (
+        MEET + r"[^.?!]{0,50}?\b(?:is|are|comes?)\s+(?:\w+\s+){0,2}?(?:free|complimentary)\b(?!\s+(?:to|from)\b)",
+        r"\b(?:free|complimentary)(?:,?\s+(?:and|first|initial|introductory|confidential|phone|telephone|video|legal|no[- ]obligation|\d+[- ]minute))*\s+" + MEET,
+        MEET + r"[^.?!]{0,30}?\b(?:(?:carr(?:y|ies)|with|at|of|is)\s+no|without(?:\s+any)?)\s+(?:obligation|cost|charge)\b",
+        r"\bno[- ]obligation\s+(?:\w+\s+)?(?:" + MEET + r"|enquir|quote|assessment|review|advice)|\bobligation[- ]free\b",
+        MEET + r"[^.?!]{0,30}?\b(?:costs?\s+(?:you\s+)?nothing|nothing\s+to\s+pay)\b",
+        r"\b(?:no\s+(?:charge|cost|fee)|(?:not|never|don't)\s+charge(?:\s+you)?)\s+for\s+(?:\w+\s+){1,3}?" + MEET)]
+    LAWYERS = [re.compile(x, re.I) for x in (
+        r"(?:^|\b(?:you|and|or|then|callers?|clients?|visitors?|(?<!right )to)\s+)(?:(?:please|you'll|will|can|may|should|always|also|first|then)\s+)*"
+        r"(?:speaks?|talks?|deals?)\s+(?:(?:directly|straight|immediately|first|today|now|it|things|this|through|over)\s+)*(?:with|to)\s+" + LAWYER,
+        r"\b(?:a|our|one of our)\s+(?:\w+\s+)?lawyers?\s+(?:(?:will|can|may|always|personally|then)\s+)*(?:(?:calls?|rings?|phones?)\s+you\b|picks?\s+up\b|"
+        r"(?:answers?|reads?|returns?|takes?)\s+(?:(?:the|your|every|each|all)\s+(?:\w+\s+)?(?:phone|telephone|calls?|enquir\w+)|(?:your|every|each|all)\s+(?:emails?|messages?))\b|"
+        r"repl(?:y|ies)\b(?=\s*$|[.,;]|\s+(?:to\s+(?:you|every|each|all)\b|within|the\s+same|the\s+next)))",
+        r"\b(?:enquir\w+|calls?|emails?|messages?|telephone|phone)\b[^.?!]{0,40}?\b(?:(?:answered|read|returned|taken|handled)\s+by|(?:goes|go|comes?)\s+(?:straight\s+|directly\s+)?to)\s+" + LAWYER)]
+    WHEN = (r"(?:(?:(?:within|in|inside|under|by|on)\s+)?(?:the\s+)?(?:same|next)\s+(?:business\s+|working\s+)?day\b|(?:within|in|inside|under)\s+(?:just\s+|only\s+)?"
+            r"(?:(?:one|two|three|[123]|a|a\s+single|a\s+few)\s+(?:business\s+|working\s+)?days?|(?:an|one|the|a\s+few|24|48)\s+hours?)\b)")
+    PROMISES = [re.compile(x, re.I) for x in (
+        r"(?<!\bus )\b(?:within|in|inside|under)\s+(?:just\s+|only\s+)?(?:one|1|a(?:\s+single)?)\s+(?:business|working)\s+day\b",
+        r"^(?:one|1|a\s+single)\s+(?:business|working)\s+day\W*$|\b(?:one|1|single|24|same)[- ](?:business[- ]|working[- ])?(?:day|hour)[- ](?:reply|response|answer|turn\s?-?around)\b",
+        r"\b(?:we|enquir\w+|calls?|emails?|messages?)\b[^.?!]{0,60}?\b(?:repl(?:y|ies|ied)|respond(?:s|ed)?|answer(?:s|ed)?|return(?:s|ed)?|get\s+back|be\s+in\s+touch|(?:call|phone|ring)\s+you)\b[^.?!]{0,40}?" + WHEN,
+        r"\b(?:(?:an?|our|the)\s+(?:\w+\s+)?(?:reply|response|answer)|hear\s+from\s+us)\b[^.?!]{0,30}?" + WHEN)]
+    OURS = re.compile(r"\b(?:we|us|our|enquir\w+|your\s+(?:call|email|message))\b", re.I)
+    LAW = re.compile(r"\b(?:must|ha(?:s|ve)\s+to|requires?|required|Act|Regulations|Rules|sections?|[Cc]ourt|[Rr]egistry|[Rr]egistrar|[Tt]ribunal|VCAT|ASIC|landlord|tenant|employer|bank|fund|creditor)\b")
+    THEIRS = re.compile(r"\b(?:1800|1300|Legal\s+Aid|Public\s+Advocate|Lifeline|[Hh]elpline|community\s+legal|Relationship\s+Centre)")
+
+    def sells(text):
+        """The first sentence of a page or a file that sells in one of these ways, or None."""
+        text = re.sub(r"<style.*?</style>|<svg.*?</svg>|<!--.*?-->", " ", text, flags=re.S)
+        whole = re.sub(r"</?(?:a|abbr|b|em|i|small|span|strong|time)\b[^>]*>", "", text)
+        for view in (text, whole):
+            for one in re.split(r"(?<=[.?!])\s+|\n\s*\n|[<>\"\u201c\u201d|]|\\n", view):
+                one = " ".join(html_unescape(one).replace("\u2019", "'").split())
+                if any(x.search(one) for x in LAWYERS) or (any(x.search(one) for x in FREE) and (OURS.search(one) or not THEIRS.search(one))):
+                    return one
+                # a promised time, unless the sentence states a duty or a period the law sets on somebody else
+                if any(x.search(one) for x in PROMISES) and (OURS.search(one) or not LAW.search(one)):
+                    return one
+        return None
+
+    sell_bad = []
+    for f in sorted(glob.glob("*.html")) + sorted(glob.glob("playbooks/service-content/*.json")) + ["llms.txt", "feed.xml", "scripts/site.js"] + glob.glob("assets/*.vcf"):
+        said = sells(read(f)) if os.path.exists(f) else None
+        if said:
+            sell_bad.append("%s says %r" % (f, said[:110]))
+    check("nothing says a call is free, that you speak with a lawyer or when a reply comes", not sell_bad, "; ".join(sell_bad[:4]))
+
     # Quotation marks (24 Dec 2026). The site's fonts draw the keyboard apostrophe as a curly one, but a font cannot tell an
     # opening quotation mark from a closing one, so the words themselves carry the curly pair.
     quote_bad = []
@@ -829,6 +904,18 @@ def main():
                 webp_bad.append("%s %s has no 520 pixel copy: python3 scripts/make-webp.py --photo" % (f, src))
     check("every in-page photograph has a WebP sibling", not webp_bad, "; ".join(webp_bad[:3]))
 
+    # The picture an article names for a shared link and in its markup is its own photograph, 1200 by 630, on the firm's
+    # own site, so a search engine credits the firm with it and it cannot vanish with its source (24 Dec 2026).
+    share_bad = []
+    for f in sorted(glob.glob("insight-*.html")):
+        h = read(f)
+        named = set(re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"', h)) | set(re.findall(r'"image": "([^"]+)"', h))
+        shown = re.search(r'<figure class="article-figure">[\s\S]*?<img src="assets/photos/(\d+)', h)
+        want = "https://www.spenceralexander.com.au/assets/photos/%s-1200.jpg" % (shown.group(1) if shown else "?")
+        if named != {want} or not os.path.exists(want.split(".com.au/")[1]):
+            share_bad.append("%s names %s" % (f, ", ".join(sorted(named - {want})) or "a picture that is not there"))
+    check("an article's shared picture is its own photograph on this site", not share_bad, "; ".join(share_bad[:3]))
+
     # A screen reader hears a card by its title, so every card names itself by its own article, and no page uses one id
     # twice or points at one it does not have (24 Dec 2026)
     names_bad = []
@@ -846,19 +933,34 @@ def main():
                 names_bad.append("%s card %s" % (f, (re.findall(r'href="([^"]+)"', card) or ["with no link"])[0]))
     check("every id is used once and every card's title is its one link", not names_bad, "; ".join(names_bad[:3]))
 
-    # An article's or a checklist's heading carries its practice area's figure (24 Dec 2026)
-    FIGURES = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
-    figure_bad = []
-    for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html")):
+    # An article's, a checklist's and a service page's heading stands over its practice area's own scene (24 and 25 Dec 2026)
+    SCENE_OF = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
+    HUB_SCENE = {"commercial-law": "commercial", "wills-and-estates": "estates", "family-law": "family"}
+    scene_bad = []
+    for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html") + glob.glob("service-*.html") + [h + ".html" for h in HUB_SCENE]):
         h = read(f)
+        head = re.search(r'<section class="masthead.*?</section>', h, re.S)
+        head = head.group(0) if head else ""
         area = re.search(r'<span class="post-cat[^"]*">(?:<a href="[^"]+">)?([^<]+)<', h)
-        want = FIGURES.get(area.group(1).strip() if area else "")
-        if not want or 'pagehero__emblem--%s" src="assets/emblems/%s.svg"' % (want, want) not in h:
-            figure_bad.append(f)
-        # the area's name under the title opens the articles page on that area
-        elif not re.search(r'<span class="post-cat[^"]*"><a href="/insights\?area=%s#articles">' % re.escape(area.group(1).strip().replace("&amp;", "%26").replace(" ", "+")), h):
-            figure_bad.append(f + " area link")
-    check("article headings carry their area's figure and link", not figure_bad, "; ".join(figure_bad[:3]))
+        crumb = re.search(r'<nav class="crumbs".*?</nav>', head, re.S)
+        hub = f[:-5] if f[:-5] in HUB_SCENE else next((k for k in HUB_SCENE if crumb and 'href="/%s"' % k in crumb.group(0)), "") if f.startswith("service-") else ""
+        want = HUB_SCENE.get(hub) or SCENE_OF.get(area.group(1).strip() if area else "")
+        shown = set(re.findall(r"assets/dawn/([a-z]+)-(?:wide|low|tall)-", head))
+        if not want or shown != {want}:
+            scene_bad.append("%s stands over %s" % (f, ", ".join(sorted(shown)) or "no picture"))
+        # the area's name above an article opens the articles page on that area
+        elif area and not hub and not re.search(r'<span class="post-cat[^"]*"><a href="/insights#%s">' % area.group(1).strip().replace("&amp;", "and").replace(" ", "-").lower(), h):
+            scene_bad.append(f + " area link")
+    check("article, checklist and practice headings stand over their area's own scene", not scene_bad, "; ".join(scene_bad[:3]))
+
+    # Every picture of the design is on hand in each size and kind a page names, and none is named that no page shows
+    dawn_named = set()
+    for f in sorted(glob.glob("*.html")):
+        dawn_named |= {p for p in re.findall(r"assets/dawn/[A-Za-z0-9_-]+\.(?:avif|webp|jpg)", read(f))}
+    dawn_lost = sorted(p for p in dawn_named if not os.path.exists(p))
+    no_mark = [f for f in sorted(glob.glob("*.html")) if "s.getItem('left')" not in read(f).split("</head>")[0]]
+    check("every page keeps the promise of the Quick exit when Back is pressed", not no_mark, ", ".join(no_mark[:4]))
+    check("every picture of the dawn a page names is on hand", len(dawn_named) > 20 and not dawn_lost, ", ".join(dawn_lost[:4]))
 
     # Google rating markup: every page that shows the rating must show the same
     # number, in the shape scripts/refresh-google-rating.py rewrites, and no
@@ -982,18 +1084,17 @@ def main():
                 stale_lm.append("%s %s < %s" % (f, lm, max(dm)))
     check("sitemap lastmod never older than schema dateModified", not stale_lm, ", ".join(stale_lm[:4]))
 
-    # Every article's quiet rail card is its own practice area's card (added 28 Sep
-    # 2026: the template carries a generic card, and the first article built from
-    # it kept it while its siblings carry their practice card).
+    # Every article opens the way to its own practice area at its foot, where the side card used to stand (25 Dec 2026)
     hub_of = {"Family Law": "/family-law", "Wills & Estates": "/wills-and-estates", "Commercial Law": "/commercial-law"}
-    wrong_card = []
+    no_way = []
     for f in sorted(glob.glob("insight-*.html")):
         h = read(f)
         sec = re.search(r'"articleSection": "([^"]+)"', h)
-        q = re.search(r'<div class="rail-card rail-card--quiet">(.*?)</div>\s*</aside>', h, re.S)
-        if sec and (not q or 'href="%s"' % hub_of.get(sec.group(1), "?") not in q.group(1) or "Our practice areas" in q.group(1)):
-            wrong_card.append(f)
-    check("article rail card matches its practice area", not wrong_card, ", ".join(wrong_card[:4]))
+        foot = re.search(r'<div class="article-foot">.*?</div>', h, re.S)
+        want = hub_of.get(sec.group(1), "?") if sec else "?"
+        if not foot or 'href="/insights#%s"' % want.lstrip("/") not in foot.group(0) or 'href="%s"' % want not in foot.group(0):
+            no_way.append(f)
+    check("every article leads to its own practice area", not no_way, ", ".join(no_way[:4]))
 
     # Family law pages carry the quick exit (added 28 Sep 2026): the hub, every
     # Family Law article, the separation checklist and every family service page.
@@ -1011,8 +1112,17 @@ def main():
     # published with the pages (added 24 Dec 2026, after a script was found without its line).
     kept = [l.strip()[2:].strip().rstrip("/") for l in read("_config.yml").splitlines() if l.strip().startswith("- ")]
     shown = [f for f in sorted(glob.glob("scripts/*") + glob.glob("*.md") + glob.glob("playbooks") + glob.glob("assets/video"))
-             if f not in ("scripts/site.js", "scripts/engrave.js") and f not in kept]
+             if f not in ("scripts/site.js", "scripts/dawn.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
+
+    # The opening plays on the home page alone, and nothing on that page waits for it: the headline, the number and both
+    # buttons stand in the page itself, before the script, with a finished picture beneath them (25 Dec 2026)
+    dawn_pages = [f for f in sorted(glob.glob("*.html")) if "scripts/dawn.js" in read(f)]
+    first = re.search(r'<section class="dawn".*?</section>', idx, re.S)
+    first = first.group(0) if first else ""
+    whole = all(p in first for p in ("<h1", "tel:+61391258355", "#enquiry", "<img ")) and idx.find('<section class="dawn"') < idx.find("scripts/dawn.js")
+    check("the opening is the home page's alone and never holds back its words", dawn_pages == ["index.html"] and whole
+          and re.search(r'<script src="scripts/dawn\.js\?v=\d+"(?: defer)?></script>', idx) is not None, ", ".join(dawn_pages[:4]))
 
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))

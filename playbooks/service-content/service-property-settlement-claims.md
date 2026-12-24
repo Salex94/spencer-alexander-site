@@ -19,9 +19,8 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 | Time limits 2 | The leave sentence split, every condition kept, and a call prompt added | FLA s 44(3), (4)(a) for marriages; s 44(5), (6)(a) for de facto relationships |
 | FAQ 4 | The remedy first, then the duty | FLA s 71B(1), (5) and the note to s 71B(2) on disclosure orders, taking the failure into account and costs; s 79A(1)(a), a miscarriage of justice by suppression of evidence, including failure to disclose |
 | FAQ 1 | "divorce" linked to /service-divorce, words unchanged | Navigation only |
-| Fee note | "Our fixed fee" for consent orders, $3,025; new: consent orders for property and parenting together, $3,850 on the same assumptions as the two separate fees; the binding financial agreement fee "from $3,025 including GST for the person we act for, and the other party needs a lawyer of their own"; new: advice on a binding financial agreement drafted by the other party, with the certificate of independent legal advice, from $1,100; the fee note no longer says advice on an agreement drafted elsewhere is estimated in writing, because it now has a published price | Fee list Spencer approved on 9 Nov 2026 and the central pass's fees.html rows; FLA s 90G(1)(b), (c), each spouse party needs independent legal advice and a signed statement from their own practitioner |
+| Fee note | How consent orders, a binding financial agreement and advice on one the other party drafted are charged, and that the other party needs a lawyer of their own | FLA s 90G(1)(b), (c), each spouse party needs independent legal advice and a signed statement from their own practitioner. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | Schema offers | An Offer for 3850 | Fee list |
-| Description, og, JSON-LD, hero meta | The $3,025 consent orders fee, linked on the first screen to /fees#fee-consent-orders-for-an-agreed-property-settlement | Fee list |
 | What to have with you | Heading changed to match its eyebrow | Practice |
 | Call to action | "One call tells you plainly whether and how we can help, which deadline applies to you and how an agreement is made binding", replacing "where you stand" | Rule 36 check B5 in the audit |
 
@@ -63,9 +62,7 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 
 These are copied in substance from fees.html as live on 28 Sep 2026:
 
-- Consent orders for an agreed property settlement, $3,025 including GST, with its scope and assumptions.
-- Binding financial agreement from $3,025 per party including GST, written from 9 Nov 2026 as "for the person we act for". It is not called a fixed fee, and it is left out of the schema offers.
-- From 9 Nov 2026: consent orders for property and parenting together, $3,850 including GST, a single figure and in the schema offers; advice on a binding financial agreement drafted by the other party from $1,100 including GST, not called a fixed fee and left out of the offers.
+- Until December 2026 the page gave the fees for consent orders for an agreed property settlement, for property and parenting together, for a binding financial agreement and for advice on one the other party drafted, each with its scope. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices.
 - A disputed settlement, negotiation and court proceedings are estimated in writing before substantive work.
 - The court's filing fee is separate. From 23 Nov 2026 the page states it, $215 since 1 July 2026, from gazette notice C2026G00343 as recorded in `charges` in playbooks/fees.json, with no reduced rate and nothing on exemptions.
 

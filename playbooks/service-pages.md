@@ -181,7 +181,7 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
 - **How the process works,** limited to procedure that the law or the court's own rules set out,
   verified as above, and to the hub's existing wording.
 - **Time limits** that apply, each with its extension rule, verified that day.
-- **What to bring to the first call:** the family hub's answer to "What should I bring to a first
+- **What to have ready when you contact us:** the family hub's answer to "What should I bring to a first
   appointment?" is the model wording, including its line that having little on paper is fine, and
   a family page may follow it closely. The wills and commercial hubs have no such answer, so for
   their pages the run writes the list itself: it names only documents a person with this matter
@@ -212,9 +212,11 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
 - **Links and office facts:** a link to the matching article for the law in detail, a link back to
   the hub, and the office facts CLAUDE.md records: Suite 10, 1 Main Street, a short walk from Box
   Hill station, with parking at Box Hill Central.
-- **The call:** the hub's rail call card unchanged, and the hub's call prompt with the firm's
-  number and /contact. No form of any kind: the site's one enquiry form stays on contact.html, and
-  any other form awaits Spencer's approval.
+- **The call:** the number and the enquiry button at the opening of the page and again at its close,
+  over the practice area's own scene, both written by `scripts/build-service-page.py`, and nothing
+  between them that asks a visitor to get in touch, apart from the urgent notice. There is no side
+  card. No form of any kind: the site's one enquiry form stays on contact.html, and any other form
+  awaits Spencer's approval.
 - **Closing lines,** in the resource page style: "This page reflects the law applying in Victoria
   as at Month YYYY. It is general information only, not legal advice, and does not take your
   circumstances into account.", the month matching the page's dateModified.
@@ -224,8 +226,8 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
   hub and the page; and the FAQPage node.
 
 Voice and claims follow CLAUDE.md: the plural lawyers voice, with Spencer as the principal who
-oversees every matter; "Your first call is free, and you speak with a lawyer" exactly, and never
-free advice or a free consultation; only the three existing service promises; no specialist or
+oversees every matter; no page says that a call is free or carries no
+obligation, that a visitor speaks with a lawyer, or that a reply comes by any promised time; no specialist or
 specialising wording, and nothing false, misleading or deceptive, in keeping with rule 36 of the
 Australian Solicitors' Conduct Rules; no promised outcome or timeframe; and no dashes, and no
 parentheses outside the phone number and statute suffixes. The text of rule 36 could not be read
@@ -234,8 +236,8 @@ refused requests from this environment, so this playbook states the rule no more
 that. A run that reads the official text may apply it, and records in the claims register what it
 read.
 
-The rail card's rating takes the value every other page already carries, which the gate's rating
-check confirms. Run `python3 scripts/refresh-google-rating.py --check` only, never the script's
+A rating anywhere on the page takes the value every other page already carries, which the gate's
+rating check confirms. Run `python3 scripts/refresh-google-rating.py --check` only, never the script's
 writing form, because that rewrites the rating on every page, which is beyond the changes this
 playbook lists. If the check reports that Google shows a different rating, say so in the report;
 the site accuracy and health routine runs the refresh before it publishes and brings every page
@@ -248,8 +250,8 @@ Wire it in has changed, restore it with `git checkout -- <file>` before committi
    block's paragraph in the link, never adding or changing words, so the visible text and the
    hub's dates stay as they are, as the 22 September 2026 audit did for its cross links. Where no suitable words exist, add one short sentence, and
    then move the hub's sitemap lastmod and its FAQPage dateModified to today together, because the
-   gate requires them to agree. The header practice menus keep their `svc-` anchors and never
-   point at a service page. In the hub's OfferCatalog, the matching Offer's itemOffered gains the
+   gate requires them to agree. The header practice menus are built from the hub by
+   `scripts/propagate-chrome.py` and never edited by hand. In the hub's OfferCatalog, the matching Offer's itemOffered gains the
    new page's `@id` and url.
 2. **`sitemap.xml`:** a new entry with the canonical address, lastmod today, changefreq monthly and
    priority 0.8.

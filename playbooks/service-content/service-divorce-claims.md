@@ -18,12 +18,11 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 | Where | Change | Authority |
 |---|---|---|
 | Lead | Split: "A divorce needs 12 months of separation. It does not divide property or decide parenting, and it can change how your will operates, so we also advise on your property settlement and your will." | FLA s 48(2); Wills Act s 14(1), (2) |
-| Process step 3 | Split: "If you ask it to, the Court can decide the application without anyone attending, unless the other spouse asks to attend or the Court directs otherwise. Where there are children of the marriage under 18, it must first be satisfied that proper arrangements have been made for them." | FLA s 98A(1)(c), (d), (2), (2A); s 55(1) for "generally takes effect one month after it is made" |
+| Process step 3 | Split: "If you ask it to, the Court can decide the application without anyone attending, unless the other spouse asks to attend or the Court directs otherwise. Where there are children of the marriage under 18, it must first be satisfied that proper arrangements have been made for them." | FLA s 98A(1)(c), (d), (2), (2A); s 55(1) for "generally takes effect one month and one day after it is made", reworded 25 December 2026 |
 | Block 2 | "served on the other spouse, by post with an acknowledgement form or by hand by someone other than you" | Rules rr 2.42, 2.43(a), 2.35(3) |
 | Who we act for 2 | A call prompt after the 28 day response limit | Rules r 2.18, unchanged sentence |
 | Block 4 | "settle property first" linked to /service-property-settlement and "review your will too" to /service-wills-and-estate-planning, words unchanged | Navigation only |
 | FAQ 5 | Our fixed fee first, then the Court's filing fee and the reduced fee, words otherwise unchanged; link to /fees#fee-divorce-application-joint | Family Law (Fees) Regulations 2022 ss 2.04, 2.06, not re-read today, wording unchanged; fee list approved 9 Nov 2026, prices unchanged |
-| Fee note, hero meta, description, og, JSON-LD | Links to /fees#fee-divorce-application-joint; the $1,089 and $1,452 fees on the first screen and in the description | Fee list |
 | What to have with you | Heading changed | Practice |
 | Call to action | "we will tell you plainly whether and how we can help, which application fits and what it will cost", replacing "what to settle first", which read as advice on the free call | Rule 36 check B5 in the audit and Spencer's rule that the free call is not free advice |
 
@@ -54,12 +53,12 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 | Block 3 | The Court can allow service another way or dispense with service where a spouse cannot be found | Rules r 2.34(1) |
 | Block 3 | A document filed that is not in English needs an English translation and the translator's affidavit | Rules r 2.17 |
 | Process step 3, FAQ 2 | If requested, the Court can decide without anyone attending, unless the respondent asks to attend or the Court directs otherwise; in a joint application both must ask for attendance to be excused | FLA s 98A(1), (2), (2B); Rules r 15.15(1), (2)(b), (ba) |
-| Time limits, process step 3, FAQ 4 | A divorce order generally takes effect one month after it is made; only then can either party remarry; the Court can shorten the period for special circumstances | FLA ss 55(1), 55(2)(b), 59 |
+| Time limits, process step 3, FAQ 4 | A divorce order generally takes effect one month and one day after it is made, because a full month has to pass first; only then can either party remarry; the Court can shorten the period for special circumstances | FLA ss 55(1), which says the order takes effect at the expiration of a period of 1 month from its making, 55(2)(b), 59, read again 25 December 2026 in compilation 101 |
 | Time limits | You do not have to be divorced to settle property | FLA s 4(1) matrimonial cause para (ca)(i), proceedings arising out of the marital relationship, which need no divorce |
 | Block 4 | Divorce revokes a gift in a will to the former spouse and their appointment as executor, unless it appears the will maker did not want that | Wills Act s 14(1)(a), (c) and (2); s 14(4) definition of divorce |
 | FAQ 3 | Jurisdiction: on the day of filing, either party is an Australian citizen, is domiciled in Australia, or has been ordinarily resident here for the 12 months before | FLA s 39(3) |
 | FAQ 5 | A reduced court fee is available to concession card holders and people in financial hardship | Fees Regulations ss 2.04(1)(b), 2.06(1) and (2) |
-| Fee note, FAQ 5, meta | Fixed fees of $1,089 joint and $1,452 sole, including GST, with their scope and assumptions | fees.html, copied figures and summarised assumptions |
+| Fee note, FAQ 5 | That a joint and a sole application each have a fixed fee, with their scope and assumptions | The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 
 ## Generalised or not verified
 

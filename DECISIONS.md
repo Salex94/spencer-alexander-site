@@ -27,52 +27,77 @@ at four out of ten of 16 November 2026 as far as the website goes, and the six f
 
 **Prices.** Every price of the firm's own is off the pages, the descriptions, the markup, llms.txt and the feed. The
 fees page now explains how the firm charges: a fixed fee for defined work, confirmed in writing before any substantive
-work begins, a written estimate for a dispute, and a free first call that says which applies and what the work is likely
-to cost. What the courts and ASIC charge stays, dated and sourced as before. `playbooks/fees.json` is marked withheld,
+work begins, and a written estimate for a dispute, with what the work is likely to cost said when someone contacts us.
+What the courts and ASIC charge stays, dated and sourced as before. `playbooks/fees.json` is marked withheld,
 `scripts/fees.py` learned to check that no price and no promise of a published price appears anywhere, and the schedule
 itself is kept privately. The commit that did it can be reverted alone to put every price back.
 
-**The design.** Two typefaces, a hairline, five grounds and three engraved figures, one for each practice area, in place
-of cards, icons and shadows. The home page opens on Spencer's portrait drawn in engraved lines, which takes about three
-seconds, plays once a visit and never hides the headline or the telephone number. Photographs are shown in one
-treatment. Twenty five leading firms in Australia and sixty eight sites in several countries were looked at first, and
-of the twenty five Australian firms none puts a price on its front page. The conventions are at the head of CLAUDE.md.
+**The words.** On 25 December 2026 Spencer said he does not like saying free first call, or speak with a lawyer straight
+away, or one business day turn around, because it sounds too selling, and that the main selling point should be the
+quality of the service. The three lines are off every page, description, script and content file, nothing asks for the
+work, and the gate fails any page, content file, llms.txt or feed that brings one of them back.
+
+**The design, and what was turned down on the way.** Three looks were drawn. The first had engraved figures, his portrait
+drawn in lines and photographs in one ink. Spencer saw it in a preview and turned it down: the portrait looked like a
+memorial, the page lacked symmetry, headings ran across blocks of different colours, and it had no elegant opening of
+about five seconds. The second was a hall of arches drawn by computer, and he did not love that either. He said of the
+site it replaces: "I don't mind the design of the existing site, but it just feels a bit too basic. I want something
+visually amazing, with a beautiful/prestigeous/elegant intro and an easy to use site". So the third begins from the
+existing site's own ivory, wine and gold and its two typefaces, and makes them far richer. The site is one morning: it
+opens before dawn over Melbourne, the sun comes up at the end of Collins Street in about five and a half seconds, and the
+pages run on into daylight. Each practice area has its own scene of that dawn, the city, a great tree and the family
+home, and the firm's own pages have the road from Box Hill to the Dandenong Ranges. Everything stands on the middle line
+of the page. His portrait is in natural colour. The city is drawn from the City of Melbourne's own survey of its
+buildings, which is why the footer carries its credit, and the footer says that our office is in Box Hill, so that no
+visitor takes the picture for the address. The front pages of more than fifty of the largest firms in Australia and
+overseas and of about twenty luxury houses were looked at first. The conventions are at the head of CLAUDE.md.
+
+**Measured against the best before he saw it.** Six independent reviewers set the pages beside the leading firms of
+Australia, London and New York and beside the finest watch, jewellery and hotel houses, and two more then tested every
+change they asked for and refused the ones that did not stand up. What came of it: the pictures were drawn again from
+closer work, with real roof lines, a great tree with roots and leaves, a street of family homes and the wooded range
+seen from Box Hill; every heading was brought to one scale of eight sizes; the photographs, which had been a brown room
+beside a green tree, were brought into one light; the arrows went; the time limits stand on one line each; the contact
+page shows its first fields, and the articles page its search, on the first screen of a laptop; and the header stays
+light over a strip that is soon past.
+
+**The Quick exit and the Back button.** The button already replaced the page in the browser's history, but browsers now
+keep a whole page ready to bring back, and one press of Back showed the family law page again. A few lines at the top of
+every page now blank a page as it is left and send Back to the weather site once the button has been used, and the
+privacy page says what is remembered.
 
 **The film** is off the site. Spencer asked whether the site is better with a film, without one or with another, and on
 24 December 2026 left that judgement and the one about prices to the session, having asked for a site that is the best it
 can possibly be in every respect. A front page without a film looks more professional than one with this film, so it came
 off. Its files stay in the repository and off the public site, so it can come back.
 
-**Tested against the best.** Independent reviewers compared the site with the best legal sites in the world for its
-words, its design, ease of use, enquiries, search, answer engines, access and speed. What they found was put right, a
-second set of reviewers then tested every fix and looked for what the first had missed, and what they found was put
-right as well, all before he saw it. The main changes: an answer about cost names the firm, the place and the way the
-work is charged; every article opening, FAQ answer, closing answer and In brief line that states the law says whose law
-it is; the front page and the About page say what overseeing a matter means, and the fees page where a client's money
-sits, both from the firm's own engagement letter and costs agreement; each article and checklist carries its area's
-figure, and no figure anywhere runs behind the words; every photograph is offered at twice the size; the articles page
-opens on a search that knows the words clients use; the enquiry form holds an enquiry that cannot be answered safely, or
-whose number is missing a digit, and says why; family law pages put danger first and say how it is safe to reach us;
-Back closes the phone menu; the short pages and the side card fit a laptop's window; long answers are broken into
-paragraphs a phone can show; and text at twice its size, a keyboard, a screen reader, high contrast and paper lose
-nothing. The conventions are at the head of CLAUDE.md, and the
-gate checks those a machine can.
+**What stayed from the first look, because he had not objected to it and tests had shown it works.** An answer about cost
+names the firm, the place and the way the work is charged. Every article opening, FAQ answer, closing answer and In brief
+line that states the law says whose law it is. The About page and the FAQ page say what overseeing a matter means, and
+the fees page and the FAQ page where a client's money sits, both from the firm's own engagement letter and costs
+agreement. The articles page opens on a search that knows the words clients use. The enquiry form holds an enquiry that
+cannot be answered safely, or whose number is missing a digit, and says why. Family law pages put danger first and say
+how it is safe to reach us. Back closes the phone menu. Long answers are broken into paragraphs a phone can show. Text at
+twice its size, a keyboard, a screen reader, high contrast and paper lose nothing. The gate checks those a machine can.
 
-**Speed.** The site was measured on a slow phone, a weak line and a laptop against the one it replaces. What came of it:
-typeface files cut down to the characters the pages use, stand-in typefaces set to the same width so that nothing moves
-when the real ones arrive, a lighter portrait, a smaller copy of each photograph for the two listing pages, an opening
-that never draws unseen, and the next page made ready while a visitor points at its link. An article's card became a
-block whose title is its one link, because a link round the whole card was read out in full by a screen reader.
-Seventeen photographs that suit the new treatment were chosen and saved in every size, and `playbooks/photographs.md`
-lists them, because the old spares did not suit it and the weekly article would have been held up for want of one.
+**Speed.** Typeface files are cut down to the characters the pages use, stand-in typefaces are set to the same width so
+that nothing moves when the real ones arrive, each photograph has a smaller copy for the two listing pages, the opening
+never draws unseen, and the next page is made ready while a visitor points at its link. An article's card is a block
+whose title is its one link, because a link round the whole card was read out in full by a screen reader. Seventeen
+photographs were chosen and saved in every size, and `playbooks/photographs.md` lists them, so that the weekly article is
+never held up for want of one. The picture that goes with a shared link to an article is now a copy of that article's own
+photograph kept on this site, where all forty three used to be fetched from the photograph's source, and
+`playbooks/photographs.md` keeps where each one came from.
 
 **Not done, and why.** The suggestion to call the practice one for Melbourne's eastern suburbs in more places was left,
-because Spencer said to change no location wording for now. A link to the fees page in the main navigation was left out,
-because the page now explains rather than lists, and every practice page and the front page link it.
+because Spencer said to change no location wording for now. A link to the fees page in the header itself was left out,
+because the page now explains rather than lists and the header is balanced with three names on each side of the firm's
+own. It stands at the foot of each practice menu instead, and every practice page and the front page link it.
 
-**Also changed.** The order of the practice areas everywhere is commercial law, wills and estates, family law. Two
-photographs that told a visitor nothing in the new treatment were replaced, on the first meeting article and the article
-on a child not returned. The quick exit sits in its own labelled region. The privacy page says what the opening stores
+**Also changed.** The order of the practice areas everywhere is commercial law, wills and estates, family law. Six
+photographs that were stock images any firm might use, or that told a visitor nothing, were replaced, on the articles
+about a shareholder dispute, the cost of contesting a will, an executor who will not distribute, terms and conditions, a
+first meeting with a family lawyer and a child not returned. The quick exit sits in its own labelled region. The privacy page says what the opening stores
 in the browser. The current page and its practice area are marked in the menus on the service pages, for a visitor who
 uses a screen reader. A few statements of law were made exact, each read again on 24 December 2026 in the authorised
 version: when an enduring power of attorney has effect, sections 37 and 39 of the Powers of Attorney Act 2014 (Vic), and
@@ -95,7 +120,79 @@ says usually, because a retail tenant can also end the lease by its own notice, 
 a business that will carry on, from sections 17, 57 and 60 to 62 of the Retail Leases Act. The answer on a landlord
 changing the locks says that section 146 of the Property Law Act covers most other breaches and not every one. The
 family law page no longer says that parenting has a time limit, which it does not, from sections 44, 65C and 65D of the
-Family Law Act. No other page's law was read again for this, so no currency line moved.
+Family Law Act. No other page's law was read again that day, so no currency line moved then.
+
+**Read again by fresh eyes on 25 December 2026.** Four readers who had not seen the site read every page of it whole, one
+for each practice area and one for the firm's own pages, and opened the provisions behind the law in the versions in
+force that day. A second checker then tried to disprove each finding from the same provisions. Seventy five of the
+seventy six findings stood, the checkers added thirteen, and every one is in. Most were a short sentence that had
+dropped a condition the longer answer keeps. The pages whose statements of law changed carry that day, their closing
+lines say December 2026, and so do the service pages and the three practice pages, whose every provision was opened.
+`scripts/accuracy-ledger.md` has a row for each. The websites of the courts, the tribunal, ASIC, State Trustees and Services
+Australia refuse automated reading, so what rests on them rests on the earlier record.
+
+**Statements of law added or made exact on 25 December 2026**, each from the authorised version read that day.
+
+- Dying without a will: what a partner receives beside a child from another relationship, that a smaller estate goes to
+  the partner whole, the interest on the statutory legacy, and where there is more than one partner. Administration and
+  Probate Act 1958 (Vic), version 130, sections 70K, 70L and 70M.
+- Contesting a will: which former partners can claim. The same Act, section 90. What protects an executor who has
+  distributed: section 99A. The executor's year, on the FAQ page: section 49.
+- Probate, on the article and the service page: the day from which an application is accepted after the notice is posted.
+  Supreme Court (Administration and Probate) Rules 2023 (Vic), version 002, rules 1.11(1) and 2.03(1).
+- Making a will: signing by someone else at the will-maker's direction, and must generally in place of must. Wills Act
+  1997 (Vic), version 036, sections 7, 8A and 9. Divorce and a will: sections 13 and 14.
+- Powers of attorney: the six months for a compensation application after a death, what VCAT must be satisfied of before
+  it revokes an appointment, which duties apply once the person has lost capacity, who can be appointed, how an attorney
+  for financial matters keeps property apart, and that an old enduring power of guardianship can still be valid. Powers
+  of Attorney Act 2014 (Vic), version 007, sections 21, 28, 33, 35, 63 to 69, 79, 116, 120, 140, 142 and 143.
+- Advance care directives: how long one stays in force, what VCAT can do with one, and when the oldest relative decides.
+  Medical Treatment Planning and Decisions Act 2016 (Vic), version 012, sections 19(2), 20, 22, 36, 43, 55(3) and 70.
+- Guardianship and administration orders: that an order ends when the person dies, and when VCAT can appoint the Public
+  Advocate. Guardianship and Administration Act 2019 (Vic), version 010, sections 15, 16, 32, 33, 39, 42 and 54.
+- Testamentary trusts: that the exclusion from the minimum tax turns on who benefits from the income. Income Tax
+  Assessment Act 1936 (Cth), section 101AD, inserted by the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Cth).
+- Business structures: the 30 per cent minimum tax on a discretionary trust's income from 1 July 2028. Schedule 1 to that
+  Act and the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 (Cth), both assented to on
+  2 December 2026.
+- Property after separation: the time limits and applying outside them, and splitting super between de facto partners.
+  Family Law Act 1975 (Cth), compilation 101, sections 44(3), (4)(a), (5) and (6)(a), 90RA, 90RD, 90SD and 90SE;
+  Superannuation Industry (Supervision) Regulations 1994 (Cth), compilation 160, regulations 6.18, 7A.16 and 7A.18; Income
+  Tax Assessment Act 1997 (Cth), compilation 269, section 126-5.
+- The 2025 property reforms: to which matters they apply. Family Law Amendment Act 2024 (Cth), Schedule 1, item 68.
+- De facto relationships: that one registered in any State or Territory counts. Family Law Act, section 90SB(d).
+- Divorce: when nobody needs to attend, section 98A(1) of the Family Law Act, and serving the application another way,
+  rule 2.34 of the Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth), compilation 4.
+- A child not returned: what a listing on the Family Law Watchlist needs, from the Australian Federal Police's own page
+  and Victoria Legal Aid's page on child abduction.
+- Intervention orders: what a final order does to a firearms licence, when a child must be protected with an adult, and
+  what became of an order against a child who was under 12. Firearms Act 1996 (Vic), version 107, sections 3(1), 46(1) and
+  47A(1); Family Violence Protection Act 2008 (Vic), version 071, sections 45A, 53AA, 77, 95 and 247(1).
+- Child support: when an application can be refused from 1 July 2027, and how it is taxed. Act No. 114 of 2026 (Cth),
+  Schedule 1; Income Tax Assessment Act 1997, sections 8-1, 26-40 and 51-50.
+- Statutory demands, on the front page and the debt recovery page. Corporations Act 2001 (Cth), compilation 151, sections
+  459C, 459E, 459F and 459G. A power to force a sale of shares: section 664A.
+- Building payment claims: the notice before adjudication. Building and Construction Industry Security of Payment Act 2002
+  (Vic), version 015, section 18(2) and (2A).
+- Retention of title: registering in time, and the writing that makes the clause hold against others. Personal Property
+  Securities Act 2009 (Cth), compilation 22, sections 19, 20, 55, 62 and 267.
+- Retail leases: the two defaults that stop a tenant exercising an option. Retail Leases Act 2003 (Vic), version 027,
+  section 27(2).
+- Buying a business: that a signed contract generally binds, because section 52(3) of the Estate Agents Act 1980 (Vic),
+  version 137, can release a small business buyer.
+- What a lawyer must say about costs, and to whom: Legal Profession Uniform Law, sections 170 and 174. Keeping costs
+  proportionate: Civil Procedure Act 2010 (Vic), version 022, section 24.
+- Whose identity must be verified before a company is set up, on the shareholder agreements page and the privacy page.
+  Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth), compilation 65, sections 5, 6 and 28.
+
+Sentences that nothing could be shown to support came out or were made to say less: that creditors who keep to a
+timetable recover more, that most businesses trade from leased premises, how much weight a parent's wishes carry against a
+grandparent's, and an account of what is missing from the firm's own files. The fraudulent calumny article no longer names a
+decision that had been read only through published commentary, because the site cites Acts and never cases.
+
+The contact, thank you and privacy pages had promised that a person who leaves the safety question blank would be called
+first. The acknowledgement that goes out from Spencer's own Google account emails such a person unless their matter is
+family law, so the pages now say that we may confirm by email.
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.

@@ -1,19 +1,21 @@
-/* Spencer Alexander Lawyers, small site behaviours. The home page's opening is separate, in engrave.js. */
+/* Spencer Alexander Lawyers, small site behaviours. The front page's opening is separate, in dawn.js. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
   // A number stays on the line with its unit, so 21 never parts from days, and so does a section with its number, and a
-  // heading, a link or the opening lines beneath a heading never break inside a hyphenated word, nor the side card's title inside the firm's name. The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
+  // heading, a link or the opening lines beneath a heading never break inside a hyphenated word, and de never parts from facto
+  // nor Box from Hill.
+  // The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
   var body = document.getElementById("main");
   if (body && document.createTreeWalker) {
-    var units = /(\d) (?=(?:business )?(?:days?|weeks?|months?|years?|hours?|minutes?|per cent|million|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)\b)/g;
+    var units = /(\d) (?=(?:business )?(?:days?|weeks?|months?|years?|hours?|minutes?|per cent|million|Main|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)\b)/g;
     var texts = function (el, test) {
       var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), n, found = [];
       while ((n = walk.nextNode())) if (test.test(n.data)) found.push(n);
       return found;
     };
-    texts(body, /\d | \d/).forEach(function (n) {
-      var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|clauses?|part|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; });
+    texts(body, /\d | \d|\bde facto\b|\bBox Hill\b/i).forEach(function (n) {
+      var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|clauses?|part|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; }).replace(/\b(?:de (?=facto\b)|Box (?=Hill\b))/gi, function (all) { return all.trim() + "\u00a0"; });
       if (kept !== n.data) n.data = kept;
     });
     Array.prototype.forEach.call(document.querySelectorAll(".btn[href^='tel:']"), function (el) {
@@ -29,9 +31,42 @@
         n.parentNode.replaceChild(line, n);
       });
     });
-    Array.prototype.forEach.call(body.querySelectorAll(".rail-card--quiet .rail-card__t"), function (el) {
-      el.innerHTML = el.innerHTML.replace("Spencer Alexander Lawyers", '<span class="whole">$&</span>');
-    });
+  }
+  // On a phone the two lists under each practice area fold beneath their own headings, so all three areas are in reach within
+  // a few swipes. Without scripts, and on wider screens, every service simply shows.
+  var sides = document.querySelectorAll(".area__side");
+  if (sides.length) {
+    var narrow = window.matchMedia("(max-width: 56.1875em)"), opened = [];
+    try { opened = JSON.parse(sessionStorage.getItem("lists")) || []; } catch (err) { /* no-op */ }
+    var fold = function () {
+      Array.prototype.forEach.call(sides, function (side, i) {
+        var head = side.querySelector("h4"), list = side.querySelector("ul"), button = head.querySelector("button");
+        if (narrow.matches && !button) {
+          button = document.createElement("button");
+          button.type = "button";
+          button.className = "area__fold";
+          while (head.firstChild) button.appendChild(head.firstChild);
+          head.appendChild(button);
+          list.id = "services-" + (i + 1);
+          list.hidden = opened.indexOf(list.id) < 0;
+          button.setAttribute("aria-controls", list.id);
+          button.setAttribute("aria-expanded", list.hidden ? "false" : "true");
+          button.addEventListener("click", function () {
+            var open = list.hidden;
+            list.hidden = !open;
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+            opened = opened.filter(function (id) { return id !== list.id; }).concat(open ? [list.id] : []);
+            try { sessionStorage.setItem("lists", JSON.stringify(opened)); } catch (err) { /* no-op */ }
+          });
+        } else if (!narrow.matches && button) {
+          while (button.firstChild) head.appendChild(button.firstChild);
+          head.removeChild(button);
+          list.hidden = false;
+        }
+      });
+    };
+    fold();
+    if (narrow.addEventListener) narrow.addEventListener("change", fold);
   }
   // Mobile menu toggle
   var toggle = document.querySelector("[data-nav-toggle]");
@@ -81,30 +116,43 @@
       group.addEventListener("mouseleave", again); group.addEventListener("focusout", again);
     });
   }
-  // The home page's header lies clear over the first screen, then comes back as a slim bar once that screen has passed,
-  // or on a phone as soon as the headline has, because the Menu is how a phone finds its way
-  var head = document.querySelector(".site-header--over"), first = document.querySelector(window.matchMedia("(max-width: 43.6875em)").matches ? ".hero h1" : ".hero");
+  // The header lies clear over a page's opening picture, then comes back as a slim bar once that picture has passed, or on a
+  // phone as soon as the headline has, because the Menu is how a phone finds its way
+  var head = document.querySelector(".site-header--over"), first = document.querySelector(window.matchMedia("(max-width: 43.6875em)").matches ? "main h1" : ".dawn, .masthead");
   if (head && first && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       var now = entries[entries.length - 1], past = !now.isIntersecting && now.boundingClientRect.top < 0; // the latest word, where two arrive together
       head.classList.toggle("site-header--over", !past);
       head.classList.toggle("site-header--bar", past);
     }, { rootMargin: "-68px 0px 0px 0px" }).observe(first);
-  }
-  // A practice area's figure deepens as its room arrives
-  if ("IntersectionObserver" in window) {
-    var rooms = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-lit"); rooms.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -35% 0px" });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-room]"), function (r) { rooms.observe(r); });
-  }
-  // On every other page the header takes the heading's night ground while the heading is on screen. The class is in the page,
-  // so the first paint is right and nothing changes for a visitor without script.
-  var night = document.querySelector(".site-header--night"), heading = document.querySelector("main > section.field-dark:first-child");
-  if (night && heading && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      night.classList.toggle("site-header--night", entries[entries.length - 1].isIntersecting);
-    }, { rootMargin: "-84px 0px 0px 0px" }).observe(heading);
+    // The bar is dark while a dark part of the page passes beneath it and ivory while a light one does
+    var dark = document.querySelectorAll(".dawn, .masthead, .limits, .reviews, .sunup, .site-footer"), under = [], eye = null;
+    var look = function () {
+      if (eye) eye.disconnect();
+      under = [];
+      eye = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var i = under.indexOf(e.target);
+          if (e.isIntersecting && i < 0) under.push(e.target);
+          if (!e.isIntersecting && i > -1) under.splice(i, 1);
+        });
+        head.classList.toggle("site-header--night", under.length > 0);
+      }, { rootMargin: "-36px 0px " + (38 - window.innerHeight) + "px 0px" });
+      Array.prototype.forEach.call(dark, function (d) { eye.observe(d); });
+    };
+    look();
+    var size = window.innerHeight;
+    window.addEventListener("resize", function () { if (Math.abs(window.innerHeight - size) > 120) { size = window.innerHeight; look(); } });
+    // On a phone it slides away as the page is read down and is back at the first movement up. The call bar and the Quick exit stay.
+    var small = window.matchMedia("(max-width: 43.6875em)"), last = window.pageYOffset, turn = last;
+    window.addEventListener("scroll", function () {
+      var y = Math.max(0, window.pageYOffset), down = y > last;
+      if (down !== (last > turn)) turn = last;
+      last = y;
+      if (!small.matches || Math.abs(y - turn) < (down ? 48 : 10)) return;
+      head.classList.toggle("site-header--away", down && !head.contains(document.activeElement) && !document.body.classList.contains("menu-open"));
+    }, { passive: true });
+    head.addEventListener("focusin", function () { head.classList.remove("site-header--away"); });
   }
   // The fixed call bar on phones steps aside while one of the page's own call buttons is on screen, and while the menu is open
   var calls = document.querySelectorAll("main .btn[href^='tel:'], .close__call");
@@ -148,8 +196,8 @@
   if ("IntersectionObserver" in window && !reduceMotion) {
     // Headings, lists and pictures only. Prices, time limits, answers and anything a visitor came to read stay put.
     var revealSel = [
-      ".section-head", ".facts > div", ".practice__title", ".close__title", ".review-card", ".work .step", ".process-row .step", ".process .step",
-      ".post-card", ".featured", ".bio__media", ".bio__body", ".cred", ".author-card", ".principal__more > *"
+      ".section-head", ".practice__open > *", ".principal__quote", ".principal__row > *", ".review-card", ".work .axis > *", ".work .step", ".process-row .step", ".process .step",
+      ".home-insights .axis > *", ".post-card", ".featured", ".bio__media", ".bio__body", ".cred", ".author-card", ".close .axis > *"
     ].join(",");
     var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSel));
     if (revealEls.length) {
@@ -257,33 +305,46 @@
     // question are left out.
     var small = " a an and are as at be been by can could do does for from had has have how i if in is it me my of on or our should that the their they to was what when where which who whom whose why with would you your lawyer lawyers about all as did everything get gets got he her him his just new out over she so step still up us we non ",
       same = { custody: "parenting children", kids: "children", kid: "children", child: "children child", access: "parenting", avo: "intervention", dvo: "intervention", ivo: "intervention", avos: "intervention", ivos: "intervention", violence: "intervention", violent: "intervention", abuse: "intervention misuse", unsafe: "intervention", separated: "separation", separating: "separation", separate: "separation", split: "separation divided", breakup: "separation", ex: "ex separation", husband: "divorce separation", wife: "divorce separation", alimony: "maintenance", prenuptial: "prenup binding", bfa: "binding", house: "property", home: "property", mortgage: "property",
-        intestate: "dying", intestacy: "dying", died: "dying executor", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney contesting", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
+        intestate: "dying", intestacy: "dying", died: "dying executor probate", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney contesting", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
         landlord: "lease leases", tenant: "lease leases tenants", tenancy: "lease leases", rent: "lease leases", lease: "lease leases", insolvent: "restructuring", insolvency: "restructuring", bankrupt: "restructuring", bankruptcy: "restructuring", liquidation: "restructuring demand", liquidator: "restructuring", winding: "demand", owed: "debts", owe: "debts", owes: "debts", invoice: "debts", invoices: "debts", unpaid: "debts unpaid", debt: "debts debt", debtor: "debts", partnership: "partner partnership", shareholders: "shareholder", cofounder: "shareholder partner", founder: "shareholder", contract: "contracts terms", contracts: "contracts terms", sell: "buying", selling: "buying", sale: "buying", franchise: "buying", startup: "structure", abn: "structure",
         oppression: "shareholder falling", oppressive: "shareholder falling", oppressed: "shareholder falling", minority: "shareholder falling", shut: "shareholder falling", locked: "shareholder falling", squeezed: "shareholder falling", frozen: "shareholder falling", excluded: "shareholder falling contesting", deadlock: "falling shareholder", codirector: "shareholder falling", director: "directors shareholder falling", buyout: "shareholder falling", dispute: "dispute falling contesting", disputes: "dispute falling contesting", valuation: "divided shareholder", valuer: "divided shareholder",
-        mum: "contesting aged", mums: "contesting aged", dad: "contesting aged", dads: "contesting aged", mother: "contesting aged", mothers: "contesting aged", father: "contesting aged", fathers: "contesting aged", parents: "contesting aged", stepmum: "contesting", stepdad: "contesting", brother: "contesting", sister: "contesting", sibling: "contesting", siblings: "contesting", suspicious: "calumny contesting", forged: "calumny contesting", forgery: "calumny contesting", fake: "calumny contesting", pressured: "calumny contesting", pressure: "calumny contesting", manipulated: "calumny contesting", changed: "calumny contesting", lied: "calumny", invalid: "invalidate valid", copy: "executor",
+        mum: "executor probate contesting aged", mums: "executor probate contesting aged", dad: "executor probate contesting aged", dads: "executor probate contesting aged", mother: "executor probate contesting aged", mothers: "executor probate contesting aged", father: "executor probate contesting aged", fathers: "executor probate contesting aged", parents: "contesting aged",
+        shareholder: "falling partner", settlement: "divided split", litigation: "dispute contesting court", builder: "debts contracts", builders: "debts contracts", building: "debts contracts", construction: "debts contracts", stepmum: "contesting", stepdad: "contesting", brother: "contesting", sister: "contesting", sibling: "contesting", siblings: "contesting", suspicious: "calumny contesting", forged: "calumny contesting", forgery: "calumny contesting", fake: "calumny contesting", pressured: "calumny contesting", pressure: "calumny contesting", manipulated: "calumny contesting", changed: "calumny contesting", lied: "calumny", invalid: "invalidate valid", copy: "executor",
         hidden: "divided reforms", hiding: "divided reforms", hide: "divided reforms", assets: "property divided", divide: "divided split", spying: "intervention", threatened: "intervention", threatening: "intervention", threats: "intervention", scared: "intervention", hit: "intervention", hurt: "intervention", restraining: "intervention", unmarried: "facto", price: "cost", much: "cost", pay: "cost pays", evict: "lease", eviction: "lease", sue: "dispute debts", sued: "dispute debts", suing: "dispute debts",
         restraint: "restraints contracts buying", restraints: "restraints contracts buying", noncompete: "restraints contracts buying", compete: "restraints contracts buying", competing: "restraints contracts buying", competitor: "restraints contracts buying", poaching: "restraints contracts", poached: "restraints contracts" };
     var plain = function (t) { return " " + t.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ") + " "; };
+    // "will it", "will I" and "will not" are the verb, and never a document
+    var noVerb = function (t) { return t.replace(/ will (?=(?:it|i|he|she|they|we|you|be|not|this|that|a|an) )/g, " "); };
     var area = was.get("area") || "all", every = was.has("every");
     if (!Array.prototype.some.call(filters.querySelectorAll("button"), function (b) { return b.getAttribute("data-cat") === area; })) area = "all";
     find.value = was.get("find") || "";
     var show = function () {
-      // "will it", "will I" and "will not" are the verb, and never a document
-      var words = plain(find.value).replace(/ will (?=(?:it|i|he|she|they|we|you|be|not|this|that|a|an) )/g, " ").split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
+      // family violence is one thing, so its first word does not bring up everything else about families
+      var words = noVerb(plain(find.value)).replace(" family violence ", " violence ").split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
       var some = area !== "all" || words.length > 0, n = 0;
-      var pool = (lead ? [lead] : []).concat(cards), hits = pool.map(function (c) {
-        var text = plain(c.textContent);
+      // A word in an article's title counts for three, a word the list above ties to it for two and one in its description for one,
+      // and the articles stand in that order, the newer first where two are level. A word of four letters or fewer counts only when
+      // it stands whole, so avo no longer finds avoid.
+      var has = function (text, x) { return text.indexOf(" " + x + (x.length < 5 ? " " : "")) > -1 || (x.length === 4 && text.indexOf(" " + x + "s ") > -1); };
+      var pool = (lead ? [lead] : []).concat(cards), fit = pool.map(function (c) {
+        var title = plain(c.querySelector(".post-card__title").textContent), text = plain(c.textContent);
         var estates = /Wills/.test(c.querySelector(".post-cat").textContent);
         // Will is also a small word, as in what will it cost, so it counts only on the articles about wills
-        return words.filter(function (w) { if (w === "will" || w === "wills") return estates; return (w + (same[w] ? " " + same[w] : "")).split(" ").some(function (x) { return text.indexOf(" " + x + (x.length < 3 ? " " : "")) > -1; }); }).length;
+        return words.map(function (w) {
+          if (w === "will" || w === "wills") return !estates ? 0 : / wills? /.test(noVerb(title)) ? 3 : 1;
+          var tied = same[w] ? same[w].split(" ") : [];
+          return has(title, w) ? 3 : tied.some(function (x) { return has(title, x); }) ? 2 : has(text, w) || tied.some(function (x) { return has(text, x); }) ? 1 : 0;
+        });
       });
+      var hits = fit.map(function (f) { return f.filter(Boolean).length; }), score = fit.map(function (f) { return f.reduce(function (a, b) { return a + b; }, 0); });
       var inArea = pool.map(function (c) { return area === "all" || c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim() === area; });
       var best = Math.max.apply(null, hits.map(function (h, i) { return inArea[i] ? h : 0; }));
       grid.classList.toggle("is-expanded", some || every);
       if (more) more.parentNode.hidden = some || every;
       if (top) top.hidden = some;
       if (head2) head2.hidden = some;
-      if (lead && some) grid.insertBefore(lead, grid.firstChild); else if (lead && lead.parentNode) grid.removeChild(lead);
+      if (lead && !some && lead.parentNode) grid.removeChild(lead);
+      pool.map(function (c, i) { return i; }).filter(function (i) { return pool[i] !== lead || some; }).sort(function (a, b) { return score[b] - score[a] || a - b; }).forEach(function (i) { grid.appendChild(pool[i]); });
       pool.forEach(function (c, i) {
         var ok = (c !== lead || some) && inArea[i] && (!words.length || (best > 0 && hits[i] === best));
         c.classList.toggle("is-hidden", !ok);
@@ -331,7 +392,7 @@
   // FAQ answer entrance on open
   document.addEventListener("toggle", function (e) {
     var d = e.target;
-    if (!d || !d.classList || !d.classList.contains("faq-item") || !d.open) return;
+    if (!d || !d.classList || !d.classList.contains("faq-item") || !d.open || document.documentElement.classList.contains("on-paper")) return;
     var a = d.querySelector(".faq-a");
     if (a && a.animate && !reduceMotion) {
       a.animate(
@@ -386,7 +447,7 @@
     if (f === name) return name.value.trim() ? "" : "Please tell us your name.";
     if (f === phone) {
       if (!p && s.indexOf("Phone") === 0) return "You asked us to phone you, so please leave a phone number.";
-      if (!p && !m && s !== "Email only") return "Please leave a phone number or an email address, so a lawyer can reply.";
+      if (!p && !m && s !== "Email only") return "Please leave a phone number or an email address, so we can reply.";
       if (phone.validity.patternMismatch) return "Please check the phone number. It needs at least eight digits.";
       var d = p.replace(/^\+\s*61\D*0?/, "0").replace(/\D/g, "");
       return d && /^0[23478]/.test(d) && d.length < 10 ? "Please check the phone number. A digit seems to be missing." : "";
@@ -458,6 +519,7 @@
   document.documentElement.classList.add("has-quick-exit");
   q.addEventListener("click", function (e) {
     e.preventDefault();
+    try { sessionStorage.setItem("left", "1"); } catch (err) { /* no-op */ }      // read at the top of every page, should Back be pressed
     try { window.open("https://www.google.com.au/", "_blank", "noopener"); } catch (err) {}
     window.location.replace(q.href);
   });
@@ -478,18 +540,10 @@
 // Paper shows every answer, whatever was open on the screen. The stylesheet does this alone in newer browsers.
 (function () {
   var shut = [];
-  window.addEventListener("beforeprint", function () { shut = Array.prototype.slice.call(document.querySelectorAll("details:not([open])")); shut.forEach(function (d) { d.open = true; }); });
-  window.addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
-})();
-
-// The rail's call card stops above the second card: the space kept beneath it is that card's height and the gap
-(function () {
-  var rail = document.querySelector(".rail");
-  if (!rail || rail.children.length < 2) return;
-  function rest() { rail.style.setProperty("--rail-rest", (rail.lastElementChild.offsetHeight + 18) + "px"); }
-  rest();
-  window.addEventListener("load", rest);
-  window.addEventListener("resize", rest);
+  if (window.CSS && CSS.supports && CSS.supports("selector(::details-content)")) return;
+  // The mark stops an answer from fading in as it opens, because paper would catch it before it had begun
+  window.addEventListener("beforeprint", function () { document.documentElement.classList.add("on-paper"); shut = Array.prototype.slice.call(document.querySelectorAll("details:not([open])")); shut.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; setTimeout(function () { document.documentElement.classList.remove("on-paper"); }, 300); });
 })();
 
 // The executor's checklist remembers its ticks on the visitor's own device, because the first steps take weeks. The

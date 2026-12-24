@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Copies the header, the menus, the footer and the call bar from index.html to every other page.
 
-Change any of them on index.html, run this, and commit the lot. The practice menus are built here from the six
-service blocks on each practice hub, so a service renamed on a hub is renamed in the menu on every page. A service
-that has a page of its own is linked to that page, and a page that covers only part of its block has a line of its
-own beneath the block's. On the home page alone the header lies over the first screen;
-on every other page the copy takes the night ground of the heading beneath it.
+Change any of them on index.html, run this, and commit the lot. The practice menus are built here from the two lists
+that open each practice hub, advice on one side and disputes on the other, so a service renamed on a hub is renamed in
+the menu on every page. The firm's name stands in the middle of the header, with its work on the left and the firm
+on the right. Every page opens on the night, so on every page the header lies over its opening picture.
 """
 import glob, html, os, re
 
@@ -13,9 +12,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HUBS = [("commercial-law", "Commercial Law", "All commercial law services"),
         ("wills-and-estates", "Wills &amp; Estates", "All wills and estates services"),
         ("family-law", "Family Law", "All family law services")]
+# the heads of the two lists, without the area's name, which the menu already hangs from
+SHORT = {"Commercial advice and transactions": "Advice and transactions", "Commercial disputes and litigation": "Disputes and litigation",
+         "Estate planning and administration": "Planning and administration", "Will and estate disputes": "Disputes and litigation",
+         "Family law advice and agreements": "Advice and agreements", "Family law disputes and court": "Disputes and court"}
 # a page that covers only part of the block it stands in, with the name its own markup gives the service
 PART = {"/service-debt-recovery": "Debt recovery and statutory demands"}
-PAGES = [("/insights", "Insights"), ("/faq", "FAQ"), ("/about", "About"), ("/contact", "Contact")]
 
 
 def read(name):
@@ -56,19 +58,33 @@ def services(hub):
 
 
 def group(hub, name, every):
-    links = "".join(f'\n          <a href="{to}">{html.escape(label, quote=False)}</a>' for label, to in services(hub))
-    return (f'<div class="site-nav__group"><a href="/{hub}">{name}</a>\n        <div class="site-nav__menu"><strong>{name}</strong>'
-            f'{links}\n          <a class="site-nav__all" href="/{hub}">{every}</a>\n        </div></div>')
+    """The menu under a practice area's name: its advice on one side of the middle line and its disputes on the other, the same two
+    lists that open its page."""
+    services(hub)
+    page = read(hub + ".html")
+    lists = re.search(r'<div class="both">(.*?)</section>', page, re.S)
+    sides = re.findall(r"<h2>(.*?)</h2>\s*<ul>(.*?)</ul>", lists.group(1) if lists else "", re.S)
+    if len(sides) != 2 or any(side.count("<li>") != 5 for _, side in sides):
+        raise SystemExit(f"{hub}: expected two lists of five services")
+    out = ""
+    for head, side in sides:
+        links = "".join('\n            <a href="%s">%s</a>' % (("/" + hub if to.startswith("#") else "") + to, label)
+                        for to, label in re.findall(r'<a href="([^"]+)">(.*?)</a>', side))
+        out += f'\n          <div><span>{SHORT.get(plain(head), head)}</span>{links}</div>'
+    return (f'<div class="site-nav__group"><a href="/{hub}">{name}</a>\n        <div class="site-nav__menu">{out}'
+            f'\n          <a class="site-nav__all" href="/{hub}">{every}</a>\n          <a class="site-nav__all" href="/fees">How our fees work</a>\n        </div></div>')
 
 
 home = read("index.html")
 AREA = {to: "/" + hub for hub, _, _ in HUBS for _, to in services(hub) if to.startswith("/service-")}
-nav = ('<nav class="site-nav" aria-label="Primary">\n        ' + "\n        ".join(group(*h) for h in HUBS)
-       + "".join(f'\n        <a href="{to}">{label}</a>' for to, label in PAGES) + "\n      </nav>")
-new = re.sub(r'<nav class="site-nav" aria-label="Primary">.*?</nav>', lambda m: nav, home, count=1, flags=re.S)
+nav = ('<nav class="site-nav site-nav--work" aria-label="Practice areas">\n        ' + "\n        ".join(group(*h) for h in HUBS)
+       + '\n      </nav>')
+new, n = re.subn(r'<nav class="site-nav site-nav--work" aria-label="Practice areas">.*?</nav>', lambda m: nav, home, count=1, flags=re.S)
+if n != 1:
+    raise SystemExit("index.html has no practice menu to rebuild")
 write("index.html", new, home)
 
-header = re.search(r'<header class="site-header.*?</header>', new, re.S).group(0).replace("site-header site-header--over", "site-header site-header--night", 1)
+header = re.search(r'<header class="site-header.*?</header>', new, re.S).group(0)
 footer = re.search(r'<footer class="site-footer">.*?</footer>', new, re.S).group(0)
 bar = re.search(r'<div class="mobile-bar".*?</div>', new, re.S).group(0)
 

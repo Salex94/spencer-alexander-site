@@ -39,7 +39,7 @@ Both downloaded today from api.prod.legislation.gov.au, each listed by the Regis
 
 ## Fees
 
-Copied from fees.html as the central pass of 9 November 2026 leaves it: company set up $660 including GST, which is $600 plus GST, a fixed fee, with the row's scope, and ASIC's registration fee passed on at cost, linked to `/fees#fee-company-set-up`; shareholders agreement from $2,420 including GST, never called a fixed fee, with its scope and "costs more" sentence, linked to `/fees#fee-shareholders-agreement`. A dispute between owners is estimated in writing. The schema carries one offer, company set up at $660.
+Until December 2026 the page gave the fees for setting up a company, a fixed fee, with ASIC's registration fee passed on at cost, and for a shareholder agreement, never called one. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. A dispute between owners is estimated in writing.
 
 ## The brief asked for six questions; the gate requires five
 
@@ -49,7 +49,6 @@ The page carries five, as `playbooks/service-pages.md` and the gate require. A s
 
 - Built with `scripts/build-service-page.py`: 1,771 visible words in `<main>`, including the hub's rail cards.
 - `scripts/check_style.py` on the page's visible text: PASS, with a note only for paragraph shape.
-- `scripts/check-publish.py` in this branch: "prices quoted elsewhere match fees.html" fails on $660 only because this branch's fees.html still shows the old $1,210; the central pass's fees.html carries $660 and the check passes there. The page shares the other expected failures from files outside this task, the page limit and the hub link, sitemap and llms.txt entries. In a test copy of the central branch with sitemap and llms.txt entries added, the service page checks pass for this page.
 
 ## The In brief line, 23 November 2026
 
