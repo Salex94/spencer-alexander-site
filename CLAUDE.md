@@ -124,7 +124,8 @@ icons describe the site as it was before.
   short brass line that runs down to its heading. A heading is centred and never crosses two grounds. A passage longer
   than about four lines is set from the left, in a centred measure or beside the middle line, because long centred text
   is hard to follow. What stands in pairs is equal: the advice side and the disputes side, the two buttons, the name of a
-  service on one side of the line and its words on the other.
+  service on one side of the line and its words on the other. The other matters an area helps with are one centred
+  sentence whose names are links, never a row of buttons.
 - **What Spencer turned down**, so that it never returns: a portrait in one ink or in engraved lines, which looked like a
   memorial, headings that run across blocks of different colours, a layout without symmetry, and a computer drawn hall
   with arches.
@@ -152,7 +153,11 @@ icons describe the site as it was before.
   that the page goes on, and nothing of the portrait beneath it shows until the page is scrolled. `--top` keeps every
   heading at one height below the header, whatever page it is on. `--foot` in `styles/site.css` is how
   much of a picture's width is kept clear of words, and every line was measured against what lies behind it. A heading or
-  a lead that grows by a line on a phone is measured again.
+  a lead that grows by a line on a phone is measured again. The laptop most clients own shows about 1536 by 730 pixels of
+  a page, and the smaller one 1366 by 657, so every practice and service heading is measured in both, and in windows up to
+  2560 by 1300. In a window that wide and that short the title keeps to one line and the lead to two, on the FAQ and About
+  pages as well, so that the tree, the city, the home and the hills are seen at once and not only their sky. The home
+  stands on its kerb at the very foot of the picture for the same reason.
 - **The opening** on the home page is drawn by `scripts/dawn.js`. The windows of the city come on outwards from Collins
   Street, the sky warms and the sun lifts at the end of the street, as it does each May and August. It lasts five and a
   half seconds and plays once a visit. The firm's name, the headline, the telephone number and both buttons are on the
@@ -224,7 +229,7 @@ icons describe the site as it was before.
   beneath their own headings, a passage of more than a few lines is set from the left, and Back closes the menu and leaves
   the page where it was. The menu scrolls beneath the firm's name and never through it, the page beneath it is hidden
   while it is open so that nothing shows through, and where it is taller than the phone its call button rests at the
-  foot of the screen.
+  foot of the screen. The day an article was updated takes a line of its own beneath the byline.
 - **The enquiry form** holds an enquiry that cannot be answered safely, being one with neither a number nor an
   address, one that asks for a call and leaves no number, one that asks for email only and leaves no address, and one
   whose Australian number is missing a digit or whose address has no ending. Each fault is one lasting sentence
@@ -254,12 +259,21 @@ icons describe the site as it was before.
   passed away and will he, and how it weighs a word, which counts for more the fewer articles carry it. A long word
   that is on no card is read as the nearest one that is, and a word still being typed by its beginning. The gate fails
   a card without its words.
-- **A person in danger is answered first.** A word of violence or fear typed into that search brings the article on
-  intervention orders to the top and shows 000, 1800RESPECT and a Quick exit beneath the search, unless the words are
-  about a business, a lease or an estate. The area a visitor chose stays in the address, so the page comes back as
-  they left it. The words they typed are kept with the page and never in the address, because an address stays in the
-  browsing history, and the gate checks that too. Each checklist is named beneath the search after the articles it
-  belongs with.
+- **A person in danger is answered first.** Once a visitor chooses family law on that page, or the closest article to what
+  they type is about family law, it carries what every family law page carries, being 000, 1800RESPECT and a Quick exit,
+  in one line beneath the search. No list of phrases will ever hold every way a person describes what is happening to
+  them at home, so the line depends on the subject and not on the words. A word of violence or fear also brings the
+  article on intervention orders to the top, whatever the closest article would have been, unless the words are about a
+  business, a lease or an estate. Such a word counts only when it is whole, so contract never reads as control and
+  restraint of trade never reads as a restraining order, and the gate checks that no word of danger is a word of
+  business. What one person does to another, such as he wont let me have my own bank card, is read as a phrase in
+  `scripts/site.js` before anything else, and where someone close does something to the visitor in words that no article
+  knows, the line shows as well, because an emergency number costs a calm person nothing. The words that set that last
+  rule aside stand on the line itself, in `data-unless` for business and estates and in `data-quiet` for the ordinary
+  affairs of a family, such as a job, a sale or a move. The area a visitor chose stays in the address, so the page comes
+  back as they left it. The words they typed are kept with the page and never in the address, because an address stays in
+  the browsing history, and the gate checks that too. Beneath the search each checklist is named after the articles it
+  belongs with, and so is a question the FAQ page answers.
 - **The area** under an article's title and the links at its foot open the articles page on that area, at
   `/insights#family-law` and its two sisters. One or two results stand on the middle line.
 - **The About page** folds its articles under their practice areas, and a new article's link goes inside the group for
@@ -272,6 +286,8 @@ icons describe the site as it was before.
   opening is not spent unseen.
 - **Blocks below the first screen** settle into place as they arrive, side by side ones together, each a moment after
   the one before it, and on a phone within about a quarter of a second. Time limits, answers and anything a visitor came to read stay put.
+  The stylesheet names the two things that move, `opacity` and `transform`, and never `all`, because a delay on everything
+  kept a card at its old width when a tablet was turned and broke its title in the wrong place.
 - **The light moves with the page.** The sky over a heading grows lighter once as the page arrives. After that the
   movement belongs to the visitor's own scrolling: the brass line runs down to a heading as it is reached, the night
   lifts from a picture as it comes into view, and the last scene rises out of the mist. It is done in the stylesheet

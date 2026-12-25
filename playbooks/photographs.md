@@ -1,6 +1,6 @@
 # Photographs ready to use
 
-Eight photographs, chosen in December 2026 for the present design, which keeps a photograph's own colours, softens them
+Seven photographs, chosen in December 2026 for the present design, which keeps a photograph's own colours, softens them
 a little and turns its whites to the ivory of the page. Each was looked at in that treatment, each is under the Unsplash
 licence, and each already has every size a page asks for, so an article that takes one needs no download and no image
 tool. Take one that suits the subject,
@@ -13,7 +13,6 @@ and add more by the procedure in CLAUDE.md, with a row for each here.
 | 1497366754035-f200968a6e72 | Commercial, leases, offices | A corridor between glass and steel partitions in an office |
 | 1479839672679-a46483c0e7c8 | Commercial, leases, property | The upper floors of a pale stone building in clear light |
 | 1516979187457-637abb4f9353 | Wills and estates, records | A stack of old books at the edge of a table |
-| 1470770841072-f978cf4d019e | Wills and estates, holiday homes | A timber cabin at the edge of a still lake below mountains |
 | 1505691938895-1758d7feb511 | Family law, property | A sitting room with two windows and a sofa between them |
 | 1513694203232-719a280e022f | Family law, moving out | A plain room with a dark sofa, a chest of drawers, a lamp and a potted tree |
 | 1501139083538-0139583c060f | Time limits in any area | An hourglass standing on pebbles |
@@ -27,6 +26,7 @@ shared or listed in a search result. An article names that copy at the firm's ow
 
 | Photograph | Article | Alt text |
 |---|---|---|
+| 1470770841072-f978cf4d019e | We agree on the children. Do we need a lawyer for consent orders? | A timber cabin at the edge of a still lake below mountains |
 | 1441974231531-c6227db76b6e | My ex will not return the children. What can I do? | A path through tall trees with light falling between them |
 | 1447752875215-b2761acb3c5d | What happens at a first meeting with a family lawyer? | A footbridge leading into a dense forest |
 | 1488972685288-c3fd157d7c7a | Can I use a template for my terms and conditions, or do I need a lawyer? | Folded metal panels on the face of a modern building |
@@ -45,6 +45,7 @@ These stay in `assets/photos` and are never chosen again. The image check leaves
 | 1486406146926 | Towers that are plainly in another city |
 | 1431540015161 | A boardroom with ceiling tiles and a projector, like a serviced office for hire |
 | 1468779036391 | White books so pale that the picture melts into the page |
+| 1502086223501 | Children leaping about in a bright green wood, the one picture that looked like a stock library's |
 | 1413873368506 | Two empty swings, too sad for a parent in that position |
 | 1765447041709 | Two empty armchairs with a box of tissues between them |
 | 1517842645767 | A pad with the word Notes written on it |
@@ -87,7 +88,7 @@ Every article's own photograph, each under the Unsplash licence, with its addres
 | 1497366216548-37526070297c | What do I have to do to make good when my commercial lease ends? |
 | 1455390582262-044cdead277a | How to make a valid will in Victoria: requirements, witnesses and common mistakes |
 | 1609220136736-443140cffec6 | Parenting arrangements after separation: how the law decides what is best |
-| 1502086223501-7ea6ecd79368 | We agree on the children. Do we need a lawyer for consent orders? |
+| 1470770841072-f978cf4d019e | We agree on the children. Do we need a lawyer for consent orders? |
 | 1502082553048-f009c37129b9 | Can you use a parent's power of attorney to move them into aged care? |
 | 1521791055366-0d553872125f | Misuse of a power of attorney in Victoria: what can you do? |
 | 1450101499163-c8848c66ca85 | Probate in Victoria: a step-by-step guide for executors and families |

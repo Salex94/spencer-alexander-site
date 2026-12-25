@@ -161,10 +161,10 @@
         <article class="article">
         <div class="article-meta">
           <span class="post-cat post-cat--ghost"><a href="/insights#{{CATEGORY_FIND}}">{{CATEGORY_HTML}}</a></span>
-          <span class="post-meta">Published by <a href="/about">Spencer Alexander</a>, Principal · 2026 · {{READ}} min read</span>
-          <!-- READ is max(3, round(body words / 230)), counting the words inside article__body up to the currency line. -->
-          <!-- Updated line: leave the placeholder below empty when dateModified equals datePublished. Otherwise write the dateModified date as Updated D Mon YYYY with no leading zero, for example: <span class="post-meta">Updated <time datetime="2026-09-08">8 Sep 2026</time></span> -->
-          {{UPDATED_HTML}}
+          <span class="post-meta"><time datetime="{{DATE_ISO}}">{{DATE_SHOWN}}</time> · {{READ}} min read{{UPDATED_HTML}}</span>
+          <span class="post-meta">Published by <a href="/about">Spencer Alexander</a>, Principal</span>
+          <!-- DATE_SHOWN is the day of publication as D Mon YYYY with no leading zero, such as 8 Sep 2026. READ is max(3, round(body words / 230)), counting the words inside article__body up to the currency line. -->
+          <!-- Leave UPDATED_HTML empty when dateModified equals datePublished. Otherwise it is <span class="post-meta__new"><span> · </span>updated <time datetime="2026-09-08">8 Sep 2026</time></span> with the dateModified date. -->
         </div>
           <div class="article__body">
             <p class="article__lead">{{LEAD}}</p>

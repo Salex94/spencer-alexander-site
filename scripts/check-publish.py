@@ -500,6 +500,10 @@ def main():
     danger = re.search(r'<p class="find__also[^"]*" data-article="intervention-orders"[^>]*data-words="([^"]+)"[^>]*hidden>(.*?)</p>', ins, re.S)
     check("words of danger bring up 000, 1800RESPECT and the Quick exit", bool(danger) and "violence" in danger.group(1).split()
           and all(x in danger.group(2) for x in ('href="tel:000"', 'href="tel:1800737732"', "data-quick-exit")))
+    kinds = dict(re.findall(r'data-(words|unless|quiet)="([^"]+)"', next((x for x in also if 'data-article="intervention-orders"' in x), "")))
+    trade = set(" ".join(w for attrs, page in cards if '"articleSection": "Commercial Law"' in read(page + ".html") for w in re.findall(r'data-(?:words|first)="([^"]+)"', attrs)).split())
+    alarm = sorted(set(kinds.get("words", "").split()) & (trade | set(kinds.get("unless", "").split()) | set(kinds.get("quiet", "").split())))
+    check("a search about a business never reads as danger", len(kinds) == 3 and len(trade) > 50 and not alarm and "risk = risk || lines.some(function (l) { return l.first && same(q, l.words); })" in read("scripts/site.js"), ", ".join(alarm))
     check("what a visitor types is never put in the address", 'set("find"' not in read("scripts/site.js") and 'history.replaceState(find.value' in read("scripts/site.js"))
 
     # FAQ schema answers must be the visible answers, word for word (added 8 Sep

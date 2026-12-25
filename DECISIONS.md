@@ -232,16 +232,31 @@ first. The acknowledgement that goes out from Spencer's own Google account email
 family law, so the pages now say that we may confirm by email.
 
 **The last look, on 25 December 2026.** Three more readers went over the finished pages, one as a designer, one for the
-words and the law and one as a worried client on a phone, and two sceptics tested what they found. What came of it: a
-few statements of law were made exact, among them that each parent has parental responsibility unless a court orders
-otherwise, from section 61C of the Family Law Act 1975 (Cth). A title in two parts breaks between them. The header
-slides away on a phone on every page, which one name used twice in the script had stopped. The phone menu and the
-urgent strips fit when the text is enlarged. Words that ask for a document open an email. The search on the articles
-page was written again after it missed much of what a frightened person might type: of 742 phrases, 739 now bring the
-right article first or second, where 473 did before, and of thirty ways of describing violence at home all thirty do,
-where six did. On lists it had never been tuned to it found about nine in ten. Four checks in the gate had read nothing
-since the design changed and so had passed without looking, and they were mended, with every other check then proved by
-breaking what it guards.
+words and the law and one as a worried client on a phone, and two sceptics tested what they found. What came of it:
+
+A few statements of law were made exact, among them that each parent has parental responsibility unless a court orders
+otherwise, from section 61C of the Family Law Act 1975 (Cth). Words that ask for a document open an email. We also help
+with undue influence, which read as an offer to commit it, now says claims of undue influence. The other matters an area
+helps with are one sentence where they had been a row of names, some links and some not.
+
+On an ordinary laptop, whose window shows about 1536 by 730 pixels of a page, the headings of all sixteen practice and
+service pages had run 69 to 142 pixels past the fold, so the family pages opened on three roofs and no house. In a wide,
+short window the title now keeps to one line, and the tree, the city, the home and the hills are seen whole. A title in
+two parts breaks between them. The header slides away on a phone on every page, which one name used twice in the script
+had stopped. The phone menu and the urgent strips fit when the text is enlarged. Turning a tablet no longer breaks a
+card's title in the wrong place. The photograph of leaping children gave way to a lake.
+
+The search on the articles page was written again after it missed much of what people type. Of 742 everyday searches 739
+now bring the right article first or second, where the first version managed 463 of 729. Frightened searches were
+the hard part. Seven lists were written by readers who had not seen the search. On first meeting them the emergency line
+showed for 214 of the first 270 and for only 54 of the last 80, which avoided every obvious word. So the rule was made
+simpler. Once family law is chosen or is the closest answer, the page carries the numbers and the Quick exit that every
+family law page carries. With that, and the phrases the last list taught, 76 of those 80 show them. Of 220 ordinary
+searches written the same way, two about contracts show the line without needing it, which costs their readers nothing.
+
+The article template still wrote the old date line, which would have failed the gate on the first article after release,
+and now writes the line the pages carry. Four checks in the gate had read nothing since the design changed and so had
+passed without looking, and they were mended, with every other check then proved by breaking what it guards.
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.
