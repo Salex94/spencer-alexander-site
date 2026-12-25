@@ -246,9 +246,8 @@ two parts breaks between them. The header slides away on a phone on every page, 
 had stopped. The phone menu and the urgent strips fit when the text is enlarged. Turning a tablet no longer breaks a
 card's title in the wrong place. The photograph of leaping children gave way to a lake.
 
-The search on the articles page was written again after it missed much of what people type. Of 742 everyday searches 739
-now bring the right article first or second, where the first version managed 463 of 729. Frightened searches were
-the hard part. Seven lists were written by readers who had not seen the search. On first meeting them the emergency line
+The search on the articles page was written again after it missed much of what people type. Of 729 everyday searches 726
+now bring the right article first or second, where the first version managed 463. Frightened searches were the hard part. Seven lists were written by readers who had not seen the search. On first meeting them the emergency line
 showed for 214 of the first 270 and for only 54 of the last 80, which avoided every obvious word. So the rule was made
 simpler. Once family law is chosen or is the closest answer, the page carries the numbers and the Quick exit that every
 family law page carries. With that, and the phrases the last list taught, 76 of those 80 show them. Of 220 ordinary
