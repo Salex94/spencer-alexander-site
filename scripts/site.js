@@ -22,6 +22,32 @@
       texts(el, /\S/).forEach(function (n) { n.data = n.data.replace(/(^|[\s(])(a|an|the|my|our|your|we|it|I|who)\s(?=\S)/g, function (all, before, word) { return before + word + "\u00a0"; }); });
       if (/[.?]\s+[^\s.?][^.?]{2,15}\?\s*$/.test(el.textContent)) texts(el, /[^\s.?][^.?]{2,15}\?\s*$/).forEach(function (n) { n.data = n.data.replace(/[^\s.?][^.?]{2,15}\?\s*$/, function (last) { return last.replace(/ (?=\S)/g, "\u00a0"); }); });      // and a short question at the end of one, such as What can I do, keeps its words together
     });
+    // A title in two parts, such as Retail leases in Victoria: what tenants must check before signing, breaks between them
+    // wherever that takes no more lines, so that no line ends on the first word of the second part. A title that is folded away
+    // when the page opens is measured the moment it is shown.
+    var parted = [], unfold = window.ResizeObserver ? new ResizeObserver(function () { part(); }) : null;
+    Array.prototype.forEach.call(body.querySelectorAll("h1:not(.dawn__title), h2, h3, .related__link"), function (el) {
+      var n = texts(el, /[:.?]\s+\S/)[0], first = n && /^\s*\S[^]{10,}?[:.?]\s+(?=\S)/.exec(n.data);
+      if (!first) return;
+      var home = n.parentNode, second = n.splitText(first[0].length), line = document.createElement("span"), half = [document.createElement("span"), document.createElement("span")], i = 0;
+      while (home.firstChild) { if (home.firstChild === second) i = 1; half[i].appendChild(home.firstChild); }
+      line.appendChild(half[0]); line.appendChild(half[1]); home.appendChild(line); parted.push(line);
+    });
+    var part = function () {
+      var tall = function (line) { return line.getBoundingClientRect().height; };
+      parted.forEach(function (line) { line.className = "parts"; });
+      var before = parted.map(tall);
+      parted.forEach(function (line) { line.className = "parts is-parted"; });
+      parted.map(tall).forEach(function (now, i) {
+        if (now > before[i] + 6) parted[i].className = "parts";
+        if (unfold) unfold[now ? "unobserve" : "observe"](parted[i]);
+      });
+    };
+    if (parted.length) {
+      var again = null; part();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(part);
+      window.addEventListener("resize", function () { clearTimeout(again); again = setTimeout(part, 150); });
+    }
     // A long paragraph never ends on a scrap of a line: its last few short words go down together.
     var few = window.innerWidth < 700 ? 13 : 22;
     Array.prototype.forEach.call(body.querySelectorAll("p, li, dd, .step__d"), function (el) {
@@ -228,7 +254,7 @@
         row.push(el);
         rows.push(row);
       });
-      var narrow = window.matchMedia("(max-width: 39.9375em)").matches;
+      var slim = window.matchMedia("(max-width: 39.9375em)").matches;
       var ioFired = false;
       var io = new IntersectionObserver(function (entries) {
         ioFired = true;
@@ -240,7 +266,7 @@
             finish(el);
           });
         });
-      }, narrow ? { threshold: 0 } : { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+      }, slim ? { threshold: 0 } : { rootMargin: "0px 0px -4% 0px", threshold: 0 });
       revealEls.forEach(function (el) { io.observe(el); });
       // A control reached by keyboard is never left transparent. The observer ignores the lowest strip of the
       // screen, so a link there could hold focus while still invisible; focus entering a block shows it at once
@@ -290,14 +316,16 @@
   });
 
 
-  // The articles page: a search, the practice areas and Show more. What a visitor chose is kept in the address, so the
-  // page comes back as it was left. The grid is complete without any of it.
-  var filters = document.querySelector("[data-filters]"), grid = document.querySelector("[data-insights-grid]");
-  var more = document.querySelector("[data-load-more]"), find = document.getElementById("find"), told = document.querySelector(".find__count");
-  if (filters && grid && find && told) {
+  // The articles page: a search, the practice areas and Show more. The area a visitor chose is kept in the address, so the page
+  // comes back as it was left. The words typed are kept with the page and never in the address, because an address stays in the
+  // browsing history and a person may be typing about someone at home. The grid is complete without any of it.
+  (function () {
+    var filters = document.querySelector("[data-filters]"), grid = document.querySelector("[data-insights-grid]");
+    var more = document.querySelector("[data-load-more]"), find = document.getElementById("find"), told = document.querySelector(".find__count");
+    if (!filters || !grid || !find || !told) return;
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card")), was = new URLSearchParams(location.search);
     // The newest article stands above the grid, so it joins the grid whenever a visitor searches or chooses an area
-    var top = document.querySelector(".featured"), lead = null, head2 = document.querySelector(".section-head--filters");
+    var top = document.querySelector(".featured"), lead = null, head = document.querySelector(".section-head--filters");
     if (top && cards.length) {
       lead = cards[0].cloneNode(true);
       lead.classList.remove("reveal", "is-inview"); lead.style.transitionDelay = "";      // the copy is made after the blocks that settle into place are marked, so it would wait for ever
@@ -305,71 +333,168 @@
         var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
         if (to && from) to.innerHTML = from.innerHTML;
       });
+      ["data-first", "data-words"].forEach(function (a) { lead.querySelector(".post-card__body").setAttribute(a, top.querySelector(".featured__body").getAttribute(a) || ""); });
       lead.querySelector(".post-card__meta").insertAdjacentHTML("afterbegin", '<span class="post-card__area">' + top.querySelector(".post-cat").innerHTML + '<span class="dot"> \u00b7 </span></span>');
     }
-    // The words clients use beside the words the articles use. Each word is looked for at the start of a word, so ivo
-    // no longer finds divorce, a word of two letters only whole, so ex no longer finds executor, and the small words of a
-    // question are left out.
-    var small = " a an and are as at be been by can could do does for from had has have how i if in is it me my of on or our should that the their they to was what when where which who whom whose why with would you your lawyer lawyers about all as did everything get gets got he her him his just new out over she so step still up us we non ",
-      same = { custody: "parenting children", kids: "children", kid: "children", child: "children child", access: "parenting", avo: "intervention", dvo: "intervention", ivo: "intervention", avos: "intervention", ivos: "intervention", violence: "intervention", violent: "intervention", abuse: "intervention misuse", unsafe: "intervention", separated: "separation", separating: "separation", separate: "separation", split: "separation divided", breakup: "separation", ex: "ex separation", husband: "divorce separation", wife: "divorce separation", alimony: "maintenance", prenuptial: "prenup binding", bfa: "binding", house: "property", home: "property", mortgage: "property",
-        intestate: "dying", intestacy: "dying", died: "dying executor probate", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney contesting", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", planning: "valid testamentary prepare enduring advance super", served: "intervention demand", trustees: "trustee", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
-        landlord: "lease leases", tenant: "lease leases tenants", tenancy: "lease leases", rent: "lease leases", lease: "lease leases", insolvent: "restructuring", insolvency: "restructuring", bankrupt: "restructuring", bankruptcy: "restructuring", liquidation: "restructuring demand", liquidator: "restructuring", winding: "demand", owed: "debts", owe: "debts", owes: "debts", invoice: "debts", invoices: "debts", unpaid: "debts unpaid", debt: "debts debt", debtor: "debts", partnership: "partner partnership", shareholders: "shareholder", cofounder: "shareholder partner", founder: "shareholder", contract: "contracts terms", contracts: "contracts terms", sell: "buying", selling: "buying", sale: "buying", franchise: "buying", startup: "structure", abn: "structure",
-        oppression: "shareholder falling", oppressive: "shareholder falling", oppressed: "shareholder falling", minority: "shareholder falling", shut: "shareholder falling", locked: "shareholder falling", squeezed: "shareholder falling", frozen: "shareholder falling", excluded: "shareholder falling contesting", deadlock: "falling shareholder", codirector: "shareholder falling", director: "directors shareholder falling", buyout: "shareholder falling", dispute: "dispute falling contesting", disputes: "dispute falling contesting", valuation: "divided shareholder", valuer: "divided shareholder",
-        mum: "executor probate contesting aged", mums: "executor probate contesting aged", dad: "executor probate contesting aged", dads: "executor probate contesting aged", mother: "executor probate contesting aged", mothers: "executor probate contesting aged", father: "executor probate contesting aged", fathers: "executor probate contesting aged", parents: "contesting aged",
-        shareholder: "falling partner", settlement: "divided split", litigation: "dispute contesting court", builder: "debts contracts", builders: "debts contracts", building: "debts contracts", construction: "debts contracts", stepmum: "contesting", stepdad: "contesting", brother: "contesting", sister: "contesting", sibling: "contesting", siblings: "contesting", suspicious: "calumny contesting", forged: "calumny contesting", forgery: "calumny contesting", fake: "calumny contesting", pressured: "calumny contesting", pressure: "calumny contesting", manipulated: "calumny contesting", changed: "calumny contesting", lied: "calumny", invalid: "invalidate valid", copy: "executor",
-        hidden: "divided reforms", hiding: "divided reforms", hide: "divided reforms", assets: "property divided", divide: "divided split", spying: "intervention", threatened: "intervention", threatening: "intervention", threats: "intervention", scared: "intervention", hit: "intervention", hurt: "intervention", restraining: "intervention", unmarried: "facto", price: "cost", much: "cost", pay: "cost pays", evict: "lease", eviction: "lease", sue: "dispute debts", sued: "dispute debts", suing: "dispute debts",
-        restraint: "restraints contracts buying", restraints: "restraints contracts buying", noncompete: "restraints contracts buying", compete: "restraints contracts buying", competing: "restraints contracts buying", competitor: "restraints contracts buying", poaching: "restraints contracts", poached: "restraints contracts" };
+
+    // What a visitor types is read the way people speak. The words clients use for a subject stand on the card of the article
+    // about it, in data-words, and the few it should come first for in data-first, so a new article brings its own.
+    var little = " a an and are as at be been by can could do does for from had has have how i if in is it me my of on or our should that the their them they to was what when where which who whom whose why with would you your lawyer lawyers solicitor solicitors about all did co get gets got getting he her him he his just new out over she so step still up us we non not no never wont cant dont didnt doesnt hasnt havent isnt wasnt im ive id theyre theres hes shes away need needs want wants wanted help please advice someone something somebody anyone any see seen today legal law legally keeps coming goes going go went now after before then than there here this these those but because back also only really very many more some too under into off down through between while without vs am were done doing make made says said say tell told asking ask question happens happen happened best good right rights way thing things give gives gave given let lets take takes long lose losing every second other talking one against alone melbourne victoria box hill australia australian ";
     var plain = function (t) { return " " + t.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ") + " "; };
-    // "will it", "will I" and "will not" are the verb, and never a document
-    var noVerb = function (t) { return t.replace(/ will (?=(?:it|i|he|she|they|we|you|be|not|this|that|a|an) )/g, " "); };
-    var hash = location.hash, asked = { "#commercial-law": "Commercial Law", "#wills-and-estates": "Wills & Estates", "#family-law": "Family Law" }[hash];
-    var area = was.get("area") || asked || "all", every = was.has("every"), also = document.querySelectorAll(".find__also");
-    if (!Array.prototype.some.call(filters.querySelectorAll("button"), function (b) { return b.getAttribute("data-cat") === area; })) area = "all";
-    find.value = was.get("find") || "";
-    var show = function () {
-      // family violence is one thing, so its first word does not bring up everything else about families
-      var words = noVerb(plain(find.value)).replace(" family violence ", " violence ").replace(/ family trusts? /, " trust ").replace(/ estate plans? /, " estate planning ").split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
-      var some = area !== "all" || words.length > 0, n = 0;
-      // A word in an article's title counts for three, a word the list above ties to it for two and one in its description for one,
-      // and the articles stand in that order, the newer first where two are level. A word of four letters or fewer counts only when
-      // it stands whole, so avo no longer finds avoid.
-      var has = function (text, x) { return text.indexOf(" " + x + (x.length < 5 ? " " : "")) > -1 || (x.length === 4 && text.indexOf(" " + x + "s ") > -1); };
-      var pool = (lead ? [lead] : []).concat(cards), fit = pool.map(function (c) {
-        var title = plain(c.querySelector(".post-card__title").textContent), text = plain(c.textContent);
-        var estates = /Wills/.test(c.querySelector(".post-cat").textContent);
-        // Will is also a small word, as in what will it cost, so it counts only on the articles about wills
-        return words.map(function (w) {
-          if (w === "will" || w === "wills") return !estates ? 0 : / wills? /.test(noVerb(title)) ? 3 : 1;
-          var tied = same[w] ? same[w].split(" ") : [];
-          return has(title, w) ? 3 : tied.some(function (x) { return has(title, x); }) ? 2 : has(text, w) || tied.some(function (x) { return has(text, x); }) ? 1 : 0;
+    // The part a word shares with its other forms, so hits and hitting are read as hit, and refused and refusing as refuse
+    var root = function (w) {
+      if (w.length < 4 || w === "parenting" || w === "police") return w;
+      w = /ie[sd]$/.test(w) ? (w.length > 4 ? w.slice(0, -3) + "y" : w.slice(0, -1)) : /[^sui]s$/.test(w) ? w.slice(0, -1) : w;
+      var cut = w.replace(/(?:ing|ed)$/, "");
+      if (cut !== w && cut.length > 2 && !/eed$/.test(w) && /[aeiouy]/.test(cut)) w = /([bdgmnprt])\1$/.test(cut) ? cut.slice(0, -1) : cut;
+      return w.length > 4 ? w.replace(/e$/, "") : w;
+    };
+    var word = function (w) { return { w: w, r: root(w) }; };
+    var words = function (t) { return plain(t || "").split(" ").filter(Boolean).map(word); };
+    var like = function (q, k) { return q.w === k.w || q.r === k.r || ((q.open || q.w.length > 4) && k.w.indexOf(q.w) === 0) || (k.r.length > 4 && q.w.indexOf(k.r) === 0); };
+    var within = function (q, all) { return all.some(function (k) { return like(q, k); }); };
+    // Phrases that mean one thing. In will he the first word is a verb and never a document, and hit me is violence whoever did it.
+    var said = [
+      [/ will (?=(?:it|i|he|she|they|we|you|be|not|this|that|a|an|my|the|our|his|her|their|there|have|take|kill|hurt|get|go|cost|happen|lose) )/, " "],
+      [/ (he|she|it|they|we|you|i|who|what|when|where|how|why|which|long|much|that|ex|husband|wife|partner|court|police|judge|children|kids|child|son|daughter) will /, function (all, who) { return " " + who + " "; }],
+      [/ (?:husband|wife|ex|spouse|boyfriend|girlfriend) (?:has |just )?(?:locked|kicked|threw|thrown) me out /, " violence separated "],
+      [/ (?:hits?|hitting|beats?|beaten|beating|punch(?:ed|es)?|kick(?:ed|s)?|choke[ds]?|strangled?|slap(?:ped|s)?|grab(?:bed|s)?|shove[ds]?|push(?:ed|es)?|rape[ds]?|kill|hurts?|stab(?:bed|s)?|burn(?:t|s)?|bit|threw|locks?|follow(?:ed|s|ing)?) (?:(?:me|us) (?!out )|(?:my|our|the|his|her) (?=kids|children|child|son|daughter|baby|mum|mother|sister|dog))/, " assaulted "],
+      [/ (?:broke|broken|smashed|damaged|destroyed) my (?=arm|nose|jaw|rib|ribs|finger|hand|leg|wrist|phone|door|things|tv )/, " assaulted "],
+      [/ (?:keeps|keep|always|constantly|wont stop|stop) (?:texting|calling|ringing|messaging|emailing|contacting|coming|turning up|showing up|driving past|following|sending) /, " stalking "],
+      [/ (?:hands?|arms?) (?:around|round|on) my (?:neck|throat) | (?:shouts?|shouting|yells?|yelling|screams?|screaming|swears?|swearing|spits?|spat|(?:throws?|threw|throwing) things) at (?:me|us) /, " assaulted "],
+      [/ (?:checks?|checking|goes through|going through|reads?|reading|hacked|monitors?|monitoring) my (?:phone|messages|emails?|texts) | (?:wont|will not|doesnt|does not|didnt|never) let me (?:leave|out|go out|work) | (?:takes?|took|taking|controls?) (?:all )?my (?:pay|wages|bank card|cards?) /, " controlling "],
+      [/ (?:not|dont feel|do not feel|never|isnt|no longer) safe /, " unsafe "],
+      [/ leave (?:me|us|her|him) alone /, " stalking "],
+      [/ (?:shows?|showed|showing|turns?|turned|turning|comes?|came|coming)(?: up)? (?:at|to|outside) (?:my|our) (?:work|house|home|door|place|school) /, " stalking "],
+      [/ (?:get|getting|got) (?:out|away) (?:tonight|now|safely|of here) | (?:ran|run|running|escaped?|escaping|get|getting|got|flee|fled) (?:away )?from (?:him|her|them|my (?:husband|wife|partner|ex)) /, " refuge "],
+      [/ protection (?:orders?|from) /, " intervention "],
+      [/ orders? (?:out )?against (?:me|my|him|her|us) /, " violence "],
+      [/ safe (?:house|place|home|accommodation|room) /, " refuge "],
+      [/ (?:scared|afraid|frightened|terrified|worried) (?:of|about) (?=losing|probate|court|going|paying|the cost|being sued)/, " "],
+      [/ (?:wont|refuses to|refusing to|refused to|didnt|not|hasnt|never) (?:give|given|gave|bring|brought|hand|return|returned|send|sent)(?: me| us)?(?: back)?(?: the| my| our| his| her)? (?=kids|children|child|son|daughter|baby)/, " withheld "],
+      [/ (?:left|leaves|leaving|moved|gone|ran away|disappeared) with (?:the |my |our |his |her )?(?=kids|children|child|son|daughter|baby)/, " withheld "],
+      [/ (?:left|leaving|walked out on) (?:me|us) (?=for |after |with |$)|^ (?:my |the )?(?:husband|wife|partner|boyfriend|girlfriend|spouse) (?:has |just |is )*(?:left|leaving)(?: me| us)? $/, " separated "],
+      [/ (?:leave|leaving|left|want out of) (?:my |our |the )?(?=husband|wife|spouse|marriage|relationship)/, " separated "],
+      [/ (?:break|broke|broken|breaking|split|splitting) up /, " separated "],
+      [/ (?:changed|altered|rewrote) (?:his|her|their|the) will /, " changed contesting will "],
+      [/ (?:not|never) (?:named |mentioned |included )?in (?:the |my |his |her |our |mums |dads |fathers |mothers )*will /, " left will "],
+      [/ (?:no|without|without a|never (?:made|had|left|did|wrote) a|(?:didnt|did not) (?:leave|have|make) a|hasnt got a|has no) will /, " intestate "],
+      [/ passed(?: away| on)? /, " died "],
+      [/ (?:father|dad|mother|mum|parent|parental)s? rights /, " custody "],
+      [/ (?:(?:shared|equal|joint|full|sole) (?:care|custody|parenting)|(?:co )?parenting) /, " custody "],
+      [/ pre nup(?:s|tial)? /, " prenup "],
+      [/ (?:moving|move|moved|moves) in(?: with me| with us| together)? /, " defacto prenup "],
+      [/ de ?facto /, " defacto "],
+      [/ (?:no|without|without a|never made a) (?:enduring )?powers? of attorney /, " guardianship "],
+      [/ powers? of attorney /, " attorney "],
+      [/ (?:family|domestic) violence /, " violence "],
+      [/ family trusts? /, " trust "],
+      [/ estate plan(?:s|ning)? /, " will "],
+      [/ make good /, " makegood "],
+      [/ w(?:ou|i)nd(?:ing)? up /, " winding "],
+      [/ (?:going|go|get|getting|start|starting|set up|setting up) (?:into |in |a |up )*(?:business|company) with /, " shareholders company start "],
+      [/ (?:owner|owned|owners) /, " owner "],
+      [/ how much /, " cost "],
+      [/ (?:cant|cannot) afford to live /, " maintenance "],
+      [/ (?:cant|cannot|unable to|struggling to) (?:pay|afford) /, " insolvent pay "],
+      [/ (?:wont|refuses to|refusing to|refused to|hasnt|havent|has not|have not|didnt|not|never|not been|get|getting) (?:pay|paid|paying)(?: me| us)?(?: back)? /, " unpaid "]
+    ];
+    var pool = (lead ? [lead] : []).concat(cards).map(function (c) {
+      var body = c.querySelector(".post-card__body"), area = c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim();
+      return { card: c, area: area, page: c.querySelector("a").getAttribute("href").replace("/insight-", ""), first: words(body.getAttribute("data-first")),
+        title: words(c.querySelector(".post-card__title").textContent), words: words(body.getAttribute("data-words")), rest: words(c.querySelector(".post-card__excerpt").textContent + " " + area) };
+    });
+    // The lines beneath the search: one for a person who may be in danger, which also brings its article to the top, one for each
+    // checklist, shown after the articles it belongs with, one for a question the FAQ page answers and one for a search that finds nothing
+    var lines = Array.prototype.map.call(document.querySelectorAll(".find__also"), function (p) {
+      var line = { p: p, words: words(p.getAttribute("data-words")), unless: words(p.getAttribute("data-unless")), first: p.getAttribute("data-article"), after: (p.getAttribute("data-after") || "").split(" ").filter(Boolean) };
+      if (line.first) pool.forEach(function (c) { if (c.page === line.first) { c.danger = line; c.words = c.words.concat(line.words); } });
+      return line;
+    });
+    // A long word that is on no card is read as the nearest one that is, so seperation and divorse are understood
+    var apart = function (a, b) {
+      var before = [], row = [], i, j, next;
+      for (j = 0; j <= b.length; j++) row[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        next = [i];
+        for (j = 1; j <= b.length; j++) {
+          next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+        }
+        before = row; row = next;
+      }
+      return row[b.length];
+    };
+    var known = function (q) { return pool.some(function (c) { return within(q, c.first) || within(q, c.title) || within(q, c.words) || within(q, c.rest); }); };
+    var mend = function (q) {
+      if (q.w.length < 6 || known(q)) return q;
+      var near = null, least = q.w.length > 9 ? 2.5 : 1.5;
+      pool.forEach(function (c) {
+        c.first.concat(q.w.length > 6 ? c.title.concat(c.words) : []).forEach(function (k) {
+          var gap = k.w.length > 4 && k.w[0] === q.w[0] ? apart(q.w, k.w) : 9;
+          if (gap < least) { least = gap; near = k; }
         });
       });
-      var hits = fit.map(function (f) { return f.filter(Boolean).length; }), score = fit.map(function (f) { return f.reduce(function (a, b) { return a + b; }, 0); });
-      var inArea = pool.map(function (c) { return area === "all" || c.querySelector(".post-cat").textContent.replace(/\s+/g, " ").trim() === area; });
-      var best = Math.max.apply(null, hits.map(function (h, i) { return inArea[i] ? h : 0; }));
-      grid.classList.toggle("is-expanded", some || every);
-      if (more) more.parentNode.hidden = some || every;
-      if (top) top.hidden = some;
-      if (head2) head2.hidden = some;
-      if (lead && !some && lead.parentNode) grid.removeChild(lead);
-      pool.map(function (c, i) { return i; }).filter(function (i) { return pool[i] !== lead || some; }).sort(function (a, b) { return score[b] - score[a] || a - b; }).forEach(function (i) { grid.appendChild(pool[i]); });
-      pool.forEach(function (c, i) {
-        var ok = (c !== lead || some) && inArea[i] && (!words.length || (best > 0 && hits[i] === best));
-        c.classList.toggle("is-hidden", !ok);
-        if (ok) n++;
+      return near || q;
+    };
+
+    var hash = location.hash, asked = { "#commercial-law": "Commercial Law", "#wills-and-estates": "Wills & Estates", "#family-law": "Family Law" }[hash];
+    var area = was.get("area") || asked || "all", every = was.has("every");
+    if (!Array.prototype.some.call(filters.querySelectorAll("button"), function (b) { return b.getAttribute("data-cat") === area; })) area = "all";
+    find.value = (history.state && history.state.find) || was.get("find") || "";
+    var show = function () {
+      var text = plain(find.value);
+      said.forEach(function (s) { text = text.replace(s[0], s[1]).replace(s[0], s[1]); });
+      var typed = text.split(" ").filter(function (w, i, a) { return w && little.indexOf(" " + w + " ") < 0 && a.indexOf(w) === i; }).map(word);
+      // The last word may still be on its way, so it is read by its beginning, and until it has three letters it waits
+      var last = typed[typed.length - 1];
+      if (last && !/\s$/.test(find.value) && !known(last)) {
+        if (last.w.length < 3 || little.indexOf(" " + last.w) > -1) typed.pop(); else last.open = true;
+      }
+      typed = typed.map(mend);
+      // Words of danger used about a business, a lease or an estate are not about a person's safety
+      var all = words(text), calm = !/ assaulted /.test(text), risk = false;
+      calm = calm && lines.some(function (l) { return l.first && all.some(function (q) { return within(q, l.unless); }); });
+      // An article scores four for a word it comes first for, three for one in its title, two for one of its own words and one for
+      // one in its description, and a word that few articles carry counts for more than a word that many do
+      pool.forEach(function (c) { c.hits = c.score = 0; });
+      typed.forEach(function (q) {
+        var will = /^wills?$/.test(q.w), marks = pool.map(function (c) {
+          return will && !/Wills/.test(c.area) ? 0 : within(q, c.first) ? 4 : within(q, c.title) ? 3 : within(q, c.words) ? (calm && c.danger && within(q, c.danger.words) ? 1 : 2) : within(q, c.rest) ? 1 : 0;
+        });
+        var some = marks.filter(Boolean).length;
+        pool.forEach(function (c, i) { if (marks[i]) { c.hits++; c.score += marks[i] * Math.log(1 + pool.length / some); } });
+        if (!calm) risk = risk || lines.some(function (l) { return l.first && within(q, l.words); });
       });
+      var best = 0, most = 0, any = typed.length > 0, chosen = area !== "all" || any, n = 0, n2 = 0;
+      var here = function (c) { return area === "all" || c.area === area; };
+      pool.forEach(function (c) { if (here(c)) { best = Math.max(best, c.score); most = Math.max(most, c.hits); } });
+      pool.forEach(function (c, i) {
+        c.shown = !any || (c.score > 0 && (c.score >= best / 2 || c.hits === most || (risk && !!c.danger)));
+        c.order = (risk && c.danger ? -1000 : 0) - c.score + i / 1000;
+        if (c.shown && !here(c)) n2++;
+        c.shown = c.shown && here(c) && (c.card !== lead || chosen);
+        if (c.shown) n++;
+      });
+      grid.classList.toggle("is-expanded", chosen || every);
+      if (more) more.parentNode.hidden = chosen || every;
+      if (top) top.hidden = chosen;
+      if (head) head.hidden = chosen;
+      if (lead && !chosen && lead.parentNode) grid.removeChild(lead);
+      var row = pool.filter(function (c) { return c.card !== lead || chosen; }).sort(function (a, b) { return a.order - b.order; });
+      row.forEach(function (c) { grid.appendChild(c.card); c.card.classList.toggle("is-hidden", !c.shown); });
+      row = row.filter(function (c) { return c.shown; });
       Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === area ? "true" : "false"); });
-      told.textContent = !some ? "" : !n ? "No article matches those words. Try other words, or call (03) 9125 8355." :
-        (words.length && best < words.length ? "No article has all of those words. The closest " + (n === 1 ? "is below." : n + " are below.") : n + (n === 1 ? " article" : " articles"));
-      Array.prototype.forEach.call(also, function (p) {
-        var suits = p.getAttribute("data-words").split(" ");
-        p.hidden = !words.some(function (w) { return [w].concat(same[w] ? same[w].split(" ") : []).some(function (x) { return suits.indexOf(x) > -1; }); });
+      told.textContent = !chosen ? "" : any && most < typed.length && n ? (n === 1 ? "The closest article" : "The " + n + " closest articles") : n ? n + (n === 1 ? " article" : " articles") :
+        n2 ? "No article under " + area.replace("&", "and") + " matches those words. Choose All articles to search every area." : "No article matches those words. Try other words, or call (03) 9125 8355.";
+      lines.forEach(function (l) {
+        var need = l.first ? risk : l.after.length ? row.slice(0, 2).some(function (c) { return l.after.indexOf(c.page) > -1; }) : l.words.length ? typed.some(function (q) { return within(q, l.words); }) : !n && !n2;
+        l.p.hidden = !any || !need;
       });
       var u = new URLSearchParams();
       if (area !== "all") u.set("area", area);
-      if (words.length) u.set("find", find.value.trim());
-      if (every && !some) u.set("every", "1");
-      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + (asked && area !== asked ? "" : hash)); } catch (err) { /* no-op */ }
+      if (every && !chosen) u.set("every", "1");
+      try { history.replaceState(find.value ? { find: find.value } : null, "", location.pathname + (u.toString() ? "?" + u : "") + (asked && area !== asked ? "" : hash)); } catch (err) { /* no-op */ }
     };
     filters.addEventListener("click", function (e) { var b = e.target.closest("button[data-cat]"); if (b) { area = b.getAttribute("data-cat"); hash = ""; show(); } });
     // Show more hands the keyboard to the first article it reveals, rather than dropping it at the top of the page
@@ -387,7 +512,7 @@
       window.scrollTo({ top: find.parentNode.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84), behavior: "auto" });
     });
     show();
-  }
+  }());
 
   // On the FAQ page the section menu marks the section being read
   var jump = document.querySelector(".faq-page .jump");
@@ -532,16 +657,18 @@
   });
 })();
 
-// Quick exit on family law pages: leave at once for a neutral site, replacing this page in the history
+// Quick exit: leave at once for a neutral site, replacing this page in the history. It is the tab on the pages that carry it, and
+// a link in the line the articles page shows for words of danger.
 (function () {
-  var q = document.querySelector("[data-quick-exit]");
-  if (!q) return;
-  document.documentElement.classList.add("has-quick-exit");
-  q.addEventListener("click", function (e) {
-    e.preventDefault();
-    try { sessionStorage.setItem("left", "1"); } catch (err) { /* no-op */ }      // read at the top of every page, should Back be pressed
-    try { window.open("https://www.google.com.au/", "_blank", "noopener"); } catch (err) {}
-    window.location.replace(q.href);
+  var ways = document.querySelectorAll("[data-quick-exit]");
+  if (document.querySelector(".exit")) document.documentElement.classList.add("has-quick-exit");
+  Array.prototype.forEach.call(ways, function (q) {
+    q.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { sessionStorage.setItem("left", "1"); } catch (err) { /* no-op */ }      // read at the top of every page, should Back be pressed
+      try { window.open("https://www.google.com.au/", "_blank", "noopener"); } catch (err) {}
+      window.location.replace(q.href);
+    });
   });
 })();
 

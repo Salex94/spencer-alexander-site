@@ -15,7 +15,8 @@ the steps for publishing it and for undoing it.
      2026 is left, all as `playbooks/article.md` now sets out. The gate names any that is.
    - `index.html` and `insights.html` keep the branch's version, and the new article's cards are added by hand, the
      newest first, each copied from the card beside it, whose last line has the area and the dot after it in
-     `<span class="post-card__area">` and the day and the reading time each in `<span class="nowrap">`.
+     `<span class="post-card__area">` and the day and the reading time each in `<span class="nowrap">`. The card is given
+     the words clients would type for its subject, as `playbooks/article.md` sets out, and the gate names any without them.
    - `about.html` keeps the branch's version, and the new article's link goes inside the folded group for its area.
    - A photograph that came with an article from main has only its 800 pixel files. Download it again at 2176 by 1360
      from the address in the article's `og:image`, look at it, and run `python3 scripts/make-webp.py --photo` with the

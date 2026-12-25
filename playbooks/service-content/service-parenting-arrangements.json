@@ -29,7 +29,7 @@
     "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for parents and grandparents in parenting plans, consent orders and court proceedings about children.",
     "bullets": [
       "Under the Family Law Act 1975 (Cth), a court making a parenting order treats the child's best interests as the paramount consideration, and there is no presumption of equal shared parental responsibility.",
-      "Each parent has parental responsibility for a child under 18, and separation alone does not change that.",
+      "Each parent of a child under 18 has parental responsibility under the Family Law Act 1975 (Cth) unless a court orders otherwise, and separation alone does not change that.",
       "In Australia, an application for parenting orders generally needs a family dispute resolution certificate, unless the court grants an exemption."
     ]
   },
@@ -84,7 +84,7 @@
       },
       {
         "t": "Agreement made formal",
-        "d": "An agreement is recorded in a parenting plan or filed as an application for consent orders, which the court can make, seek more information about, or dismiss."
+        "d": "An agreement is recorded in a parenting plan or filed as an application for consent orders. The court can then make the orders, ask for more information or dismiss the application."
       },
       {
         "t": "A decision by the court",

@@ -51,7 +51,7 @@ The Sources line names the Family Law Act alone, because the page relies on more
 | Lead, brief, service blocks | Parents can settle where the children live, their time with each parent and how major decisions are made, and record it in a parenting plan or consent orders. | FLA ss 63C(2), (2B), 64B(2), (3); Rules r 10.04 |
 | Brief, process step 3 | A court making a parenting order treats the child's best interests as the paramount consideration. | FLA s 60CA; also s 65AA |
 | Brief, FAQ 1 | There is no presumption of equal shared parental responsibility, and FAQ 1 dates the change to May 2024. | Family Law Amendment Act 2023 Sch 1 item 16 repealed FLA s 61DA; commencement 6 May 2024 per FLA endnotes and s 2 of the 2023 Act; FLA s 61C note 2 |
-| Brief | Each parent has parental responsibility for a child under 18, and separation alone does not change that. | FLA s 61C(1), (2), (3) |
+| Brief, and the FAQ page's answer on custody | Each parent has parental responsibility for a child under 18 unless a court orders otherwise, and separation alone does not change that. | FLA s 61C(1), (2), (3) |
 | Brief, process step 1, FAQ 2 | An application for parenting orders generally needs a family dispute resolution certificate unless the court grants an exemption, and is not accepted for filing otherwise. | FLA s 60I(7), (8A), (8B); Rules r 4.02(1) |
 | Who we act for | Grandparents and others concerned with a child's care can apply for parenting orders themselves. | FLA s 65C(ba), (c) |
 | Parenting plans block | A parenting plan is a written agreement between the parents, signed, dated and made free of any threat, duress or coercion. | FLA s 63C(1), (1A) |

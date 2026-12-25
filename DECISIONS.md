@@ -231,6 +231,18 @@ The contact, thank you and privacy pages had promised that a person who leaves t
 first. The acknowledgement that goes out from Spencer's own Google account emails such a person unless their matter is
 family law, so the pages now say that we may confirm by email.
 
+**The last look, on 25 December 2026.** Three more readers went over the finished pages, one as a designer, one for the
+words and the law and one as a worried client on a phone, and two sceptics tested what they found. What came of it: a
+few statements of law were made exact, among them that each parent has parental responsibility unless a court orders
+otherwise, from section 61C of the Family Law Act 1975 (Cth). A title in two parts breaks between them. The header
+slides away on a phone on every page, which one name used twice in the script had stopped. The phone menu and the
+urgent strips fit when the text is enlarged. Words that ask for a document open an email. The search on the articles
+page was written again after it missed much of what a frightened person might type: of 742 phrases, 739 now bring the
+right article first or second, where 473 did before, and of thirty ways of describing violence at home all thirty do,
+where six did. On lists it had never been tuned to it found about nine in ten. Four checks in the gate had read nothing
+since the design changed and so had passed without looking, and they were mended, with every other check then proved by
+breaking what it guards.
+
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.
 

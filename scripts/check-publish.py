@@ -254,10 +254,9 @@ def main():
     check("currency line month matches dateModified", bool(cm) and cm.group(1) == want_month,
           "%s vs %s" % (cm.group(1) if cm else "missing", want_month))
 
-    m = re.search(r'<div class="article__body">(.*?)<p (?:class="article-sources" )?style="margin-top:28px', art, re.S)
-    if m:
-        words = len(re.sub(r"<[^>]+>", " ", m.group(1)).split())
-        check("body word count 1100-1900", 1100 <= words <= 1900, "%d words" % words)
+    m = re.search(r'<div class="article__body">(.*?)<p class="article-sources"', art, re.S)
+    words = len(re.sub(r"<[^>]+>", " ", m.group(1)).split()) if m else 0
+    check("body word count 1100-1900", 1100 <= words <= 1900, "%d words" % words)
 
     # ---- one photograph per article -------------------------------------
     rc = os.system("python3 scripts/check-article-images.py >/dev/null 2>&1")
@@ -297,7 +296,7 @@ def main():
         check("%s in sitemap" % rf, ("<loc>%s</loc>" % rurl) in smap)
         check("%s in llms.txt" % rf, rf in read("llms.txt") if os.path.exists("llms.txt") else True)
         check("%s listed on resources hub" % rf,
-              os.path.exists("resources.html") and rf[:-len(".html")] in read("resources.html"))
+              os.path.exists("resources.html") and 'href="/%s"' % rf[:-len(".html")] in read("resources.html"))
         rdate = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})"', res)
         if rdate and rdate.group(1) > "2026-08-06":
             rdashes = [d for d in ("—", "–", " - ") if d in res]
@@ -404,12 +403,12 @@ def main():
         if f in core:
             if re.search(r"specialis", body, re.I):
                 specialist.append(f)
-            if "\u2014" in body or "\u2013" in body:
-                dashed.append(f)
+        if "\u2014" in body or "\u2013" in body:
+            dashed.append(f)
     check("footer identical on every page", not odd_foot, ", ".join(odd_foot[:4]))
     check("exactly one skip link + main landmark on every page", not no_skip, ", ".join(no_skip[:4]))
     check("no specialist wording on core pages", not specialist, ", ".join(specialist[:4]))
-    check("no dashes on core pages", not dashed, ", ".join(dashed[:4]))
+    check("no dashes on any page", not dashed, ", ".join(dashed[:4]))
 
     # Meta descriptions on indexable pages other than articles sit between
     # 120 and 160 characters (added 8 Sep 2026: eight pages had drifted to
@@ -461,9 +460,11 @@ def main():
         body = read(f)
         if 'class="related__link"' not in body:
             no_related.append(f)
-        m = re.search(r'<div class="article__body">(.*?)<p (?:class="article-sources" )?style="margin-top:28px', body, re.S)
+        m = re.search(r'<div class="article__body">(.*?)<p class="article-sources"', body, re.S)
         rt = re.search(r"(\d+) min read", body)
-        if m and rt:
+        if not (m and rt):
+            bad_time.append("%s: no body or no read time found" % f)
+        else:
             words = len(re.sub(r"<[^>]+>", " ", m.group(1)).split())
             want = max(3, round(words / 230))
             if abs(int(rt.group(1)) - want) > 1:
@@ -483,12 +484,31 @@ def main():
                 card_drift.append("%s %s" % (lp, h.group(1)))
     check("listing read times match the articles", not card_drift, ", ".join(card_drift[:4]))
 
+    ins = read("insights.html"); wordless = []
+    cards = re.findall(r'<div class="(?:post-card|featured)__body"([^>]*)>.*?href="/(insight-[^"]+)"', ins, re.S)
+    for attrs, page in cards:
+        b = re.search(r'data-words="([a-z0-9 ]+)"', attrs)
+        if not b or len(b.group(1).split()) < 6:
+            wordless.append(page)
+    check("every card on the articles page carries the words clients use", len(cards) == len(glob.glob("insight-*.html")) and not wordless,
+          ", ".join(wordless[:4]) or "%d cards" % len(cards))
+    also = re.findall(r'<p class="find__also[^"]*"([^>]*)>', ins)
+    named = [s for a in also for s in " ".join(re.findall(r'data-(?:article|after)="([^"]+)"', a)).split()]
+    astray = [s for s in named if not os.path.exists("insight-%s.html" % s)]
+    lines = re.findall(r'<p class="find__also[^"]*"[^>]*>(.*?)</p>', ins)
+    check("the lines beneath the articles search stand once each and name real articles", len(also) > 3 and len(named) > 3 and not astray and len(lines) == len(set(lines)), ", ".join(astray) or "%d lines" % len(lines))
+    danger = re.search(r'<p class="find__also[^"]*" data-article="intervention-orders"[^>]*data-words="([^"]+)"[^>]*hidden>(.*?)</p>', ins, re.S)
+    check("words of danger bring up 000, 1800RESPECT and the Quick exit", bool(danger) and "violence" in danger.group(1).split()
+          and all(x in danger.group(2) for x in ('href="tel:000"', 'href="tel:1800737732"', "data-quick-exit")))
+    check("what a visitor types is never put in the address", 'set("find"' not in read("scripts/site.js") and 'history.replaceState(find.value' in read("scripts/site.js"))
+
     # FAQ schema answers must be the visible answers, word for word (added 8 Sep
     # 2026: an answer engine that finds the schema and the page disagreeing
     # trusts neither).
     faq = read("faq.html"); drift = []
     def plain(t):
-        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_unescape(t))).strip()
+        t = re.sub(r"</?(?:a|strong|em|span|time)\b[^>]*>", "", html_unescape(t))
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()
     ld = [b for b in jsonld(faq) if isinstance(b, dict) and b.get("@type") == "FAQPage"]
     items = re.findall(r'<summary class="faq-q">(.*?)<span class="faq-q__ic">.*?<div class="faq-a">(.*?)</div>\s*</details>', faq, re.S)
     visible = {plain(q): plain(a) for q, a in items}
@@ -596,9 +616,11 @@ def main():
     wc_bad = []
     for f in sorted(glob.glob("insight-*.html")):
         h = read(f)
-        m = re.search(r'<div class="article__body">(.*?)<p (?:class="article-sources" )?style="margin-top:28px', h, re.S)
+        m = re.search(r'<div class="article__body">(.*?)<p class="article-sources"', h, re.S)
         wc = re.search(r'"wordCount":\s*(\d+)', h)
-        if m and wc and len(re.sub(r"<[^>]+>", " ", m.group(1)).split()) != int(wc.group(1)):
+        if not (m and wc):
+            wc_bad.append("%s: no body or no count found" % f)
+        elif len(re.sub(r"<[^>]+>", " ", m.group(1)).split()) != int(wc.group(1)):
             wc_bad.append("%s: %s in the schema, %d counted" % (f, wc.group(1), len(re.sub(r"<[^>]+>", " ", m.group(1)).split())))
     check("Article wordCount equals the body count", not wc_bad, "; ".join(wc_bad[:3]))
 
@@ -967,7 +989,8 @@ def main():
     for f in sorted(glob.glob("*.html")):
         dawn_named |= {p for p in re.findall(r"assets/dawn/[A-Za-z0-9_-]+\.(?:avif|webp|jpg)", read(f))}
     dawn_lost = sorted(p for p in dawn_named if not os.path.exists(p))
-    no_mark = [f for f in sorted(glob.glob("*.html")) if "s.getItem('left')" not in read(f).split("</head>")[0]]
+    mark = re.search(r"<script>\(function \(d, w\) \{ try \{ var s = w\.sessionStorage.*?</script>", read("index.html").split("</head>")[0])
+    no_mark = [f for f in sorted(glob.glob("*.html")) if mark.group(0) not in read(f).split("</head>")[0]] if mark else ["index.html"]
     check("every page keeps the promise of the Quick exit when Back is pressed", not no_mark, ", ".join(no_mark[:4]))
     check("every picture of the dawn a page names is on hand", len(dawn_named) > 20 and not dawn_lost, ", ".join(dawn_lost[:4]))
 
@@ -1010,10 +1033,9 @@ def main():
     nav_priv, foot_priv = [], []
     for f in sorted(glob.glob("*.html")):
         body = read(f)
-        for pat in (r'<nav class="site-nav".*?</nav>', r'<nav class="mobile-menu".*?</nav>'):
-            for b in re.findall(pat, body, re.S):
-                if "/privacy" in b:
-                    nav_priv.append(f)
+        menus = re.findall(r'<nav class="(?:site-nav|mobile-menu)[^"]*".*?</nav>', body, re.S)
+        if len(menus) != 3 or "/privacy" in "".join(menus):
+            nav_priv.append(f)
         if 'footer-col__h">Firm' in body:
             foot = re.search(r'<footer class="site-footer".*?</footer>', body, re.S)
             n = foot.group(0).count('<a href="/privacy">') if foot else 0

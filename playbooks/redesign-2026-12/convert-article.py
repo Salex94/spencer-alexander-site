@@ -104,6 +104,12 @@ def dawn(s):
     m, n = re.subn(r'    <section class="(?:field-wine )?cta">.*?</section>', lambda x: end, m, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("the page has no closing band to replace")
+    # the count in the markup is the gate's own count of the body, which is shorter without its last call prompt
+    said = re.search(r'<div class="article__body">(.*?)<p class="article-sources"', m, re.S)
+    if said:
+        count = len(re.sub(r"<[^>]+>", " ", said.group(1)).split())
+        s = s[:i] + m + s[j:]
+        return re.sub(r'("wordCount":\s*)\d+', lambda x: x.group(1) + str(count), s, count=1)
     return s[:i] + m + s[j:]
 
 

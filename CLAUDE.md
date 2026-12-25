@@ -114,10 +114,12 @@ icons describe the site as it was before.
   line in a list, `--text-read` for reading, `--text-lead` for a lead or a question, `--text-name` for a name or a card's
   title, `--text-mid` for a service, a note or an article's own headings, `--text-big` for a section, `--text-page` for a
   page and `--text-figure` for a time limit or a step. A new size needs a reason that none of the eight answers.
-- **A heading that is a sentence ends in a full stop, and one that is only a name or a phrase has none.** No heading or
-  question leaves a small word such as a, the, my or it alone at the end of a line, and a short question that closes a
-  title, such as Who pays?, keeps its words together. A few lines at the top of `scripts/site.js` see to both, so the pages
-  keep plain spaces. A centred passage of a few lines is broken into lines of about one length by the stylesheet.
+- **A heading that is a sentence ends in a full stop, and one that is only a name or a phrase has none.** A title in
+  two parts, such as Probate in Victoria: a step-by-step guide, breaks between them wherever that takes no more lines.
+  No heading or question leaves a small word such as a, the, my or it alone at the end of a line, and a short question
+  that closes a title, such as Who pays?, keeps its words together. A few lines at the top of `scripts/site.js` see to
+  both, so the pages keep plain spaces. A centred passage of a few lines is broken into lines of about one length by
+  the stylesheet.
 - **Symmetry.** Everything stands on the middle line of the page, where the street of light is, and a section begins on a
   short brass line that runs down to its heading. A heading is centred and never crosses two grounds. A passage longer
   than about four lines is set from the left, in a centred measure or beside the middle line, because long centred text
@@ -169,13 +171,14 @@ icons describe the site as it was before.
   carrying both buttons, so anything added to it is measured again in windows 600, 730, 768 and 860 pixels tall and at 375
   by 553. On a tablet the headline is larger, the three pictures of the practice areas stand side by side as they do on a
   computer, the two lists stand side by side beneath the portrait and the reviews stand three across.
-- **The telephone number and the enquiry button** stand together at the opening of a page and again at its close, and on
-  an article, a checklist or the articles page at the close alone, because a visitor there has come to look something up.
-  Every button is 56 pixels tall. The close is the page's scene in the morning, one calm sentence, the
-  number and the button. Nothing else on a page asks a visitor to get in touch, apart from the time limits on the front
-  page and the note beside an urgent matter. Where an article already tells a reader to contact the firm or send it
-  something, those words are the link. The referrals page offers Email a referral in place of the enquiry button.
-  There is no side card and no rail.
+- **The telephone number and the enquiry button** stand together at the opening of a page and again at its close, and
+  on an article, a checklist or the articles page at the close alone, because a visitor there has come to look
+  something up. Every button is 56 pixels tall. The close is the page's scene in the morning, one calm sentence, the
+  number and the button. Nothing else on a page asks a visitor to get in touch, apart from the time limits on the
+  front page and the note beside an urgent matter. Where a page already tells a reader to contact the firm, those
+  words are the link, and where it asks for a document, such as a lease or a demand, they open an email with its
+  subject filled in, because the enquiry form cannot take a file. The referrals page offers Email a referral in place
+  of the enquiry button. There is no side card and no rail.
 - **Photographs** keep their own colours, softened and brought into one light, so that a room, a tree and a bridge belong
   side by side: their whites take the ivory of the page and their blacks its wine. The treatment is in the stylesheet, so
   the files stay as they came. Each is offered at 800 and at 1280 pixels, at 520 on the home page and the articles page,
@@ -243,15 +246,22 @@ icons describe the site as it was before.
   a page as it is left, show it again when a visitor comes back in the ordinary way, and send Back to the weather site
   once the button has been used. The gate checks that every page carries them, and any change to them is tried with the
   browser's memory of pages switched on, on a phone and on a computer.
-- **The articles page** opens on its search and the practice areas, above the newest article. The search ties about
-  160 words clients use, such as custody, landlord and unpaid invoice, to the words the articles use, in a short
-  list in `scripts/site.js` that is added to when an article opens a new subject, and it offers the closest articles
-  when none has every word. A word of one or two letters counts only when it stands alone, the small words of a question
-  are left out, family violence counts as one word, and will counts only as the document, on the articles about wills and
-  estates, and never as the verb in will it cost. An article whose title has the word comes before one that only mentions
-  it. The area under an article's title and the links at its foot open the page on that area, at `/insights#family-law`
-  and its two sisters. One or two results stand on the middle line, and where the words suit one of the two checklists it is
-  named beneath the count, by the words listed in its `data-words`. What a visitor chose stays in the address, so the page comes back as they left it.
+- **The articles page** opens on its search and the practice areas, above the newest article. The search reads what a
+  visitor types the way people speak, so my ex took my son, wheres my inheritance and seperation each bring up the
+  right article. The words clients use for a subject stand on the card of the article about it, in `data-words` in
+  `insights.html`, and the few it should come first for in `data-first`, so a new article brings its own words and the
+  script is left alone. The script holds only the small words it leaves out, the phrases that mean one thing, such as
+  passed away and will he, and how it weighs a word, which counts for more the fewer articles carry it. A long word
+  that is on no card is read as the nearest one that is, and a word still being typed by its beginning. The gate fails
+  a card without its words.
+- **A person in danger is answered first.** A word of violence or fear typed into that search brings the article on
+  intervention orders to the top and shows 000, 1800RESPECT and a Quick exit beneath the search, unless the words are
+  about a business, a lease or an estate. The area a visitor chose stays in the address, so the page comes back as
+  they left it. The words they typed are kept with the page and never in the address, because an address stays in the
+  browsing history, and the gate checks that too. Each checklist is named beneath the search after the articles it
+  belongs with.
+- **The area** under an article's title and the links at its foot open the articles page on that area, at
+  `/insights#family-law` and its two sisters. One or two results stand on the middle line.
 - **The About page** folds its articles under their practice areas, and a new article's link goes inside the group for
   its own area.
 - **Both checklists** list their eight steps after the opening answer, open from the start, and can be printed from
@@ -275,7 +285,7 @@ icons describe the site as it was before.
   a real window to judge it, because the test browser's own film shows blank frames that no visitor sees. Nothing else on
   the site moves.
 - **What must keep holding on every page**: text enlarged to twice its size and a window enlarged to 400 per cent lose
-  nothing; everything can be reached and seen with a keyboard, with a gold ring on dark grounds and a wine one on
+  nothing, the phone menu and the urgent strips among them; everything can be reached and seen with a keyboard, with a gold ring on dark grounds and a wine one on
   light; Escape closes a menu; a visitor who asks for less motion gets none; high contrast themes keep the photographs
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
@@ -291,6 +301,13 @@ icons describe the site as it was before.
 - **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
   the whole card, so a screen reader hears the title and Google reads it as the words of the link. The gate checks
   that, and that every id is used once.
+- **In `scripts/site.js` a name is given once** in the function it belongs to. Three times in December 2026 one name
+  was used for two things in the same function, and each time something quietly stopped working with no error to show
+  it.
+- **The gate reads the pages as they are built now**, and a check that cannot find what it reads fails rather than passes.
+  When a page's markup changes, break one thing at a time on a copy and see that each check catches its own fault. The
+  tool that does it for every check is in the firm's private repository, under `audits/2026-12-24/test-the-gate`, beside
+  the phrases the articles search is tested with.
 - Version keys: styles.css v11, site.css v29, site.js v22 on every page, and dawn.js v1 on the home page.
 
 ## Before publishing anything, run the gate
