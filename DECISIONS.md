@@ -190,17 +190,25 @@ Australia refuse automated reading, so what rests on them rests on the earlier r
   Tax Assessment Act 1997 (Cth), compilation 269, section 126-5.
 - The 2025 property reforms: to which matters they apply. Family Law Amendment Act 2024 (Cth), Schedule 1, item 68.
 - De facto relationships: that one registered in any State or Territory counts. Family Law Act, section 90SB(d).
-- Divorce: when nobody needs to attend, section 98A(1) of the Family Law Act, and serving the application another way,
+- Divorce: when nobody needs to attend, sections 98A(1) and (2A) of the Family Law Act, and serving the application another way,
   rule 2.34 of the Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth), compilation 4.
 - A child not returned: what a listing on the Family Law Watchlist needs, from the Australian Federal Police's own page
   and Victoria Legal Aid's page on child abduction.
 - Intervention orders: what a final order does to a firearms licence, when a child must be protected with an adult, and
   what became of an order against a child who was under 12. Firearms Act 1996 (Vic), version 107, sections 3(1), 46(1) and
-  47A(1); Family Violence Protection Act 2008 (Vic), version 071, sections 45A, 53AA, 77, 95 and 247(1).
+  47A(1); Family Violence Protection Act 2008 (Vic), version 071, sections 45A, 53AA, 77, 95 and 247(1), and, for what a person
+  served with an interim order must do first and how they ask the court to change it, sections 109 and 123.
 - Child support: when an application can be refused from 1 July 2027, and how it is taxed. Act No. 114 of 2026 (Cth),
   Schedule 1; Income Tax Assessment Act 1997, sections 8-1, 26-40 and 51-50.
-- Statutory demands, on the front page and the debt recovery page. Corporations Act 2001 (Cth), compilation 151, sections
-  459C, 459E, 459F and 459G. A power to force a sale of shares: section 664A.
+- Statutory demands, on the front page and the debt recovery page, and on the commercial law page that one is open only for
+  a debt of at least $4,000 that is due and payable and not genuinely disputed. Corporations Act 2001 (Cth), compilation
+  151, sections 459C, 459E, 459F, 459G and 459H; Corporations Regulations 2001 (Cth), regulation 5.4.01AAA. A power to
+  force a sale of shares: section 664A.
+- Terms of trade: that they limit liability only as far as the law allows. Australian Consumer Law, sections 64 and 64A.
+- Enduring powers of attorney, on the wills and estates page, the page on wills and the guide: that an attorney can act only
+  once they have signed a witnessed acceptance. Powers of Attorney Act 2014 (Vic), sections 37 and 39.
+- Parenting: that an exemption from family dispute resolution is the court's to grant, for urgency, family violence or a
+  risk of it, among other grounds. Family Law Act, section 60I(7) to (9).
 - Building payment claims: the notice before adjudication. Building and Construction Industry Security of Payment Act 2002
   (Vic), version 015, section 18(2) and (2A).
 - Retention of title: registering in time, and the writing that makes the clause hold against others. Personal Property

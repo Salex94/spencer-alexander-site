@@ -18,7 +18,7 @@ Read today on the Federal Register of Legislation through `api.prod.legislation.
 | Where | Change | Authority |
 |---|---|---|
 | Lead | Split: "A divorce needs 12 months of separation. It does not divide property or decide parenting, and it can change how your will operates, so we also advise on your property settlement and your will." | FLA s 48(2); Wills Act s 14(1), (2) |
-| Process step 3 | Split: "If you ask it to, the Court can decide the application without anyone attending, unless the other spouse asks to attend or the Court directs otherwise. Where there are children of the marriage under 18, it must first be satisfied that proper arrangements have been made for them." | FLA s 98A(1)(c), (d), (2), (2A); s 55(1) for "generally takes effect one month and one day after it is made", reworded 25 December 2026 |
+| Process step 3 | Split: "If you ask it to, the Court can decide the application without anyone attending, unless the other spouse opposes the divorce or asks to attend, the Court directs otherwise, or it is not satisfied that proper arrangements have been made for children under 18." | FLA s 98A(1)(c), (d), (2), (2A); s 55(1) for "generally takes effect one month and one day after it is made", reworded 25 December 2026 |
 | Block 2 | "served on the other spouse, by post with an acknowledgement form or by hand by someone other than you" | Rules rr 2.42, 2.43(a), 2.35(3) |
 | Who we act for 2 | A call prompt after the 28 day response limit | Rules r 2.18, unchanged sentence |
 | Block 4 | "settle property first" linked to /service-property-settlement and "review your will too" to /service-wills-and-estate-planning, words unchanged | Navigation only |

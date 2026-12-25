@@ -70,6 +70,10 @@ icons describe the site as it was before.
   opening, an In brief line or a common answer that had dropped a condition the longer passage keeps, such as unless the
   other spouse opposes the divorce. When a statement of law is shortened, its condition stays, in as few words as it
   needs. The pages cite Acts and never name a case, because a judgment cannot be read from here.
+- **A person who has just been served reads standing up.** A page or a passage for them says first what they must do at
+  once, which under an interim intervention order is to keep to every condition in it, and holds one thought to a
+  paragraph. The leave of the court is the court's permission and a first mention is the first court date, on every page,
+  because neither word means that to anyone but a lawyer.
 - **The fees page** opens on two halves, a fixed fee and a written estimate, and a line in them opens its row beneath.
   Each row says in whole sentences what the fixed fee covers and what would add to it. The same scopes stand in the
   private schedule, so a change to one is made to the other the same day. The page says that the fee in the engagement
@@ -100,6 +104,7 @@ icons describe the site as it was before.
   word on it, and partway down each service page a band shows one detail of it. The page on intervention orders has no
   band, because a person who reads it in danger needs the next step and not a view. The band is about a third as tall as
   the window is wide and moves less than the larger pictures do, so that most of its picture is always on the screen.
+  Every closer view stands on its foot and draws back a little as it passes, so the ground is never cut away beneath it.
 - **What it is made of.** Two grounds, the night and the ivory of the morning, with linen as the shade beside it. One
   metal, which is the light itself: gold for words and numerals on the night, brass for lines. Two typefaces, Spectral
   for headings, leads and reading and Libre Franklin for everything small. There are no cards, shadows, rounded corners,
@@ -135,8 +140,9 @@ icons describe the site as it was before.
   steps in it. Every sky keeps the colours of the opening's own, so that the wine never turns brown above the sun, and a
   morning city stands in mist at its foot, so that nothing is cut off by the footer. A picture runs a pixel or two past
   the window on each side, because a window of an odd width otherwise shows a thread of the ground beside it. A service
-  page takes the `-near` picture of its area unless its content file names another under `closer`, as the parenting and
-  property pages do with `family-home`, or `none`. They say nothing the words do not, so
+  page takes the `-near` picture of its area unless its content file names another under `closer`, or `none`, as the page on
+  intervention orders does. The one for family law is the whole home at sunrise, because its ironwork seen by itself looked
+  computer drawn. They say nothing the words do not, so
   their alt text is empty. An article or a checklist names its area in
   the template's `{{FIGURE}}`, and the gate checks that every heading stands over its own area's scene.
 - **Words on a picture** stand in the dark of the sky and never on its bright part, and never over a lit window. On a
@@ -254,8 +260,8 @@ icons describe the site as it was before.
 - **The next page** is made ready in the background while a visitor points at its link or presses it, by a few lines at
   the end of `scripts/site.js`, in browsers that know how. The front page is only fetched and never drawn ahead, so its
   opening is not spent unseen.
-- **Blocks below the first screen** settle into place as they arrive, side by side ones a moment apart, and on a phone
-  within about a quarter of a second. Time limits, answers and anything a visitor came to read stay put.
+- **Blocks below the first screen** settle into place as they arrive, side by side ones together, each a moment after
+  the one before it, and on a phone within about a quarter of a second. Time limits, answers and anything a visitor came to read stay put.
 - **The light moves with the page.** The sky over a heading grows lighter once as the page arrives. After that the
   movement belongs to the visitor's own scrolling: the brass line runs down to a heading as it is reached, the night
   lifts from a picture as it comes into view, and the last scene rises out of the mist. It is done in the stylesheet
@@ -274,9 +280,11 @@ icons describe the site as it was before.
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
-- **A number stays on the line with its unit**, so 21 never parts from days, nor section from its number, and a heading,
-  a link or the opening lines beneath a heading never break inside a hyphenated word. A few lines at the top of
-  `scripts/site.js` see to both, so the pages themselves keep plain spaces and hyphens.
+- **A number stays on the line with its unit**, so 21 never parts from days, nor a section or a Part of an Act from its
+  number, a few names, such as Box Hill and Family Law, are never broken over two lines, and a heading,
+  a link or the opening lines beneath a heading never break inside a hyphenated word. A long paragraph never ends on a
+  scrap of a line, because its last few words go down together. A few lines at the top of `scripts/site.js` see to all
+  three, so the pages themselves keep plain spaces and hyphens.
 - **What opens shows a plus, and what is open shows a minus**, on every page.
 - **The firm's name at the foot** is seen whole or not at all. In some laptop windows a page comes to rest with the header
   over half of it, so a few lines in `scripts/site.js` fade it as it goes under.

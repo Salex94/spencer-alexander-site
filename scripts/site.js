@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
-  // A number stays on the line with its unit, so 21 never parts from days, and so does a section with its number, and a
-  // heading, a link or the opening lines beneath a heading never break inside a hyphenated word, and de never parts from facto
-  // nor Box from Hill.
+  // A number stays on the line with its unit, so 21 never parts from days, and so does a section or a Part of an Act with its
+  // number, a heading, a link or the opening lines beneath a heading never break inside a hyphenated word, and a few names and
+  // phrases, such as Box Hill, de facto and Family Law, are never broken over two lines.
   // The pages keep plain spaces, so the words stay the same for search and for whoever edits them.
   var body = document.getElementById("main");
   if (body && document.createTreeWalker) {
@@ -14,18 +14,25 @@
       while ((n = walk.nextNode())) if (test.test(n.data)) found.push(n);
       return found;
     };
-    texts(body, /\d | \d|\bde facto\b|\bBox Hill\b/i).forEach(function (n) {
-      var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|clauses?|part|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; }).replace(/\b(?:de (?=facto\b)|Box (?=Hill\b))/gi, function (all) { return all.trim() + "\u00a0"; });
+    texts(body, /\d | \d|\bde facto\b|\bBox Hill\b|\bPart [IVX]|\b(?:Family|Commercial) Law\b|\bEstates\b|\bno win\b/i).forEach(function (n) {
+      var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|regulations?|clauses?|items?|parts?|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; }).replace(/\bPart (?=[IVX]+[A-Z]?\b)/g, "Part\u00a0").replace(/\b(?:de (?=facto\b)|Box (?=Hill\b))/gi, function (all) { return all.trim() + "\u00a0"; }).replace(/\b(?:(?:Family|Commercial) Law|Wills (?:and|&) Estates|no win, no fee)\b/g, function (all) { return all.replace(/ /g, "\u00a0"); });
       if (kept !== n.data) n.data = kept;
     });
     Array.prototype.forEach.call(body.querySelectorAll("h1:not(.dawn__title), h2, h3, summary"), function (el) {      // nor does a small word stand alone at the end of a line in a heading
       texts(el, /\S/).forEach(function (n) { n.data = n.data.replace(/(^|[\s(])(a|an|the|my|our|your|we|it|I|who)\s(?=\S)/g, function (all, before, word) { return before + word + "\u00a0"; }); });
       if (/[.?]\s+[^\s.?][^.?]{2,15}\?\s*$/.test(el.textContent)) texts(el, /[^\s.?][^.?]{2,15}\?\s*$/).forEach(function (n) { n.data = n.data.replace(/[^\s.?][^.?]{2,15}\?\s*$/, function (last) { return last.replace(/ (?=\S)/g, "\u00a0"); }); });      // and a short question at the end of one, such as What can I do, keeps its words together
     });
+    // A long paragraph never ends on a scrap of a line: its last few short words go down together.
+    var few = window.innerWidth < 700 ? 13 : 22;
+    Array.prototype.forEach.call(body.querySelectorAll("p, li, dd, .step__d"), function (el) {
+      var end = el.lastChild; if (!end || end.nodeType !== 3 || el.textContent.length < 140) return;
+      var said = end.data.replace(/\s+$/, ""), cut = said.indexOf(" ", Math.max(said.length - few, 0));
+      if (cut >= 0) end.data = said.slice(0, cut + 1) + said.slice(cut + 1).replace(/ /g, "\u00a0");
+    });
     Array.prototype.forEach.call(document.querySelectorAll(".btn[href^='tel:']"), function (el) {
       texts(el, /\d/).forEach(function (n) { n.data = n.data.replace(/\(0\d\) \d{4} \d{4}/, function (all) { return all.replace(/ /g, "\u00a0"); }); });
     });
-    Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, main a, .pagehero__lead, .article__lead, .brief > p:not(.brief__by), .post-card__excerpt"), function (el) {
+    Array.prototype.forEach.call(body.querySelectorAll("h1, h2, h3, summary, main a, .pagehero__lead, .article__lead, .lead, .brief > p:not(.brief__by), .post-card__excerpt"), function (el) {
       texts(el, /[a-z]-[a-z]/i).forEach(function (n) {
         var line = document.createElement("span");
         n.data.split(/([a-z]+(?:-[a-z]+)+)/i).forEach(function (part, i) {
@@ -180,21 +187,11 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // View transitions: some contexts skip the transition and fire an unhandled rejection, so silence it
+  // One page dissolves into the next by a rule in the stylesheet. A browser that skips the change reports it as an error, which it is not
   window.addEventListener("unhandledrejection", function (e) {
     var msg = e.reason && (e.reason.message || e.reason);
-    if (msg && String(msg).indexOf("Transition was skipped") !== -1) { e.preventDefault(); }
+    if (msg && /Transition was (skipped|aborted)/.test(String(msg))) { e.preventDefault(); }
   });
-
-  // Opt in to cross-page view transitions only in top-level windows (embedded contexts skip
-  // transitions and log noisy rejections before any guard can attach)
-  if (window.self === window.top && !reduceMotion) {
-    try {
-      var vt = document.createElement("style");
-      vt.textContent = "@view-transition { navigation: auto; }";
-      document.head.appendChild(vt);
-    } catch (err) { /* no-op */ }
-  }
 
   // Scroll reveal, a progressive enhancement; content is never hidden without JS + IO
   if ("IntersectionObserver" in window && !reduceMotion) {
@@ -221,13 +218,15 @@
         var r = el.getBoundingClientRect();
         return !(r.top < vh * 0.96 && r.bottom > 0);
       });
-      // Blocks side by side in a row arrive a moment after each other. Blocks stacked down a phone come with the scroll.
-      var tops = revealEls.map(function (el) { return el.offsetTop; });
+      // Blocks side by side in a row arrive together, each a moment after the one before it, and never one without the
+      // others. Blocks stacked down a phone come with the scroll.
+      var tops = revealEls.map(function (el) { return el.offsetTop; }), row, rows = [];
       revealEls.forEach(function (el, n) {
         el.classList.add("reveal");
-        var i = 0, k = n - 1;
-        while (k >= 0 && revealEls[k].parentNode === el.parentNode && tops[k] === tops[n]) { i++; k--; }
-        el.style.transitionDelay = Math.min(i, 3) * 70 + "ms";
+        if (!n || revealEls[n - 1].parentNode !== el.parentNode || tops[n - 1] !== tops[n]) { row = []; }
+        el.style.transitionDelay = Math.min(row.length, 3) * 70 + "ms";
+        row.push(el);
+        rows.push(row);
       });
       var narrow = window.matchMedia("(max-width: 39.9375em)").matches;
       var ioFired = false;
@@ -235,10 +234,13 @@
         ioFired = true;
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          finish(entry.target);
+          rows[revealEls.indexOf(entry.target)].forEach(function (el) {
+            if (!el.classList.contains("reveal")) { return; }
+            io.unobserve(el);
+            finish(el);
+          });
         });
-      }, narrow ? { threshold: 0 } : { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      }, narrow ? { threshold: 0 } : { rootMargin: "0px 0px -4% 0px", threshold: 0 });
       revealEls.forEach(function (el) { io.observe(el); });
       // A control reached by keyboard is never left transparent. The observer ignores the lowest strip of the
       // screen, so a link there could hold focus while still invisible; focus entering a block shows it at once
@@ -310,7 +312,7 @@
     // question are left out.
     var small = " a an and are as at be been by can could do does for from had has have how i if in is it me my of on or our should that the their they to was what when where which who whom whose why with would you your lawyer lawyers about all as did everything get gets got he her him his just new out over she so step still up us we non ",
       same = { custody: "parenting children", kids: "children", kid: "children", child: "children child", access: "parenting", avo: "intervention", dvo: "intervention", ivo: "intervention", avos: "intervention", ivos: "intervention", violence: "intervention", violent: "intervention", abuse: "intervention misuse", unsafe: "intervention", separated: "separation", separating: "separation", separate: "separation", split: "separation divided", breakup: "separation", ex: "ex separation", husband: "divorce separation", wife: "divorce separation", alimony: "maintenance", prenuptial: "prenup binding", bfa: "binding", house: "property", home: "property", mortgage: "property",
-        intestate: "dying", intestacy: "dying", died: "dying executor probate", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney contesting", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
+        intestate: "dying", intestacy: "dying", died: "dying executor probate", dies: "dying", die: "dying", death: "death dying executor", deceased: "executor probate dying", administration: "administration dying probate", letters: "letter dying probate", undue: "contesting calumny", influence: "contesting calumny", capacity: "guardianship valid", dementia: "guardianship attorney contesting", caveat: "contesting calumny", challenge: "challenge contesting contest", challenging: "contesting", unfair: "contesting contest", left: "left contesting", stepmother: "contesting", stepfather: "contesting", stepchild: "contesting", disinherited: "contesting", inherit: "contesting dying", inheritance: "inheritance contesting", beneficiary: "beneficiaries", estate: "estate probate executor", planning: "valid testamentary prepare enduring advance super", served: "intervention demand", trustees: "trustee", poa: "attorney", epoa: "attorney", nursing: "aged", carer: "attorney guardianship", medical: "care", super: "superannuation super",
         landlord: "lease leases", tenant: "lease leases tenants", tenancy: "lease leases", rent: "lease leases", lease: "lease leases", insolvent: "restructuring", insolvency: "restructuring", bankrupt: "restructuring", bankruptcy: "restructuring", liquidation: "restructuring demand", liquidator: "restructuring", winding: "demand", owed: "debts", owe: "debts", owes: "debts", invoice: "debts", invoices: "debts", unpaid: "debts unpaid", debt: "debts debt", debtor: "debts", partnership: "partner partnership", shareholders: "shareholder", cofounder: "shareholder partner", founder: "shareholder", contract: "contracts terms", contracts: "contracts terms", sell: "buying", selling: "buying", sale: "buying", franchise: "buying", startup: "structure", abn: "structure",
         oppression: "shareholder falling", oppressive: "shareholder falling", oppressed: "shareholder falling", minority: "shareholder falling", shut: "shareholder falling", locked: "shareholder falling", squeezed: "shareholder falling", frozen: "shareholder falling", excluded: "shareholder falling contesting", deadlock: "falling shareholder", codirector: "shareholder falling", director: "directors shareholder falling", buyout: "shareholder falling", dispute: "dispute falling contesting", disputes: "dispute falling contesting", valuation: "divided shareholder", valuer: "divided shareholder",
         mum: "executor probate contesting aged", mums: "executor probate contesting aged", dad: "executor probate contesting aged", dads: "executor probate contesting aged", mother: "executor probate contesting aged", mothers: "executor probate contesting aged", father: "executor probate contesting aged", fathers: "executor probate contesting aged", parents: "contesting aged",
@@ -326,7 +328,7 @@
     find.value = was.get("find") || "";
     var show = function () {
       // family violence is one thing, so its first word does not bring up everything else about families
-      var words = noVerb(plain(find.value)).replace(" family violence ", " violence ").split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
+      var words = noVerb(plain(find.value)).replace(" family violence ", " violence ").replace(/ family trusts? /, " trust ").replace(/ estate plans? /, " estate planning ").split(" ").filter(function (w) { return w && small.indexOf(" " + w + " ") < 0; });
       var some = area !== "all" || words.length > 0, n = 0;
       // A word in an article's title counts for three, a word the list above ties to it for two and one in its description for one,
       // and the articles stand in that order, the newer first where two are level. A word of four letters or fewer counts only when
@@ -357,7 +359,7 @@
         if (ok) n++;
       });
       Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === area ? "true" : "false"); });
-      told.textContent = !some ? "" : !n ? "No article matches those words. Try fewer words, or call (03) 9125 8355." :
+      told.textContent = !some ? "" : !n ? "No article matches those words. Try other words, or call (03) 9125 8355." :
         (words.length && best < words.length ? "No article has all of those words. The closest " + (n === 1 ? "is below." : n + " are below.") : n + (n === 1 ? " article" : " articles"));
       Array.prototype.forEach.call(also, function (p) {
         var suits = p.getAttribute("data-words").split(" ");

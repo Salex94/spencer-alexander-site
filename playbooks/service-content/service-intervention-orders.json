@@ -19,7 +19,9 @@
     "strong": "If you are in danger, or have been served with an interim order",
     "text": [
       "If you are in immediate danger, call <a href=\"tel:000\">000</a>. For confidential family violence counselling at any time, call <strong>1800RESPECT</strong> on <a href=\"tel:1800737732\">1800 737 732</a>.",
-      "Otherwise call us now, including after hours, and tell us it is urgent. Under the Family Violence Protection Act 2008 (Vic), if an interim order was made against you when you were not present, you generally have 21 days after it was served on you to seek the court's leave to have it varied or revoked, and the court can extend that time only in exceptional circumstances.",
+      "Otherwise call us now, including after hours, and tell us it is urgent.",
+      "If you have been served with an interim order, keep to every condition in it, even if you disagree with it, because breaching it is a criminal offence.",
+      "Under the Family Violence Protection Act 2008 (Vic), if an interim order was made against you when you were not present, you generally have 21 days after it was served on you to ask the court's permission to have it varied or revoked, and the court can extend that time only in exceptional circumstances.",
       "If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe. The Quick exit button leaves this site at once, though it does not clear your browsing history."
     ]
   },
@@ -52,19 +54,19 @@
       "items": [
         {
           "t": "Applying for protection",
-          "p": "We advise whether to go through the police or apply to the Magistrates' Court of Victoria yourself, prepare your application and your evidence, and appear with you at court. An adult who needs protection can apply for themselves, and another person can generally apply for them only with their written consent. For a child, a parent can apply, or another person with a parent's written consent or the court's leave."
+          "p": "We advise whether to go through the police or apply to the Magistrates' Court of Victoria yourself, prepare your application and your evidence, and appear with you at court. An adult who needs protection can apply for themselves, and another person can generally apply for them only with their written consent. For a child, a parent can apply, or another person with a parent's written consent or the court's permission."
         },
         {
           "t": "Responding to an application",
-          "p": "We explain what the application alleges and what each proposed condition would mean, then act for you in the course you choose: consenting without admissions, negotiating the conditions, offering an undertaking where appropriate, or contesting the application at a final hearing. The court can make a final order by consent whether or not the respondent admits any of what is alleged. From 10 November 2026 it must also consider, as far as practicable, whether the wrong person has been named as the respondent, and it can refuse to make a final order by consent if it believes that has happened."
+          "p": "We explain what the application alleges and what each proposed condition would mean, then act for you in the course you choose: consenting without admissions, negotiating the conditions, offering an undertaking where appropriate, or contesting the application at a final hearing. The court can make a final order by consent whether or not the respondent admits any of what is alleged. Since 10 November 2026 it has also had to consider, as far as practicable, whether the wrong person has been named as the respondent, and it can refuse to make a final order by consent if it believes that has happened."
         },
         {
           "t": "Interim orders made in your absence",
-          "p": "The court can make an interim order whether or not the respondent has been served with the application or is present. If that has happened to you, the court can give you leave to apply to have the order varied or revoked where that is in the interests of justice, having regard to why you were not there. You must generally seek that leave within 21 days after the order was served on you, and the court can extend the time only in exceptional circumstances."
+          "p": "The court can make an interim order whether or not the respondent has been served with the application or is present. If that has happened to you, the court can give you permission to apply to have the order varied or revoked where that is in the interests of justice, having regard to why you were not there. You must generally ask for that permission within 21 days after the order was served on you, and the court can extend the time only in exceptional circumstances."
         },
         {
           "t": "Children, parenting and the rest of your matter",
-          "p": "An order can protect children alongside a parent, and from 10 November 2026 it continues to protect a child who turns 18 while it is in force. Intervention orders and parenting orders are made in different courts about the same family, so we advise on both together, because a step taken in one court can affect your position in the other. Read more about <a href=\"/service-parenting-arrangements\">how we help with parenting arrangements</a>."
+          "p": "An order can protect children alongside a parent, and under a change that began on 10 November 2026 it continues to protect a child who turns 18 while it is in force. Intervention orders and parenting orders are made in different courts about the same family, so we advise on both together, because a step taken in one court can affect your position in the other. Read more about <a href=\"/service-parenting-arrangements\">how we help with parenting arrangements</a>."
         }
       ]
     },
@@ -145,7 +147,7 @@
     },
     {
       "q": "Can an intervention order be changed or cancelled?",
-      "a": "Yes, but not on equal terms. Under the Family Violence Protection Act 2008 (Vic), the protected person or the police can apply to vary, extend or revoke an order. A respondent must first obtain the court's leave, which is generally granted only where there has been a change in circumstances since the order was made that may justify changing it. Where an interim order was made in the respondent's absence, the court can instead grant leave if that is in the interests of justice, provided the respondent seeks it within 21 days after the order was served on them, a time the court can extend only in exceptional circumstances. If an order no longer fits the family's circumstances, the answer is to ask the court to change it, because a respondent who ignores it can be charged."
+      "a": "Yes, but not on equal terms. Under the Family Violence Protection Act 2008 (Vic), the protected person or the police can apply to vary, extend or revoke an order. A respondent must first obtain the court's permission, which is generally given only where there has been a change in circumstances since the order was made that may justify changing it. Where an interim order was made in the respondent's absence, the court can instead give permission if that is in the interests of justice, provided the respondent asks for it within 21 days after the order was served on them, a time the court can extend only in exceptional circumstances. If an order no longer fits the family's circumstances, the answer is to ask the court to change it, because a respondent who ignores it can be charged."
     }
   ],
   "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/family-violence-protection-act-2008\" rel=\"noopener\" target=\"_blank\">Family Violence Protection Act 2008 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/personal-safety-intervention-orders-act-2010\" rel=\"noopener\" target=\"_blank\">Personal Safety Intervention Orders Act 2010 (Vic)</a>, section 61; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/firearms-act-1996\" rel=\"noopener\" target=\"_blank\">Firearms Act 1996 (Vic)</a>, sections 3, 46 and 47A.",

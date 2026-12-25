@@ -373,6 +373,7 @@ a[href^="tel:"]:not(.btn) { white-space: nowrap; }
 .sunup { position: relative; overflow: hidden; overflow: clip; height: min(100vh - 73px, 57.5vw); background: var(--night); }
 .sunup img { display: block; width: calc(100% + 2px); max-width: none; height: 100%; margin-left: -1px; object-fit: cover; }
 .sunup--near { height: clamp(15rem, 32vw, 40rem); }
+.sunup--near img, .sunup img[src*="estates"] { object-position: 50% 100%; }     /* what a window has no room for is taken from the sky and never from the ground */
 @media (max-width: 47.99em) and (orientation: portrait) { .sunup:not(.sunup--near) { height: min(124vw, 74vh); } }
 @media print { .sunup { display: none; } }
 /* The close: every page ends on the scene it opened with, now in the morning, rising out of the page's own ivory */
@@ -596,7 +597,7 @@ a.pill { text-decoration-color: var(--brass); }
 .fee-rows dt { font: 400 var(--text-row)/1.4 var(--serif); color: var(--wine-deep); text-wrap: balance; }
 .fee-rows dd { line-height: 1.66; }
 @media (max-width: 47.4375em) { .fee-rows > div { padding-block: 14px; } }
-@media (min-width: 47.5em) { .fee-rows > div { grid-template-columns: 1fr 1fr; } .fee-rows dt { padding: 14px clamp(36px, 4.2vw, 80px) 14px 0; text-align: right; } .fee-rows dd { padding: 14px 0 14px clamp(36px, 4.2vw, 80px); text-align: left; box-shadow: inset 1px 0 0 var(--brass); } }
+@media (min-width: 47.5em) { .fee-rows > div { grid-template-columns: 1fr 1fr; } .fee-rows dt { padding: 14px clamp(36px, 4.2vw, 80px) 14px 0; text-align: right; } .fee-rows dd { padding: 14px 0 14px clamp(36px, 4.2vw, 80px); text-align: left; box-shadow: inset 1px 0 0 var(--brass); } .article__body .fee-rows dt { padding-top: 17px; } }
 /* Related reading */
 .related { text-align: center; }
 .container > .related::before { content: ""; display: block; width: 1px; height: var(--line); margin: 0 auto clamp(22px, 2.4vw, 40px); background: var(--brass); }
@@ -654,7 +655,7 @@ a.pill { text-decoration-color: var(--brass); }
 .article-toc ol { padding: 0 0 20px !important; list-style: none; }
 .article-toc li { font: 400 1rem/1.4 var(--sans) !important; margin: 0 !important; text-align: center; }
 .article-toc li a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 0; text-decoration-color: transparent; text-wrap: balance; }
-@media (min-width: 47.5em) { .article-toc ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); } .article-toc li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 47.5em) { .article-toc ol { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: var(--g); } .article-toc li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .article-callout { margin-block: clamp(36px, 4vw, 60px) !important; padding-block: clamp(24px, 2.4vw, 36px); border-block: 1px solid var(--brass); text-align: center; }
 .article-callout p { font: 300 var(--text-name)/1.46 var(--serif); color: var(--wine-deep); text-wrap: balance; }
 .article-callout a { text-decoration-color: var(--brass); }
@@ -689,7 +690,7 @@ a.pill { text-decoration-color: var(--brass); }
 .info-block { padding: 20px 0; border-top: 1px solid var(--hair); }
 .info-block__label { font-size: var(--text-sm); color: var(--brass-ink); }
 .info-block__val { margin-top: 4px; font: 300 var(--text-lead)/1.34 var(--serif); color: var(--wine-deep); overflow-wrap: anywhere; text-wrap: balance; }
-.info-block__val a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; }
+.info-block__val a { display: inline-flex; align-items: center; min-height: 44px; margin-block: calc(.67em - 22px); text-decoration-color: transparent; }
 .info-block__sub { max-width: 30em; margin: 6px auto 0; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
 .contact-next { grid-column: 1 / -1; margin-top: clamp(32px, 3.4vw, 56px); padding-top: 30px; border-top: 1px solid var(--hair); }
 .contact-next__t { font: 300 var(--text-mid)/1.2 var(--serif); color: var(--wine-deep); }
@@ -831,7 +832,7 @@ a.pill { text-decoration-color: var(--brass); }
 
 /* Passages of more than a few lines are set from the left on a phone, where a centred line is hard to follow */
 @media (max-width: 43.6875em) {
-  .brief > p:not(.brief__by), .brief li, .fee-rows, .author-card__d, .bio__body p, .limit p:not(.limit__on), .contact-next p { text-align: left; } .limit p, .brief > p:not(.brief__by), .brief li { text-wrap: pretty; }
+  .brief > p:not(.brief__by), .brief li, .fee-rows, .author-card__d, .bio__body p, .limit p:not(.limit__on), .contact-next li, .fee-note__d, .process-row .step__d { text-align: left; } .limit p, .brief > p:not(.brief__by), .brief li, .fee-note__d, .process-row .step__d { text-wrap: pretty; } .process-row .step { padding-inline: 0; }
   .article__body p.article__lead { font-size: 1.3125rem; line-height: 1.5; }
 }
 
@@ -845,8 +846,8 @@ a.pill { text-decoration-color: var(--brass); }
    scroll shows each of them finished, and a visitor who asks for less motion sees no movement at all. */
 @keyframes night-lifts { from { opacity: .86; } to { opacity: 0; } }
 @keyframes run-down { from { transform: scaleY(0); } }
-@keyframes drift { from { transform: translateY(-12.2%); } }
-@keyframes drift-near { from { transform: translateY(-5.6%); } }
+@keyframes draw-back { from { transform: scale(1.12); } }
+@keyframes draw-back-near { from { transform: scale(1.06); } }
 @keyframes rise { from { transform: translate(-50%, 8%); } }
 /* From one page to the next the first dissolves into the second, as one hour of the morning does into another. It waits for nothing: the
    next page is asked for exactly as before, and a click goes through while the two are changing places. */
@@ -861,8 +862,8 @@ a.pill { text-decoration-color: var(--brass); }
   @supports (animation-timeline: view()) {
     .axis::before, .section-head::before, .container > .related::before, .brief::before { transform-origin: 50% 0; animation: run-down linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
     .sunup::after, .reviews__pic::after, .area__pic::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #662614; mix-blend-mode: multiply; pointer-events: none; animation: night-lifts linear both; animation-timeline: view(); animation-range: entry 0% cover 44%; }
-    .sunup img { height: 114%; animation: drift linear both; animation-timeline: view(); }
-    .sunup--near img { height: 106%; animation-name: drift-near; }     /* a band is shallow, so its picture moves less and more of it is seen */
+    .sunup img { transform-origin: 50% 100%; animation: draw-back linear both; animation-timeline: view(); }     /* it stands on its foot, so the ground is never cut away */
+    .sunup--near img { animation-name: draw-back-near; }     /* a band is shallow, so its picture moves less and more of it is seen */
     .close__city img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; }
   }
 }
