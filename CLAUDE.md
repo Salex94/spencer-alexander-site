@@ -306,6 +306,8 @@ icons describe the site as it was before.
   and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
   width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
   the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
+  No page slides sideways, on Windows as well, where the scroll bar takes 15 pixels that `100vw` does not allow for, so
+  `main` clips what reaches past its sides. A test browser hides scroll bars unless it is told to show them.
 - **A number stays on the line with its unit**, so 21 never parts from days, nor a section or a Part of an Act from its
   number, a few names, such as Box Hill and Family Law, are never broken over two lines, and a heading,
   a link or the opening lines beneath a heading never break inside a hyphenated word. A long paragraph never ends on a

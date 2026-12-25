@@ -9,6 +9,7 @@
 html { scroll-padding-top: 96px; background: var(--night); }     /* every page begins and ends in the night, so a pull past either end shows it, and so does a page that has yet to arrive */
 @media (prefers-reduced-motion: no-preference) { .js:focus-within { scroll-behavior: smooth; } }
 @media (max-width: 68.6875em) { html { scroll-padding-bottom: 84px; } }
+main { overflow-x: clip; }     /* a strip as wide as the window is wider than the page wherever scroll bars take room, as they do on Windows, and would slide it sideways */
 main:focus { outline: 0; }
 [hidden] { display: none !important; }
 .container { width: 100%; max-width: calc(var(--max) + 2 * var(--m)); margin-inline: auto; padding-inline: var(--m); }
