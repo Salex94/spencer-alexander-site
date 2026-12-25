@@ -16,16 +16,18 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Children kept from you, or about to be taken overseas?",
+    "strong": "If the children are being kept from you, or may be taken overseas",
     "text": "Under the Family Law Act 1975 (Cth), the court can order a child's return to a parent and make orders to stop a child being taken out of Australia, and it can excuse family dispute resolution where an application is urgent. If you are in immediate danger, call <a href=\"tel:000\">000</a>. Otherwise call us now, including after hours, and tell us it is urgent. If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe."
   },
+  "closer": "family-home",
   "brief": {
     "sources": [
       "Family Law Act 1975 (Cth)",
       "Family Law Amendment Act 2023 (Cth)",
       "Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for parents and grandparents in parenting plans, consent orders and court proceedings about children, with the principal overseeing every matter.",
+    "say": "Many people still call these arrangements custody. The law now speaks of parenting orders, which can set out who a child lives with, the time the child spends with other people and who is responsible for making decisions about the child.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for parents and grandparents in parenting plans, consent orders and court proceedings about children.",
     "bullets": [
       "Under the Family Law Act 1975 (Cth), a court making a parenting order treats the child's best interests as the paramount consideration, and there is no presumption of equal shared parental responsibility.",
       "Each parent has parental responsibility for a child under 18, and separation alone does not change that.",
@@ -172,7 +174,7 @@
   ],
   "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2023A00087/latest\" rel=\"noopener\" target=\"_blank\">Family Law Amendment Act 2023 (Cth)</a>, Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 2.04, 4.01, 4.02, 10.04, 10.05 and 10.07, and Schedule 1, Part 2; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, section 2.02 and Schedule 1, item 6.",
   "cta": {
-    "lead": "Tell us how the children's time is shared now and what you want to change, and we will tell you plainly whether and how we can help and what it is likely to cost.",
+    "lead": "Tell us how the children's time is shared now and what you want to change, and we will say how we can help and what the work is likely to cost.",
     "safe": true
   },
   "rail_quiet": {

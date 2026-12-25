@@ -98,7 +98,20 @@ step of the process already named it. No statement of law changed, and each row 
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
-\n\nThe urgent strip now opens with the name of its Act, the Family Law Act 1975 (Cth), which the rows above already give
+
+The urgent strip now opens with the name of its Act, the Family Law Act 1975 (Cth), which the rows above already give
 as its authority. The statement itself is unchanged. The fee note and the answer about cost now say the Court's filing
 fee is the amount under the Commonwealth's notice of family law fees, the notice recorded with its address under
-charges in playbooks/fees.json.\n
+charges in playbooks/fees.json.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A divorce does not divide property or decide parenting, but it
+starts the time for a property claim and can change how your will operates, so we look at all of it together. It rests
+on the rows above for the 12 months after a divorce order takes effect, section 44(3) of the Family Law Act 1975
+(Cth), and for what a divorce does to a will, section 14 of the Wills Act 1997 (Vic). No provision was read again for
+it.
+
+The page closes with its own sentence: Tell us when you separated and whether your spouse will sign, and we will say
+which application fits and what it is likely to cost. It replaces the closing words any row above records, and like
+them it promises no advice on first contact.

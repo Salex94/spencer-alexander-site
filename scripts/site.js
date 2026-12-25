@@ -18,6 +18,10 @@
       var kept = n.data.replace(units, function (all, digit) { return digit + "\u00a0"; }).replace(/\b(sections?|rules?|clauses?|part|schedule|suite) (?=\d)/gi, function (all, word) { return word + "\u00a0"; }).replace(/\b(?:de (?=facto\b)|Box (?=Hill\b))/gi, function (all) { return all.trim() + "\u00a0"; });
       if (kept !== n.data) n.data = kept;
     });
+    Array.prototype.forEach.call(body.querySelectorAll("h1:not(.dawn__title), h2, h3, summary"), function (el) {      // nor does a small word stand alone at the end of a line in a heading
+      texts(el, /\S/).forEach(function (n) { n.data = n.data.replace(/(^|[\s(])(a|an|the|my|our|your|we|it|I|who)\s(?=\S)/g, function (all, before, word) { return before + word + "\u00a0"; }); });
+      if (/[.?]\s+[^\s.?][^.?]{2,15}\?\s*$/.test(el.textContent)) texts(el, /[^\s.?][^.?]{2,15}\?\s*$/).forEach(function (n) { n.data = n.data.replace(/[^\s.?][^.?]{2,15}\?\s*$/, function (last) { return last.replace(/ (?=\S)/g, "\u00a0"); }); });      // and a short question at the end of one, such as What can I do, keeps its words together
+    });
     Array.prototype.forEach.call(document.querySelectorAll(".btn[href^='tel:']"), function (el) {
       texts(el, /\d/).forEach(function (n) { n.data = n.data.replace(/\(0\d\) \d{4} \d{4}/, function (all) { return all.replace(/ /g, "\u00a0"); }); });
     });
@@ -126,7 +130,7 @@
       head.classList.toggle("site-header--bar", past);
     }, { rootMargin: "-68px 0px 0px 0px" }).observe(first);
     // The bar is dark while a dark part of the page passes beneath it and ivory while a light one does
-    var dark = document.querySelectorAll(".dawn, .masthead, .limits, .reviews, .sunup, .site-footer"), under = [], eye = null;
+    var dark = document.querySelectorAll(".dawn, .masthead, .area__pic, .limits, .reviews, .reach--urgent, .sunup, .site-footer"), under = [], eye = null;
     var look = function () {
       if (eye) eye.disconnect();
       under = [];
@@ -155,7 +159,7 @@
     head.addEventListener("focusin", function () { head.classList.remove("site-header--away"); });
   }
   // The fixed call bar on phones steps aside while one of the page's own call buttons is on screen, and while the menu is open
-  var calls = document.querySelectorAll("main .btn[href^='tel:'], .close__call");
+  var calls = document.querySelectorAll("main .btn[href^='tel:'], .reach--urgent > a[href^='tel:'], .close__call");
   if (calls.length && "IntersectionObserver" in window) {
     var shown = [];
     var watch = new IntersectionObserver(function (entries) {
@@ -294,6 +298,7 @@
     var top = document.querySelector(".featured"), lead = null, head2 = document.querySelector(".section-head--filters");
     if (top && cards.length) {
       lead = cards[0].cloneNode(true);
+      lead.classList.remove("reveal", "is-inview"); lead.style.transitionDelay = "";      // the copy is made after the blocks that settle into place are marked, so it would wait for ever
       [["picture", "picture"], [".post-cat", ".post-cat"], [".post-card__title", ".featured__title"], [".post-card__excerpt", ".featured__excerpt"], [".post-card__meta", ".post-meta"]].forEach(function (p) {
         var to = lead.querySelector(p[0]), from = top.querySelector(p[1]);
         if (to && from) to.innerHTML = from.innerHTML;
@@ -315,7 +320,8 @@
     var plain = function (t) { return " " + t.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ") + " "; };
     // "will it", "will I" and "will not" are the verb, and never a document
     var noVerb = function (t) { return t.replace(/ will (?=(?:it|i|he|she|they|we|you|be|not|this|that|a|an) )/g, " "); };
-    var area = was.get("area") || "all", every = was.has("every");
+    var hash = location.hash, asked = { "#commercial-law": "Commercial Law", "#wills-and-estates": "Wills & Estates", "#family-law": "Family Law" }[hash];
+    var area = was.get("area") || asked || "all", every = was.has("every"), also = document.querySelectorAll(".find__also");
     if (!Array.prototype.some.call(filters.querySelectorAll("button"), function (b) { return b.getAttribute("data-cat") === area; })) area = "all";
     find.value = was.get("find") || "";
     var show = function () {
@@ -353,20 +359,24 @@
       Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === area ? "true" : "false"); });
       told.textContent = !some ? "" : !n ? "No article matches those words. Try fewer words, or call (03) 9125 8355." :
         (words.length && best < words.length ? "No article has all of those words. The closest " + (n === 1 ? "is below." : n + " are below.") : n + (n === 1 ? " article" : " articles"));
+      Array.prototype.forEach.call(also, function (p) {
+        var suits = p.getAttribute("data-words").split(" ");
+        p.hidden = !words.some(function (w) { return [w].concat(same[w] ? same[w].split(" ") : []).some(function (x) { return suits.indexOf(x) > -1; }); });
+      });
       var u = new URLSearchParams();
       if (area !== "all") u.set("area", area);
       if (words.length) u.set("find", find.value.trim());
       if (every && !some) u.set("every", "1");
-      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch (err) { /* no-op */ }
+      try { history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + (asked && area !== asked ? "" : hash)); } catch (err) { /* no-op */ }
     };
-    filters.addEventListener("click", function (e) { var b = e.target.closest("button[data-cat]"); if (b) { area = b.getAttribute("data-cat"); show(); } });
+    filters.addEventListener("click", function (e) { var b = e.target.closest("button[data-cat]"); if (b) { area = b.getAttribute("data-cat"); hash = ""; show(); } });
     // Show more hands the keyboard to the first article it reveals, rather than dropping it at the top of the page
     if (more) more.addEventListener("click", function () {
       var next = cards.filter(function (c) { return !c.offsetHeight; })[0];
       every = true; show();
       if (next) next.querySelector("a").focus({ preventScroll: true });
     });
-    find.addEventListener("input", show);
+    find.addEventListener("input", function () { hash = ""; show(); });
     // The keyboard's own Search key puts the keyboard away and brings the articles up
     find.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" || e.isComposing) return;
@@ -387,6 +397,14 @@
       });
     }, { rootMargin: "-32% 0px -67% 0px" });
     Array.prototype.forEach.call(document.querySelectorAll(".faq-group[id]"), function (g) { marks.observe(g); });
+  }
+
+  // The firm's name at the foot is seen whole or not at all: in some laptop windows a page comes to rest with the header over half of it
+  var name = document.querySelector(".site-footer .sa-logo");
+  if (name && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { name.classList.toggle("is-under", e.intersectionRatio < 1 && e.boundingClientRect.top < 84 && window.matchMedia("(min-width: 43.75em)").matches); });
+    }, { rootMargin: "-84px 0px 0px 0px", threshold: [0, .5, 1] }).observe(name);
   }
 
   // FAQ answer entrance on open

@@ -9,8 +9,8 @@ are copied from the page's practice hub exactly, with no navigation link marked
 active; and the body uses only components
 the hubs already use, namely the centred heading with breadcrumbs, the practice
 area's picture along its foot, the time limit on wine, the In brief block, section
-heads with prose, service blocks, the steps, the fee note, related reading, the
-questions and the close. The content file holds the words; this script holds the design.
+heads with prose, service blocks, a closer look at the scene, the steps, the fee
+note, related reading, the questions and the close. The content file holds the words; this script holds the design.
 The page is written to the repository root as <slug>.html.
 """
 import html, json, os, re, sys
@@ -23,6 +23,8 @@ RATED = ('<a href="https://search.google.com/local/reviews?placeid=ChIJ55iT2dyWG
          '<span data-google-rating>5.0</span> stars on Google</a>')
 # each practice area has its own picture, the same on its hub and on its service pages
 ROOM = {"commercial-law": "commercial", "wills-and-estates": "estates", "family-law": "family"}
+# and a closer look at it before what to expect, unless the content file names another in "closer"
+CLOSER = {"commercial-law": "commercial-near", "wills-and-estates": "estates-near", "family-law": "family-near"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -168,7 +170,7 @@ def main(path, outdir=None):
     <section class="overseer">
       <picture><source type="image/webp" srcset="assets/principal-small.webp"><img src="assets/principal-small.jpg" alt="Spencer Alexander" width="240" height="300"></picture>
       <p class="overseer__name">Spencer Alexander</p>
-      <p class="overseer__role">Principal, overseeing every matter</p>
+      <p class="overseer__role">The principal, who reads every piece of advice, every agreement and every court document before it leaves the firm.</p>
       <div class="offices__more">%s</div>
     </section>
 ''' % (pic, CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"],
@@ -206,10 +208,11 @@ def main(path, outdir=None):
     # the year and the jurisdiction stay on the same line as the last word of the title
     held = [re.sub(r" (\d{4}) \((Vic|Cth)\)$", r"&nbsp;\1&nbsp;(\2)", a) for a in named]
     listed = held[0] if len(held) == 1 else ", ".join(held[:-1]) + " and " + held[-1]
-    by = ('Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. Legislation: %s.'
-          % (date, long_date, listed))
+    # the largest words say something useful, and the sentence that names the firm and its work stands small beneath them
+    by = ('%s Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. Legislation: %s.'
+          % (c["brief"]["entity"], date, long_date, listed))
     body.append('          <div class="brief">\n            <span class="brief__k">In brief</span>\n            <p>%s</p>\n            <ul>\n%s            </ul>\n            <p class="brief__by">%s</p>\n          </div>\n'
-                % (c["brief"]["entity"], "".join("              <li>%s</li>\n" % b for b in c["brief"]["bullets"]), by))
+                % (c["brief"]["say"], "".join("              <li>%s</li>\n" % b for b in c["brief"]["bullets"]), by))
     for i, sec in enumerate(c["sections"]):
         body.append('''
           <div class="section-head svc-head"%s>
@@ -228,6 +231,15 @@ def main(path, outdir=None):
         body.append('\n          <div class="note">\n            <h2 class="note__t">%s</h2>\n            <p class="note__d">%s</p>\n            <p class="note__links">%s</p>\n          </div>\n' % (q["t"], q["d"], links))
     body.append("        </div>\n      </div>\n    </section>\n")
     out += body
+
+    # a closer look at the page's own scene, in a band with nothing on it, before what to expect
+    f = "assets/dawn/" + c.get("closer", CLOSER[c["hub"]])
+    sizes, upright = "(max-width: 47.99em) 36rem, max(100vw, 52rem)", "(max-width: 30em) and (orientation: portrait)"
+    if c.get("closer") != "none":      # a page a person reads in danger goes straight on to what happens next
+        out.append('''
+    <div class="sunup sunup--near"><picture><source media="%s" type="image/avif" srcset="%s-phone.avif" width="1200" height="750"><source media="%s" type="image/webp" srcset="%s-phone.webp" width="1200" height="750"><source type="image/avif" srcset="%s" sizes="%s"><source type="image/webp" srcset="%s" sizes="%s"><img src="%s-1200.jpg" alt="" width="2400" height="816" loading="lazy" decoding="async"></picture></div>
+''' % (upright, f, upright, f, ", ".join("%s-%d.avif %dw" % (f, w, w) for w in (1200, 1800, 2400, 3200)), sizes,
+           ", ".join("%s-%d.webp %dw" % (f, w, w) for w in (1200, 2400)), sizes, f))
 
     # process and fee note
     steps = "".join('''            <div class="step">
@@ -281,7 +293,6 @@ def main(path, outdir=None):
         </div>
 
         <div class="section-head">
-          <span class="sa-eyebrow">Good to know</span>
           <h2 class="h2">%s</h2>
         </div>
         <div class="faq-grid">
@@ -295,7 +306,8 @@ def main(path, outdir=None):
     # every page closes in the same words the front page does, with its own sentence for the visitor it is written for, over the
     # scene it opened on, now in the morning
     safe = ('\n        <p class="close__safe">If it is not safe for us to email you or leave a message, the enquiry form lets you '
-            'say so, and we reply only in the way you tell us is safe.</p>') if c["cta"].get("safe") else ""
+            'say so, and we reply only in the way you tell us is safe.%s</p>' % ("" if "does not clear your browsing history" in json.dumps(c) else
+            " The Quick exit button leaves this site at once, though it does not clear your browsing history.")) if c["cta"].get("safe") else ""
     out.append('''
     <section class="close" aria-labelledby="close-h">
       <div class="axis">

@@ -113,5 +113,17 @@ Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth).
 
 The urgent strip now opens with the name of its Act, the Family Law Act 1975 (Cth), which the rows above already give
 as its authority. The statement itself is unchanged.
-\n\nThe fee note now says the Court's filing fee for consent orders is the amount under the Commonwealth's notice of
-family law fees, the notice recorded with its address under charges in playbooks/fees.json.\n
+
+The fee note now says the Court's filing fee for consent orders is the amount under the Commonwealth's notice of
+family law fees, the notice recorded with its address under charges in playbooks/fees.json.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: Many people still call these arrangements custody. The law now
+speaks of parenting orders, which can set out who a child lives with, the time the child spends with other people and
+who is responsible for making decisions about the child. The page already carried both sentences, and the rows above
+for them stand. No provision was read again for it.
+
+The page closes with its own sentence: Tell us how the children's time is shared now and what you want to change, and
+we will say how we can help and what the work is likely to cost. It replaces the closing words any row above records,
+and like them it promises no advice on first contact.

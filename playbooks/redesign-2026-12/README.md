@@ -17,9 +17,9 @@ the steps for publishing it and for undoing it.
      newest first, each copied from the card beside it, whose last line has the area and the dot after it in
      `<span class="post-card__area">` and the day and the reading time each in `<span class="nowrap">`.
    - `about.html` keeps the branch's version, and the new article's link goes inside the folded group for its area.
-   - A photograph that came with an article from main has only its 800 pixel files. Download it again at 1280 by 800
+   - A photograph that came with an article from main has only its 800 pixel files. Download it again at 2176 by 1360
      from the address in the article's `og:image`, look at it, and run `python3 scripts/make-webp.py --photo` with the
-     download and its number, which writes all four sizes. Take its row out of `playbooks/photographs.md` if it is there.
+     download and its number, which writes every size. Take its row out of `playbooks/photographs.md` if it is there.
    - `faq.html`, a hub or a service page changed on both sides keeps the branch's markup and gains main's words. A
      service page is changed in its content file and rebuilt with `scripts/build-service-page.py`.
    - `playbooks/fees.json` and `playbooks/fees-renditions.json` keep the branch's version, and

@@ -48,8 +48,8 @@ opens before dawn over Melbourne, the sun comes up at the end of Collins Street 
 pages run on into daylight. Each practice area has its own scene of that dawn, the city, a great tree and the family
 home, and the firm's own pages have the road from Box Hill to the Dandenong Ranges. Everything stands on the middle line
 of the page. His portrait is in natural colour. The city is drawn from the City of Melbourne's own survey of its
-buildings, which is why the footer carries its credit, and the footer says that our office is in Box Hill, so that no
-visitor takes the picture for the address. The front pages of more than fifty of the largest firms in Australia and
+buildings, and the credit its licence asks for stands on the privacy page, linked from every footer beside the address in
+Box Hill. The front pages of more than fifty of the largest firms in Australia and
 overseas and of about twenty luxury houses were looked at first. The conventions are at the head of CLAUDE.md.
 
 **Measured against the best before he saw it.** Six independent reviewers set the pages beside the leading firms of
@@ -93,6 +93,35 @@ photograph kept on this site, where all forty three used to be fetched from the 
 because Spencer said to change no location wording for now. A link to the fees page in the header itself was left out,
 because the page now explains rather than lists and the header is balanced with three names on each side of the firm's
 own. It stands at the foot of each practice menu instead, and every practice page and the front page link it.
+
+**Looked at a second time before he saw it, 25 December 2026.** Five fresh reviewers used the finished pages as a
+discerning client, with Spencer's own words in hand, beside sixteen leading firms and four luxury houses, as five clients
+in need and in every browser, and two more tested what they found. What came of it. The scene partway down each practice
+page now fills the window with no words on it, the commercial street in that place, which looked drawn by a computer, gave
+way to the skyline, and the wills page and the family page have closer drawings, of the tree and of the view from a
+veranda to a lit house. Each service page has one detail of its scene. The foot of the ranges behind the city melts into
+haze, where a ruled line had shown, and the curtains of the family home hang straight. The lines that sounded like an
+advertisement or were said on page after page were rewritten, and the sentence that lists what the firm does moved into
+small type. The two lists beside his portrait match line for line. Every heading stands at one height. The newest article
+had vanished when its area was chosen, the area links on the articles did not open that area, and the number was out of
+reach on an iPad held sideways, and all three are mended. Shareholder and partnership disputes, the first line under
+Disputes, opens the firm's own work rather than an article. Both checklists show their steps together and are found by the
+search. The opening answer of an article is set from the left. Two photographs were changed, on the articles about a
+shareholder dispute and about an executor who will not distribute.
+
+The two testers then tried every finding in a browser and upheld all but a few. From what they added: the thank you page
+now shows the whole sunrise and says in three columns what happens next. The list beside Spencer's portrait on the front
+page no longer repeats the footer, and the caption beneath his small portrait on each service page says what his oversight
+means. The page on intervention orders has no picture partway down. The commercial picture on the front page has its sky
+back. The three lines about executors, breach of trust and guardianship open the firm's own words on the wills page, with
+both guides beneath. Articles stand two to a row on a tablet, a last row that is not full stands in the middle, and an
+area chosen on the articles page is remembered in place of the one a link brought. On a phone held sideways the three
+practice areas stand side by side. The portrait on the About page keeps a natural size on an upright tablet, and the email
+address in the footer stays on one line there. Words in the guides that already told a reader to contact the firm are now
+links. Every sky was coloured again to match the opening's, the morning city that closes a page stands in mist rather than
+on the edge of the footer, and the great tree was drawn again from close by with its bark made smooth. Left alone, with
+reasons: the page openings of the firm's own pages share one picture on purpose, the star rating stays where it is, and
+the list of suburbs waits for Spencer's word on location.
 
 **Also changed.** The order of the practice areas everywhere is commercial law, wills and estates, family law. Six
 photographs that were stock images any firm might use, or that told a visitor nothing, were replaced, on the articles

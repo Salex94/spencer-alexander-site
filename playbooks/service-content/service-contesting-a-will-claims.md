@@ -110,3 +110,14 @@ application to revoke the grant, which had no row. Its authority is rule 11.02 o
 and Probate) Rules 2023 (Vic), under which revocation is sought by summons, read on 23 November 2026 in the legal
 verification of that day, and Order 11 is in the page's Sources line. That lack of capacity and undue influence are
 grounds of challenge is general law, as the rows above record.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: The first thing to find out is the date of the grant, because the
+six months for a family provision claim run from that day and not from the date of death. It rests on section 99(1) of
+the Administration and Probate Act 1958 (Vic), in the rows above, under which the six months run from the grant. No
+provision was read again for it.
+
+The page closes with its own sentence: Tell us what has happened and, if you know it, when probate was granted, and we
+will say which time limit applies and what the first stage is likely to cost. It replaces the closing words any row
+above records, and like them it promises no advice on first contact.

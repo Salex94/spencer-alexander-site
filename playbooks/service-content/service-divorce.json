@@ -16,14 +16,15 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Divorced, or about to be?",
+    "strong": "If you are divorced, or about to be",
     "text": "Under the Family Law Act 1975 (Cth), property and spousal maintenance proceedings must generally be started within 12 months of the divorce order taking effect. After that they need both spouses' consent or the court's permission, which is not guaranteed."
   },
   "brief": {
     "sources": [
       "Family Law Act 1975 (Cth)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for people applying for a divorce, together or on their own, and for spouses served with a divorce application, with the principal overseeing every matter.",
+    "say": "A divorce does not divide property or decide parenting, but it starts the time for a property claim and can change how your will operates, so we look at all of it together.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for people applying for a divorce, together or on their own, and for spouses served with a divorce application.",
     "bullets": [
       "The Federal Circuit and Family Court of Australia makes a divorce order when it is satisfied that you lived separately and apart for at least the 12 months immediately before filing, unless there is a reasonable likelihood of you getting back together.",
       "You can be separated under one roof, and one reconciliation of up to three months does not restart the 12 months, although the time together does not count.",
@@ -172,7 +173,7 @@
   ],
   "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 2.17, 2.18, 2.28, 2.34, 2.35, 2.42 to 2.46, 15.06 and 15.15; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, sections 2.02, 2.04 and 2.06; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, section 14; <a href=\"https://www.legislation.gov.au/C2004A02560/latest\" rel=\"noopener\" target=\"_blank\">Domicile Act 1982 (Cth)</a>, section 10.",
   "cta": {
-    "lead": "Tell us when you separated and whether your spouse will sign, and we will tell you plainly whether and how we can help, which application fits and what it is likely to cost.",
+    "lead": "Tell us when you separated and whether your spouse will sign, and we will say which application fits and what it is likely to cost.",
     "safe": true
   }
 }

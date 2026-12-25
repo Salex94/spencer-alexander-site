@@ -15,14 +15,15 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Option to renew coming up?",
+    "strong": "If an option to renew is coming up",
     "text": "Under the Retail Leases Act 2003 (Vic), the landlord of a retail lease must, at least three months before the last date to exercise the option, give you written notice of that date, the rent for the first 12 months of the new term and the other details the Act lists. If it does not, the last date moves to three months after the landlord gives you a notice with everything the Act requires."
   },
   "brief": {
     "sources": [
       "Retail Leases Act 2003 (Vic)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for tenants and landlords of shops, offices and other business premises on commercial and retail leases, with the principal overseeing every matter.",
+    "say": "Whether the Retail Leases Act 2003 (Vic) applies is the first question in any business lease, because a lease it does not cover is governed mainly by its own terms, without most of the protections on this page.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for tenants and landlords of shops, offices and other business premises on commercial and retail leases.",
     "bullets": [
       "Many Victorian business leases are retail leases, and the Retail Leases Act 2003 prevails over any clause in them that conflicts with it.",
       "In Victoria, the landlord must give a retail tenant the disclosure statement and proposed lease at least 14 days before the lease is entered into.",
@@ -35,7 +36,7 @@
       "h2": "Leases for shops, offices and business premises",
       "paras": [
         "We act for tenants taking premises for the first time, businesses renewing or moving, owners selling a business with its lease, and landlords letting premises. People usually come to us when a lease arrives to sign, an option date is close, a rent review or outgoings bill looks wrong, or a dispute has started over repairs, rent or the end of the lease.",
-        "Whether the Retail Leases Act applies is the first question in any lease. A lease it does not cover is governed mainly by its own terms, without most of the protections on this page, which our guide to <a href=\"/insight-retail-leases-victoria\">retail leases in Victoria</a> explains."
+        "Our guide to <a href=\"/insight-retail-leases-victoria\">retail leases in Victoria</a> explains which leases the Act covers and what it gives a tenant."
       ]
     },
     {
@@ -159,6 +160,6 @@
   ],
   "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulations 6 and 7 and Schedules 1 and 2.",
   "cta": {
-    "lead": "Send us the lease, or tell us what has gone wrong with it, and we will tell you plainly whether and how we can help and what the work is likely to cost."
+    "lead": "Send us the lease, or tell us what has gone wrong with it, and we will say what the work is likely to cost."
   }
 }

@@ -15,7 +15,7 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Signed to buy a small business without a proper section 52 statement?",
+    "strong": "If you signed to buy a small business without a proper section 52 statement",
     "text": "Under section 52 of the Estate Agents Act 1980 (Vic), you can generally end the contract by written notice to the seller or the agent within three months after you first signed and before you take possession of the business, and the section gives no way to extend that time."
   },
   "brief": {
@@ -23,7 +23,8 @@
       "Estate Agents Act 1980 (Vic)",
       "Retail Leases Act 2003 (Vic)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for buyers and sellers of small and medium businesses, with the principal overseeing every matter.",
+    "say": "Advice on a business sale is worth most before anything is signed, because a signed contract generally binds you.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for buyers and sellers of small and medium businesses.",
     "bullets": [
       "In Victoria, the seller of a small business must generally give the buyer a section 52 statement under the Estate Agents Act 1980 before the buyer signs or pays a deposit.",
       "A landlord can refuse consent to the transfer of a retail lease only on one of the four grounds the Retail Leases Act 2003 (Vic) lists.",
@@ -35,7 +36,7 @@
       "eyebrow": "Who we act for",
       "h2": "When people come to us about a business sale",
       "paras": [
-        "We act for buyers and sellers of small and medium businesses. People usually come to us at one of three points: a buyer has been handed a contract by the seller's broker, a seller has found a buyer and needs a contract and a plan for the lease, or the owners of a family company have agreed to sell. In each case the advice is worth most before anything is signed, because a signed contract generally binds you.",
+        "We act for buyers and sellers of small and medium businesses. People usually come to us at one of three points: a buyer has been handed a contract by the seller's broker, a seller has found a buyer and needs a contract and a plan for the lease, or the owners of a family company have agreed to sell.",
         "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central. For the law in detail, read our guide to <a href=\"/insight-buying-a-business-victoria\">buying a business in Victoria</a>."
       ]
     },
@@ -159,10 +160,10 @@
   ],
   "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/estate-agents-act-1980\" rel=\"noopener\" target=\"_blank\">Estate Agents Act 1980 (Vic)</a>, sections 4 and 52; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>, sections 17, 60, 61 and 62; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulation 12 and Schedule 4; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/long-service-leave-act-2018\" rel=\"noopener\" target=\"_blank\">Long Service Leave Act 2018 (Vic)</a>, section 11; <a href=\"https://www.legislation.gov.au/C2009A00028/latest\" rel=\"noopener\" target=\"_blank\">Fair Work Act 2009 (Cth)</a>, sections 22 and 311; <a href=\"https://www.legislation.gov.au/C2009A00130/latest\" rel=\"noopener\" target=\"_blank\">Personal Property Securities Act 2009 (Cth)</a>, section 148.",
   "cta": {
-    "lead": "Tell us where the deal is up to, and we will tell you plainly whether and how we can help and what it is likely to cost."
+    "lead": "Tell us where the deal is up to and what has been signed, and we will say how we can help and what the work is likely to cost."
   },
   "rail_quiet": {
-    "t": "Buying a business?",
+    "t": "Before you buy a business",
     "d": "What to check before you sign, from the figures to the lease.",
     "links": [
       {

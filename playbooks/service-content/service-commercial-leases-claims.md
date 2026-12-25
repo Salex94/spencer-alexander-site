@@ -92,3 +92,14 @@ Act 2003 (Vic). Bullet 3 rests on the Retail Leases Act 2003 (Vic).
 The urgent strip now opens Under the Retail Leases Act 2003 (Vic), the landlord of a retail lease must, and says the
 last date to exercise the option where it said the last date to exercise it. The rows above already give section
 28(1A) and (2)(a) as its authority, and the statement itself is unchanged.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: Whether the Retail Leases Act 2003 (Vic) applies is the first
+question in any business lease, because a lease it does not cover is governed mainly by its own terms, without most of
+the protections on this page. It rests on the row above for a lease the Retail Leases Act 2003 (Vic) does not cover,
+and says mainly and most for the reasons that row gives. No provision was read again for it.
+
+The page closes with its own sentence: Send us the lease, or tell us what has gone wrong with it, and we will say what
+the work is likely to cost. It replaces the closing words any row above records, and like them it promises no advice
+on first contact.

@@ -94,3 +94,14 @@ Industry (Supervision) Act 1993 (Cth).
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: Each of these documents depends on your capacity when you sign, so
+the time to make them is while you are well. It rests on the row above for capacity, section 23(1)(b) of the Powers of
+Attorney Act 2014 (Vic) and section 26(1) of the Medical Treatment Planning and Decisions Act 2016 (Vic), and on
+testamentary capacity, which is a requirement of the general law. No provision was read again for it.
+
+The page closes with its own sentence: Tell us about your family and what you own, and we will say what each document
+is likely to cost. It replaces the closing words any row above records, and like them it promises no advice on first
+contact.

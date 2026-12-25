@@ -67,3 +67,15 @@ as its authority. The statement itself is unchanged.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A financial agreement is worth having only if it holds, so the work
+is in the detail: full disclosure, independent advice for each of you, and enough time before you sign. It rests on
+the rows above for independent advice, sections 90G and 90UJ, and for the grounds on which an agreement is set aside,
+sections 90K and 90UM, with the general law of undue influence, of the Family Law Act 1975 (Cth). No provision was
+read again for it.
+
+The page closes with its own sentence: Tell us what the two of you have agreed so far, and if a wedding is close or a
+time limit is near, give us that date first. It replaces the closing words any row above records, and like them it
+promises no advice on first contact.

@@ -11,12 +11,12 @@
   "description": "Probate lawyers in Box Hill, Melbourne for executors and families, with a fixed fee, confirmed in writing, for the application in a straightforward estate.",
   "lead": "We act for executors and families after a death, preparing and filing applications for probate and letters of administration, and guiding or taking on the administration that follows.",
   "meta": [
-    "<a href=\"/resource-executor-first-steps\">Named as executor? Start with the first steps</a>",
+    "<a href=\"/resource-executor-first-steps\">An executor's first steps</a>",
     "<a href=\"/fees#fee-probate-application\">A fixed fee for a straightforward application</a>",
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "About to distribute an estate?",
+    "strong": "Before you distribute an estate",
     "text": "Under the Administration and Probate Act 1958 (Vic), a family provision claim must generally be made within six months of the grant, and a late claim needs the court's permission, which can only be sought before final distribution. Take advice before anything is paid out. After hours contact is available for urgent matters."
   },
   "brief": {
@@ -24,11 +24,12 @@
       "Administration and Probate Act 1958 (Vic)",
       "Supreme Court (Administration and Probate) Rules 2023 (Vic)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for executors, administrators and families in applying for probate and letters of administration and in administering estates, with the principal overseeing every matter.",
+    "say": "An executor is personally responsible for getting it right: securing the assets, paying the debts, then distributing what remains. The order matters, because debts and the costs of administration come ahead of the beneficiaries.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for executors, administrators and families in applying for probate and letters of administration and in administering estates.",
     "bullets": [
       "Probate is the Supreme Court of Victoria's confirmation that a will is valid and the executor may act. Where there is no will, or no executor able to act, the grant is letters of administration.",
       "Land in the deceased's sole name vests in the executor or administrator on the grant, and a sale of it generally cannot be completed without one.",
-      "In Victoria, an executor is not bound to distribute the estate until a year has passed since the death, and debts and the costs of administration come ahead of the beneficiaries."
+      "In Victoria, an executor is not bound to distribute the estate until a year has passed since the death."
     ]
   },
   "sections": [
@@ -168,10 +169,10 @@
   ],
   "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-fees-regulations-2018\" rel=\"noopener\" target=\"_blank\">Supreme Court (Fees) Regulations 2018 (Vic)</a>, Schedule 1, items 4.1 and 4.2; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/trustee-act-1958\" rel=\"noopener\" target=\"_blank\">Trustee Act 1958 (Vic)</a>, sections 33 and 36.",
   "cta": {
-    "lead": "Tell us about the estate, and we will tell you plainly whether and how we can help and what it is likely to cost."
+    "lead": "Tell us about the estate, and we will say how we can help and what the work is likely to cost."
   },
   "rail_quiet": {
-    "t": "Named as executor?",
+    "t": "If you have been named as executor",
     "d": "Our checklist puts the first weeks in order, including what can wait until the grant.",
     "links": [
       {

@@ -67,5 +67,17 @@ Regulations 2001 (Cth). Bullet 4 rests on the Corporations Act 2001 (Cth).
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
-\n\n## Names added on 23 November 2026\n\nThe urgent strip now names the Corporations Act 2001 (Cth), which the rows above already give as its authority. The
-statement itself is unchanged.\n
+
+## Names added on 23 November 2026
+The urgent strip now names the Corporations Act 2001 (Cth), which the rows above already give as its authority. The
+statement itself is unchanged.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: The documents behind a debt matter most: your terms of trade, the
+quote or contract, the delivery records and the invoices. Acting early usually keeps more options open. It is practice
+and states no rule of law. No provision was read again for it.
+
+The page closes with its own sentence: Tell us what is owed or what has arrived, and we will say how we can help and
+what it is likely to cost. It replaces the closing words any row above records, and like them it promises no advice on
+first contact.

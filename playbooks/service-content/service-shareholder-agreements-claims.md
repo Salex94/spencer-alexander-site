@@ -70,8 +70,10 @@ Corporations Act 2001 (Cth), the Act its row cites. No statement of law changed.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
-\n\nThe answer about cost now gives the firm's two fees first and ASIC's registration fee after them, so that the sentence
-dating the firm's fees cannot be read as covering ASIC's.\n
+
+The answer about cost now gives the firm's two fees first and ASIC's registration fee after them, so that the sentence
+dating the firm's fees cannot be read as covering ASIC's.
+
 
 ## The steps, 24 December 2026
 
@@ -81,3 +83,13 @@ each. No statement of law is new: the identity check, the consent, the director 
 to the constitution before lodgement are the statements in the rows above, in the same words or nearly. The sentence
 that the company exists from the start of the day it is registered stands in the block on setting up a company and is no
 longer repeated in the steps.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: The best time for co-owners to agree the rules is before anyone
+needs them: how decisions are made, what breaks a deadlock, and how one of them can leave and at what price. It is
+practice and states no rule of law. No provision was read again for it.
+
+The page closes with its own sentence: Tell us about the business and its owners, and we will say how we can help and
+what the work is likely to cost. It replaces the closing words any row above records, and like them it promises no
+advice on first contact.

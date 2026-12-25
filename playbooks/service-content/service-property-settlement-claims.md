@@ -109,6 +109,19 @@ under `brief` in the content file. They were taken from the rows of this registe
 statement, and each is in the page's own Sources line. No provision was read again for this purpose and no statement
 of law on the page changed. Bullet 1 rests on the Family Law Act 1975 (Cth). Bullet 2 rests on the Family Law Act 1975
 (Cth). Bullet 3 rests on the Family Law Act 1975 (Cth).
-\n\n## Names added on 23 November 2026\n\nThe urgent strip now opens with the name of its Act, the Family Law Act 1975 (Cth), which the rows above already give
+
+## Names added on 23 November 2026
+The urgent strip now opens with the name of its Act, the Family Law Act 1975 (Cth), which the rows above already give
 as its authority. The statement itself is unchanged. The fee note now says the Court's filing fee for consent orders
-is the amount under the Commonwealth's notice of family law fees.\n
+is the amount under the Commonwealth's notice of family law fees.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A private agreement, even a signed one, does not stop either of you
+applying to the court later, which is why an agreed settlement is made binding by consent orders or a binding
+financial agreement. The page already carried the sentence, and the row above for it stands. No provision was read
+again for it.
+
+The page closes with its own sentence: Tell us where things stand, and we will say which time limit applies to you,
+how an agreement is made binding and what the work is likely to cost. It replaces the closing words any row above
+records, and like them it promises no advice on first contact.

@@ -16,14 +16,15 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Separated, and negotiating an agreement?",
+    "strong": "If you have separated and are negotiating an agreement",
     "text": "Under the Family Law Act 1975 (Cth), the time limits for applying to the court for property orders keep running while you negotiate: generally 12 months from the date a divorce order takes effect, or two years from the end of a de facto relationship, and after that you need both people's consent or the court's permission."
   },
   "brief": {
     "sources": [
       "Family Law Act 1975 (Cth)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm drafting and advising on binding financial agreements for married and de facto couples, before, during and after a relationship, with the principal overseeing every matter.",
+    "say": "A financial agreement is worth having only if it holds, so the work is in the detail: full disclosure, independent advice for each of you, and enough time before you sign.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm drafting and advising on binding financial agreements for married and de facto couples, before, during and after a relationship.",
     "bullets": [
       "A binding financial agreement can be made before a marriage or de facto relationship, during it, or after separation or divorce, and can deal with property, financial resources, superannuation and maintenance.",
       "In Australia, an agreement generally binds only if you both sign it, each of you received independent legal advice before signing, each of you was given your lawyer's signed statement of that advice with a copy going to the other, and it has not been ended or set aside.",
@@ -120,7 +121,7 @@
   "related": [
     {
       "href": "/insight-binding-financial-agreements",
-      "label": "Binding financial agreements in Australia: prenups that actually hold"
+      "label": "Binding financial agreements in Australia: what makes a prenup hold"
     },
     {
       "href": "/insight-agreed-property-settlement",
@@ -164,11 +165,11 @@
   ],
   "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>.",
   "cta": {
-    "lead": "Tell us where things stand, and we will tell you plainly whether and how we can help and what it is likely to cost.",
+    "lead": "Tell us what the two of you have agreed so far, and if a wedding is close or a time limit is near, give us that date first.",
     "safe": true
   },
   "rail_quiet": {
-    "t": "Agreed how to split everything?",
+    "t": "If you have agreed how to split everything",
     "d": "When an agreed split needs consent orders or a binding financial agreement to be final.",
     "links": [
       {

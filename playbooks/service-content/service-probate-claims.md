@@ -153,3 +153,15 @@ above already give as its authority. The statement itself is unchanged.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: An executor is personally responsible for getting it right:
+securing the assets, paying the debts, then distributing what remains. The order matters, because debts and the costs
+of administration come ahead of the beneficiaries. It rests on the rows above for the order in which debts and the
+costs of administration are met, sections 37 and 39A(2) of the Administration and Probate Act 1958 (Vic), and on the
+general law of an executor's duties. No provision was read again for it.
+
+The page closes with its own sentence: Tell us about the estate, and we will say how we can help and what the work is
+likely to cost. It replaces the closing words any row above records, and like them it promises no advice on first
+contact.

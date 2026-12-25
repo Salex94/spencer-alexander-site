@@ -933,6 +933,15 @@ def main():
                 names_bad.append("%s card %s" % (f, (re.findall(r'href="([^"]+)"', card) or ["with no link"])[0]))
     check("every id is used once and every card's title is its one link", not names_bad, "; ".join(names_bad[:3]))
 
+    # A question stands in the middle of three columns, so a tag set round some of its words would make a column of them and
+    # break the rest letter by letter. The words of a question carry no tag of any kind (25 Dec 2026).
+    split_q = []
+    for f in sorted(glob.glob("*.html")):
+        for q in re.findall(r'<summary class="faq-q">(.*?)<span class="faq-q__ic">', read(f), re.S):
+            if "<" in q:
+                split_q.append("%s: %s" % (f, re.sub(r"<[^>]+>", "", q).strip()[:60]))
+    check("a question is one run of words with no tag inside it", not split_q, "; ".join(split_q[:3]))
+
     # An article's, a checklist's and a service page's heading stands over its practice area's own scene (24 and 25 Dec 2026)
     SCENE_OF = {"Commercial Law": "commercial", "Wills &amp; Estates": "estates", "Family Law": "family"}
     HUB_SCENE = {"commercial-law": "commercial", "wills-and-estates": "estates", "family-law": "family"}

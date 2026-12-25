@@ -10,28 +10,31 @@ files that are missing or older than their JPEG. check-publish.py's
 Quality 78, method 6: measured indistinguishable from the JPEG crops on the
 principal's portrait at 2x.
 
-A new article photograph is downloaded once, at 1280 by 800, looked at, and then
+A new article photograph is downloaded once, at 2176 by 1360, looked at, and then
     python3 scripts/make-webp.py --photo DOWNLOAD.jpg ID
-writes its five files: assets/photos/ID.jpg at 800 by 500, which older browsers
+writes its six files: assets/photos/ID.jpg at 800 by 500, which older browsers
 use, its WebP sibling, ID-1280.webp for the dense screens most laptops and phones
-now have, ID-520.webp for the small photographs on the home page and the articles
-page, and ID-1200.jpg at 1200 by 630, the picture the article names for a shared
-link and in its markup (added 24 Dec 2026).
+now have, ID-2176.webp for the newest article, whose photograph is the width of a
+page at the head of the articles page, ID-520.webp for the small photographs on
+the home page and the articles page, and ID-1200.jpg at 1200 by 630, the picture
+the article names for a shared link and in its markup (added 24 Dec 2026).
 """
 import glob, os, re, sys
 from PIL import Image
 
 if len(sys.argv) == 4 and sys.argv[1] == "--photo":
     picture, stem = Image.open(sys.argv[2]).convert("RGB"), "assets/photos/" + sys.argv[3]
-    if picture.size != (1280, 800):
-        raise SystemExit("the photograph is %d by %d; download it at 1280 by 800" % picture.size)
+    if picture.size != (2176, 1360):
+        raise SystemExit("the photograph is %d by %d; download it at 2176 by 1360, and choose another where the original is smaller" % picture.size)
+    picture.save(stem + "-2176.webp", "WEBP", quality=56, method=6)
+    picture = picture.resize((1280, 800), Image.LANCZOS)
     small = picture.resize((800, 500), Image.LANCZOS)
     small.save(stem + ".jpg", quality=82, optimize=True)
     small.save(stem + ".webp", "WEBP", quality=78, method=6)
     picture.save(stem + "-1280.webp", "WEBP", quality=62, method=6)
     picture.resize((520, 325), Image.LANCZOS).save(stem + "-520.webp", "WEBP", quality=76, method=6)
     picture.crop((0, 64, 1280, 736)).resize((1200, 630), Image.LANCZOS).save(stem + "-1200.jpg", quality=80, optimize=True, progressive=True)
-    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp", "-520.webp", "-1200.jpg")))
+    print("wrote", ", ".join(stem + e for e in (".jpg", ".webp", "-1280.webp", "-2176.webp", "-520.webp", "-1200.jpg")))
     raise SystemExit
 
 refs = set()

@@ -15,8 +15,8 @@
     "Suite 10, 1 Main Street, Box Hill"
   ],
   "urgent": {
-    "strong": "Received a statutory demand?",
-    "text": "A company served with a statutory demand under the Corporations Act 2001 (Cth) has 21 days to pay, secure or compromise the debt, or to apply to set the demand aside, and an application can only be made within those 21 days. Call us the day it arrives, or email a photo of it to <a href=\"mailto:contact@spenceralexander.com.au?subject=Statutory%20demand%20received\">contact@spenceralexander.com.au</a>. After hours contact is available for urgent matters."
+    "strong": "If a statutory demand has arrived",
+    "text": "A company served with a statutory demand under the Corporations Act 2001 (Cth) has 21 days to pay, secure or settle the debt, or to apply to set the demand aside, and an application can only be made within those 21 days. Call us the day it arrives, or email a photo of it to <a href=\"mailto:contact@spenceralexander.com.au?subject=Statutory%20demand%20received\">contact@spenceralexander.com.au</a>. After hours contact is available for urgent matters."
   },
   "brief": {
     "sources": [
@@ -24,7 +24,8 @@
       "Corporations Regulations 2001 (Cth)",
       "Limitation of Actions Act 1958 (Vic)"
     ],
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm recovering unpaid debts for businesses and acting for companies served with statutory demands, with the principal overseeing every matter.",
+    "say": "The documents behind a debt matter most: your terms of trade, the quote or contract, the delivery records and the invoices. Acting early usually keeps more options open.",
+    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm recovering unpaid debts for businesses and acting for companies served with statutory demands.",
     "bullets": [
       "A letter of demand is usually the first step, and for an undisputed debt it often resolves the matter or opens the way to a payment plan.",
       "In Victoria, a claim for a debt under an ordinary contract generally has to be brought within six years, although a signed written acknowledgment of the debt or a part payment starts that time again.",
@@ -37,8 +38,8 @@
       "eyebrow": "Who we act for",
       "h2": "When businesses come to us about a debt",
       "paras": [
-        "We act for businesses owed money by customers, clients and other businesses, from a single overdue invoice to a larger account in dispute, and for companies and their directors when a statutory demand or a court claim arrives. People usually come to us when reminders have been ignored, promises to pay have not been kept, or a customer has gone quiet, and acting early usually keeps more options open.",
-        "The documents behind the debt matter most: your terms of trade, the quote or contract, delivery records and the invoices. Our guide to <a href=\"/insight-debt-recovery-victoria\">recovering unpaid debts in Victoria</a> explains each step in more detail."
+        "We act for businesses owed money by customers, clients and other businesses, from a single overdue invoice to a larger account in dispute, and for companies and their directors when a statutory demand or a court claim arrives. People usually come to us when reminders have been ignored, promises to pay have not been kept, or a customer has gone quiet.",
+        "Our guide to <a href=\"/insight-debt-recovery-victoria\">recovering unpaid debts in Victoria</a> explains each step in more detail."
       ]
     },
     {
@@ -135,7 +136,7 @@
   "faq_h2": "Common questions about debt recovery",
   "faqs": [
     {
-      "q": "What should a company do when it is served with a statutory demand?",
+      "q": "What should a company do if a statutory demand arrives?",
       "a": "Act the same day you receive it. A company served with a statutory demand under the Corporations Act 2001 (Cth) has 21 days to pay the debt, to secure it or reach a compromise to the creditor's reasonable satisfaction, or to apply to court to set the demand aside, and the application and its supporting affidavit must be both filed and served on the creditor within those 21 days. That deadline cannot be extended. If the company does none of these, and an application to wind it up is made within the following three months, by that creditor or anyone else, the court must presume the company is insolvent unless the contrary is proved. Send the demand to us the day it comes, with the envelope or the email it came in, because the 21 days run from the day it was served."
     },
     {
@@ -157,7 +158,7 @@
   ],
   "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2001B00274/latest\" rel=\"noopener\" target=\"_blank\">Corporations Regulations 2001 (Cth)</a>, regulation 5.4.01AAA; <a href=\"https://www.legislation.gov.au/C1966A00033/latest\" rel=\"noopener\" target=\"_blank\">Bankruptcy Act 1966 (Cth)</a>, sections 5, 40, 41 and 44; <a href=\"https://www.legislation.gov.au/F2021L00261/latest\" rel=\"noopener\" target=\"_blank\">Bankruptcy Regulations 2021 (Cth)</a>, section 10A; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/limitation-actions-act-1958\" rel=\"noopener\" target=\"_blank\">Limitation of Actions Act 1958 (Vic)</a>, sections 5, 24 and 25; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/magistrates-court-act-1989\" rel=\"noopener\" target=\"_blank\">Magistrates' Court Act 1989 (Vic)</a>, sections 3 and 100.",
   "cta": {
-    "lead": "Tell us what is owed or what has arrived, and we will tell you plainly whether and how we can help and what it is likely to cost."
+    "lead": "Tell us what is owed or what has arrived, and we will say how we can help and what it is likely to cost."
   },
   "served": {
     "id": "served",
@@ -165,7 +166,7 @@
     "h2": "When your company is served with a demand",
     "paras": [
       "Note the day the demand arrived and how it was served, and keep the envelope or the email it came in, because the 21 days run from the day of service. Send us the demand and its affidavit that day.",
-      "We check the demand and the debt it claims, and advise whether to pay, secure or compromise the debt or apply to set the demand aside. An application, with its supporting affidavit, must be both filed and served on the creditor within the 21 days. The court can set a demand aside, or reduce it, where there is a genuine dispute about the existence or amount of the debt or the company has an offsetting claim, and can set it aside where a defect in it would otherwise cause substantial injustice or there is some other reason it should be set aside."
+      "We check the demand and the debt it claims, and advise whether to pay, secure or settle the debt or apply to set the demand aside. An application, with its supporting affidavit, must be both filed and served on the creditor within the 21 days. The court can set a demand aside, or reduce it, where there is a genuine dispute about the existence or amount of the debt or the company has an offsetting claim, and can set it aside where a defect in it would otherwise cause substantial injustice or there is some other reason it should be set aside."
     ]
   }
 }

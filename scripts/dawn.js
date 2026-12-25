@@ -64,7 +64,9 @@
     /* the street takes the sun as gold, and never outshines it */
     'float rd=ss(13.,10.,abs(X.x))*ss(62.,48.,X.z);su=mix(su,min(su,mix(.60,.36,ss(450.,1500.,r))),rd);',
     'vec3 c=we*vec3(1.819,.521,.643)*mix(.45,1.,L)+ea*vec3(1.602,.823,.344)*mix(.06,1.6,L*L)+su*mix(vec3(1.30,.99,.64),vec3(1.50,.97,.44),rd)*.62*ss(0.,.34,G*1.36-(1.-D))+min(la,9.)*vec3(1.35,.941,.52)*mix(.50,.26,L)*on*stay;',
-    'float tt=r*n.z*.020,gg=abs(tt)<.001?1.-tt*.5:(1.-exp(-clamp(tt,-30.,30.)))/tt,fg=1.-exp(-pow(r*.00022,1.35)-max(.0018*exp(-Pu.z*.020)*r*gg,0.));vec3 hz=ramp(gv(normalize(vec3(n.xy,e*.35+.012)))*Lg)*vec3(.655,.60,.585);vec3 I=mix(sk,mix(c,hz,fg),al);',
+    'float tt=r*n.z*.020,gg=abs(tt)<.001?1.-tt*.5:(1.-exp(-clamp(tt,-30.,30.)))/tt,fg=1.-exp(-pow(r*.00022,1.35)-max(.0018*exp(-Pu.z*.020)*r*gg,0.));vec3 hz=ramp(gv(normalize(vec3(n.xy,e*.35+.012)))*Lg)*vec3(.655,.60,.585);',
+    /* the farthest ground takes the tone of the hills as it nears them, so no line is drawn where the two meet */
+    'float ml=ss(6400.,8800.,r)*ss(-.024,-.0008,n.z);hz=mix(hz,hc,ml);fg=mix(fg,1.,ml);vec3 I=mix(sk,mix(c,hz,fg),al);',
     /* the glow of the sun and of the rooms */
     'vec2 kb=vec2(.5+p.x/Pz.x,(Pf.x-p.y)/Pf.y);float ib=ss(0.,.10,kb.y),b1=sof(Ro.x,Rh.x,kb),b2=sof(Ro.y,Rh.y,kb);I+=(vec3(1.7,1.02,.52)*b1*b1*Bs.x*.72*G*G+vec3(1.35,.80,.36)*b2*b2*Bs.y*mix(.075,.035,L)*ss(.1,1.,W))*ib;',
     'I=max(I,0.)*.95;I=(I*(2.51*I+.03))/(I*(2.43*I+.59)+.14);vec3 y=pow(clamp(I,0.,1.),vec3(.4545));',

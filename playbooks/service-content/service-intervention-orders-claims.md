@@ -41,3 +41,13 @@ of a section read today. The page quotes no fee, because intervention order work
 Generalised or left out: the article's sentence that an order can affect work depending on a security licence or a
 working with children check is not repeated, because no provision for it was read today. Nothing is said about how long
 a matter takes, and no outcome is promised.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: We act for people who need protection and for people responding to
+an order, and we explain plainly what each condition would mean for home, children and work. It describes the firm's
+own work and states no rule of law. No provision was read again for it.
+
+The page closes with its own sentence: Tell us what has happened and any court date you have been given, and we will
+say how we can help and what the work is likely to cost. It replaces the closing words any row above records, and like
+them it promises no advice on first contact.
