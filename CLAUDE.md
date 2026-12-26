@@ -147,7 +147,8 @@ icons describe the site as it was before.
   intervention orders does. The one for family law is the whole home at sunrise, because its ironwork seen by itself looked
   computer drawn. They say nothing the words do not, so
   their alt text is empty. An article or a checklist names its area in
-  the template's `{{FIGURE}}`, and the gate checks that every heading stands over its own area's scene.
+  the template's `{{FIGURE}}` and its closing picture in `{{MORNING}}`, which is city for commercial law and otherwise the
+  area's own name, and the gate checks that every page opens and closes on its own scene.
 - **Words on a picture** stand in the dark of the sky and never on its bright part, and never over a lit window. On a
   computer the heading of a practice or service page fills the window but for a band of ivory at its foot, which shows
   that the page goes on, and nothing of the portrait beneath it shows until the page is scrolled. `--top` keeps every

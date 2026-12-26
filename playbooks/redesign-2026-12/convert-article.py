@@ -96,7 +96,7 @@ def dawn(s):
     m = re.sub(r'<p class="article-sources" style="[^"]*">', '<p class="article-sources">', m)
     m = re.sub(r'<p style="margin-top:28px;font-size:var\(--text-sm\);color:var\(--text-subtle\);">', '<p class="page-close">', m)
     end = re.search(r'    <section class="close" aria-labelledby="close-h">.*?</section>', template, re.S).group(0)
-    end = end.replace("{{FIGURE}}-morning", morning + "-morning").replace(
+    end = end.replace("{{MORNING}}-morning", morning + "-morning").replace(
         "{{CLOSE}}", "An article can only be general. Tell us what has happened, and we will tell you plainly whether and how we can help.")
     if "data-quick-exit" in s:
         end = end.replace("Send an enquiry</a></p>\n", 'Send an enquiry</a></p>\n        <p class="close__safe">If it is not safe for us to email you or leave a '

@@ -264,14 +264,19 @@ def main():
           "run scripts/check-article-images.py for detail")
 
     # A page marked as changed after it was published shows readers the same day (25 Dec 2026)
-    unseen = []
+    unseen, notes = [], []
     for f in sorted(glob.glob("insight-*.html") + glob.glob("resource-*.html")):
         h = read(f)
+        # the template explains itself in long comments, one of which gives an updated line as its example (26 Dec 2026)
+        notes += [f for c in re.findall(r"<!--(.*?)-->", h, re.S) if len(c.split()) > 12][:1]
+        h = re.sub(r"<!--.*?-->", "", h, flags=re.S)
         first, last = [re.search(r'"%s":\s*"([^"]+)"' % k, h).group(1) for k in ("datePublished", "dateModified")]
         said = re.search(r'updated <time datetime="([^"]+)"', h)
         if (said.group(1) if said else first) != last:
             unseen.append(f)
     check("articles and checklists show the day they were updated", not unseen, "; ".join(unseen[:3]))
+    check("no article or checklist keeps the template's working notes", not notes,
+          "; ".join(notes[:3]) + ": take out the long comments that came with _article-template.html" if notes else "")
 
     # ---- resource pages (added 1 Sep 2026: the gate was blind to them) ---
     for rf in sorted(glob.glob("resource-*.html")):
@@ -640,7 +645,7 @@ def main():
 
     # Every page that asks for an enquiry ends in the same few lines, the number, the button and its own sentence, over the
     # scene it opened on, now in the morning (25 Dec 2026). A page of the older design has none of them and fails.
-    SCENES = {"commercial": "city", "estates": "estates", "family": "family", "firm": "firm"}
+    SCENES = {"commercial": "city", "estates": "estates", "family": "family", "firm": "firm", "{{FIGURE}}": "{{MORNING}}"}
     close_bad = []
     for f in sorted(glob.glob("*.html")):
         h = read(f)

@@ -13,6 +13,22 @@ Newest entries first.
 
 ---
 
+## 2026-12-26, later the same day: the article template's closing picture
+
+A stand-in article was put through every step of `playbooks/article.md` on a private copy, once for each practice area, because
+the Monday routine publishes with nobody reading. It found one fault and three places where the instructions said less than the
+gate asks for, and all four are mended. No public page changed.
+
+- The template asked for its closing picture under the same name as its opening one, `{{FIGURE}}`. A commercial page closes on
+  the city in the morning, whose name is `city-morning`, so a commercial article would have asked for a picture that does not
+  exist, and the gate would have stopped it. The closing picture now has a name of its own, `{{MORNING}}`: city for commercial
+  law, estates for wills and estates, family for family law.
+- The template carries `"wordCount": 0`, so the gate prints the number to put there.
+- STEP 1 of the playbook now says that an article's robots line lets it be indexed, that the template's long comments stay out
+  of an article, and that a family law article carries the Quick exit as well as the paragraph on contacting a person safely.
+- The gate reads the updated date of an article without its comments, one of which gives a date as an example, and fails an
+  article or a checklist that keeps the template's working notes.
+
 ## 2026-12-26: The site made new, its own prices taken off, and the front page led by the three practice areas
 
 Published on 26 December 2026. Spencer had seen the preview, and that day he wrote: "and once you have fixed everything.
