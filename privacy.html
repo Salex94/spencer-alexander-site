@@ -29,6 +29,7 @@
   <link rel="preload" href="/assets/fonts/spectral-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/spectral-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/librefranklin-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function (d, w) { try { var s = w.sessionStorage, r = d.documentElement.style, out = 'https://www.bom.gov.au/', n = w.performance.getEntriesByType('navigation')[0]; if (s.getItem('left')) { if (n && n.type === 'back_forward') { r.visibility = 'hidden'; w.location.replace(out); } else s.removeItem('left'); } w.addEventListener('pagehide', function () { r.visibility = 'hidden'; }); w.addEventListener('pageshow', function (e) { if (e.persisted) { if (s.getItem('left')) w.location.replace(out); else r.visibility = ''; } }); } catch (e) { /* nothing is kept */ } }(document, window));</script>
   <link rel="stylesheet" href="styles/styles.css?v=9">
   <link rel="stylesheet" href="styles/site.css?v=27">
   <script type="application/ld+json">
@@ -152,7 +153,7 @@
             <p>The enquiry form on our contact page and the subscribe form on our resource pages are delivered by a third party form service, FormSubmit, which transmits what you submit to our email. The form's contents pass through that provider's systems in order to reach us. Please do not include sensitive detail about your matter in a website enquiry: a name, contact details and a general description are all we need to arrange a conversation, and anything you tell us once we speak is protected by our professional obligations.</p>
 
             <h2>Cookies and analytics</h2>
-            <p>This website does not set advertising cookies and does not run third party analytics or tracking scripts. Our hosting provider, GitHub Pages, may keep standard technical logs, such as IP addresses and pages requested, to operate and secure the service. The site's typefaces are served from this website itself, so loading a page does not send your details to any font service.</p>
+            <p>This website does not set advertising cookies and does not run third party analytics or tracking scripts. If you press the Quick exit button, your browser remembers that until you close the tab, so that its Back button does not return to this website. That note stays on your device and is never sent to us. Our hosting provider, GitHub Pages, may keep standard technical logs, such as IP addresses and pages requested, to operate and secure the service. The site's typefaces are served from this website itself, so loading a page does not send your details to any font service.</p>
 
             <h2>How we use personal information</h2>
             <p>We use personal information to respond to enquiries, to provide legal services, to manage our relationship with you, to send you information you have asked for, and to meet our legal and professional obligations. If you have subscribed to receive updates or resources, every email we send includes a simple way to opt out, and we stop immediately when you do.</p>
@@ -232,6 +233,6 @@
     <a class="mobile-enquire" href="/contact#enquiry">Enquire</a>
   </div>
 
-  <script src="scripts/site.js?v=20"></script>
+  <script src="scripts/site.js?v=21"></script>
 </body>
 </html>

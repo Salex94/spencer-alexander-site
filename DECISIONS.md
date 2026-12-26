@@ -13,6 +13,18 @@ Newest entries first.
 
 ---
 
+## 2026-12-26: the Quick exit and the Back button
+
+The Quick exit replaced the page it was pressed on, but browsers keep the page before it whole and ready to bring back, so one press of Back
+showed a family law page again. A few lines at the top of every page now blank a page as it is left, show it again on an ordinary return, and
+send Back to the weather site once the button has been used in that tab. The privacy page says what is remembered. Tested in the engines Chrome
+and Safari are built on. On an iPhone, swiping back may still show the browser's own small still of a page for an instant, which no website can
+prevent.
+
+The contact page and the page after an enquiry said that a person who leaves the safety question blank is called, or emailed if they left no
+number. The automatic acknowledgement may also email that person where the matter is not family law, so both pages now say so.
+Published on Spencer's word.
+
 ## 2026-12-22: Site accuracy and health, five pages verified, all correct
 
 The Tuesday routine under `playbooks/site-health.md`. The first meeting with a family lawyer article of 21 Dec 2026

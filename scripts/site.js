@@ -391,6 +391,7 @@
   document.documentElement.classList.add("has-quick-exit");
   q.addEventListener("click", function (e) {
     e.preventDefault();
+    try { sessionStorage.setItem("left", "1"); } catch (err) { /* no-op */ }      // read at the top of every page, should Back be pressed
     try { window.open("https://www.google.com.au/", "_blank", "noopener"); } catch (err) {}
     window.location.replace(q.href);
   });

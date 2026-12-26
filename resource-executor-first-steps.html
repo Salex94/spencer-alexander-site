@@ -29,6 +29,7 @@
   <link rel="preload" href="/assets/fonts/spectral-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/spectral-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/librefranklin-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function (d, w) { try { var s = w.sessionStorage, r = d.documentElement.style, out = 'https://www.bom.gov.au/', n = w.performance.getEntriesByType('navigation')[0]; if (s.getItem('left')) { if (n && n.type === 'back_forward') { r.visibility = 'hidden'; w.location.replace(out); } else s.removeItem('left'); } w.addEventListener('pagehide', function () { r.visibility = 'hidden'; }); w.addEventListener('pageshow', function (e) { if (e.persisted) { if (s.getItem('left')) w.location.replace(out); else r.visibility = ''; } }); } catch (e) { /* nothing is kept */ } }(document, window));</script>
   <link rel="stylesheet" href="styles/styles.css?v=9">
   <link rel="stylesheet" href="styles/site.css?v=27">
   <script type="application/ld+json">
@@ -349,6 +350,6 @@
     <a class="mobile-enquire" href="/contact#enquiry">Enquire</a>
   </div>
 
-  <script src="scripts/site.js?v=20"></script>
+  <script src="scripts/site.js?v=21"></script>
 </body>
 </html>
