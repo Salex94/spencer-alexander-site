@@ -184,6 +184,10 @@ icons describe the site as it was before.
   words are the link, and where it asks for a document, such as a lease or a demand, they open an email with its
   subject filled in, because the enquiry form cannot take a file. The referrals page offers Email a referral in place
   of the enquiry button. There is no side card and no rail.
+- **The Google rating** stands in small type, as a link to the reviews, and never at the head of a page: beneath the
+  principal's portrait and beneath the reviews on the front page, in the last line of each practice and service page, and
+  at the end of What happens next on the contact page, where a visitor decides whether to write. The rules below about its
+  markup and about never giving the number of reviews still hold.
 - **Photographs** keep their own colours, softened and brought into one light, so that a room, a tree and a bridge belong
   side by side: their whites take the ivory of the page and their blacks its wine. The treatment is in the stylesheet, so
   the files stay as they came. Each is offered at 800 and at 1280 pixels, at 520 on the home page and the articles page,

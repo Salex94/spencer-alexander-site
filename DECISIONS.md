@@ -13,10 +13,28 @@ Newest entries first.
 
 ---
 
-## 2026-12-24: The site made new, its own prices taken off, and the front page led by the three practice areas, on the branch for Spencer to see first
+## 2026-12-26: The site made new, its own prices taken off, and the front page led by the three practice areas
 
-Nothing in this entry is published until Spencer has seen the preview and says so. The day in this heading is moved to
-the day of publishing, by the steps in `playbooks/redesign-2026-12/README.md`.
+Published on 26 December 2026. Spencer had seen the preview, and that day he wrote: "and once you have fixed everything.
+Confirm it is better than the live one? Then publish it". The work was done on a branch from 24 December and went to main
+as one merge, so one revert puts the whole site back, by the steps in `playbooks/redesign-2026-12/README.md`.
+
+**Set beside the live site before it went out.** Both were served alike and compared page by page. All 73 pages, their
+addresses and the 70 entries in the sitemap are kept, and the questions answered in the markup went from 299 to 311. An
+old link to one of five fee rows that were only for a couple, a sole divorce application or two kinds of consent orders
+together now opens the top of the fees page, because each of those rows joined another. On a middling phone over slow 4G
+the first words came sooner on all six kinds of page timed, by between 2 and 17 per cent. Of eight pages tested against
+the accessibility rules at two widths, the live site had a fault on two and the new one had none. The telephone number is
+on the first screen of every page on a phone and on a computer. The live site did one thing better, which was to show the
+Google rating on the contact page, so the rating now stands on the new one too, at the end of What happens next. What the
+live site had and this one gives up is deliberate: the prices, the film, the three lines Spencer withdrew and the card
+beside an article that asked for a call.
+
+**What Spencer confirmed that day**, because he alone could. He reads every piece of advice, every agreement and every
+court document before it leaves the firm. Clients pay into the trust account before substantive work begins. A fixed fee
+does not grow with the hours. The fee for a will with a testamentary trust is confirmed before that work begins. The
+pages already said each of these and are unchanged. If one of them ever stops being true, the sentences that rest on it
+come off the same day.
 
 **What Spencer decided, in December 2026.** The front page leads with commercial law, wills and estates and family law,
 all three, with the transactional side and the litigious side of each. The site is to present as a premium firm, with a
@@ -259,6 +277,20 @@ passed without looking, and they were mended, with every other check then proved
 
 **Routines.** The article, demand scan, accuracy and service page playbooks no longer ask for, quote or date a price of
 the firm's, and say how a question about cost is answered without one.
+
+---
+
+## 2026-12-26: the Quick exit and the Back button
+
+The Quick exit replaced the page it was pressed on, but browsers keep the page before it whole and ready to bring back, so one press of Back
+showed a family law page again. A few lines at the top of every page now blank a page as it is left, show it again on an ordinary return, and
+send Back to the weather site once the button has been used in that tab. The privacy page says what is remembered. Tested in the engines Chrome
+and Safari are built on. On an iPhone, swiping back may still show the browser's own small still of a page for an instant, which no website can
+prevent.
+
+The contact page and the page after an enquiry said that a person who leaves the safety question blank is called, or emailed if they left no
+number. The automatic acknowledgement may also email that person where the matter is not family law, so both pages now say so.
+Published on Spencer's word.
 
 ---
 

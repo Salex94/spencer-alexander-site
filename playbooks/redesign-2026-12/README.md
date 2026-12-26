@@ -1,9 +1,9 @@
 # The new design of December 2026, and how it is published
 
 Spencer asked for the site to be made new in December 2026, and for the firm's prices to come off it. The work was done
-on the branch `claude/amazing-euler-2b1liv`, and nothing on it is published until he says so. CLAUDE.md carries the
-conventions, under the design, the front page and the fees, and DECISIONS.md records the decisions. This file is only
-the steps for publishing it and for undoing it.
+on the branch `claude/amazing-euler-2b1liv` and published on 26 December 2026, on his word that day. CLAUDE.md carries the
+conventions, under the design, the front page and the fees, and DECISIONS.md records the decisions. This file keeps the
+steps by which it was published, as a record, and the steps for undoing it, which still apply.
 
 ## Before publishing
 
@@ -47,6 +47,8 @@ What changes the same day outside this repository is listed in the firm's privat
 
 ## Undoing it
 
-`git revert -m 1` of the merge commit puts the whole site back as it was, prices, film and design together. To put only
+`git revert -m 1` of the merge commit titled "Publish the new design of December 2026" puts the whole site back as it was,
+prices, film and design together. An article published since then was written for the new design, so its page, its cards
+and its links are looked at after the revert. To put only
 the prices back, follow `fees/README.md` in the private repository. The film's files are still in `assets/video`, and
 the front page as it stood before the change is in the history at commit a0b84b6.
