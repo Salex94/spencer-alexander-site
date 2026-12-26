@@ -38,14 +38,13 @@ def article_photos():
         if not os.path.exists(page):
             continue
         html = open(page, encoding="utf-8").read()
-        # Each card/hero is an <a href="/insight-*"> (clean URL, no .html since
-        # 15 Aug 2026; the old .html form is still accepted) shortly followed
-        # by its <img>.
-        for m in re.finditer(
-            r'href="/?(insight-[^"#?]+?)(?:\.html)?"[\s\S]{0,600}?src="assets/photos/([^"]+)"',
-            html,
-        ):
-            used[stem(m.group(2))].add(m.group(1) + ".html")
+        # Each card is a block holding its photograph and then its title, which is its one link (24 Dec 2026). The
+        # clean address carries no .html since 15 Aug 2026; the old form is still accepted.
+        for card in re.findall(r'<article class="(?:post-card|featured)[^"]*">[\s\S]*?</article>', html):
+            photo = re.search(r'src="assets/photos/([^"]+)"', card)
+            link = re.search(r'href="/?(insight-[^"#?]+?)(?:\.html)?"', card)
+            if photo and link:
+                used[stem(photo.group(1))].add(link.group(1) + ".html")
     return used
 
 
@@ -71,11 +70,16 @@ def main():
     on_disk = {os.path.basename(p) for p in glob.glob("insight-*.html")}
     missing = sorted(on_disk - articles)
 
-    spare = sorted(all_photos - set(used))
+    # A spare is ready only when every size a page asks for exists, and playbooks/photographs.md says what each one shows
+    # (24 Dec 2026). The others are older photographs that do not suit the present design.
+    ready = {x for x in all_photos if all(os.path.exists("assets/photos/%s%s" % (x, e)) for e in (".webp", "-520.webp", "-1280.webp", "-1200.jpg"))}
+    listed = re.search(r"## Not for this design\n(.*?)(?=\n## |\Z)", open("playbooks/photographs.md", encoding="utf-8").read(), re.S)
+    unfit = set(re.findall(r"^\| (\d+)", listed.group(1), re.M)) if listed else set()
+    spare = sorted(ready - set(used) - unfit)
 
     print("photographs in assets/photos : %d" % len(all_photos))
     print("insight articles with a card : %d" % len(articles))
-    print("photographs free for reuse   : %d %s" % (len(spare), spare if spare else ""))
+    print("photographs ready to use     : %d %s" % (len(spare), spare if spare else ""))
     if missing:
         print("articles with no listing card: %s" % ", ".join(missing))
 

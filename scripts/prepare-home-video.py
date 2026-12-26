@@ -34,7 +34,7 @@ What this script does:
  4. Lower thirds in the site's typography (Spectral and Libre Franklin in
     cream and brass over a soft feathered scrim): the name card over the
     opening seconds and, from 41.6 seconds, the phone number as the site
-    writes it, "Your first call is free" and the web address.
+    writes it and the web address.
  5. A fade in from the site's wine, the last clean frame held while the
     picture dips to wine so his final word finishes on screen, the owner's
     card fading in from wine (the master's own dissolve frames are skipped),
@@ -193,7 +193,7 @@ def lower_thirds(work):
     card([("Spencer Alexander", spectral(88), cream, 0, 32), ("PRINCIPAL", franklin(30, 600), brass, 8, 24),
           ("Spencer Alexander Lawyers, Box Hill", franklin(42, 400), soft, 0, 0)], os.path.join(work, "lt_name.png"))
     card([("Speak with Spencer", spectral(80), cream, 0, 28), ("(03) 9125 8355", franklin(72, 600), cream, 2, 24),
-          ("YOUR FIRST CALL IS FREE", franklin(32, 600), brass, 8, 24), ("spenceralexander.com.au", franklin(46, 400), soft, 0, 0)],
+          ("spenceralexander.com.au", franklin(46, 400), soft, 0, 0)],
          os.path.join(work, "lt_call.png"))
 
 

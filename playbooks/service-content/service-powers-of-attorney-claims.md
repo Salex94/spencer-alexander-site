@@ -14,12 +14,12 @@ Each Victorian Act was read in the authorised Word version linked from its legis
 
 | Where | Statement | Authority read |
 |---|---|---|
-| Lead, brief bullet 1, FAQ 1 | An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both, and can be used from the day it is made unless it says otherwise. | POA ss 22(1), (2) and 39(1), (2). |
+| Lead, brief bullet 1, FAQ 1 | An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both, and once the attorney has signed a witnessed acceptance it can be used from the day it is made, unless it says otherwise. | POA ss 22(1), (2), 37(1) and 39(1), (2), sections 37 and 39 read again on 24 December 2026. |
 | Lead, brief bullet 2 | It keeps working if you lose capacity, and making one does not take away your own power to decide. | POA ss 22(3) and 42. |
 | Urgent strip, time limits | It can be made only by an adult who has the capacity to make it. | POA s 23(1)(a), (b); MTPD s 26(1) for the medical appointment. The strip's "while they can still understand what they are signing" follows the audit's verified W9 wording. |
 | Brief bullet 3, medical block | A power made today does not cover medical treatment; that needs an appointed medical treatment decision maker. | POA s 3, definition of personal matter, which excludes medical treatment; MTPD s 26. "Made today" because MTPD s 103 and POA s 155 keep medical powers in some older instruments. |
 | Brief bullet 4, process step 2 | Two adult witnesses, one a doctor or a person authorised to witness affidavits, who sign in front of the person and each other and certify that the person appeared to sign freely and to have capacity. | POA ss 33(1)(b), 35(1)(b), 35(2)(a), 36(1)(a); MTPD s 36(1)(a) to (c) and (2)(a), (b), with s 3, definition of authorised witness. "In front of" includes presence by audio visual link under the remote witnessing procedure, POA ss 5A and 33(4), which the page does not describe. |
-| Process step 2 | For a power of attorney, neither witness can be an attorney under it, the person's relative, a relative of an attorney, the person's care worker or accommodation provider, or a person signing at the person's direction; for an appointment of a medical treatment decision maker, neither can be a person it appoints. | POA s 35(2)(b) to (d); MTPD s 36(2)(d) and s 37(b). Every limb of s 35(2) is stated. Following the Act's words, the page says "an attorney under it" and does not extend the bar to an alternative attorney, which the accuracy routine settled on 27 October 2026. |
+| Process step 2 | An attorney cannot witness the power that appoints them, and neither can the person's relatives, an attorney's relatives, the person's care worker or accommodation provider; a medical treatment decision maker cannot witness their own appointment. (Shortened on 24 Dec 2026) | POA s 35(2)(c) and (d)(i) to (iii); MTPD s 36(2)(d), both read again on 24 Dec 2026. The limb on a person signing at the person's direction, s 35(2)(b), is no longer stated, and the page does not say the list is complete. Following the Act's words, the bar is not extended to an alternative attorney, which the accuracy routine settled on 27 October 2026. |
 | Process step 3 | Each attorney signs a witnessed acceptance before the power is effective for them; each medical treatment decision maker accepts in writing, witnessed by an adult, before the appointment comes into effect. | POA ss 37(1) and 38(1); MTPD ss 28(1)(g) and 29. |
 | EPA block | Attorneys can act together, alone or by majority; alternatives; when the power starts; conditions and instructions; the prescribed form; eligibility checked. | POA ss 24, 30(3), 31, 32 and 39; Powers of Attorney Regulations 2025 (Vic) reg 6(1), which prescribes the form section 32 requires, read 23 Nov 2026 in version 001. |
 | FAQ 2 | Eligibility: an adult, not insolvent under administration, not the person's paid care worker, health provider or accommodation provider, and for financial matters a person convicted or found guilty of an offence involving dishonesty only if disclosed and recorded. | POA s 28(1)(a) to (d), with s 3, definitions of care worker and offence involving dishonesty. Every limb is stated. Trustee companies, s 28(2), are left out so no condition goes missing. |
@@ -44,7 +44,7 @@ Each Victorian Act was read in the authorised Word version linked from its legis
 
 ## Fees
 
-Copied from fees.html as the central pass of 9 November 2026 leaves it: enduring power of attorney $495 per person and appointment of a medical treatment decision maker $495 per person, each a fixed fee, with the enduring power's scope sentence copied from its row; estate plan $1,089 for one person and $1,980 for a couple. Links go to `/fees#fee-enduring-power-of-attorney`, `/fees#fee-appointment-of-a-medical-treatment-decision-maker` and `/fees#fee-estate-plan-for-one-person`. The advance care directive and VCAT applications are said to be estimated in writing, so the page does not imply a directive is in the estate plan price, which the content review raised. Schema offers carry the two $495 fees only.
+Until December 2026 the page gave the fees for an enduring power of attorney, the appointment of a medical treatment decision maker and an estate plan. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. The advance care directive and VCAT applications are said to be estimated in writing, so the page does not imply that a directive is part of an estate plan, which the content review raised.
 
 ## The brief asked for six questions; the gate requires five
 
@@ -84,3 +84,14 @@ already give as its authority. The statement itself is unchanged.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A will speaks only after death. These documents decide who acts for
+you while you are alive, and they can be made only while you have the capacity to make them. It rests on the rows
+above for capacity, section 23(1) of the Powers of Attorney Act 2014 (Vic) and section 26(1) of the Medical Treatment
+Planning and Decisions Act 2016 (Vic), and on the general rule that a will takes effect at death. No provision was
+read again for it.
+
+The page closes with its own sentence: Tell us what you have in mind, and we will say what each document is likely to
+cost. It replaces the closing words any row above records, and like them it promises no advice on first contact.

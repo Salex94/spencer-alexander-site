@@ -34,7 +34,7 @@ Page: Binding financial agreements, built on 9 November 2026 (Melbourne) after S
 
 ## Fees
 
-Copied from fees.html as the central pass of 9 November 2026 leaves it: binding financial agreement from $3,025 per party including GST, with its scope and "costs more" sentence copied from the row, linked to `/fees#fee-binding-financial-agreement`; advice on a binding financial agreement drafted by the other party from $1,100 including GST, with its scope, linked to the central pass's new row id `/fees#fee-advice-on-a-binding-financial-agreement`. Neither is called a fixed fee, and the schema carries no offers because neither is a single figure. Ending, enforcing or challenging an agreement and court proceedings are estimated in writing.
+Until December 2026 the fee note gave two amounts from fees.html, for a binding financial agreement and for advice on one the other party drafted, each with its scope and neither called a fixed fee. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. Ending, enforcing or challenging an agreement and court proceedings are estimated in writing.
 
 ## The brief asked for six questions; the gate requires five
 
@@ -67,3 +67,15 @@ as its authority. The statement itself is unchanged.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A financial agreement is worth having only if it holds, so the work
+is in the detail: full disclosure, independent advice for each of you, and enough time before you sign. It rests on
+the rows above for independent advice, sections 90G and 90UJ, and for the grounds on which an agreement is set aside,
+sections 90K and 90UM, with the general law of undue influence, of the Family Law Act 1975 (Cth). No provision was
+read again for it.
+
+The page closes with its own sentence: Tell us what the two of you have agreed so far, and if a wedding is close or a
+time limit is near, give us that date first. It replaces the closing words any row above records, and like them it
+promises no advice on first contact.

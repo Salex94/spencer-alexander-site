@@ -23,7 +23,7 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 | Who we act for 2 | Split in two: "Unless the court orders otherwise, the beneficiaries bear the cost of any provision it orders for a claimant, in proportion to the value of their interests" | APA s 97(2) |
 | Challenging block | Split; "a will that was not properly signed, which the Supreme Court can admit to probate if it is satisfied the person intended it to be their will" | Wills Act s 9(1)(a) |
 | What to have with you | Heading changed; address now names Box Hill | Practice facts, CLAUDE.md |
-| Fee note | "An estate dispute is charged on a written estimate rather than a fixed fee", linked to /fees#when-a-fixed-fee-does-not-fit | fees.html |
+| Fee note | "An estate dispute runs on a written estimate rather than a fixed fee", linked to /fees#when-a-fixed-fee-does-not-fit | fees.html |
 | FAQ 2 | Answers first: a grandchild can claim, as can a household member or registered caring partner, if dependent | APA s 90 paras (h), (i), (k); s 91(2)(b) |
 | FAQ 3 | Question recast as "Can I distribute the estate if a claim has been threatened?" and opened "Not before you have taken advice"; the rest unchanged | APA s 99A(3) |
 | FAQ 4 | The two sentences swapped so the answer comes first, words unchanged | Supreme Court Act s 24(1); County Court Act s 78A(1), not re-read today, wording unchanged |
@@ -71,7 +71,7 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 
 ## Fees
 
-No figure appears. fees.html lists no fixed fee for an estate dispute, and its "When a fixed fee does not fit" section says a dispute is charged on a written estimate set out before substantive work begins. The fee note uses the faq.html answer beginning "After we understand what you need" in substance. No offers in schema. No no win no fee wording.
+No figure appears. fees.html lists no fixed fee for an estate dispute, and its "When a fixed fee does not fit" section says a dispute runs on a written estimate set out before substantive work begins and is charged on the time it takes. The fee note uses the faq.html answer beginning "After we understand what you need" in substance. No offers in schema. No no win no fee wording.
 
 ## What to bring to the first call
 
@@ -110,3 +110,14 @@ application to revoke the grant, which had no row. Its authority is rule 11.02 o
 and Probate) Rules 2023 (Vic), under which revocation is sought by summons, read on 23 November 2026 in the legal
 verification of that day, and Order 11 is in the page's Sources line. That lack of capacity and undue influence are
 grounds of challenge is general law, as the rows above record.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: The first thing to find out is the date of the grant, because the
+six months for a family provision claim run from that day and not from the date of death. It rests on section 99(1) of
+the Administration and Probate Act 1958 (Vic), in the rows above, under which the six months run from the grant. No
+provision was read again for it.
+
+The page closes with its own sentence: Tell us what has happened and, if you know it, when probate was granted, and we
+will say which time limit applies and what the first stage is likely to cost. It replaces the closing words any row
+above records, and like them it promises no advice on first contact.

@@ -149,7 +149,8 @@ promised an outcome. So every time limit on the page comes with its extension or
 rule, and a time limit that is neither statutory nor verifiable is not stated at all. Every test
 has every limb. Every "only", "always", "cannot" and "must" has a provision behind it or is
 softened. No page says that anyone will be paid, will win, will be protected or will be finished by
-a certain time. No court or registry fee figure appears, and no figure that is indexed each year.
+a certain time. A court, registry or ASIC charge appears only where `playbooks/fees.json` holds it under
+`charges`, and no other figure that is indexed each year.
 
 ## Build the page
 
@@ -180,7 +181,7 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
 - **How the process works,** limited to procedure that the law or the court's own rules set out,
   verified as above, and to the hub's existing wording.
 - **Time limits** that apply, each with its extension rule, verified that day.
-- **What to bring to the first call:** the family hub's answer to "What should I bring to a first
+- **What to have ready when you contact us:** the family hub's answer to "What should I bring to a first
   appointment?" is the model wording, including its line that having little on paper is fine, and
   a family page may follow it closely. The wills and commercial hubs have no such answer, so for
   their pages the run writes the list itself: it names only documents a person with this matter
@@ -191,28 +192,19 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
   the In brief block, named exactly as the page's Sources line names them and taken from the claims register. The
   builder ends the block with who published the page, the day and, after the word Legislation, those names, and
   stops if the list is empty or a name is not in the Sources line. The urgent strip opens with the name of its Act,
-  and an answer names its court in full the first time it mentions it, because each may be quoted by itself.
+  and an answer names its court in full the first time it mentions it, because each may be quoted by itself. For the
+  same reason every In brief line and every answer that states the law says whose law it is, as in In Victoria or Under
+  the Retail Leases Act 2003 (Vic), using a name the page's Sources line already carries.
 - **Sources,** in the content file's "sources" value, each Act linked to its authorised version with the
   sections or Part the page relies on, except that an Act relied on for more than eight provisions is named
   alone, with no section list, under Spencer's rule of 26 September 2026, which the gate enforces.
-- **Fees,** copied word for word from the live site and never paraphrased, using only the
-  sentences named here for each page, and no fee sentence of the run's own. Any FAQ about cost
-  answers only in these words.
-  - Every page carries the faq.html answer that begins "After we understand what you need".
-  - Every page except the contesting and defending wills page also carries the paragraph of its
-    hub's fee note, the `fee-note__d` text, without the note's heading. The family hub's note
-    serves the property, divorce and parenting pages; the wills hub's note serves the probate,
-    wills and powers of attorney pages; the commercial hub's note serves the business sale and
-    leasing pages.
-  - Only the wills and testamentary trusts page may also carry the wills hub's answer to "How
-    much does a will cost?", and only the commercial pages may also carry the commercial hub's
-    answer to "How much does commercial legal work cost?", each with its question, because each
-    is about that service. No family page uses a hub cost answer, because the family hub has none.
-  - The contesting and defending wills page carries the faq.html answer alone, because no hub
-    sentence is written about the cost of an estate dispute.
-
-  Never state a rate or a price, and never state or imply that a fixed fee applies to probate,
-  estate administration, a contested estate, any other dispute or litigation.
+- **Fees.** The site gives none of the firm's own prices, on Spencer's decision, and the gate fails a
+  page that does. The fee note says whether the work is done for a fixed fee, what that fee covers and
+  assumes, what takes a matter outside it, and that the fee is confirmed in writing before any
+  substantive work begins, and it links to /fees. An FAQ about cost says the same in a sentence or
+  two, then what the court or ASIC charges where the page needs it, exactly as `playbooks/fees.json`
+  has it. Never state or imply that a fixed fee applies to a contested estate, any other dispute or
+  litigation.
 - **Five FAQs** in the hub's `details` and `summary` pattern, each answering a question people ask
   about this service, with an FAQPage node whose question and answer text equals the visible text
   word for word and which carries author, publisher and a dateModified equal to the page's
@@ -220,9 +212,11 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
 - **Links and office facts:** a link to the matching article for the law in detail, a link back to
   the hub, and the office facts CLAUDE.md records: Suite 10, 1 Main Street, a short walk from Box
   Hill station, with parking at Box Hill Central.
-- **The call:** the hub's rail call card unchanged, and the hub's call prompt with the firm's
-  number and /contact. No form of any kind: the site's one enquiry form stays on contact.html, and
-  any other form awaits Spencer's approval.
+- **The call:** the number and the enquiry button at the opening of the page and again at its close,
+  over the practice area's own scene, both written by `scripts/build-service-page.py`, and nothing
+  between them that asks a visitor to get in touch, apart from the urgent notice. There is no side
+  card. No form of any kind: the site's one enquiry form stays on contact.html, and any other form
+  awaits Spencer's approval.
 - **Closing lines,** in the resource page style: "This page reflects the law applying in Victoria
   as at Month YYYY. It is general information only, not legal advice, and does not take your
   circumstances into account.", the month matching the page's dateModified.
@@ -232,8 +226,8 @@ stylesheet links and their versions, fonts and Open Graph tags follow the hub ex
   hub and the page; and the FAQPage node.
 
 Voice and claims follow CLAUDE.md: the plural lawyers voice, with Spencer as the principal who
-oversees every matter; "Your first call is free, and you speak with a lawyer" exactly, and never
-free advice or a free consultation; only the three existing service promises; no specialist or
+oversees every matter; no page says that a call is free or carries no
+obligation, that a visitor speaks with a lawyer, or that a reply comes by any promised time; no specialist or
 specialising wording, and nothing false, misleading or deceptive, in keeping with rule 36 of the
 Australian Solicitors' Conduct Rules; no promised outcome or timeframe; and no dashes, and no
 parentheses outside the phone number and statute suffixes. The text of rule 36 could not be read
@@ -242,8 +236,8 @@ refused requests from this environment, so this playbook states the rule no more
 that. A run that reads the official text may apply it, and records in the claims register what it
 read.
 
-The rail card's rating takes the value every other page already carries, which the gate's rating
-check confirms. Run `python3 scripts/refresh-google-rating.py --check` only, never the script's
+A rating anywhere on the page takes the value every other page already carries, which the gate's
+rating check confirms. Run `python3 scripts/refresh-google-rating.py --check` only, never the script's
 writing form, because that rewrites the rating on every page, which is beyond the changes this
 playbook lists. If the check reports that Google shows a different rating, say so in the report;
 the site accuracy and health routine runs the refresh before it publishes and brings every page
@@ -256,8 +250,8 @@ Wire it in has changed, restore it with `git checkout -- <file>` before committi
    block's paragraph in the link, never adding or changing words, so the visible text and the
    hub's dates stay as they are, as the 22 September 2026 audit did for its cross links. Where no suitable words exist, add one short sentence, and
    then move the hub's sitemap lastmod and its FAQPage dateModified to today together, because the
-   gate requires them to agree. The header practice menus keep their `svc-` anchors and never
-   point at a service page. In the hub's OfferCatalog, the matching Offer's itemOffered gains the
+   gate requires them to agree. The header practice menus are built from the hub by
+   `scripts/propagate-chrome.py` and never edited by hand. In the hub's OfferCatalog, the matching Offer's itemOffered gains the
    new page's `@id` and url.
 2. **`sitemap.xml`:** a new entry with the canonical address, lastmod today, changefreq monthly and
    priority 0.8.

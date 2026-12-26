@@ -16,7 +16,7 @@ on legislation.vic.gov.au: ss 7, 17, 18, 41, 50, 60, 61 and 62.
 | Renewals block | Split, so the valuer clause no longer separates the two halves; substance unchanged | RLA s 37, not re-read today, wording unchanged |
 | FAQ 4 | "The landlord's capital costs" for "Its capital costs" | RLA s 41(1), (2); s 50(1) |
 | Who we act for | The closing repeat of the lead, "The best time to call is before you sign", removed | Practice |
-| Fee note | "Our fee for reviewing a lease for a tenant is from $1,089 including GST", the scope in fees.html's terms, linked to /fees#fee-lease-review-for-a-tenant | Fee list approved 9 Nov 2026, price unchanged; never called a fixed fee |
+| Fee note | How a review of a lease for a tenant is charged, with its scope | Fee list approved 9 Nov 2026. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | Description, og, JSON-LD, hero meta | The tenant lease review price; the existing hero line linked to its fee row | Fee list |
 
 ## Sources read today
@@ -54,7 +54,7 @@ on legislation.vic.gov.au: ss 7, 17, 18, 41, 50, 60, 61 and 62.
 
 ## Other facts on the page
 
-- Fee: "Lease review for a tenant, from $1,089", its scope and "A non-standard lease or more than one premises costs more" come from fees.html. No single figure fee applies, so the page carries no offers.
+- Fee: until December 2026 the page gave the fee for a tenant's lease review, with its scope and "A non-standard lease or more than one premises costs more". The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices.
 - What to bring: the lease or draft, any disclosure statement, and letters or notices. These are documents a tenant or landlord plainly holds, and the page states no requirement to bring anything. Office facts are as CLAUDE.md records them.
 
 ## Generalised or left out
@@ -75,7 +75,7 @@ It passes on all the page's prose. Its one failure is the "(Vic)" in the Sources
 ## For Spencer: the hub, faq.html, fees.html and the audit
 
 1. **Audit item 24 is itself wrong.** The prescribed disclosure statement has a tenant signature block that acknowledges receipt, in Schedule 1 Part 10 and Schedule 2 Part 12 of the Regulations. So "the tenant does not sign it" is inaccurate, and the hub's "never sign blind" is defensible. If the hub is corrected, say what the signature does rather than that there is none.
-2. **"Fixed fee" for the lease review.** The hub's fee note says a lease review has a fixed fee, and its cost answer says such work is "usually quoted as a fixed fee". fees.html shows "from $1,089". This is the same risk as audit item 25.
+2. **"Fixed fee" for the lease review.** The hub's fee note said a lease review has a fixed fee while fees.html showed a from price. Settled in December 2026, when the page came to say that defined work has a fixed fee confirmed in writing first and gave no amount.
 3. **The retail leases article, outside this page.** It says the landlord must give notice of the option date "but the risk of the calendar remains with you". That understates s 28(2), which moves the last date to three months after a late notice.
 
 ## The In brief line, 23 November 2026
@@ -92,3 +92,14 @@ Act 2003 (Vic). Bullet 3 rests on the Retail Leases Act 2003 (Vic).
 The urgent strip now opens Under the Retail Leases Act 2003 (Vic), the landlord of a retail lease must, and says the
 last date to exercise the option where it said the last date to exercise it. The rows above already give section
 28(1A) and (2)(a) as its authority, and the statement itself is unchanged.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: Whether the Retail Leases Act 2003 (Vic) applies is the first
+question in any business lease, because a lease it does not cover is governed mainly by its own terms, without most of
+the protections on this page. It rests on the row above for a lease the Retail Leases Act 2003 (Vic) does not cover,
+and says mainly and most for the reasons that row gives. No provision was read again for it.
+
+The page closes with its own sentence: Send us the lease, or tell us what has gone wrong with it, and we will say what
+the work is likely to cost. It replaces the closing words any row above records, and like them it promises no advice
+on first contact.

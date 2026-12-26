@@ -19,3 +19,7 @@ exclude:
 - scripts/check_style.py
 - scripts/fees.py
 - styles/tokens
+- scripts/set-apostrophe.py
+- scripts/core-fonts.py
+# The introduction film, off the site since Dec 2026 and kept here in case it returns
+- assets/video

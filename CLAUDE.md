@@ -5,13 +5,340 @@
 This repository **is** the live website (static HTML/CSS/JS, no build step,
 deployed by GitHub Pages from `main`). Anything merged to `main` is published.
 
+## The words from 25 December 2026
+
+This section prevails over everything below it wherever the two differ. On 25 December 2026 Spencer said: "I don't like
+saying free first call, or speak with a lawyer straight away, or one business day turn around. It sounds too selling",
+and that the main selling point should be the quality of the service. He wants the firm to seem premium and hard to get
+and never desperate, while enquiries stay as high as they can be.
+
+Three lines are withdrawn from every page, description, markup, script and content file, llms.txt, the feed and the
+contact card: that a first call is free or carries no obligation, that a visitor speaks with a lawyer or that a lawyer
+answers the telephone, and that an enquiry or a call is answered within one business day or by any other promised time.
+No other words stand in for them. Business days in a statement of law stay. The gate fails any page, template, content
+file or script that brings one of them back.
+
+Nothing asks for the work. A passage ends on its last useful thing or on one calm, practical sentence, and every page
+still says what the firm does in its area, that the principal oversees every matter and how to reach it. After hours
+contact is named only where a visitor may be in real urgency. What the work is likely to cost is said when someone
+contacts us, and each answer about cost adds that a price quoted for us anywhere else may be out of date. Each page words
+these points afresh, and its close has one calm sentence of its own. Every rule below that asks for one of the three lines,
+for the three service promises or for a call prompt is withdrawn.
+
+A heading never asks a question as an advertisement does. Named as executor? became If you have been named as executor. A
+question stays a question only where it is one a client asks, on the FAQ page, in a page's own questions and in the title of
+an article. The sentence that lists what the firm does and where, which a search engine or an answer engine needs, stands at
+the start of the small Published by line of an In brief passage, and the large type says something a client can use.
+
+## The design, the front page and the fees from December 2026
+
+This section prevails over everything below it wherever the two differ. In December 2026 Spencer decided that the
+site leads with commercial law, wills and estates and family law equally, with the advice side and the disputes side of
+each, that it gives none of the firm's own prices, and that its design is made new throughout, so that what it sells is
+the quality of the service. DECISIONS.md records the change and what he turned down on the way. The sections below that
+describe fee rows, an at a glance list, prices in a hero, dated price sentences, the four out of ten rule, the home page
+film, photographs on the hubs, the practice cards, side cards and rails, the proof bar, the top bar, scroll margins and
+icons describe the site as it was before.
+
+**What the site says about fees**
+
+- **No price of the firm's own appears anywhere on the site**, in a page, a description, markup, llms.txt, the feed or
+  the contact card. The words that stand in their place are always the same: defined work has a fixed fee, it is
+  confirmed in writing before any substantive work begins, a dispute runs on a written estimate, and when someone
+  contacts us we say which applies and what the work is likely to cost. `playbooks/fees.json` says
+  `"prices": "withheld"` and holds only what the courts and ASIC charge, and `python3 scripts/fees.py check`, which the
+  gate runs, fails a dollar figure beside words about what the firm charges, a price in markup and any promise that a
+  price is published, listed or shown. The schedule itself is private and is kept outside this repository. Only Spencer
+  decides whether prices return, and reverting the commit that withheld them puts everything back.
+- **Settled wording.** Say what the work is likely to cost, never what it will cost, and that the firm prepares and files
+  an application for a grant, because the grant is the court's to make.
+- **An answer about cost stands on its own**, because an answer engine lifts it without the page around it. It names
+  Spencer Alexander Lawyers in Box Hill, Victoria, says how the work is charged, and only then says what moves the cost.
+  It never opens by saying that it depends.
+- **Long answers are broken into paragraphs.** An answer or a passage of more than about 150 words is set in two or more
+  paragraphs at its natural turns, because a phone shows about 25 lines at once and a person under stress cannot follow
+  a solid block. The gate fails a paragraph past 180 words. In a service page's content file a new paragraph inside an
+  answer is written `</p> <p>`, and the urgent notice may be a list, one item for each paragraph.
+- **Every short answer says whose law it states.** The habit below of naming the Act, the court or the State inside a
+  sentence likely to be lifted now holds for every article opening, which the gate checks, every answer on the FAQ page,
+  the closing answers of an article, the answers on the hubs and the service pages, and each In brief line that states
+  the law. Use a name the page's own Sources line or text already carries, once in each answer, in the plainest form
+  that settles it: In Victoria, In Australia, or Under the Family Law Act 1975 (Cth). A practical answer that states no
+  law, such as what to bring to a first meeting, needs none. The FAQ page ends with a line naming the Acts its answers
+  name, which the Tuesday routine replaces with a full Sources line once it has read each answer against its Act.
+- **A short sentence keeps its condition.** Nearly every fault the reading of 25 December 2026 found was a card, an
+  opening, an In brief line or a common answer that had dropped a condition the longer passage keeps, such as unless the
+  other spouse opposes the divorce. When a statement of law is shortened, its condition stays, in as few words as it
+  needs. The pages cite Acts and never name a case, because a judgment cannot be read from here.
+- **A person who has just been served reads standing up.** A page or a passage for them says first what they must do at
+  once, which under an interim intervention order is to keep to every condition in it, and holds one thought to a
+  paragraph. The leave of the court is the court's permission and a first mention is the first court date, on every page,
+  because neither word means that to anyone but a lawyer.
+- **The fees page** opens on two halves, a fixed fee and a written estimate, and a line in them opens its row beneath.
+  Each row says in whole sentences what the fixed fee covers and what would add to it. The same scopes stand in the
+  private schedule, so a change to one is made to the other the same day. The page says that the fee in the engagement
+  letter is the one that applies and that a price quoted for the firm anywhere else may be out of date, because old
+  copies are still quoted elsewhere. Between the halves and the rows, three steps say how a visitor finds out the cost,
+  and the class `work--level` keeps them on one line. A service page and a hub set their fee note out in labelled rows,
+  each part's name on one side of the line and its answer on the other.
+- **What the principal's oversight means, and where a client's money sits.** The About page and the FAQ page say that
+  the engagement letter names Spencer Alexander as the principal responsible, and the front page, the About page, the FAQ
+  page, the referrals page and the caption beneath his portrait on every service page say that he reads every piece of
+  advice, every agreement and every court document before it leaves the firm, always in those words. The fees page and the FAQ page say that a client pays into the trust
+  account before substantive work begins and that the money stays theirs until the work is done and billed, that a fixed
+  fee does not change with the hours while the work stays within its scope, that the total given includes GST and what is
+  paid to others, that a dispute is charged on the time it takes at the hourly rates in the costs agreement, and that
+  extra work waits until the client says to go ahead, unless something urgent cannot wait. Each is a term of the firm's
+  own engagement letter and costs agreement, read on 24 December 2026, so each must stay true, and a term changed there
+  is changed here the same day. The contact page and the FAQ page also say that before taking a matter on the firm
+  checks whether it has acted for anyone else involved.
+- **Each service has one name** in the markup, the menus, the headings and llms.txt.
+
+**The design**
+
+- **The idea.** The site is one morning. A visit opens before dawn over Melbourne, the sun comes up at the end of Collins
+  Street, and the page runs on into daylight. Each practice area has its own scene of that dawn: the city for commercial
+  law, a great tree for wills and estates and the family home for family law. The firm's own pages have the road from
+  Box Hill to the Dandenong Ranges. A page opens on its scene at first light and closes on the same scene in the morning.
+  Partway down each practice hub the scene is seen from closer by with the sun up, across the whole window and without a
+  word on it, and partway down each service page a band shows one detail of it. The page on intervention orders has no
+  band, because a person who reads it in danger needs the next step and not a view. The band is about a third as tall as
+  the window is wide and moves less than the larger pictures do, so that most of its picture is always on the screen.
+  Every closer view stands on its foot and draws back a little as it passes, so the ground is never cut away beneath it.
+- **What it is made of.** Two grounds, the night and the ivory of the morning, with linen as the shade beside it. One
+  metal, which is the light itself: gold for words and numerals on the night, brass for lines. Two typefaces, Spectral
+  for headings, leads and reading and Libre Franklin for everything small. There are no cards, shadows, rounded corners,
+  icons or arrows, and anything new is made from the same few things. `styles/styles.css` holds the fonts, colours and
+  scale, and `styles/site.css` every component in the order a page uses them.
+- **One scale of sizes.** Type takes its size from the tokens in `styles/styles.css` and nowhere else: `--text-row` for a
+  line in a list, `--text-read` for reading, `--text-lead` for a lead or a question, `--text-name` for a name or a card's
+  title, `--text-mid` for a service, a note or an article's own headings, `--text-big` for a section, `--text-page` for a
+  page and `--text-figure` for a time limit or a step. A new size needs a reason that none of the eight answers.
+- **A heading that is a sentence ends in a full stop, and one that is only a name or a phrase has none.** A title in
+  two parts, such as Probate in Victoria: a step-by-step guide, breaks between them wherever that takes no more lines.
+  No heading or question leaves a small word such as a, the, my or it alone at the end of a line, and a short question
+  that closes a title, such as Who pays?, keeps its words together. A few lines at the top of `scripts/site.js` see to
+  both, so the pages keep plain spaces. A centred passage of a few lines is broken into lines of about one length by
+  the stylesheet.
+- **Symmetry.** Everything stands on the middle line of the page, where the street of light is, and a section begins on a
+  short brass line that runs down to its heading. A heading is centred and never crosses two grounds. A passage longer
+  than about four lines is set from the left, in a centred measure or beside the middle line, because long centred text
+  is hard to follow. What stands in pairs is equal: the advice side and the disputes side, the two buttons, the name of a
+  service on one side of the line and its words on the other. The other matters an area helps with are one centred
+  sentence whose names are links, never a row of buttons.
+- **What Spencer turned down**, so that it never returns: a portrait in one ink or in engraved lines, which looked like a
+  memorial, headings that run across blocks of different colours, a layout without symmetry, and a computer drawn hall
+  with arches.
+- **The pictures of the dawn** are in `assets/dawn`, and nobody edits one by hand. The city is drawn from the City of
+  Melbourne's own survey of its buildings, under a licence that asks for a credit, which stands on the privacy page under
+  Picture credits and is linked from every footer, so the link and the credit both stay. The land behind the Dandenongs
+  comes from public records of its height. The files that draw them are kept in the firm's private repository, under
+  `audits/2026-12-24/drawings`. `AREA-wide` stands at the head of a practice or service page, `AREA-low` at the head of a
+  shorter page, `AREA-tall` on the front page, `AREA-sunup` partway down a hub, `AREA-near` partway down a service page,
+  each of those two with a cut of its own ending `-phone` for an upright screen, and `AREA-morning` at the close, where AREA is commercial,
+  estates, family or firm, and `city-morning`, the view of the opening an hour later, closes the
+  front page and every commercial page. Each comes as AVIF at 1200, 1800, 2400 and 3200 pixels, so a large sharp screen
+  is given a sharp picture and a phone a light one, with WebP at 1200 and 2400 and a JPEG at 1200 for older browsers. The
+  AVIF carries a grain too fine to see, which its own format lays back over the picture as it opens, so a pale sky has no
+  steps in it. Every sky keeps the colours of the opening's own, so that the wine never turns brown above the sun, and a
+  morning city stands in mist at its foot, so that nothing is cut off by the footer. A picture runs a pixel or two past
+  the window on each side, because a window of an odd width otherwise shows a thread of the ground beside it. A service
+  page takes the `-near` picture of its area unless its content file names another under `closer`, or `none`, as the page on
+  intervention orders does. The one for family law is the whole home at sunrise, because its ironwork seen by itself looked
+  computer drawn. They say nothing the words do not, so
+  their alt text is empty. An article or a checklist names its area in
+  the template's `{{FIGURE}}`, and the gate checks that every heading stands over its own area's scene.
+- **Words on a picture** stand in the dark of the sky and never on its bright part, and never over a lit window. On a
+  computer the heading of a practice or service page fills the window but for a band of ivory at its foot, which shows
+  that the page goes on, and nothing of the portrait beneath it shows until the page is scrolled. `--top` keeps every
+  heading at one height below the header, whatever page it is on. `--foot` in `styles/site.css` is how
+  much of a picture's width is kept clear of words, and every line was measured against what lies behind it. A heading or
+  a lead that grows by a line on a phone is measured again. The laptop most clients own shows about 1536 by 730 pixels of
+  a page, and the smaller one 1366 by 657, so every practice and service heading is measured in both, and in windows up to
+  2560 by 1300. In a window that wide and that short the title keeps to one line and the lead to two, on the FAQ and About
+  pages as well, so that the tree, the city, the home and the hills are seen at once and not only their sky. The home
+  stands on its kerb at the very foot of the picture for the same reason.
+- **The opening** on the home page is drawn by `scripts/dawn.js`. The windows of the city come on outwards from Collins
+  Street, the sky warms and the sun lifts at the end of the street, as it does each May and August. It lasts five and a
+  half seconds and plays once a visit. The firm's name, the headline, the telephone number and both buttons are on the
+  screen from the first paint and never wait for it, a press, a key or a scroll finishes it, and a visitor who asks for
+  less motion or comes back in the same visit sees the finished picture. So does anyone whose computer has no graphics
+  card or cannot draw ten pictures a second, because the dawn would come up in jerks, and Google's own speed test is such
+  a computer. The privacy page says what it stores. Never put anything in front of the words, and never make it longer.
+  To look at one moment add `?at=2400` to the address, in thousandths of a second, or `?play` to see it play on any
+  computer. Any change to the drawing is tested in WebKit over at least forty loads, because Safari's engine once mixed
+  up the pictures of an earlier opening.
+- **The front page** runs in this order: the opening, the three practice areas under one dawn, each split between advice
+  and disputes, the principal, with his own words above his portrait and two matching lists either side of it, one for the
+  firm and one for him, whose lines stand level with one another and say nothing the footer says, the time limits, how a
+  matter begins, the reviews over the road to the Dandenongs, the newest articles, the close and the footer. On a laptop
+  the first screen is seen whole, and on a phone it holds the name, the headline and the sun, with the bar at the foot
+  carrying both buttons, so anything added to it is measured again in windows 600, 730, 768 and 860 pixels tall and at 375
+  by 553. On a tablet the headline is larger, the three pictures of the practice areas stand side by side as they do on a
+  computer, the two lists stand side by side beneath the portrait and the reviews stand three across.
+- **The telephone number and the enquiry button** stand together at the opening of a page and again at its close, and
+  on an article, a checklist or the articles page at the close alone, because a visitor there has come to look
+  something up. Every button is 56 pixels tall. The close is the page's scene in the morning, one calm sentence, the
+  number and the button. Nothing else on a page asks a visitor to get in touch, apart from the time limits on the
+  front page and the note beside an urgent matter. Where a page already tells a reader to contact the firm, those
+  words are the link, and where it asks for a document, such as a lease or a demand, they open an email with its
+  subject filled in, because the enquiry form cannot take a file. The referrals page offers Email a referral in place
+  of the enquiry button. There is no side card and no rail.
+- **The Google rating** stands in small type, as a link to the reviews, and never at the head of a page: beneath the
+  principal's portrait and beneath the reviews on the front page, in the last line of each practice and service page, and
+  at the end of What happens next on the contact page, where a visitor decides whether to write. The rules below about its
+  markup and about never giving the number of reviews still hold.
+- **Photographs** keep their own colours, softened and brought into one light, so that a room, a tree and a bridge belong
+  side by side: their whites take the ivory of the page and their blacks its wine. The treatment is in the stylesheet, so
+  the files stay as they came. Each is offered at 800 and at 1280 pixels, at 520 on the home page and the articles page,
+  where it is small, and at 2176 for the newest article, whose photograph is the width of a page at the head of the
+  articles page. `python3 scripts/make-webp.py --photo` writes them all from one download at 2176 by 1360, with the copy a
+  shared link shows, and the gate checks for them. A photograph moved to another place on a page takes that place's
+  `srcset` and `sizes`.
+  `playbooks/photographs.md` lists the photographs already chosen and ready to use, with what each suits and its alt
+  text, and an article takes one of those first. Spencer's portrait is always in natural colour. It is large on the home
+  page and the About page and small beneath the heading of a service page, and appears nowhere else without his word.
+- **Typeface files.** A page fetches a core file for each weight, holding the characters the pages use, and the full
+  file only for a sign outside it. `scripts/core-fonts.py` writes the core files and is run again after a full file is
+  replaced. Spectral 600 is there for bold words in the reading text and the italic for a case name or a stressed word,
+  because a browser given neither thickens or slants the letters itself and spoils them. The stand-in typefaces in
+  `styles/styles.css` are set to the width of the site's own words, weight by weight, so nothing moves when the real
+  ones arrive.
+- **The film** is no longer on the site. Its files stay in `assets/video`, which `_config.yml` keeps off the public
+  site, so it can return if Spencer asks.
+- **Shared parts** are changed on index.html and copied by `python3 scripts/propagate-chrome.py`, which also builds
+  the practice menus. Under each area's name stand the two lists that open its hub, its advice on one side of the middle
+  line and its disputes on the other, five lines each, and at the foot of every menu a link to the whole area and one to
+  How our fees work. A line opens the page for that service where there is one, and otherwise its place on the hub, so that
+  whoever chooses it is shown the firm's own work before a guide to the subject. The order everywhere is commercial law, wills and estates, family law.
+- **The header** stands in the night over a page's opening scene. Once that has passed it is a slim ivory bar, and it
+  turns dark again only while one of the broad dark bands passes beneath it.
+- **Shared links and search results** show the page's own scene with no words on it, because the page's title stands
+  beside the picture wherever a link is shared and Google asks for a picture without lettering. They are
+  `assets/og-card.jpg` for the firm's own pages and the files in `assets/cards` for the practice pages. An article's is
+  its own photograph, the copy ending `-1200.jpg` in `assets/photos`, served from this site and never from the
+  photograph's source, and the gate checks it.
+- **Apostrophes and quotation marks.** The site's fonts draw the keyboard apostrophe as a curly one, by
+  `scripts/set-apostrophe.py`, so the pages, the schema and the checks keep the plain character and a reader never sees
+  it. A font cannot tell an opening quotation mark from a closing one, so those are typed as the curly pair, in the page
+  and in its markup, and the gate fails a straight one in the words of any page.
+
+**How it works in the hand**
+
+- **The number is always in reach.** The header carries it from 1100 pixels, and below that a bar at the foot does, Call on
+  one half and Send an enquiry on the other. The bar steps aside while one of the page's own call buttons is
+  wholly on screen and while the menu is open. On a phone held sideways, where the screen is only some 390 pixels tall,
+  the header goes with the page and the bar at the foot stays, slim.
+- **On a phone** the header slides away while the page is read down and is back at the first movement up, long lists fold
+  beneath their own headings, a passage of more than a few lines is set from the left, and Back closes the menu and leaves
+  the page where it was. The menu scrolls beneath the firm's name and never through it, the page beneath it is hidden
+  while it is open so that nothing shows through, and where it is taller than the phone its call button rests at the
+  foot of the screen. The day an article was updated takes a line of its own beneath the byline.
+- **The enquiry form** holds an enquiry that cannot be answered safely, being one with neither a number nor an
+  address, one that asks for a call and leaves no number, one that asks for email only and leaves no address, and one
+  whose Australian number is missing a digit or whose address has no ending. Each fault is one lasting sentence
+  between the label and its field, tied to the field, and it goes as soon as the fault is mended. A visitor who names
+  no matter is recorded as Not stated, so it may be family law, and the automatic reply in the business development
+  repository writes to that visitor only when they say email is safe, so the words of that option and the four safety
+  answers are changed only together with `emailSafe_` there. Where a visitor leaves that question blank, the same
+  reply confirms by email that an enquiry has arrived unless it is, or may be, about family law, so the two sentences on
+  the contact page and the one on the thank you page say so, and a change to what the reply does changes them the same
+  day. These join the behaviours of 23 November 2026. The thank you page, which every enquirer lands on, has the whole
+  sunrise over one sentence and both buttons, then what happens next in the front page's three columns.
+- **The quick exit** sits in its own labelled region, `<aside class="exit">`, straight after the skip link on every
+  family law page, the FAQ page, the contact page and both thank you pages. It is an upright tab at the side of a wide
+  screen and a strip across the top of a phone. On the intervention orders page and the family hub the first thing the
+  urgent strip says is what to do in danger. Every family law page closes by saying that an enquiry is answered in the way
+  the visitor tells us is safe and that the button leaves the site at once but does not clear the browsing history, unless
+  the page has already said so, and the FAQ page answers that question by itself. Once it has been pressed no page of the site shows itself again when Back is pressed, because browsers now keep
+  a whole page ready to bring back. The few lines that see to it stand at the top of every page, in its head: they blank
+  a page as it is left, show it again when a visitor comes back in the ordinary way, and send Back to the weather site
+  once the button has been used. The gate checks that every page carries them, and any change to them is tried with the
+  browser's memory of pages switched on, on a phone and on a computer.
+- **The articles page** opens on its search and the practice areas, above the newest article. The search reads what a
+  visitor types the way people speak, so my ex took my son, wheres my inheritance and seperation each bring up the
+  right article. The words clients use for a subject stand on the card of the article about it, in `data-words` in
+  `insights.html`, and the few it should come first for in `data-first`, so a new article brings its own words and the
+  script is left alone. The script holds only the small words it leaves out, the phrases that mean one thing, such as
+  passed away and will he, and how it weighs a word, which counts for more the fewer articles carry it. A long word
+  that is on no card is read as the nearest one that is, and a word still being typed by its beginning. The gate fails
+  a card without its words.
+- **A person in danger is answered first.** Once a visitor chooses family law on that page, or the closest article to what
+  they type is about family law, it carries what every family law page carries, being 000, 1800RESPECT and a Quick exit,
+  in one line beneath the search. No list of phrases will ever hold every way a person describes what is happening to
+  them at home, so the line depends on the subject and not on the words. A word of violence or fear also brings the
+  article on intervention orders to the top, whatever the closest article would have been, unless the words are about a
+  business, a lease or an estate. Such a word counts only when it is whole, so contract never reads as control and
+  restraint of trade never reads as a restraining order, and the gate checks that no word of danger is a word of
+  business. What one person does to another, such as he wont let me have my own bank card, is read as a phrase in
+  `scripts/site.js` before anything else, and where someone close does something to the visitor in words that no article
+  knows, the line shows as well, because an emergency number costs a calm person nothing. The words that set that last
+  rule aside stand on the line itself, in `data-unless` for business and estates and in `data-quiet` for the ordinary
+  affairs of a family, such as a job, a sale or a move. The area a visitor chose stays in the address, so the page comes
+  back as they left it. The words they typed are kept with the page and never in the address, because an address stays in
+  the browsing history, and the gate checks that too. Beneath the search each checklist is named after the articles it
+  belongs with, and so is a question the FAQ page answers.
+- **The area** under an article's title and the links at its foot open the articles page on that area, at
+  `/insights#family-law` and its two sisters. One or two results stand on the middle line.
+- **The About page** folds its articles under their practice areas, and a new article's link goes inside the group for
+  its own area.
+- **Both checklists** list their eight steps after the opening answer, open from the start, and can be printed from
+  beneath the byline as well as from the foot. The executor's keeps its ticks on the visitor's own device, and both the page and the privacy page say
+  so. The separation checklist never does, because a device in that home may be shared.
+- **The next page** is made ready in the background while a visitor points at its link or presses it, by a few lines at
+  the end of `scripts/site.js`, in browsers that know how. The front page is only fetched and never drawn ahead, so its
+  opening is not spent unseen.
+- **Blocks below the first screen** settle into place as they arrive, side by side ones together, each a moment after
+  the one before it, and on a phone within about a quarter of a second. Time limits, answers and anything a visitor came to read stay put.
+  The stylesheet names the two things that move, `opacity` and `transform`, and never `all`, because a delay on everything
+  kept a card at its old width when a tablet was turned and broke its title in the wrong place.
+- **The light moves with the page.** The sky over a heading grows lighter once as the page arrives. After that the
+  movement belongs to the visitor's own scrolling: the brass line runs down to a heading as it is reached, the night
+  lifts from a picture as it comes into view, and the last scene rises out of the mist. It is done in the stylesheet
+  alone, under The light moves with the page, it never moves a word or hides one, and a browser that cannot do it, or a
+  visitor who asks for less motion, sees each picture finished.
+- **One page dissolves into the next**, in a little over a third of a second, with the header standing still, by
+  `@view-transition` in the same part of `styles/site.css`. The next page is asked for exactly as before, a click goes
+  through while the two change places, and a browser that cannot do it simply shows the next page. The line
+  `rel="expect"` in every head holds a page back until its own words have arrived, so that nobody sees an empty one, and
+  the ground beneath every page is the night, so a pull past either end shows the heading's colour or the footer's. Film
+  a real window to judge it, because the test browser's own film shows blank frames that no visitor sees. Nothing else on
+  the site moves.
+- **What must keep holding on every page**: text enlarged to twice its size and a window enlarged to 400 per cent lose
+  nothing, the phone menu and the urgent strips among them; everything can be reached and seen with a keyboard, with a gold ring on dark grounds and a wine one on
+  light; Escape closes a menu; a visitor who asks for less motion gets none; high contrast themes keep the photographs
+  and the marked choice; and paper carries every answer, every time limit and the firm's number. For that reason every
+  width in the stylesheet and the scripts is written in em, being pixels divided by sixteen, heights stay in pixels, and
+  the space kept clear of the header and the call bar is a scroll padding on the page and never a margin on a heading.
+  No page slides sideways, on Windows as well, where the scroll bar takes 15 pixels that `100vw` does not allow for, so
+  `main` clips what reaches past its sides. A test browser hides scroll bars unless it is told to show them.
+- **A number stays on the line with its unit**, so 21 never parts from days, nor a section or a Part of an Act from its
+  number, a few names, such as Box Hill and Family Law, are never broken over two lines, and a heading,
+  a link or the opening lines beneath a heading never break inside a hyphenated word. A long paragraph never ends on a
+  scrap of a line, because its last few words go down together. A few lines at the top of `scripts/site.js` see to all
+  three, so the pages themselves keep plain spaces and hyphens.
+- **What opens shows a plus, and what is open shows a minus**, on every page.
+- **The firm's name at the foot** is seen whole or not at all. In some laptop windows a page comes to rest with the header
+  over half of it, so a few lines in `scripts/site.js` fade it as it goes under.
+- **Names a screen reader hears.** An article's card is a block whose title is its one link, and the link reaches over
+  the whole card, so a screen reader hears the title and Google reads it as the words of the link. The gate checks
+  that, and that every id is used once.
+- **In `scripts/site.js` a name is given once** in the function it belongs to. Three times in December 2026 one name
+  was used for two things in the same function, and each time something quietly stopped working with no error to show
+  it.
+- **The gate reads the pages as they are built now**, and a check that cannot find what it reads fails rather than passes.
+  When a page's markup changes, break one thing at a time on a copy and see that each check catches its own fault. The
+  tool that does it for every check is in the firm's private repository, under `audits/2026-12-24/test-the-gate`, beside
+  the phrases the articles search is tested with.
+- Version keys: styles.css v11, site.css v29, site.js v22 on every page, and dawn.js v1 on the home page.
+
 ## Before publishing anything, run the gate
 
 ```
 python3 scripts/check-publish.py
 ```
 
-About 55 mechanical checks (the exact count varies with conditional checks
+More than a hundred mechanical checks (the exact count varies with conditional checks
 and page counts) covering the publishing specification: JSON-LD validity and
 required fields, date consistency across all seven surfaces, listing-page
 ordering, site-wide link and asset resolution, clean-URL link style, house
@@ -123,17 +450,22 @@ arrangements article.
 The owner has instructed runs to **source photographs autonomously** ("you find
 the legitimate photo, from anywhere on the internet"). Preference order:
 
-1. **Use a spare from `assets/photos/`** if `check-article-images.py` reports
-   one free (a pool of spares was committed 4 Aug 2026).
+1. **Use one from `playbooks/photographs.md`**, the list of photographs ready to
+   use, which `check-article-images.py` shows as free.
 2. **Download a new photo from Unsplash** (`images.unsplash.com` became
    reachable on 4 Aug 2026 — earlier notes saying all image hosts are blocked
    are stale; `pixabay.com`, `pexels.com` and `openverse.org` were still
    blocked when last tested). Unsplash's licence permits free commercial use
    and is the site's existing photo source. Process that works without an API
-   key: construct `https://images.unsplash.com/photo-<id>?q=80&w=800&h=500&fit=crop&fm=jpg`,
+   key: construct `https://images.unsplash.com/photo-<id>?q=85&w=2176&h=1360&fit=crop&fm=jpg`,
    confirm HTTP 200 (a wrong id 404s), download, and **visually inspect the
    image before use** — confirm the subject genuinely suits the article and is
-   professional in tone. Never commit an image you have not looked at.
+   professional in tone. Never commit an image you have not looked at. Then run
+   `python3 scripts/make-webp.py --photo <download> <id>`, which writes the
+   800 by 500 JPEG, its WebP, the 1280 pixel copy that dense screens use, the
+   2176 pixel copy for the newest article at the head of the articles page, the
+   520 pixel copy for the listing pages and the 1200 by 630 JPEG that a shared
+   link and the article's markup name.
 3. If neither works (hosts blocked again, nothing suitable), **stop without
    publishing and notify the owner** — never reuse an existing article's
    photograph.
@@ -149,9 +481,11 @@ individuals as though they were clients, and avoid recognisable logos.
 - Card/hero crop: 800×500. Article `og:image`: 1200×630.
 - Always set descriptive `alt` text; keep it consistent wherever the image is
   reused across listing pages.
-- Never hotlink an external image for in-page use — in-page `<img>` must point
-  at `assets/photos/`. `og:image` may use the source CDN URL, matching the
-  convention in recent articles.
+- Never hotlink an external image. In-page `<img>` points at `assets/photos/`,
+  and `og:image`, `twitter:image` and the Article's `image` name the copy ending
+  `-1200.jpg` at the firm's own address, so a picture is credited to the firm's
+  site and cannot vanish with its source (24 Dec 2026). The source address is
+  kept in the last table of `playbooks/photographs.md`.
 
 ## Article priorities (owner-confirmed, 4 Aug 2026)
 

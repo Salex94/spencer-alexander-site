@@ -3,6 +3,14 @@
 Every legal statement on the page, with the provision behind it and the version read today on
 legislation.vic.gov.au. Fee figures come from fees.html, not from law.
 
+## Change of 25 December 2026
+
+Process 1 now gives the notice in the one form every page uses, at least 14 days before the application, with the
+Court's online system accepting the application from the 15th day after the notice. Read today: the Supreme Court
+(Administration and Probate) Rules 2023 (Vic), version 002, as at 11 November 2024, rr 1.11, 2.03, 3.02.1 and 4.03, on
+legislation.vic.gov.au, and the help page of the Court's online probate system, redcrest.com.au/probate/help.aspx, which
+says applications can be made only 15 days or more after the notice and that the Probate Office cannot waive the time.
+
 ## Changes of 9 November 2026
 
 Made from the audit of 9 Nov 2026 that Spencer approved, in playbooks/audit-2026-11-09/. The page's FAQPage
@@ -21,15 +29,15 @@ Read today in the authorised versions on legislation.vic.gov.au, each the versio
 
 | Where | Change | Authority |
 |---|---|---|
-| Description, og, JSON-LD | Probate lawyers in Box Hill for executors and families, the $1,980 fee and the free first call | Fee list approved 9 Nov 2026 |
-| Lead | "in deceased estates" added; fees as "Our fixed fee for a straightforward probate application is $1,980, and for letters of administration where there is no will $2,178" | Fee list; no law changed |
+| Description, og, JSON-LD | Probate lawyers in Box Hill for executors and families, and the fixed fee confirmed in writing | Fee list approved 9 Nov 2026 |
+| Lead | "in deceased estates" added | No law changed. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
 | Hero meta | Linked price, /fees#fee-probate-application | Fee list |
 | In brief 3 | "until a year has passed since the death" | APA s 49 |
 | Block 3 | Reordered so it opens with what we do; "and we prepare that evidence" added | Rules r 4.04(2)(b)(vii), (ix), (x) |
 | Time limits 2 | Sentences joined; a call prompt linking the will disputes page added | APA ss 99(1) to (4), 99A(3)(a) |
 | Process 1 to 3 | Recast as full sentences, substance unchanged | Rules rr 2.03(1), 1.11(1), 2.04(2)(d), 2.02.1; APA s 12(2)(a), (b) |
-| Fee note | $1,980 and $2,178; covers preparing and filing, publishing the notice, routine requisitions and the grant; the fee for publishing the notice included, because ACL s 48(7)(a) counts a known charge payable to the firm in the single price; filing fee separate; administration assumes no surety guarantee; how our fee will be met confirmed in writing | Fees Regulations Sch 1 items 4.1(a), 4.2; APA s 57(1); Rules r 7.01 |
-| FAQ 3 | $1,980 and $2,178, each including the notice fee, then the full rule 9.01 wording | Rules rr 9.01, 9.03, Appendix; Trustee Act s 36(2); APA s 39A(2) |
+| Fee note | What the fixed fee covers, being preparing and filing, publishing the notice, routine requisitions and the grant; the fee for publishing the notice included, because ACL s 48(7)(a) counts a known charge payable to the firm in the single price; filing fee separate; administration assumes no surety guarantee; how our fee will be met confirmed in writing | Fees Regulations Sch 1 items 4.1(a), 4.2; APA s 57(1); Rules r 7.01. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
+| FAQ 3 | How the fixed fee is settled, then the full rule 9.01 wording | Rules rr 9.01, 9.03, Appendix; Trustee Act s 36(2); APA s 39A(2) |
 | Sources | APA s 57; Rules rr 7.01, 9.01, 9.03 and the Appendix; Fees Regulations item 4.1 | As above |
 | Call to action | "we will tell you plainly whether and how we can help and what it is likely to cost", the settled wording, replacing a promise to say on the call whether a grant is needed | Rule 36 check B5 in the audit |
 | Schema offers | Probate application 1980 | Fee list |
@@ -76,11 +84,11 @@ not re-read today, APA s 16 and Part IA among them, and were left word for word 
 | Time limits 1 | There is usually no pressing deadline to apply | Generalised: no provision read today fixes a date by which an executor must apply; softened with "usually" |
 | Time limits 2 | Family provision claim within six months; extension only on an application made before final distribution; an extension cannot disturb anything distributed before it was sought | APA s 99(1) to (4) |
 | Time limits 2 | An executor who distributes properly after six months, with no notice of a claim, is generally protected | APA s 99A(3)(a); stated as a sufficient condition, not as the only protection |
-| Process 1 | Notice at least 14 days before applying, unless the court or the Registrar shortens that time | Rules 2.03(1), 3.02.1(1), 4.03(1), 1.11(1) |
+| Process 1 | Notice at least 14 days before the application; the Court's online system accepts the application from the 15th day after the notice; only the Court or the Registrar can shorten that time | Rules 2.03(1), 3.02.1(1), 4.03(1), 1.11(1); the Court's online probate help page for the 15th day |
 | Process 2 | Affidavit exhibiting the will, a certified copy of the death certificate and, where the Registrar asks, an inventory | Rules 2.04(2)(d), (3), 4.04(2)(d), (3) |
 | Process 3 | The Registrar makes the grant when satisfied; a doubtful application, or one met by a caveat, goes to the court | APA s 12(1), (2) |
-| Fee note and FAQ 3 | $1,980 and, where there is no will, $2,178 including GST, what each covers and assumes, the fee for publishing the notice included in each price under ACL s 48(7)(a), and for administration no surety guarantee required (9 Nov 2026) | The fee list Spencer approved on 9 Nov 2026, matching the central pass's fees.html rows; notice fee Supreme Court (Fees) Regulations 2018 Sch 1 item 4.1(a); surety APA s 57(1) and Rules r 7.01 |
-| FAQ 3 | The court's filing fee depends on the gross value of the estate's assets in Victoria: nil where that is less than $250,000, then $544, $1,088 and $2,538.70 for the next three bands, with one worked total of $3,068 | Fees Regulations Sch 1 item 4.2(a) to (h), and the Court's Probate Office fee list effective 1 July 2026, read 23 Nov 2026. The amounts come from `charges` in playbooks/fees.json and move with it |
+| Fee note and FAQ 3 | What each fixed fee covers and assumes, the fee for publishing the notice included in each under ACL s 48(7)(a), and for administration no surety guarantee required (9 Nov 2026) | Notice fee Supreme Court (Fees) Regulations 2018 Sch 1 item 4.1(a); surety APA s 57(1) and Rules r 7.01. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
+| FAQ 3 | The court's filing fee depends on the gross value of the estate's assets in Victoria: nil where that is less than $250,000, then $544, $1,088 and $2,538.70 for the next three bands | Fees Regulations Sch 1 item 4.2(a) to (h), and the Court's Probate Office fee list effective 1 July 2026, read 23 Nov 2026. The worked total went with the prices in December 2026. The amounts come from `charges` in playbooks/fees.json and move with it |
 | FAQ 3 | The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant (9 Nov 2026, replacing "Before any work begins, we confirm in writing how these costs will be paid", which had itself replaced "These costs are ordinarily paid from the estate" on 28 Sep 2026) | Trustee Act s 36(2) with s 3, trustee including a personal representative; APA s 39A(2); "ordinarily" kept. The wording is the rule 9.01 wording verified by three independent checks in playbooks/audit-2026-11-09/legal-corrections.md |
 | FAQ 3 | A lawyer's charge for the ordinary work of obtaining the grant is different: the Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it | Rules r 9.01 and the Appendix, with r 9.03 allowing fees, charges and expenses and special or unusual work on top; the consequence is the general law position recorded in the audit's rule 9.01 analysis, used in the audit's verified words. The page never says the grant fee is paid from the estate |
 | FAQ 1 | Joint tenancy property passes to the survivor; a share held as tenants in common forms part of the estate | General law of survivorship, not statute; consistent with the probate article and checklist |
@@ -108,7 +116,7 @@ matters.
 - Section 99A(1), (2), (3)(b) and (4), which protect maintenance distributions, distributions made
   after written consent, and distributions after a notice of intended claim lapses at three months,
   are left out for length. The page states only the no notice limb, as a sufficient condition.
-- From 23 Nov 2026 the page states the Court's filing fee for the first four bands and one worked total, each dated since 1 July 2026 and drawn from `charges` in playbooks/fees.json, which the fee check reads. The $250,000 band is confirmed in item 4.2(a).
+- From 23 Nov 2026 the page states the Court's filing fee for the first four bands, each dated since 1 July 2026 and drawn from `charges` in playbooks/fees.json, which the fee check reads. The $250,000 band is confirmed in item 4.2(a).
 
 ## Wrong in law elsewhere, for Spencer
 
@@ -145,3 +153,15 @@ above already give as its authority. The statement itself is unchanged.
 From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
 the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
 is a statement about the firm's own fees and not a statement of law.
+
+## The sentences in large type, 25 December 2026
+
+The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: An executor is personally responsible for getting it right:
+securing the assets, paying the debts, then distributing what remains. The order matters, because debts and the costs
+of administration come ahead of the beneficiaries. It rests on the rows above for the order in which debts and the
+costs of administration are met, sections 37 and 39A(2) of the Administration and Probate Act 1958 (Vic), and on the
+general law of an executor's duties. No provision was read again for it.
+
+The page closes with its own sentence: Tell us about the estate, and we will say how we can help and what the work is
+likely to cost. It replaces the closing words any row above records, and like them it promises no advice on first
+contact.

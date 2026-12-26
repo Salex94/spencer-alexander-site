@@ -4,32 +4,41 @@
     python3 scripts/build-service-page.py playbooks/service-content/service-probate.json
 
 Every service page is assembled from the same parts so that none can drift from
-the approved design: the head, top bar, header, menus, footer and phone call bar
+the approved design: the head, header, menus, footer and phone call bar
 are copied from the page's practice hub exactly, with no navigation link marked
-active; the rail call card is the hub's own; and the body uses only components
-the hubs already use, namely the single column page hero with breadcrumbs, the
-urgent strip, the In brief box, section heads with prose, service blocks, the
-three step process row, the fee note, related reading, the questions and the
-closing call. The content file holds the words; this script holds the design.
+active; and the body uses only components
+the hubs already use, namely the centred heading with breadcrumbs, the practice
+area's picture along its foot, the time limit on wine, the In brief block, section
+heads with prose, service blocks, a closer look at the scene, the steps, the fee
+note, related reading, the questions and the close. The content file holds the words; this script holds the design.
 The page is written to the repository root as <slug>.html.
 """
 import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.spenceralexander.com.au/"
-ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')
-PHONE = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-         'stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 '
-         '2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>')
 CHEVRON = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-           'stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>')
+           'stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>')
+RATED = ('<a href="https://search.google.com/local/reviews?placeid=ChIJ55iT2dyWG2ERsUO1cPTNK2Y" rel="noopener" target="_blank">'
+         '<span data-google-rating>5.0</span> stars on Google</a>')
+# each practice area has its own picture, the same on its hub and on its service pages
+ROOM = {"commercial-law": "commercial", "wills-and-estates": "estates", "family-law": "family"}
+# and a closer look at it before what to expect, unless the content file names another in "closer"
+CLOSER = {"commercial-law": "commercial-near", "wills-and-estates": "estates-near", "family-law": "family-near"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
 def text(h):
     """Visible text of an HTML fragment, as the FAQ schema must carry it."""
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))).strip()
+
+
+def urgent_words(u):
+    """The words of the urgent notice: one passage, or one paragraph for each item where the content file gives a list."""
+    if isinstance(u["text"], str):
+        return '<span class="reach__text"><strong>%s</strong> %s</span>' % (u["strong"], u["text"])
+    return '<div class="reach__text"><strong>%s</strong>\n%s            </div>' % (
+        u["strong"], "".join("              <p>%s</p>\n" % p for p in u["text"]))
 
 
 def attr(s):
@@ -42,21 +51,26 @@ def main(path, outdir=None):
     slug, url = c["slug"], SITE + c["slug"] + ".html"
     date = c["date"]
     y, m, d = (int(x) for x in date.split("-"))
-    month = "%s %d" % (MONTHS[m - 1], y)
+    # the month the page's law was read, kept apart from the day the page was updated, as on the hubs
+    law_y, law_m = (int(x) for x in c.get("law_month", date[:7]).split("-"))
+    month = "%s %d" % (MONTHS[law_m - 1], law_y)
     long_date = "%d %s %d" % (d, MONTHS[m - 1], y)
     # A fee note that quotes a price opens by saying whose fees these are, where, in what currency and as at
     # what day, so the paragraph can be quoted alone. It is written here and never in a content file.
     fees_line = ('These are the fees of Spencer Alexander Lawyers in Box Hill, Victoria, in Australian dollars, as at '
                  '<time class="fees-asat" datetime="%s">%s</time>, published by Spencer Alexander, Principal, at '
                  '<a href="/fees">spenceralexander.com.au/fees</a>.' % (date, long_date))
-    if re.search(r"\$\d", c["fee"]["p"]):
-        c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
     # An answer that quotes one of the firm's fees ends with the same sentence, in the page and in its markup,
     # because an answer is the passage most often lifted for a question about cost.
     # What each figure in an answer is comes from the fee tool, which reads the record of sentences, so a court
     # charge that comes to equal one of the firm's fees is still told from it.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import fees as fee_tool
+    if "fee" in fee_tool.note_kinds(path):      # a note left with only a court or ASIC charge is not the firm's fee
+        if c["fee"].get("rows"):
+            c["fee"]["rows"][0][1] = fees_line + " " + c["fee"]["rows"][0][1]
+        else:
+            c["fee"]["p"] = fees_line + " " + c["fee"]["p"]
     kinds = fee_tool.answer_kinds(path)
     for n, q in enumerate(c["faqs"]):
         a = q["a"].rstrip()
@@ -116,23 +130,27 @@ def main(path, outdir=None):
         {"@type": "ListItem", "position": 3, "name": c["service_name"], "item": url}]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "dateModified": date,
            "author": {"@id": SITE + "about.html#spencer-alexander"}, "publisher": {"@id": SITE + "#firm"},
+           "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "assets/cards/%s-figure.jpg" % c["hub"], "width": 1200, "height": 1200},
+           "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".brief > p:first-of-type", ".brief li"]},
            "mainEntity": [{"@type": "Question", "name": text(q["q"]), "acceptedAnswer": {"@type": "Answer", "text": text(q["a"])}} for q in c["faqs"]]}
     ld = "".join('  <script type="application/ld+json">\n  %s\n  </script>\n' % json.dumps(o, ensure_ascii=False) for o in (service, crumbs, faq))
 
-    # ---- chrome from the hub, no link active
-    chrome = re.search(r'<body>.*?</header>\n', hub, re.S).group(0).replace(' class="is-active"', "")
+    # ---- chrome from the hub, marked as propagate-chrome.py marks it: this page, and the practice area it belongs to
+    chrome = re.search(r'<body>.*?</header>\n', hub, re.S).group(0).replace(' class="is-active" aria-current="page"', "").replace(' class="is-active"', "")
+    chrome = chrome.replace('<a href="/%s">' % c["hub"], '<a href="/%s" class="is-active">' % c["hub"])
+    chrome = chrome.replace('<a href="/%s">' % slug, '<a href="/%s" class="is-active" aria-current="page">' % slug)
     if c["hub"] == "family-law" and "data-quick-exit" not in chrome:
         chrome = chrome.replace('<a class="skip-link" href="#main">Skip to content</a>\n',
-                                '<a class="skip-link" href="#main">Skip to content</a>\n  <a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a>\n', 1)
+                                '<a class="skip-link" href="#main">Skip to content</a>\n  <aside class="exit" aria-label="Quick exit"><a class="quick-exit" href="https://www.bom.gov.au/" data-quick-exit>Quick exit</a></aside>\n', 1)
     tail = hub[hub.index("  <footer class=\"site-footer\">"):]
-    rail_call = re.search(r'<div class="rail-card">.*?<p class="rail-card__meta">.*?</p>\n          </div>', hub, re.S).group(0)
-    fee_icon = re.search(r'<div class="fee-note">\s*(<span class="icon-chip icon-chip--44">.*?</span>)', hub, re.S).group(1)
 
     out = [head, ld, "</head>\n", chrome, "\n  <main id=\"main\">\n"]
-    # hero
-    meta = "".join("<span>%s</span>" % s for s in c["meta"])
-    out.append('''    <section class="field-dark">
-      <div class="container pagehero">
+    # the heading stands over the practice area's own picture, taken from the hub so that the two never differ, and beneath it
+    # the principal, who oversees the work whichever lawyer does it
+    meta = "".join("<span>%s</span>" % s for s in c["meta"] + [RATED])
+    pic = re.search(r'      <div class="masthead__pic">.*?</div>\n', hub, re.S).group(0)
+    out.append('''    <section class="masthead">
+%s      <div class="container pagehero">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           %s
@@ -140,35 +158,43 @@ def main(path, outdir=None):
           %s
           <span>%s</span>
         </nav>
-        <span class="eyebrow-light eyebrow-light--repeat">%s</span>
         <h1 class="pagehero__title">%s</h1>
         <p class="pagehero__lead">%s</p>
         <div class="pagehero__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            %s
-            Call (03) 9125 8355
-          </a>
-          <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
-          <div class="pagehero__who">
-            <picture><source type="image/webp" srcset="assets/principal-portrait-240.webp"><img src="assets/principal-portrait-240.jpg" alt="Spencer Alexander" width="52" height="52"></picture>
-            <span><strong>Spencer Alexander</strong> Principal, overseeing every matter</span>
-          </div>
+          <a class="btn btn--primary" href="tel:+61391258355">Call (03) 9125 8355</a>
+          <a class="btn btn--outline" href="/contact#enquiry">Send an enquiry</a>
         </div>
-        <div class="pagehero__meta">%s</div>
       </div>
     </section>
-''' % (CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"], c["hub_label"],
-       c["h1"].replace("Box Hill", '<span class="nowrap">Box Hill</span>'), c["lead"], PHONE, meta))
+
+    <section class="overseer">
+      <picture><source type="image/webp" srcset="assets/principal-small.webp"><img src="assets/principal-small.jpg" alt="Spencer Alexander" width="240" height="300"></picture>
+      <p class="overseer__name">Spencer Alexander</p>
+      <p class="overseer__role">The principal, who reads every piece of advice, every agreement and every court document before it leaves the firm.</p>
+      <div class="offices__more">%s</div>
+    </section>
+''' % (pic, CHEVRON, c["hub"], c["hub_label"], CHEVRON, c["crumb"],
+       # every one of these headings breaks in the same place, before the words that say where the firm is
+       re.sub(r"^(.*) in Box Hill, Melbourne$", r'<span class="whole">\1</span> <span class="whole nowrap">in Box Hill, Melbourne</span>', c["h1"]), c["lead"], meta))
 
     # main column
-    body = ['    <section class="section section--page">\n      <div class="container hub">\n        <div class="hub__main">\n']
+    body = ['\n    <section class="section section--page">\n      <div class="container hub">\n        <div class="hub__main">\n']
     if c.get("urgent"):
-        body.append('''          <div class="reach reach--urgent" style="margin-top:0;margin-bottom:clamp(24px,3vw,32px);">
-            <span class="reach__mark" aria-hidden="true">!</span>
-            <span class="reach__text"><strong>%s</strong> %s</span>
-            <a href="tel:+61391258355">Call (03) 9125 8355 &rarr;</a>
+        body.append('''          <div class="reach reach--urgent">
+            %s
+            <a href="tel:+61391258355">Call (03) 9125 8355</a>
           </div>
-''' % (c["urgent"]["strong"], c["urgent"]["text"]))
+''' % urgent_words(c["urgent"]))
+    # words for a visitor on whom a time limit is already running, such as a company served with a demand, stand straight beneath it
+    if c.get("served"):
+        v = c["served"]
+        body.append('''          <div class="section-head svc-head" id="%s">
+            <span class="sa-eyebrow">%s</span>
+            <h2 class="h2">%s</h2>
+          </div>
+          <div class="prose">
+%s          </div>
+''' % (v["id"], v["eyebrow"], v["h2"], "".join("            <p>%s</p>\n" % p for p in v["paras"])))
     # The summary ends by saying who published it, when, and the legislation its statements rest on, so that
     # it can be quoted alone. The names are the page's own Sources, and the line is written here from the page's
     # date and "sources" under "brief" in the content file, each of which must be in the page's Sources line.
@@ -182,61 +208,73 @@ def main(path, outdir=None):
     # the year and the jurisdiction stay on the same line as the last word of the title
     held = [re.sub(r" (\d{4}) \((Vic|Cth)\)$", r"&nbsp;\1&nbsp;(\2)", a) for a in named]
     listed = held[0] if len(held) == 1 else ", ".join(held[:-1]) + " and " + held[-1]
-    by = ('Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. Legislation: %s.'
-          % (date, long_date, listed))
+    # the largest words say something useful, and the sentence that names the firm and its work stands small beneath them
+    by = ('%s Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. Legislation: %s.'
+          % (c["brief"]["entity"], date, long_date, listed))
     body.append('          <div class="brief">\n            <span class="brief__k">In brief</span>\n            <p>%s</p>\n            <ul>\n%s            </ul>\n            <p class="brief__by">%s</p>\n          </div>\n'
-                % (c["brief"]["entity"], "".join("              <li>%s</li>\n" % b for b in c["brief"]["bullets"]), by))
+                % (c["brief"]["say"], "".join("              <li>%s</li>\n" % b for b in c["brief"]["bullets"]), by))
     for i, sec in enumerate(c["sections"]):
         body.append('''
           <div class="section-head svc-head"%s>
-            <hr class="sa-rule">
             <span class="sa-eyebrow">%s</span>
             <h2 class="h2">%s</h2>
           </div>
 ''' % (' id="%s"' % sec["id"] if sec.get("id") else "", sec["eyebrow"], sec["h2"]))
         if sec.get("items"):
             body.append('          <div class="svc-grid">\n%s          </div>\n' % "".join(
-                '            <div class="svc">\n              <h3 class="svc__title">%s</h3>\n              <p>%s</p>\n            </div>\n' % (it["t"], it["p"]) for it in sec["items"]))
+                '            <div class="svc"%s>\n              <h3 class="svc__title">%s</h3>\n              <p>%s</p>\n            </div>\n' % (' id="%s"' % it["id"] if it.get("id") else "", it["t"], it["p"]) for it in sec["items"]))
         if sec.get("paras"):
             body.append('          <div class="prose">\n%s          </div>\n' % "".join("            <p>%s</p>\n" % p for p in sec["paras"]))
-    body.append("        </div>\n\n        <aside class=\"rail\" aria-label=\"Talk to a lawyer\">\n          %s\n" % rail_call)
     if c.get("rail_quiet"):
         q = c["rail_quiet"]
-        links = "".join('\n            <a class="card-link" href="%s"%s>%s %s</a>' % (l["href"], ' style="margin-top:10px;"' if j else "", l["label"], ARROW) for j, l in enumerate(q["links"]))
-        body.append('          <div class="rail-card rail-card--quiet">\n            <div class="rail-card__t">%s</div>\n            <p class="rail-card__d">%s</p>%s\n          </div>\n' % (q["t"], q["d"], links))
-    body.append("        </aside>\n      </div>\n    </section>\n")
+        links = "".join('\n            <a class="more" href="%s">%s</a>' % (l["href"], l["label"]) for l in q["links"])
+        body.append('\n          <div class="note">\n            <h2 class="note__t">%s</h2>\n            <p class="note__d">%s</p>\n            <p class="note__links">%s</p>\n          </div>\n' % (q["t"], q["d"], links))
+    body.append("        </div>\n      </div>\n    </section>\n")
     out += body
+
+    # a closer look at the page's own scene, in a band with nothing on it, before what to expect
+    f = "assets/dawn/" + c.get("closer", CLOSER[c["hub"]])
+    sizes, upright = "(max-width: 47.99em) 36rem, max(100vw, 52rem)", "(max-width: 30em) and (orientation: portrait)"
+    if c.get("closer") != "none":      # a page a person reads in danger goes straight on to what happens next
+        out.append('''
+    <div class="sunup sunup--near"><picture><source media="%s" type="image/avif" srcset="%s-phone.avif" width="1200" height="750"><source media="%s" type="image/webp" srcset="%s-phone.webp" width="1200" height="750"><source type="image/avif" srcset="%s" sizes="%s"><source type="image/webp" srcset="%s" sizes="%s"><img src="%s-1200.jpg" alt="" width="2400" height="816" loading="lazy" decoding="async"></picture></div>
+''' % (upright, f, upright, f, ", ".join("%s-%d.avif %dw" % (f, w, w) for w in (1200, 1800, 2400, 3200)), sizes,
+           ", ".join("%s-%d.webp %dw" % (f, w, w) for w in (1200, 2400)), sizes, f))
 
     # process and fee note
     steps = "".join('''            <div class="step">
               <span class="step__n">%d</span>
-              <div class="step__t">%s</div>
+              <h3 class="step__t">%s</h3>
               <div class="step__d">%s</div>
             </div>
 ''' % (i + 1, s["t"], s["d"]) for i, s in enumerate(c["process"]["steps"]))
+    # the fee note: one paragraph, or, where it has several parts, a ruled row for each, so a careful reader finds theirs
+    if c["fee"].get("rows"):
+        fee_note = '<dl class="fee-rows">\n%s            </dl>' % "".join(
+            "              <div><dt>%s</dt><dd>%s</dd></div>\n" % (k, v) for k, v in c["fee"]["rows"])
+    else:
+        fee_note = '<p class="fee-note__d%s">%s</p>' % (" fee-note__d--long" if len(re.sub("<[^>]+>", "", c["fee"]["p"]).split()) > 60 else "", c["fee"]["p"])
     out.append('''
     <section class="section section--sunken">
       <div class="container">
         <div class="section-head">
-          <hr class="sa-rule">
           <span class="sa-eyebrow">%s</span>
           <h2 class="h2">%s</h2>
         </div>
         <div class="steps process-row">
 %s        </div>
         <div class="fee-note">
-          %s
           <div>
             <h3 class="fee-note__t">%s</h3>
-            <p class="fee-note__d">%s</p>
+            %s
           </div>
         </div>
       </div>
     </section>
-''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, fee_icon, c["fee"]["t"], c["fee"]["p"]))
+''' % (c["process"]["eyebrow"], c["process"]["h2"], steps, c["fee"]["t"], fee_note))
 
     # related reading and questions
-    rel = "".join('            <a class="related__link" href="%s">%s %s</a>\n' % (r["href"], r["label"], ARROW) for r in c["related"])
+    rel = "".join('            <a class="related__link" href="%s">%s</a>\n' % (r["href"], r["label"]) for r in c["related"])
     qs = "".join('''          <details class="faq-item">
             <summary class="faq-q">%s<span class="faq-q__ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></summary>
             <div class="faq-a"><p>%s</p></div>
@@ -244,7 +282,7 @@ def main(path, outdir=None):
 ''' % (q["q"], q["a"]) for q in c["faqs"])
     sources = ""
     if c.get("sources"):
-        sources = '        <p class="article-sources" style="margin-top:28px;font-size:var(--text-sm);color:var(--text-subtle);">Sources: %s</p>\n' % c["sources"]
+        sources = '        <p class="article-sources">Sources: %s</p>\n' % c["sources"]
     out.append('''
     <section class="section section--page">
       <div class="container">
@@ -255,41 +293,33 @@ def main(path, outdir=None):
         </div>
 
         <div class="section-head">
-          <hr class="sa-rule">
-          <span class="sa-eyebrow">Good to know</span>
           <h2 class="h2">%s</h2>
         </div>
         <div class="faq-grid">
 %s        </div>
-        <a class="faq-more" href="/faq">More questions answered on our FAQ page %s</a>
-%s        <p class="page-close" style="margin-top:28px;font-size:var(--text-sm);color:var(--text-subtle);">Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. This page reflects the law applying in Victoria as at %s. It is general information only, not legal advice, and does not take your circumstances into account.</p>
+        <a class="faq-more" href="/faq">More questions answered on our FAQ page</a>
+%s        <p class="page-close">Published by Spencer Alexander, Principal, and updated on <time datetime="%s">%s</time>. This page reflects the law applying in Victoria as at %s. It is general information only, not legal advice, and does not take your circumstances into account.</p>
       </div>
     </section>
-''' % (rel, c["faq_h2"], qs, ARROW, sources, date, long_date, month))
+''' % (rel, c["faq_h2"], qs, sources, date, long_date, month))
 
-    # the closing band says how soon an enquiry is answered, and that the first call is free where its lead does not
-    promise = "Enquiries are answered within one business day."
-    if "first call is free" not in c["cta"]["lead"]:
-        promise = "Your first call is free, and you speak with a lawyer. " + promise
+    # every page closes in the same words the front page does, with its own sentence for the visitor it is written for, over the
+    # scene it opened on, now in the morning
+    safe = ('\n        <p class="close__safe">If it is not safe for us to email you or leave a message, the enquiry form lets you '
+            'say so, and we reply only in the way you tell us is safe.%s</p>' % ("" if "does not clear your browsing history" in json.dumps(c) else
+            " The Quick exit button leaves this site at once, though it does not clear your browsing history.")) if c["cta"].get("safe") else ""
     out.append('''
-    <section class="field-wine cta">
-      <div class="container container--lg">
-        <span class="eyebrow-light">%s</span>
-        <h2 class="cta__title">%s</h2>
-        <p class="cta__lead">%s</p>
-        <div class="cta__actions">
-          <a class="btn btn--accent btn--lg" href="tel:+61391258355">
-            %s
-            Call (03) 9125 8355
-          </a>
-          <a class="btn btn--ghost btn--lg" href="/contact#enquiry">Send an enquiry</a>
-        </div>
-        <div class="cta__meta">%s</div>
+    <section class="close" aria-labelledby="close-h">
+      <div class="axis">
+        <h2 class="h2" id="close-h">Enquiries</h2>
+        <p class="lead">%s</p>
+        <p class="close__num"><a class="close__call" href="tel:+61391258355" aria-label="Call (03) 9125 8355">(03) 9125 8355</a></p>
+        <p><a class="btn btn--outline" href="/contact#enquiry">Send an enquiry</a></p>%s
       </div>
-    </section>
+%s    </section>
   </main>
 
-''' % (c["cta"]["eyebrow"], c["cta"]["title"], c["cta"]["lead"], PHONE, promise))
+''' % (c["cta"]["lead"], safe, re.search(r'      <div class="close__city">.*?</div>\n', hub, re.S).group(0)))
     out.append(tail)
     page = "".join(out)
     open(os.path.join(outdir or ROOT, slug + ".html"), "w", encoding="utf-8").write(page)

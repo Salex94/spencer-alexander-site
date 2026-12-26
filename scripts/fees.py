@@ -19,12 +19,25 @@ from them.
     python3 scripts/fees.py stamp YYYY-MM-DD --since REF  the same for every page whose own words changed since a
                                                 git ref; a page that differs only in its header, footer, rail
                                                 cards, version keys or dates is left alone
+    python3 scripts/fees.py lastmod YYYY-MM-DD FILE...   move only the sitemap date of the named pages, for an article
+                                                or a checklist whose words about the firm changed and whose law
+                                                was not read again
     python3 scripts/fees.py snapshot            record every sentence that quotes a fee or charge, after reading
                                                 each new or changed one against playbooks/fees.json
     python3 scripts/fees.py use FILE [YYYY-MM-DD]   put a list of totals, {"totals": {fee id: total}}, into the
                                                 source and apply it
     python3 scripts/fees.py where [id]          list every place each fee and charge is quoted
     python3 scripts/fees.py table               print the schedule
+
+Prices are withheld. From the day playbooks/fees.json carries "prices": "withheld", the site does not give the firm's
+own fees. The source then holds each piece of fixed fee work by name, scope and terms, and no amount, and the schedule
+is kept privately. fees.html explains how the firm charges, and the only figures it carries are in the table of what
+the courts and ASIC charge, which this script still writes, dates and checks. check then fails any dollar figure
+beside words about what the firm charges, any amount in words, any price or priceRange in markup, any part of a page
+that only a price fills, the sentence that dates the firm's fees, and any promise of a published price, in every
+page, the article template, llms.txt, feed.xml, the contact card and the service content files. use is refused. The
+yearly change of the court and ASIC charges is made exactly as before, with apply. What follows about prices describes
+the tool while prices are published, which is how it works again if the commit that withheld them is reverted.
 
 Only Spencer changes a price. To change one: edit "total" (and "from" or "scope" if they
 change) in playbooks/fees.json, run apply with the Melbourne date of the change, read the
@@ -48,7 +61,7 @@ each against playbooks/fees.json, then run snapshot. That is what catches two fe
 for another court, and a worked total that no longer adds up, none of which the nearness rule below can see. A change
 of price through apply needs no new snapshot, because the record holds the fee and not the amount.
 
-How a quoted amount is tied to its fee. An amount such as $495 belongs to several fees, so
+How a quoted amount is tied to its fee. An amount such as $1,234 may belong to several fees, so
 a bare figure is never trusted. A sentence on record keeps the tie the record gives each of
 its figures, whatever the amounts become, so two fees that come to share an amount are never
 confused. A sentence that is not yet on record is tied by nearness: the script takes the
@@ -56,7 +69,7 @@ sentence around the figure, then the paragraph, and looks for the phrases in "te
 fees and charges that carry that amount, and passes the figure only when one of them is
 named. check reports such a sentence until it has been read and recorded with snapshot.
 The words that tell a reader which fee a figure belongs to are often outside its sentence, as
-in "Each is $495 including GST." or an answer under the question How much does a divorce
+in "Each is $1,234 including GST." or an answer under the question How much does a divorce
 cost?, so the record holds the paragraph and the heading or question with every sentence, and
 a change to either is a change to the sentence and it is read again.
 
@@ -95,7 +108,23 @@ STILL = []           # (fee id, file, sentence) for each sentence a change of ki
 
 
 def load():
-    return json.load(open(SOURCE, encoding="utf-8"))
+    data = json.load(open(SOURCE, encoding="utf-8"))
+    for f in data.get("fees", []):
+        lacks = [k for k in ("id", "name", "terms") if not f.get(k)]
+        if data.get("prices") == "withheld":
+            f.setdefault("from", False)      # a fee with no price has no kind either, and check refuses one with a total
+        else:
+            lacks += [k for k in ("total", "from", "scope") if k not in f]
+        if lacks:
+            sys.exit("STOPPED, nothing read or written. The fee %r in playbooks/fees.json has no %s."
+                     % (f.get("id") or f.get("name") or "without an id", " and no ".join(lacks)))
+    return data
+
+
+def withheld(data):
+    """True while the firm's own fees are not published. playbooks/fees.json then holds each fee's name, scope and
+    terms and no amount, and no page, description, markup, feed item or llms.txt line may give one."""
+    return data.get("prices") == "withheld"
 
 
 def money(n):
@@ -103,7 +132,7 @@ def money(n):
 
 
 def amount_text(value):
-    """$1,980 for a whole number of dollars and $2,538.70 where there are cents."""
+    """$1,234 for a whole number of dollars and $1,234.50 where there are cents."""
     v = Decimal(str(value))
     return "${:,.0f}".format(v) if v == v.to_integral() else "${:,.2f}".format(v)
 
@@ -230,8 +259,7 @@ def charges_block(data):
     src = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
     return ('<div class="charges-block"><table class="charges"><caption>Court and government charges from %s</caption>'
             '<thead><tr><th scope="col">Charge</th><th scope="col">Amount</th></tr></thead>%s</table>'
-            '<p class="charges__source">Read on %s from %s. These charges are set by regulation, not by us, '
-            'and usually change on 1 July.</p></div>'
+            '<p class="charges__source">Read on %s from %s.</p></div>'
             % (long_date(ch["valid_from"]), "".join(bodies), long_date(ch["read"]), src))
 
 
@@ -283,6 +311,16 @@ def published_since():
 
 
 def render_fees_page(data, text):
+    if withheld(data):
+        # the page explains how the firm charges and gives no amount of its own; only the table of what the courts and
+        # ASIC charge is generated, and none of the parts that carry a price may be there
+        left = [name for name, rx in (("a fee row", ROW_RX), ("the OfferCatalog", CAT_RX), ("the hero prices", STRIP_RX),
+                                      ("the list of every fee", GLANCE_RX)) if rx.search(text)]
+        if left:
+            raise SystemExit("fees.html still carries %s while prices are withheld" % ", ".join(left))
+        if not CHARGES_RX.search(text):
+            raise SystemExit("fees.html has lost the table of court and government charges")
+        return CHARGES_RX.sub(lambda m: charges_block(data), text, count=1)
     by_id = {f["id"]: f for f in data["fees"]}
     seen = []
 
@@ -315,7 +353,9 @@ def things(data, fee_amounts=None, charge_amounts=None):
     which gives the schedule as it stood before an edit."""
     out = {}
     for f in data["fees"]:
-        total, frm = (fee_amounts or {}).get(f["id"], (f["total"], f["from"]))
+        total, frm = (fee_amounts or {}).get(f["id"], (f.get("total"), f["from"]))
+        if total is None:
+            continue                                   # withheld: no figure on the site can stand for it
         out[f["id"]] = {"amount": money(total), "value": Decimal(total), "terms": f["terms"], "kind": "fee", "from": frm}
     for it in data.get("charges", {}).get("items", []):
         text = (charge_amounts or {}).get(it["id"], amount_text(it["amount"]))
@@ -431,7 +471,7 @@ def pick(all_things, cands, sent, sent_at, block, block_at):
 
 
 def beside(terms, sent, at, n):
-    """True where a fee is named right beside the figure, as in "a single will is $495" or "$495 for a single
+    """True where a fee is named right beside the figure, as in "a single will is $1,234" or "$1,234 for a single
     will": the figure is that fee's own, whatever else the sentence goes on to name."""
     for term in terms:
         for m in re.finditer(term, sent):
@@ -476,7 +516,7 @@ def scan(data, all_things, path, text):
             continue
         tid, rivals, scope = pick(all_things, cands, sent, sat, block, bat)
         if tid is not None and rivals:
-            # "a will and a power of attorney are each $495": several fees at this amount are named, there are
+            # "a will and a power of attorney are each $1,234": several fees at this amount are named, there are
             # fewer such figures than fees, and the words say the figure is shared. Without those words the
             # nearest name wins, as before, because a fee is often named only in passing.
             if (len(re.findall(re.escape(shown) + r"(?!\d|,\d)", scope)) < len(rivals)
@@ -509,8 +549,8 @@ FROM_RX = re.compile(r"(?:\bfrom|\bstarts? at|\bstarting (?:at|from)|\bat least|
 
 
 def says_from(sent, at):
-    """True where the words right before the figure at an offset say it is a starting price, as in from $1,095
-    or starts at $1,095. From anywhere else in the sentence does not count."""
+    """True where the words right before the figure at an offset say it is a starting price, as in from $1,234
+    or starts at $1,234. From anywhere else in the sentence does not count."""
     return bool(FROM_RX.search(sent[:at]))
 
 
@@ -712,16 +752,35 @@ def all_renditions(data, all_things=None, since=None, keep=None):
     return out
 
 
+def note_kinds(content_path):
+    """What each dollar figure in a service page's fee note is, as answer_kinds gives it for an answer. The builder
+    opens the note with the sentence that dates the firm's fees only where one of the figures is the firm's fee."""
+    text = open(content_path, encoding="utf-8").read()
+    kind_at = figure_kinds(content_path, text)
+    # the note is one paragraph, "p", or labelled rows, "rows"; either way it is everything inside the braces
+    m = re.search(r'"fee":\s*\{((?:[^{}"]|"(?:[^"\\]|\\.)*")*)\}', text)
+    return [kind_at.get(m.start(1) + f.start()) for f in AMOUNT.finditer(m.group(1))] if m else []
+
+
 def answer_kinds(content_path):
     """For a service page's content file, one list for each of its answers, in order, giving what each dollar
     figure in the answer is: "fee", "charge", "derived" for a total worked from a charge, or None. A sentence on
     record gives the record's tie, so a court charge that comes to equal one of the firm's fees is still told
     from it; a sentence that is not yet on record is read by nearness. The page builder places the dated fee
     sentence by this."""
+    text = open(content_path, encoding="utf-8").read()
+    kind_at = figure_kinds(content_path, text)
+    out = []
+    for m in re.finditer(r'"q":\s*"(?:[^"\\]|\\.)*",\s*"a":\s*"((?:[^"\\]|\\.)*)"', text):
+        out.append([kind_at.get(m.start(1) + f.start()) for f in AMOUNT.finditer(m.group(1))])
+    return out
+
+
+def figure_kinds(content_path, text):
+    """{offset: "fee", "charge" or "derived"} for every figure in a content file, by the record where it can."""
     data = load()
     all_things = things(data)
     since = long_date(data["charges"]["valid_from"]) if data.get("charges") else None
-    text = open(content_path, encoding="utf-8").read()
     index, _ = record_index(read_record(), all_things, since)
     pool = {k: list(v) for k, v in index.get(rel(content_path), {}).items()}
     kind_at = {}
@@ -738,10 +797,7 @@ def answer_kinds(content_path):
                 kind_at[m.start()] = "fee" if kinds == {"fee"} else "charge"
             elif note == "before-gst":
                 kind_at[m.start()] = "fee"
-    out = []
-    for m in re.finditer(r'"q":\s*"(?:[^"\\]|\\.)*",\s*"a":\s*"((?:[^"\\]|\\.)*)"', text):
-        out.append([kind_at.get(m.start(1) + f.start()) for f in AMOUNT.finditer(m.group(1))])
-    return out
+    return kind_at
 
 
 def show(template, all_things):
@@ -971,6 +1027,10 @@ def markup_prices(data):
                 node = node.get("offers", []) if isinstance(node, dict) else []
             for name, key, value in priced(node):
                 fee = offer_fee(data, name) if name else None
+                if withheld(data):
+                    out.append("%s: the markup gives a %s under %s while the firm's prices are withheld"
+                               % (rel(path), key, repr(name) if name else "no name"))
+                    continue
                 try:
                     amount = Decimal(str(value))
                 except Exception:
@@ -991,7 +1051,15 @@ def bad_totals(data):
     """Each fee's total is a whole number of dollars from the minimum to the ceiling."""
     out = []
     low, high = data.get("minimum", 0), data.get("maximum")
+    if withheld(data):
+        out += ["playbooks/fees.json is marked withheld and still holds a %s for %s: no amount the firm charges is kept "
+                "in this public repository while prices are withheld" % (k, f["id"]) for f in data["fees"] for k in ("total", "price") if k in f]
+        out += ["playbooks/fees.json is marked withheld and still holds a %s" % k for k in ("minimum", "maximum") if k in data]
+        return out
     for f in data["fees"]:
+        if "total" not in f:
+            out.append("%s has no total, and prices are published" % f["id"])
+            continue
         t = f["total"]
         if isinstance(t, bool) or not isinstance(t, int):
             out.append("%s has a total of %r. A total is a whole number of dollars including GST, written as a number "
@@ -1054,12 +1122,72 @@ def charge_before(answer, data):
     m = DATED_PLAIN_RX.search(answer)
     if not m:
         return None
-    ours = {money(f["total"]) for f in data["fees"]}
+    ours = {money(f["total"]) for f in data["fees"] if "total" in f}
     theirs = {amount_text(it["amount"]) for it in data.get("charges", {}).get("items", []) if Decimal(str(it["amount"]))}
     for fig in AMOUNT.finditer(answer[:m.start()]):
         if strip00(fig.group(0)) in theirs and strip00(fig.group(0)) not in ours:
             return fig.group(0)
     return None
+
+
+# Words that make a sentence one about what the firm itself charges. A court's or ASIC's charge is given in a
+# sentence of its own, so while prices are withheld a figure beside any of these words is the firm's fee.
+OURS_RX = re.compile(r"\bour (?:own |fixed |minimum |hourly |usual |total |starting |legal |professional |probate |administration )*"
+                     r"(?:fees?|prices?|rates?|charges?|costs?)\b(?! page)|\bwe (?:charge|quote|do (?:it|this|that) for)\b"
+                     r"|\bfixed (?:fees?|prices?)\b|\bminimum fee\b|\b(?:plus|including|excluding|inclusive of|exclusive of|inc\.?|incl\.?|ex\.?) gst\b"
+                     r"|\bper (?:person|party|hour|couple)\b|\ban hour\b|\bhourly\b|\blawyer'?s time\b", re.I)
+_NUM = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|"
+        r"eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)")
+IN_WORDS_RX = re.compile(r"\b%s(?:[ -]%s)? (?:hundred|thousand)\b[^.<]{0,60}\bdollars\b|\b\d[\d,]*(?:\.\d\d)? (?:plus|including|excluding|inc\.?|ex\.?) GST\b"
+                         % (_NUM, _NUM), re.I)
+# The site must not send a reader to a price that is no longer there.
+PROMISE_RX = re.compile(r"\bpublish(?:es|ed|ing)?\b(?: \w+){0,4} (?:fixed )?(?:fees?|prices?)\b(?! for publishing)"
+                        r"|\b(?:fixed )?(?:fees?|prices?) (?:is|are|was|were) (?:published|listed|shown|set out in full)\b"
+                        r"|\b(?:fees?|prices?) (?:published|listed|shown) on\b|\b(?:fee|price) list\b(?! since)"
+                        r"|\bfees page (?:lists|gives|shows|publishes|quotes|carries|says)\b|\bevery (?:fee|price) at a glance\b"
+                        r"|\b(?:listed|published) (?:fees?|prices?)\b|\bsee (?:our|the) prices\b|\ball prices are\b"
+                        r"|\b(?:fees?|prices?)\b[^.]{0,60}\b(?:is|are) on (?:our|the) fees page\b"
+                        # a description that ends "and our fee" promises the reader a figure the page does not give
+                        r"|\band (?:our|the firm's) (?:fixed )?fees?[.\"]|\bthe firm's fees? for\b", re.I)
+# A court or ASIC publishes a fee list of its own, and the fee for publishing the probate notice is a fee to publish.
+NOT_OURS_RX = re.compile(r"\bASIC\b|\bSupreme Court\b|\bProbate Office\b|\bCommonwealth\b|\bnotice\b|\badvertis|\bthe Court(?:'s)?\b", re.I)
+PRICED_PARTS = ('class="fee__price"', 'class="fee__gst"', "pagehero__prices", 'class="fee-index__price"', '"priceRange"',
+                '"OfferCatalog", "@id": "' + SITE + 'fees.html#fees"')
+
+
+def fees_given(data, all_things):
+    """While prices are withheld: every way a page, a description, markup, a feed item, llms.txt, a content file, the
+    contact card or the article template could still give one of the firm's fees, or send a reader to one. The check
+    of figures already fails any amount that is not a court or ASIC charge or a threshold listed in the source; this
+    fails a charge or a threshold used for the firm's own fee, an amount in words, the parts of a page that only a
+    price fills, and a promise of a published price."""
+    out = []
+    template = os.path.join(ROOT, "_article-template.html")
+    extra = [template] if os.path.exists(template) else []
+    for path in files() + extra + sorted(glob.glob(os.path.join(ROOT, "assets", "*.vcf"))):
+        text = open(path, encoding="utf-8", errors="replace").read()
+
+        def at(pos):
+            return "%s:%d" % (rel(path), text.count("\n", 0, pos) + 1)
+        if ASAT_RX.search(text) or "These are the fees of Spencer Alexander Lawyers" in text:
+            out.append("%s carries the sentence that dates the firm's published fees" % rel(path))
+        for bit in PRICED_PARTS:
+            if bit in text:
+                out.append("%s carries %s, which only a published price fills" % (rel(path), bit))
+        for m in IN_WORDS_RX.finditer(text):
+            out.append("%s an amount in words, or a number beside GST: %s" % (at(m.start()), m.group(0)))
+        words = html.unescape(re.sub(r"<[^>]+>", lambda m: " " * len(m.group(0)), text))
+        for m in PROMISE_RX.finditer(words):
+            a_ = max(words.rfind(". ", 0, m.start()), words.rfind("\n", 0, m.start()), words.rfind('"', 0, m.start())) + 1
+            ends = [i for i in (words.find(". ", m.end()), words.find("\n", m.end()), words.find('"', m.end())) if i > 0]
+            sent = " ".join(words[a_:min(ends) if ends else m.end() + 80].split())
+            if not NOT_OURS_RX.search(sent):
+                out.append("%s promises a published price: %s" % (at(m.start()), sent[:160]))
+        for sent, marks, block in sentences(data, all_things, path, text).values():
+            if OURS_RX.search(sent):
+                out.append("%s a figure stands in a sentence about what the firm charges, and a court's or ASIC's charge "
+                           "is given in a sentence of its own: %s" % (at(marks[0][1].start()), sent[:160]))
+    return out
 
 
 def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True):
@@ -1079,7 +1207,7 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
     try:
         if render_fees_page(data, ft) != ft:
             shown = published_schedule()
-            diff = [f["id"] for f in data["fees"] if shown.get(f["id"]) != (f["total"], f["from"])]
+            diff = [f["id"] for f in data["fees"] if shown.get(f["id"]) != ((f["total"], f["from"]) if "total" in f else None)]
             problems.append("fees.html differs from what playbooks/fees.json generates%s: run scripts/fees.py apply"
                             % ((" (" + ", ".join(diff[:4]) + ")") if diff else ""))
     except SystemExit as e:
@@ -1091,7 +1219,12 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
     node = re.search(r'"@type": "WebPage".*?"dateModified": "(\d{4}-\d{2}-\d{2})"', ft)
     smap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     lmod = re.search(r"<loc>%sfees\.html</loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>" % re.escape(SITE), smap)
-    if not (asat and node and lmod):
+    if withheld(data):
+        if not (node and lmod) or node.group(1) != lmod.group(1):
+            problems.append("fees.html dates disagree: the WebPage node says %s and the sitemap %s: run scripts/fees.py stamp"
+                            % (node and node.group(1), lmod and lmod.group(1)))
+        problems += fees_given(data, all_things)
+    elif not (asat and node and lmod):
         problems.append("fees.html must say whose fees these are and the day they were confirmed in the words that "
                         "open its lead, with the same day in a WebPage node, and the sitemap must list the page")
     elif (not (asat.group(1) == node.group(1) == lmod.group(1)) or any(e[1] != asat.group(1) or e[3] != long_date(e[1]) for e in every)):
@@ -1129,6 +1262,8 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
                 problems.append("%s: playbooks/fees.json lists %r under dated_answers as an answer about cost that "
                                 "ends with the firm's dated sentence, and no question on the page reads so. If the "
                                 "question was reworded, change the list in the same commit" % (base, q_))
+            elif withheld(data):
+                continue                               # the list waits for the day prices are published again
             elif DATED_PLAIN_RX.search(a_) and charge_before(a_, data):
                 problems.append("%s: in the answer to %r a court or ASIC charge (%s) stands before the firm's dated "
                                 "sentence, which then reads as if it covered the charge. Give the firm's fees first, "
@@ -1140,7 +1275,7 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
                                 "any court or ASIC charge, in the page and in its markup, and run scripts/fees.py "
                                 "stamp with the day and the page" % (base, q_))
         if base in ("faq.html", "family-law.html", "wills-and-estates.html", "commercial-law.html"):
-            fee_amounts = {money(f_["total"]) for f_ in data["fees"]}
+            fee_amounts = {money(f_["total"]) for f_ in data["fees"] if "total" in f_}
             for q_, a_ in re.findall(r'"name":\s*"(How much[^"]*)",\s*"acceptedAnswer":\s*\{\s*"@type":\s*"Answer",\s*"text":\s*"((?:[^"\\]|\\.)*)"', page):
                 if set(AMOUNT.findall(a_)) & fee_amounts and not DATED_PLAIN_RX.search(a_):
                     problems.append("%s: the answer to %r quotes one of the firm's fees and does not carry the firm's "
@@ -1201,6 +1336,9 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
     index, unreadable = record_index(recorded, all_things, since_now)
     fresh, gone = [], []
     for name, t in unreadable:
+        if withheld(data):
+            gone.append((name, t))                     # it names a fee that has no amount now, so no page can quote it
+            continue
         problems.append("%s: on record, and one figure in it now stands for fees or charges that differ, so the "
                         "sentence needs rewording: %s" % (name, t))
     for path in files():
@@ -1261,11 +1399,11 @@ def check(data=None, quiet=False, with_renditions=True, strict=True, kinds=True)
                     line = text.count("\n", 0, m.start()) + 1
                     if f is None:
                         problems.append("%s:%d Offer %r is not a fee in the source" % (rel(path), line, m.group(2)))
-                    elif int(m.group(3)) != f["total"]:
+                    elif int(m.group(3)) != f.get("total"):
                         problems.append("%s:%d Offer %r shows %s, the source says %s"
-                                        % (rel(path), line, m.group(2), m.group(3), f["total"]))
+                                        % (rel(path), line, m.group(2), m.group(3), f.get("total", "nothing, because prices are withheld")))
     # 5a. every price in a page's markup is one of the firm's fees, wherever it sits in its Offer
-    totals = {str(f["total"]) for f in data["fees"]}
+    totals = {str(f["total"]) for f in data["fees"] if "total" in f}
     for path in files():
         if not path.endswith(".html"):
             continue
@@ -1347,6 +1485,8 @@ def stamp(path, text, date, law_read=False):
     short = "%d %s %d" % (d, MONTHS[mo - 1][:3], y)
     base = os.path.basename(path)
     if path.endswith(".json"):
+        if law_read:
+            text = re.sub(r'("law_month":\s*")\d{4}-\d{2}(")', r"\g<1>%s\2" % date[:7], text, count=1)
         return re.sub(r'("date":\s*")\d{4}-\d{2}-\d{2}(")', r"\g<1>%s\2" % date, text, count=1)
     if not path.endswith(".html"):
         return text
@@ -1444,6 +1584,8 @@ def law_months(paths, date):
     for path in paths:
         page = path
         if path.endswith(".json"):
+            if re.search(r'"law_month":\s*"\d{4}-\d{2}"', open(path, encoding="utf-8").read()):
+                continue                               # the day and the month its law was read are two statements
             page = os.path.join(ROOT, os.path.basename(path)[:-5] + ".html")
         if os.path.exists(page) and os.path.basename(page) not in HUBS:
             m = CURRENCY_RX.search(open(page, encoding="utf-8").read())
@@ -1500,6 +1642,20 @@ def refuse_backwards(paths, date):
     if later:
         raise Stop("STOPPED, nothing written. A page's date never moves backwards, and these are already dated later "
                    "than %s:\n  %s" % (date, "\n  ".join(sorted(set(later))[:12])))
+
+
+def seen_files(date, names):
+    """Move only the sitemap's date for the named pages, and the date in llms.txt. This is for an article or a
+    checklist whose words about the firm changed while its statements of law were not read again: a crawler is told
+    the page changed, and the page keeps saying, truthfully, the month its law was read."""
+    real_date(date)
+    unknown = [n for n in names if not (n.endswith(".html") and os.path.exists(os.path.join(ROOT, n)))]
+    if unknown or not names:
+        raise Stop("STOPPED, nothing written. Give each page by its file name. No such page: %s" % (", ".join(unknown) or "none was given"))
+    refuse_backwards([os.path.join(ROOT, n) for n in names], date)
+    move_listing_dates(sorted(set(names)), date)
+    print("sitemap dates moved to %s on %d pages" % (date, len(set(names))))
+    return 0
 
 
 def stamp_files(date, names, law_read=False, named=True):
@@ -1581,7 +1737,7 @@ def apply(date=None, law_read=False):
         return 2
     new = things(data)
     old = things(data, published_schedule(), published_charges())
-    changed = {tid for tid in new if old[tid]["amount"] != new[tid]["amount"] or old[tid]["from"] != new[tid]["from"]}
+    changed = {tid for tid in new if tid in old and (old[tid]["amount"] != new[tid]["amount"] or old[tid]["from"] != new[tid]["from"])}
     old_since = published_since()
     new_since = long_date(ch["valid_from"]) if ch else None
     moving = bool(changed) or old_since != new_since
@@ -1735,6 +1891,9 @@ def where(only=None):
 def table():
     data = load()
     for f in data["fees"]:
+        if "total" not in f:
+            print("%-52s withheld" % f["name"])
+            continue
         print("%-52s %s%-8s %s plus GST" % (f["name"], "from " if f["from"] else "     ", money(f["total"]),
                                              before_gst(f["total"])))
     ch = data.get("charges")
@@ -1759,6 +1918,8 @@ if __name__ == "__main__":
                 raise Stop("STOPPED, nothing written. Give the git ref after --since, such as --since origin/main.")
             names, named = changed_since(names[1]), False
         sys.exit(stamp_files(sys.argv[2], names, law_read="--law-read" in sys.argv, named=named))
+    elif cmd == "lastmod" and len(sys.argv) > 3:
+        sys.exit(seen_files(sys.argv[2], sys.argv[3:]))
     elif cmd == "snapshot":
         sys.exit(snapshot())
     elif cmd == "use" and len(sys.argv) > 2:
@@ -1768,16 +1929,20 @@ if __name__ == "__main__":
         except (OSError, ValueError, KeyError, TypeError):
             wanted = None
         if not isinstance(wanted, dict):
-            raise Stop('STOPPED, nothing written. %s is not a list of totals: {"totals": {"fee id": 1980}}' % sys.argv[2])
+            raise Stop('STOPPED, nothing written. %s is not a list of totals: {"totals": {"fee id": 1234}}' % sys.argv[2])
         wrong = sorted(k for k, v in wanted.items() if isinstance(v, bool) or not isinstance(v, int))
         if wrong:
             raise Stop("STOPPED, nothing written. A total is a whole number of dollars including GST, written as "
-                       "a number such as 1980. Not so: %s" % ", ".join(wrong))
+                       "a number such as 1234. Not so: %s" % ", ".join(wrong))
         source = load()
         known = {f["id"] for f in source["fees"]}
         strangers = sorted(set(wanted) - known)
         if strangers:
             raise Stop("STOPPED, nothing written. These are not fees in playbooks/fees.json: %s" % ", ".join(strangers))
+        if withheld(source):
+            raise Stop("STOPPED, nothing written. The site does not publish the firm's prices, so there is no schedule "
+                       "here to change. The schedule is kept privately. To publish prices again, on Spencer's word, "
+                       "revert the commit that withheld them, which DECISIONS.md names, and then change the amounts.")
         for f in source["fees"]:
             if f["id"] in wanted:
                 f["total"] = wanted[f["id"]]
