@@ -15,7 +15,6 @@ and add more by the procedure in CLAUDE.md, with a row for each here.
 | 1516979187457-637abb4f9353 | Wills and estates, records | A stack of old books at the edge of a table |
 | 1505691938895-1758d7feb511 | Family law, property | A sitting room with two windows and a sofa between them |
 | 1513694203232-719a280e022f | Family law, moving out | A plain room with a dark sofa, a chest of drawers, a lamp and a potted tree |
-| 1501139083538-0139583c060f | Time limits in any area | An hourglass standing on pebbles |
 | 1514395462725-fb4566210144 | Melbourne, any area | A tram passing Flinders Street Station in Melbourne, with a horse in the foreground |
 
 The first number is the file's name in `assets/photos`, and the whole of it is the photograph's address at
@@ -26,6 +25,7 @@ shared or listed in a search result. An article names that copy at the firm's ow
 
 | Photograph | Article | Alt text |
 |---|---|---|
+| 1501139083538-0139583c060f | Served with a statutory demand: what your company must do in 21 days | An hourglass standing on pebbles |
 | 1470770841072-f978cf4d019e | We agree on the children. Do we need a lawyer for consent orders? | A timber cabin at the edge of a still lake below mountains |
 | 1441974231531-c6227db76b6e | My ex will not return the children. What can I do? | A path through tall trees with light falling between them |
 | 1447752875215-b2761acb3c5d | What happens at a first meeting with a family lawyer? | A footbridge leading into a dense forest |
@@ -72,6 +72,7 @@ Every article's own photograph, each under the Unsplash licence, with its addres
 | 1556740738-b6a63e27c4df | The contracts every Victorian business should have |
 | 1475924156734-496f6cac6ec1 | What does it cost to contest a will in Victoria, and who pays? |
 | 1680612213541-6c71b18cb074 | De facto separation in Victoria: your property and parenting rights |
+| 1501139083538-0139583c060f | Served with a statutory demand: what your company must do in 21 days |
 | 1554224155-8d04cb21cd6c | Recovering unpaid debts in Victoria: from letter of demand to statutory demand |
 | 1554469384-e58fac16e23a | Directors' duties in Victoria: what every business owner must know |
 | 1454418747937-bd95bb945625 | Getting divorced in Victoria: the process, the 12-month rule and what happens next |
