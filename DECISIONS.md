@@ -13,6 +13,21 @@ Newest entries first.
 
 ---
 
+## 2026-12-29: Site accuracy and health, five pages verified, all correct
+
+The Tuesday routine under `playbooks/site-health.md`. The ledger holds 63 legal pages, the statutory demand article of
+28 Dec 2026 among them, so five pages a week. Verified: the executor not distributing article, the parenting consent
+orders article, the executor first steps checklist, the making a valid will article and the make good article, the
+oldest pages in the ledger. Every statement of law on them was read against the authorised versions that day and none
+needed correcting, so no page moved its dates. The Acts and provisions read are in each page's ledger row. Checked
+because they could have changed: the Administration and Probate Act 1958 (Vic) is still version 130, the Wills Act 1997
+(Vic) version 036 and the Retail Leases Act 2003 (Vic) version 027, none with amendments not yet in operation; the
+Family Law Act 1975 (Cth) is still compilation 101 and the Family Law Rules 2021 compilation 4, neither with
+unincorporated amendments. Not the first run of the month, so no structural audit. The faq.html Sources line queued from
+the audit of 23 Nov 2026 is still queued.
+
+---
+
 ## 2026-12-26, later the same day: the article template's closing picture
 
 A stand-in article was put through every step of `playbooks/article.md` on a private copy, once for each practice area, because
