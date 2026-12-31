@@ -1,6 +1,7 @@
 /* Spencer Alexander Lawyers: the front page's photograph, brought to life. The picture is one real photograph of Melbourne by night,
    and everything that moves is the photograph itself. As the page opens the lights of the city come on window by window while the
-   clouds pass over and the view settles, in about five seconds. After that it rests, and it leans a little towards the pointer.
+   clouds pass over and the view settles, in about four seconds. Then the film begins, in film.js. It puts the lights out, and at its
+   end they come on again beneath the firm's name. Whenever the city is on the screen it leans a little towards the pointer.
    It is drawn by the visitor's own graphics card, with no library, and stops altogether when nothing is moving. Where there is no
    graphics card or it cannot keep up, or the visitor asks for less motion or less data, the plain photograph stays, complete. */
 (function () {
@@ -10,9 +11,9 @@
   var opening = root.classList.contains("first"), pointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!opening && !pointer) return;
 
-  var LONG = 5.2;                       // seconds the opening lasts
+  var LONG = 5.2, PACE = 1.24;          // the opening's own seconds, and how fast they pass
   var canvas = document.createElement("canvas"), gl, prog, at = {}, chart, ready = false, began = 0, last = 0, asked = 0;
-  var lean = [0, 0], want = [0, 0], drift = 0, life = 0;
+  var lean = [0, 0], want = [0, 0], drift = 0, life = 0, level = 1, from = 0;
 
   var VERTEX = "attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}";
   var FRAGMENT = [
@@ -83,29 +84,29 @@
   };
   var draw = function (now) {
     asked = 0;
-    var took = now - last, gap = Math.min(took / 1000 || .016, .05), t = opening ? (now - began) / 1000 : LONG; last = now;
+    var took = now - last, gap = Math.min(took / 1000 || .016, .05), t = opening ? (now - began) / 1000 * PACE : level * LONG; last = now;
     late = took > 30 && took < 400 ? late + 1 : Math.max(late - 1, 0);
     if (late > 5 && dense > 1) { dense = dense > 1.5 ? 1.5 : 1; late = 0; }
     slow = now - began > 400 && took > 120 ? slow + 1 : 0;
-    if (slow > 3) return rest(0);       // hopelessly behind, so the finished photograph comes up at once
+    if (slow > 3) { tell("late"); return rest(0); }       // hopelessly behind, so the finished photograph comes up at once
     lean[0] += (want[0] - lean[0]) * Math.min(gap * 3.2, 1); lean[1] += (want[1] - lean[1]) * Math.min(gap * 3.2, 1);
-    if (opening) {
+    if (opening || level < 1) {
       var left = Math.max(1 - t / LONG, 0);
-      drift = -left * left * (.55 + .45 * left);        // the clouds run at first, then slow, and end exactly where the photograph has them
+      drift = from - left * left * (.55 + .45 * left);        // the clouds run at first, then slow, and end exactly where the photograph has them
       life = Math.min(1, left * 3);
-      if (t >= LONG) { opening = false; drift = 0; }
-    } else life *= Math.pow(.25, gap);
-    if (!opening) drift += gap * life * .012;
+      if (opening && t >= LONG) { opening = false; tell("yes"); }
+    } else { life *= Math.pow(.25, gap); drift += gap * life * .012; }
     fit();
     gl.uniform1f(at.t, t); gl.uniform1f(at.drift, drift); gl.uniform1f(at.life, life); gl.uniform2f(at.lean, lean[0], lean[1]);
     gl.uniform1f(at.wide, pic.clientWidth / pic.clientHeight); gl.uniform1f(at.line, parseFloat(chart.getAttribute("data-line")));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    var moving = opening || life > .02 || Math.abs(want[0] - lean[0]) + Math.abs(want[1] - lean[1]) > .002;
+    var moving = opening || level === 1 && life > .02 || !covered.contains("is-covered") && Math.abs(want[0] - lean[0]) + Math.abs(want[1] - lean[1]) > .002;
     if (moving && inView && !document.hidden) return ask();
     idle = true;
     if (!moving && !pointer) rest(1200);
   };
   // On a phone or a tablet nothing moves after the opening, so the sharper photograph beneath takes over and the graphics card is let go
+  var tell = function (how) { pic.setAttribute("data-lit", how); pic.dispatchEvent(new Event("lit")); };      // the film waits for this
   var rest = function (wait) {
     ready = opening = false;
     setTimeout(function () {
@@ -118,7 +119,14 @@
     if (idle) { idle = false; last = performance.now(); }       // time spent at rest is not time the graphics card has fallen behind
     asked = requestAnimationFrame(draw);
   };
-  var inView = true;
+  var inView = true, covered = pic.parentNode.classList;
+  // How far the lights have come on, from none to one, which is all of them. The film turns them down and up again
+  if (pointer) pic.lights = function (n) {
+    n = Math.min(Math.max(n, 0), 1);
+    if (opening || n === level) return;
+    if (level === 1) from = drift;
+    level = n; ask();
+  };
 
   // Some machines have no graphics card and let the processor stand in for one, which would hold up everything else on the page
   var pretends = function () {
@@ -158,7 +166,7 @@
   gather();
 
   if (pointer) window.addEventListener("pointermove", function (e) {
-    if (window.pageYOffset > window.innerHeight) return;
+    if (window.pageYOffset > window.innerHeight || covered.contains("is-covered")) return;      // nothing is drawn beneath the film
     want = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1];
     if (!opening) life = Math.min(1, life + .06);
     ask();

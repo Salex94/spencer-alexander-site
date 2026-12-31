@@ -1315,7 +1315,7 @@ def main():
     # published with the pages (added 24 Dec 2026, after a script was found without its line).
     kept = [l.strip()[2:].strip().rstrip("/") for l in read("_config.yml").splitlines() if l.strip().startswith("- ")]
     shown = [f for f in sorted(glob.glob("scripts/*") + glob.glob("*.md") + glob.glob("playbooks") + glob.glob("assets/video"))
-             if f not in ("scripts/site.js", "scripts/city.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
+             if f not in ("scripts/site.js", "scripts/city.js", "scripts/film.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
 
     # The opening plays on the front page alone. The city's lights come on in one real photograph, by scripts/city.js, while the
@@ -1331,6 +1331,35 @@ def main():
     maps = re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', city)
     check("the opening is the front page's alone and never holds back its words", lit == ["index.html"] and whole and calm and len(maps) == 2 and all(os.path.exists(m) for m in maps)
           and not re.search(r"\.first \.hero__(?:words|title|a|b|lead|small)[^{]*\{[^}]*(?:opacity:\s*0|visibility|display:\s*none)", css), ", ".join(lit[:4]))
+
+
+    # The film at the top of the front page (Spencer, 31 Dec 2026). scripts/film.js lays it over the finished page, so every word,
+    # the number and both buttons are in the page without it. The footage is the site's own and silent, in three forms for a wide
+    # screen and an upright one, small enough for a phone, and it can always be stopped.
+    film, film_bad = read("scripts/film.js"), []
+    if [f for f in sorted(glob.glob("*.html")) if "scripts/film.js" in read(f)] != ["index.html"] or any("<video" in read(f) for f in glob.glob("*.html")):
+        film_bad.append("the film is laid over the front page alone, by its script, and no page holds a video of its own")
+    footage = {"assets/film/film-%s-%s.mp4" % (shape, kind) for shape in ("wide", "tall") for kind in ("av1", "hevc", "h264")}
+    if set(glob.glob("assets/film/*")) != footage:
+        film_bad.append("assets/film holds the six forms of the footage and nothing else")
+    for f in sorted(footage & set(glob.glob("assets/film/*"))):
+        with open(f, "rb") as h:
+            data = h.read()
+        if len(data) > (6000000 if "wide" in f else 3000000):
+            film_bad.append("%s is %.1f MB, which is too much to send" % (f, len(data) / 1e6))
+        if b"soun" in data[:4000]:
+            film_bad.append(f + " has a sound track, and the film is silent")
+        if not 0 <= data.find(b"moov") < data.find(b"mdat"):
+            film_bad.append(f + " cannot start until all of it has arrived")
+    if '["Commercial Law", "Wills and Estates", "Family Law"]' not in film:
+        film_bad.append("the practice areas are not named in their order")
+    for need, why in (('"Pause" : "Play"', "it cannot be stopped"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
+                      ("forced-colors: active", "it plays over a high contrast theme"), ("v.muted = true", "it is not silent"), ('"load", after', "it does not wait for the page")):
+        if need not in film:
+            film_bad.append(why)
+    if "media-src 'self';" not in idx:
+        film_bad.append("the security policy does not keep the footage to this site")
+    check("the film is the front page's alone, silent, small, stoppable and never needed", not film_bad, "; ".join(film_bad[:3]))
 
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))

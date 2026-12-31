@@ -187,26 +187,29 @@ html:not(.js) .nav-toggle { display: none; }
 /* Melbourne by night, from above the Yarra. The words stand in the sky and the towers rise straight beneath them in every window. The
    photograph is never narrower than its words need: --roofs is where the first roof stands in it, --sky is where that roof stands on
    the screen, and in a low window the photograph is lifted by the difference, so that the city is always seen */
-.hero { --wide: max(100vw, 94em); --roofs: calc(var(--wide) * .343); --sky: min(var(--roofs), max(62svh, 27.6em)); position: relative; isolation: isolate; overflow: clip; margin-top: -93px; height: max(min(100svh - 3em, 64vw), 38em); color: var(--light); text-align: center; background: var(--night); }
+.hero { --wide: max(100vw, 94em); --roofs: calc(var(--wide) * .343); --sky: min(var(--roofs), max(50svh, 24em)); --foot: 2.3em; position: relative; isolation: isolate; overflow: clip; margin-top: -93px; height: max(min(100svh - 3em, 64vw), 38em); color: var(--light); text-align: center; background: var(--night); }
 .hero__pic { position: absolute; z-index: -1; top: calc(var(--sky) - var(--roofs)); left: 50%; width: var(--wide); aspect-ratio: 3480 / 2490; transform: translateX(-50%); }
 .hero__pic img, .hero__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .hero__pic canvas { opacity: 0; transition: opacity .5s; }
 .hero__pic.is-live canvas { opacity: 1; }
-.hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 8.5em; background: linear-gradient(rgba(27, 10, 16, 0), var(--night)); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(38, 16, 26, .56), rgba(38, 16, 26, .4) 4.6em, rgba(38, 16, 26, 0) 10em), linear-gradient(0deg, var(--night), rgba(38, 16, 26, 0) 7em); }
 .hero__words { display: grid; align-content: center; min-height: var(--sky); padding: 104px max(20px, 3vw) 12px; }
 .hero__title { font: 300 min(11.6vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.026em; }
+.hero__title, .hero__lead { position: relative; } .hero__title { isolation: isolate; }
+.hero__title::before { content: ""; position: absolute; z-index: -1; inset: -3rem -1rem -5.6rem; background: radial-gradient(closest-side, rgba(38, 16, 26, .52), rgba(38, 16, 26, .44) 58%, rgba(38, 16, 26, 0)); }     /* the clouds are a little deeper behind the words, only while the words are there, and never over the line beneath the headline */
 .hero__a, .hero__b { display: block; }
 .hero__title em { font-style: normal; color: var(--gold); }
 .hero__small { display: block; margin-bottom: clamp(10px, 1.1vw, 24px); font: 500 var(--text-base)/1.5 var(--sans); letter-spacing: 0; color: var(--gold); }
 .hero__lead { margin: clamp(12px, 1.2vw, 26px) auto 0; font: 300 clamp(1.25rem, 1rem + 1vw, 2.25rem)/1.4 var(--serif); text-wrap: balance; }
-.hero__lead { text-shadow: 0 0 .22em rgba(27, 10, 16, .7), 0 0 .8em rgba(27, 10, 16, .7); }     /* where larger text or a low window carries the line down to the towers, it is still read */
-.hero .acts { margin-top: clamp(18px, 1.9vw, 38px); }
+.hero__lead { text-shadow: 0 0 .22em rgba(38, 16, 26, .7), 0 0 .8em rgba(38, 16, 26, .7); }     /* where larger text or a low window carries the line down to the towers, it is still read */
+.hero > .acts { position: absolute; z-index: 1; inset: auto 0 var(--foot); justify-content: center; margin: 0; }
+.hero > .acts .btn:not(.btn--primary, :hover) { background: rgba(38, 16, 26, .84); }     /* the two buttons stand at the foot of the picture and never leave it, whatever is above them */
 @media (max-aspect-ratio: 1/1) {
   .hero { --wide: max(100vw, 26em); --roofs: calc(var(--wide) * .892); --sky: min(var(--roofs), max(62svh, 23em)); height: max(100svh, 38em); }
   .hero__pic { aspect-ratio: 1440 / 3020; }
   .hero__words { padding-top: 82px; }
 }
-@media (max-width: 47.99em) and (orientation: portrait) { .hero .acts { display: none; } }     /* the bar at the foot of the screen carries both */
+@media (max-width: 47.99em) and (orientation: portrait) { .hero { height: max(100svh, 32em); } .hero .acts { display: none; } }     /* the bar at the foot of the screen carries both, and the foot of the film stands just above it */
 @media (max-width: 68.6875em) { .hero { margin-top: -73px; } }     /* the height of the header, which stands on the photograph */
 @media (max-width: 43.6875em) { .hero { margin-top: -65px; } }
 @media (max-height: 30em) and (orientation: landscape) {     /* a phone held sideways: the headline, and the city beneath it */
@@ -217,6 +220,63 @@ html:not(.js) .nav-toggle { display: none; }
 }
 /* From a small tablet up the headline is one line across the sky */
 @media (min-width: 48em) { .hero__title { font-size: min(7vw, 13rem); white-space: nowrap; } .hero__a, .hero__b { display: inline; } .hero__small { white-space: normal; } }
+
+/* The film. It plays over the city and gives the city back. The stage is divided in three, as the page beneath it is: side by side on a
+   computer, one above another on a phone. Its measures are the stage's own, cqw and cqh, so it is the same film in every window.
+   scripts/film.js draws it, moves it and says when each thing happens. Without that script there is nothing here to see */
+.film { --door: #551629; --name: calc(4.3rem + 54px); position: absolute; inset: 0; container-type: size; overflow: clip; pointer-events: none; }
+.film > *, .film__area > * { position: absolute; margin: 0; }
+.film__shot, .film__word { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__dim, .film__dark { inset: 0; background: var(--night); } .has-lights .film__dim { display: none; }     /* the lights of the city go down before the film, and where the city can put out its own there is less to darken */
+.film__shade { inset: 0; background: linear-gradient(rgba(38, 16, 26, .84), rgba(48, 15, 27, .68) 4.6em, rgba(66, 16, 32, .26) 7.6em, rgba(85, 22, 41, 0) 11em); }
+.film__ground { inset: auto 0 0; height: 20em; background: linear-gradient(0deg, var(--night) 1%, rgba(44, 15, 27, .62) 5.5em, rgba(60, 16, 30, .26) 11.5em, rgba(85, 22, 41, 0)); }
+.film__base { inset: auto 0 0; height: calc(var(--name) + 8em); background: linear-gradient(0deg, var(--night), rgba(38, 16, 26, .68) calc(var(--name) + 1.5em), rgba(38, 16, 26, .26) calc(var(--name) + 4em), rgba(38, 16, 26, 0)); }     /* beneath the name of a practice area that stands on the picture itself */
+.film__deep { inset: 0; background: radial-gradient(56% 34% at 50% 27%, rgba(38, 16, 26, .36), rgba(38, 16, 26, .24) 50%, rgba(38, 16, 26, 0)); }     /* a little depth in the clouds where the family's words stand */
+.film__foot { left: 33.333cqw; width: 33.333cqw; bottom: 0; height: 22em; background: linear-gradient(0deg, var(--night) 34%, rgba(38, 16, 26, .8) 62%, rgba(38, 16, 26, 0)); }
+.film__door { top: 0; bottom: 0; width: 33.4cqw; background: var(--door); }
+.film__door--a, .film__door--half-a { left: 0; } .film__door--m { left: 33.3cqw; } .film__door--b, .film__door--half-b { right: 0; }
+.film__door--half-a, .film__door--half-b { width: 50.1cqw; }
+.film__rule { top: 0; bottom: 0; left: 0; width: calc(33.333cqw + .5px); background: linear-gradient(var(--gold) 70%, rgba(233, 207, 159, .3)) 100% 0 / 1px 100% no-repeat; transform-origin: 50% 0; }
+.film__rule--b { left: auto; right: 0; background-position: 0 0; }
+.film__line { display: grid; font: 300 min(5.4cqw, 12cqh)/1.16 var(--serif); letter-spacing: -.022em; color: var(--light); }
+.film__line span { overflow: clip; padding: 0 .1em .16em; margin-bottom: -.16em; } .film__line b { display: inline-block; font-weight: 300; }
+.film__line--one { left: 33.333cqw; width: 33.333cqw; top: 43cqh; translate: 0 -50%; }
+.film__line--two { inset: 43cqh 0 auto; grid-template-columns: 1fr 1fr 1fr; translate: 0 -50%; } .film__line--two span:last-child { grid-column: 3; }
+.film__line--three { inset: 27.5cqh 0 auto; display: flex; justify-content: center; gap: .05em; font-size: min(7.8cqw, 17cqh); translate: 0 -50%; }
+.film__name { left: 50%; top: 31cqh; translate: -50% -50%; color: var(--light); font: 500 min(5.2cqw, 11.5cqh)/1 var(--serif); letter-spacing: .19em; white-space: nowrap; text-align: center; text-shadow: 0 0 .5em rgba(38, 16, 26, .5); }     /* the wordmark itself, in its own proportions, so that it settles exactly upon the one in the header */
+.film__name span:nth-of-type(2) { margin-right: -.19em; }
+.film__name small { display: flex; align-items: center; gap: 1.143em; margin-top: .762em; font: 500 .5em/1 var(--sans); letter-spacing: .4em; color: var(--gold); }
+@media (min-width: 68.75em) and (max-width: 83.9375em) { .film__name { letter-spacing: .17em; } .film__name span:nth-of-type(2) { margin-right: -.17em; } .film__name small { font-size: .5833em; } }     /* as the header's is there */
+.film__name small::before, .film__name small::after { content: ""; flex: 1; height: max(1px, .048em); background: var(--brass); } .film__name small::after { margin-left: -.4em; }
+.film__area { inset: auto 0 var(--name); height: 1.5em; font: 400 clamp(1.25rem, 1rem + .9vw, 1.875rem)/1.5 var(--serif); color: var(--gold); }
+.film__area > * { inset: 0; }
+@container (max-aspect-ratio: 1/1) {
+  .film__shade { background: linear-gradient(rgba(38, 16, 26, .84), rgba(48, 15, 27, .6) 3.6em, rgba(66, 16, 32, .22) 5.8em, rgba(85, 22, 41, 0) 8.6em); }
+  .film__door { right: 0; width: auto; height: 33.4cqh; } .film__door--a, .film__door--half-a { bottom: auto; } .film__door--m { top: 33.3cqh; left: 0; } .film__door--b, .film__door--half-b { top: auto; left: 0; bottom: 0; }
+  .film__door--half-a, .film__door--half-b { width: auto; height: 50.1cqh; }
+  .film__foot, .film__ground { display: none; }
+  .film__deep { background: radial-gradient(100% 26% at 50% 26%, rgba(38, 16, 26, .46), rgba(38, 16, 26, .32) 55%, rgba(38, 16, 26, 0)); }
+  .film__rule { right: 0; bottom: auto; width: auto; height: calc(33.333cqh + .5px); background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; transform-origin: 0 50%; } .film__rule--b { top: auto; bottom: 0; left: 0; background-position: 0 0; }
+  .film__line { font-size: min(14.6cqw, 9cqh); }
+  .film__line--one { left: 0; width: 100%; top: 49.5cqh; }
+  .film__line--two { inset: 0; translate: none; grid-template: 33.333cqh 33.333cqh 33.333cqh / 1fr; align-items: center; } .film__line--two span:first-child { padding-top: 56px; } .film__line--two span:last-child { grid-column: 1; grid-row: 3; margin-bottom: .55em; }
+  .film__line--three { inset: 24cqh 0 auto; display: grid; font-size: min(16cqw, 10cqh); }
+  .film__name { top: 31cqh; font-size: 10.4cqw; } .film__name span { display: block; margin: 0 -.19em .32em 0; } .film__name small { margin-top: 1.5em; font-size: .36em; }
+}
+/* On a tablet held upright the words are larger and stand further down the pictures, so the shade behind them goes further too */
+@media (min-width: 48em) and (max-aspect-ratio: 1/1) {
+  .film__shade { background: linear-gradient(rgba(38, 16, 26, .86), rgba(48, 15, 27, .74) 4em, rgba(66, 16, 32, .28) 6.4em, rgba(85, 22, 41, 0) 9.2em); }
+  .film__deep { background: radial-gradient(100% 28% at 50% 28%, rgba(38, 16, 26, .56), rgba(38, 16, 26, .44) 55%, rgba(38, 16, 26, 0)); }
+  .film__base { height: calc(var(--name) + 15em); background: linear-gradient(0deg, var(--night), rgba(46, 14, 26, .86) calc(var(--name) + 2.6em), rgba(58, 16, 30, .5) calc(var(--name) + 6.5em), rgba(85, 22, 41, 0)); }
+}
+/* On a phone the film ends where the bar with the number begins, and the names of the practice areas stand at its foot */
+@media (max-width: 47.99em) and (orientation: portrait) { .film { --name: .7rem; bottom: calc(58px + env(safe-area-inset-bottom)); } }
+/* The one control: a word, as large as a finger, at the foot of the stage */
+.film-stop { position: absolute; z-index: 2; right: max(12px, var(--m) - 12px); bottom: calc(var(--foot) + 3px); min-width: 48px; min-height: 48px; padding: 0 12px; border: 0; background: linear-gradient(rgba(38, 16, 26, .72), rgba(38, 16, 26, .72)) 50% 50% / 100% 34px no-repeat; color: var(--light); font: 500 var(--text-sm)/1 var(--sans); cursor: pointer; }
+.film-stop:hover { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+@media (max-width: 47.99em) and (orientation: portrait) { .film-stop { right: 4px; bottom: calc(60px + env(safe-area-inset-bottom)); } .film-stop span { position: absolute; clip-path: inset(50%); } }
+@media print, (max-height: 30em) and (orientation: landscape) { .film, .film-stop { display: none; } }     /* paper cannot play it, and a phone held sideways has no room for it */
+.home .site-nav__group > .is-lit { background-size: 100% 1px; }
 
 /* Over the photograph the header has no ground of its own. Once the page moves it takes the night's */
 .home .site-header { --wine-deep: var(--light); --brass-ink: var(--gold); background: none; color: var(--light); border-bottom-color: transparent; animation: none; transition: background-color .35s, transform .3s var(--ease); }

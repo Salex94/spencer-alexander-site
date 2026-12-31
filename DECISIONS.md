@@ -10,6 +10,54 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-01: A short film at the top of the front page, and the whole site a little lighter
+
+Late on 31 December Spencer said of the site as it then stood that "I do really like the aesthetic of the design/most recent site you just
+made that is currently live", and that he found it only "a little bit dark". He had seen the short video on the front page of a leading firm
+and asked for "something like that, but better, a short video in the top page of the home page that blends into the rest like that". It was
+to refer to the firm, have "relevant images and videos" and look "premium, top class, catchy and highly client converting". Near midnight he
+added that he wanted "pretty much the entire site looking the same as the last one, except for the top of the home page". The film was to have
+"an even stronger and more impressive visual appeal and theme", with "a modern stance and fresh perspective" or a powerful story. This
+replaces the decision of 26 December to have no film on the site.
+
+**The story is the client's.** The film he admired is about its firm and that firm's past, in one word. Ours is about the person watching,
+and what they stand to lose. The lights of the city go down and a match is struck. Its sparks fill the screen and part into the page's own
+three columns, for the business you built, the home you made and the family you raised, which are the three practice areas in their order.
+Then the word ours takes one gold letter and becomes yours, and the view passes through its o to Melbourne, lighting up beneath the firm's
+name. The headline returns, that a life's work can turn on a word, once the visitor has seen both the life's work and the word. It runs for 22
+seconds, leaves the headline alone for nine and begins again. A first version, shorter and quieter, was finished that night and put aside
+when he asked for something stronger.
+
+**The footage is real**, nine clips from Coverr under a licence that allows it, and nothing in it is drawn or made by a computer.
+`playbooks/photographs.md` records each clip and what was changed. Nobody can be known by their face, and the privacy page says that the
+film shows neither our lawyers nor our clients.
+
+**It was made safe to watch.** Flying sparks flicker, and at their own pace the bonfire flashed more than three times in a second, which can
+harm a person with photosensitive epilepsy. That shot, the welding and some turning pages now run at half their pace, with each frame gathering
+more light. The bright letters of the last word flashed as well when they swept past the edge of the screen, so all of them but the o now go out
+like embers as the view moves in. Recorded as a computer and a phone show it, the film never flashes more than twice in a second, where the
+Web Content Accessibility Guidelines allow three.
+
+**It gives way to the visitor.** The words, the number and both buttons are in the page before the film is fetched, and the buttons stay in
+view throughout it. One press stops it. It does not play by itself for a visitor who asks for less motion or less data, on a slow line, in a
+high contrast theme, on a phone held sideways or on a machine with no graphics card, and it hands the page back if its footage stops arriving.
+
+**The site is a little lighter.** The night went from #1B0A10 to #26101A, and every photograph was lifted by the same treatment that gave it its
+colours. Nothing else in the look of the site changed, and none of its words did, except on the privacy page. The opening is about a second
+shorter, because the film now follows it.
+
+**How it was tried.** The film was looked at in fifteen windows, from a phone 320 pixels wide to a screen of 2560, and with text at one and a
+half times and twice its size. Every word was measured against the footage moving behind it in five of them, and each reads at seven to one or
+better, except for the twentieth of a second in which a line one pixel thick passes behind the firm's name on a phone. It was paused, scrolled
+away from and come back to, covered by the menu, turned on its side, resized, printed and worked from the keyboard. Its footage was refused,
+stopped halfway and never sent. Each time the page came back whole. In real playing it kept within a tenth of a second of its footage and
+dropped fewer than one picture in a hundred, on a machine with no graphics card. The gate has a new check, its 141st, and caught all eleven faults
+planted for it. Safari's engine here drew everything the page itself draws, but it can play none of the three forms of the footage, and no real
+phone was tried, so the film has yet to be seen on an iPhone. No real visitor has been asked either, so the enquiries that follow are the test
+that counts.
+
+---
+
 ## 2026-12-31, evening: The top of the front page made again as Melbourne at night, and every photograph brought to that night
 
 The same evening Spencer turned down the top of the new front page, which was a pale tower and the headline If a letter will do, we

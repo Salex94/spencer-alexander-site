@@ -4,7 +4,7 @@ Every photograph on the site is a real one that the firm has the right to use, a
 has the colours of the city at night at the top of the front page, given to it by the one treatment in `scripts/make-webp.py`:
 the darks go to the night, stone and lamplight to gold and ivory, and a blue sky to the firm's wine. A photograph taken by day
 therefore reads as evening, and all of them read as one city on one night. This file says which are ready for a new article,
-which are in use and where each came from.
+which are in use and where each came from. It ends with the footage of the film at the top of the front page.
 
 **What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night at
 the top of the front page, the signs of other companies and two cranes were taken off, and the sky was carried higher with its
@@ -101,6 +101,31 @@ the front page, because its picture may stand there too.
 | 1488972685288 | Can I use a template for my terms and conditions, or do I need a lawyer? | Folded metal panels on the face of a modern building |
 | 1615447099572 | Testamentary trusts: protecting an inheritance in Victoria | A broad old fig tree spreading its branches over a park |
 | melbourne-bank | Should a trustee company or a lawyer prepare your will? | The stone front of a former bank that now stands at the University of Melbourne |
+
+## The footage of the film
+
+The film at the top of the front page is made of nine real clips from Coverr, used under the licence at https://coverr.co/license
+as it stood on 31 December 2026. It gives the right to copy, change and use a clip for nothing, in commercial work, with no credit
+and no permission. Each clip's own record was read that night, and none of the nine is one of Coverr's paid clips or one it marks as
+made by AI. Many of the clips it has published since 2023 are made by AI, so a new one is never used until its record has been read.
+
+| Clip | Published | Its page | In the film |
+|---|---|---|---|
+| Lighting a match | 20 April 2020 | https://coverr.co/videos/lighting-a-match-bkijpjb20y | The beginning |
+| Sparks from a bonfire | 19 November 2019 | https://coverr.co/videos/sparks-from-a-bonfire-9fn96jxjjh | The beginning |
+| Welding torch | 17 September 2019 | https://coverr.co/videos/welding-torch-36xx0f3k1t | The business you built |
+| Clapping hands covered in flour | 14 April 2020 | https://coverr.co/videos/clapping-hands-covered-in-flour-idgvhvxkih | The business you built |
+| Hands turning pages in a notebook | 4 March 2022 | https://coverr.co/videos/hands-turning-pages-in-a-notebook-ehceg7jkdy | The business you built |
+| A trader writing something in a notebook | 1 March 2022 | https://coverr.co/videos/a-trader-writing-something-in-a-notebook-3qazd7n07s | The business you built |
+| Taking photos of a house under construction | 28 January 2021 | https://coverr.co/videos/taking-photos-of-a-house-under-construction-7xw4achadb | The home you made |
+| Old man walking out onto his balcony | 21 April 2021 | https://coverr.co/videos/old-man-walking-out-onto-his-balcony-8pj0gwbsub | The home you made |
+| Kids playing at Salote Lake in Vilnius | 7 July 2020 | https://coverr.co/videos/kids-playing-at-salote-lake-in-vilnius-97aehsvuk4 | The family you raised |
+
+**What was changed in them.** They were cropped and given the colours of the night by `scripts/make-film.py`. The bonfire, the welding
+and the turning pages run at half their pace, so that nothing flashes, and the bonfire is a little softer than it was filmed. The
+people beside the lake were darkened into silhouettes, and the woman at the house and the man at his window are seen from behind,
+so nobody in the film can be known by their face. None of it was filmed in Melbourne, which the privacy page says, and the city that
+follows it is the photograph at the top of the front page. Nothing was added to any clip.
 
 ## Where each came from
 
