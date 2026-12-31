@@ -2,7 +2,7 @@
    and everything that moves is the photograph itself. As the page opens the lights of the city come on window by window while the
    clouds pass over and the view settles, in about five seconds. After that it rests, and it leans a little towards the pointer.
    It is drawn by the visitor's own graphics card, with no library, and stops altogether when nothing is moving. Where there is no
-   graphics card, or the visitor asks for less motion or less data, the plain photograph stays, complete. */
+   graphics card or it cannot keep up, or the visitor asks for less motion or less data, the plain photograph stays, complete. */
 (function () {
   "use strict";
   var pic = document.querySelector(".hero__pic"), img = pic && pic.querySelector("img"), root = document.documentElement;
@@ -76,7 +76,7 @@
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
   };
-  var dense = Math.min(window.devicePixelRatio || 1, 2), late = 0;       // points drawn to each point of the page: fewer where the graphics card falls behind
+  var dense = Math.min(window.devicePixelRatio || 1, 2), late = 0, slow = 0, idle = false;       // points drawn to each point of the page: fewer where the graphics card falls behind
   var fit = function () {
     var w = Math.min(Math.round(pic.clientWidth * dense), 3200), h = Math.round(w * pic.clientHeight / pic.clientWidth);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
@@ -86,6 +86,8 @@
     var took = now - last, gap = Math.min(took / 1000 || .016, .05), t = opening ? (now - began) / 1000 : LONG; last = now;
     late = took > 30 && took < 400 ? late + 1 : Math.max(late - 1, 0);
     if (late > 5 && dense > 1) { dense = dense > 1.5 ? 1.5 : 1; late = 0; }
+    slow = now - began > 400 && took > 120 ? slow + 1 : 0;
+    if (slow > 3) return rest(0);       // hopelessly behind, so the finished photograph comes up at once
     lean[0] += (want[0] - lean[0]) * Math.min(gap * 3.2, 1); lean[1] += (want[1] - lean[1]) * Math.min(gap * 3.2, 1);
     if (opening) {
       var left = Math.max(1 - t / LONG, 0);
@@ -99,30 +101,41 @@
     gl.uniform1f(at.wide, pic.clientWidth / pic.clientHeight); gl.uniform1f(at.line, parseFloat(chart.getAttribute("data-line")));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     var moving = opening || life > .02 || Math.abs(want[0] - lean[0]) + Math.abs(want[1] - lean[1]) > .002;
-    if (moving && inView && !document.hidden) ask();
-    else if (!moving && !pointer) rest();
+    if (moving && inView && !document.hidden) return ask();
+    idle = true;
+    if (!moving && !pointer) rest(1200);
   };
   // On a phone or a tablet nothing moves after the opening, so the sharper photograph beneath takes over and the graphics card is let go
-  var rest = function () {
-    ready = false;
+  var rest = function (wait) {
+    ready = opening = false;
     setTimeout(function () {
       pic.classList.remove("is-live");
       setTimeout(function () { var end = gl.getExtension("WEBGL_lose_context"); canvas.remove(); if (end) end.loseContext(); }, 900);
-    }, 1200);
+    }, wait);
   };
-  var ask = function () { if (!asked && ready) asked = requestAnimationFrame(draw); };
+  var ask = function () {
+    if (asked || !ready) return;
+    if (idle) { idle = false; last = performance.now(); }       // time spent at rest is not time the graphics card has fallen behind
+    asked = requestAnimationFrame(draw);
+  };
   var inView = true;
 
-  var start = function () {
+  // Some machines have no graphics card and let the processor stand in for one, which would hold up everything else on the page
+  var pretends = function () {
+    var name = String(gl.getParameter(gl.RENDERER)), told = /^webkit webgl$/i.test(name) && gl.getExtension("WEBGL_debug_renderer_info");
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(told ? gl.getParameter(told.UNMASKED_RENDERER_WEBGL) : name);
+  };
+  var start = function (photo) {
     try {
       gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
-      if (!gl) return;
+      if (!gl || pretends()) return;
       prog = gl.createProgram(); compile(gl.VERTEX_SHADER, VERTEX); compile(gl.FRAGMENT_SHADER, FRAGMENT); gl.linkProgram(prog); gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var q = gl.getAttribLocation(prog, "q"); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
       ["t", "drift", "life", "lean", "wide", "line", "photo", "chart"].forEach(function (n) { at[n] = gl.getUniformLocation(prog, n); });
       gl.uniform1i(at.photo, 0); gl.uniform1i(at.chart, 1);
-      hold(0, img); hold(1, chart);
+      hold(0, photo); hold(1, chart);
+      if (photo.close) photo.close();
     } catch (err) { return; }
     canvas.setAttribute("aria-hidden", "true");
     pic.appendChild(canvas);
@@ -136,7 +149,9 @@
     chart = new Image();
     chart.setAttribute("data-line", upright ? ".583" : ".635");
     chart.src = upright ? "/assets/melbourne/city-tall-map.webp" : "/assets/melbourne/city-map.webp";
-    var both = 0, one = function () { if (++both === 2) start(); };
+    // The photograph is unpacked for the card away from the page's own work, where the browser can, so a tap is never kept waiting
+    var plain = function () { start(img); };
+    var both = 0, one = function () { if (++both === 2) { if (window.createImageBitmap) createImageBitmap(img).then(start, plain); else plain(); } };
     if (chart.decode) { chart.decode().then(one, function () {}); } else chart.onload = one;
     if (img.complete && img.naturalWidth) one(); else img.addEventListener("load", one, { once: true });
   };

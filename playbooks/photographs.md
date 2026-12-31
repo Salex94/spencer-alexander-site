@@ -6,11 +6,13 @@ the darks go to the night, stone and lamplight to gold and ivory, and a blue sky
 therefore reads as evening, and all of them read as one city on one night. This file says which are ready for a new article,
 which are in use and where each came from.
 
-**What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night on
-the front page, the signs of other companies and two cranes were taken off, the lamps along the river were dimmed so that they
-do not draw the eye from the words, and the sky was carried higher with its own clouds, so that the headline has room. The tower
-that stands on the commercial leases and commercial law pages was photographed against a blank white sky, and the clouds of that
-same night stand behind it. Nothing else was added to or taken from any picture, and nothing is drawn.
+**What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night at
+the top of the front page, the signs of other companies and two cranes were taken off, and the sky was carried higher with its
+own clouds, so that the headline has room. In the two other night pictures on that page, `front-night` and `front-yarra`, the
+signs of other companies were taken off and a few bright lamps were dimmed, so that they do not draw the eye. The tower that
+stands on the commercial leases and commercial law pages was photographed against a blank white sky, and the clouds of that
+same night at the top of the front page stand behind it. Nothing else was added to or taken from any picture, and nothing is
+drawn.
 
 ## Ready to use
 

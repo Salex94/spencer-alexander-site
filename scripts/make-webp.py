@@ -38,7 +38,8 @@ def colour(v, scale):
 
 def levels(img, light):
     """Where the picture's darkest and lightest parts lie, and the curve and the ceiling that give each picture the same evening light."""
-    shades = sorted(.40 * r + .46 * g + .14 * b for r, g, b in img.resize((240, 150)).getdata())
+    dots = img.resize((240, 150)).convert('RGB').tobytes()
+    shades = sorted(.40 * r + .46 * g + .14 * b for r, g, b in zip(dots[0::3], dots[1::3], dots[2::3]))
     low, high = min(shades[int(len(shades) * .006)] / 255, .12), max(shades[int(len(shades) * .994)] / 255, .70)
     parts = [within((s / 255 - low) / (high - low)) for s in shades]
     least, most = .70, 3.0

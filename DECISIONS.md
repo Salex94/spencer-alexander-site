@@ -28,7 +28,9 @@ closest were A lifetime's work can turn on a single afternoon, and Some things t
 other companies and two cranes were taken off it and its sky was carried higher, which the privacy page says. On a first visit the city is
 dark and its windows light one by one in about five seconds, while the headline, the number and both buttons are there from the first
 paint. The visitor's own graphics card draws it from the photograph with `scripts/city.js`, which is 4 KB squeezed and uses no library.
-Without a graphics card, without scripts or where less motion is asked for, the finished photograph stands there.
+Without a graphics card, without scripts or where less motion is asked for, the finished photograph stands there. Some machines let the
+processor stand in for a graphics card, which held up everything else on the page, and Google's own checker runs on one of them. Such a
+machine, or one whose card falls hopelessly behind, has the finished photograph as well, and the script gives way to it by itself.
 
 **Beneath it the words did not change.** Each practice area now stands beneath its own photograph, one city runs behind three windows above
 the five decisions, the dome of the State Library stands over How we run a matter, the three newest articles have their photographs, and the
