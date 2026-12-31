@@ -1,85 +1,165 @@
 {
   "slug": "service-divorce",
   "hub": "family-law",
-  "hub_label": "Family Law",
-  "crumb": "Divorce",
+  "crumb": "Divorce and separation",
   "service_name": "Divorce and separation",
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Divorce Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
-  "h1": "Divorce Lawyers in Box Hill, Melbourne",
-  "description": "Divorce lawyers in Box Hill, Melbourne for joint and sole applications, each prepared and filed for a fixed fee, confirmed in writing before work begins.",
-  "lead": "Our lawyers prepare joint and sole divorce applications, and deal with the Federal Circuit and Family Court of Australia until the divorce order is made.",
-  "meta": [
-    "<a href=\"/fees#fee-divorce-application-joint\">A fixed fee, confirmed in writing</a>",
-    "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "h1": {
+    "service": "Divorce and separation",
+    "place": "Divorce lawyers in Box Hill, Melbourne"
+  },
+  "description": "Melbourne divorce lawyers in Box Hill, advising on separation, preparing joint and sole divorce applications, and acting for a spouse who has been served.",
+  "lead": "We advise people who are separating, prepare joint and sole divorce applications, and act for a spouse served with one. A divorce sets a time limit on a property claim and can change how your will operates, so we look at all three together.",
   "urgent": {
     "strong": "If you are divorced, or about to be",
-    "text": "Under the Family Law Act 1975 (Cth), property and spousal maintenance proceedings must generally be started within 12 months of the divorce order taking effect. After that they need both spouses' consent or the Court's permission, which is not guaranteed."
+    "text": "Under the Family Law Act 1975 (Cth), property and spousal maintenance proceedings must generally be started within 12 months of the divorce order taking effect. After that they need both spouses' consent or the Court's permission, which is not guaranteed. If you are in immediate danger, call <a href=\"tel:000\">000</a>. If it is not safe to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so."
   },
   "brief": {
-    "sources": [
-      "Family Law Act 1975 (Cth)"
-    ],
-    "say": "A divorce does not divide property or decide parenting, but it starts the time for a property claim and can change how your will operates, so we look at all of it together.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for people applying for a divorce, together or on their own, and for spouses served with a divorce application.",
+    "say": "In Australia, nobody has to prove fault. A divorce needs 12 months of separation, and you can apply together or on your own.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for people who are separating or applying for a divorce, together or on their own, and for spouses served with a divorce application.",
     "bullets": [
       "The Federal Circuit and Family Court of Australia makes a divorce order when it is satisfied that you lived separately and apart for at least the 12 months immediately before filing, unless there is a reasonable likelihood of you getting back together.",
-      "You can be separated under one roof, and one reconciliation of up to three months does not restart the 12 months, although the time together does not count.",
-      "Where there are children of the marriage under 18, the divorce takes effect only once the Court is satisfied that proper arrangements have been made for them, or that circumstances justify it taking effect anyway."
+      "Under the Family Law Act 1975 (Cth), you can be separated under one roof, and one reconciliation of up to three months does not restart the 12 months of separation a divorce needs, although the time together does not count.",
+      "Where there are children of the marriage under 18, the divorce takes effect only once the Federal Circuit and Family Court of Australia is satisfied that proper arrangements have been made for them, or that circumstances justify it taking effect anyway.",
+      "A divorce does not divide property or decide parenting, but once it takes effect, the Family Law Act 1975 (Cth) generally gives you 12 months to start property or spousal maintenance proceedings, after which you need both spouses' consent or the Court's permission."
+    ],
+    "sources": [
+      "Family Law Act 1975 (Cth)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "When people come to us about a divorce",
-      "paras": [
-        "Most people who come to us have been separated for a year or more and want the marriage formally ended. Some apply together, and others apply alone because their spouse will not sign or cannot be reached.",
-        "We also act for spouses served with a divorce application. A response disputing it, for example over the date you separated, must generally be filed and served within 28 days after service, although the Court can extend that time. If you are served and do not agree with the application, <a href=\"mailto:contact@spenceralexander.com.au?subject=Divorce%20application%20received\">send it to us the day it arrives</a>, with a note of how and when you received it."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do in a divorce",
-      "items": [
-        {
-          "t": "Joint applications",
-          "p": "We check that you can apply, prepare the application, help you both sign it, file it and deal with the Court until the divorce order is made. A joint application does not have to be served."
-        },
-        {
-          "t": "Sole applications",
-          "p": "Either spouse can apply alone, and the application must then be served on the other spouse, by post with an acknowledgment form or by hand by someone other than you. We arrange service, prove it and attend the hearing if the Court requires it."
-        },
-        {
-          "t": "Less straightforward applications",
-          "p": "We prepare the evidence the Court needs where you separated but stayed in the same home, ask the Court to allow service another way or dispense with it where your spouse cannot be found, and arrange translations of documents not in English."
-        },
-        {
-          "t": "Divorce, property and your will",
-          "p": "A divorce taking effect starts the time for property and maintenance claims, so we advise on whether to <a href=\"/service-property-settlement\">settle property first</a>. It also cancels any gift in your will to your former spouse and their appointment as executor, unless it appears you wanted them to stand, so we <a href=\"/service-wills-and-estate-planning\">review your will too</a>."
-        }
-      ]
-    },
-    {
-      "eyebrow": "Time limits",
-      "h2": "The deadline a divorce starts",
-      "paras": [
-        "Under the Family Law Act 1975 (Cth), a divorce order generally takes effect one month and one day after it is made, because a full month has to pass first. From that day you generally have 12 months to start property settlement or spousal maintenance proceedings, and after that you need both spouses' consent or the Court's permission, which is not guaranteed.",
-        "You do not have to be divorced to settle property. If your divorce has already taken effect and nothing has been formalised, note the date it took effect, because the 12 months run from that day."
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: your marriage certificate if you have it, the date you separated, any divorce application or letters from your spouse or their lawyer, and your questions. If you have little on paper, that is fine too, because the date you separated is the first thing we will ask for. We can speak by phone or video, or meet at our office at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-      ]
-    }
-  ],
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "When you separate",
+        "items": [
+          {
+            "t": "Safety at home",
+            "p": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. For confidential family violence counselling at any time, call 1800RESPECT on <a href=\"tel:1800737732\">1800 737 732</a>. We apply for <a href=\"/service-intervention-orders\">intervention orders</a> and, where it is needed, for orders about who stays in the home."
+          },
+          {
+            "t": "The first weeks",
+            "p": "We record the date you separated, because the 12 months of separation a divorce needs are counted from it, and advise on the home, the bank accounts and the bills while nothing is settled. Our <a href=\"/resource-separation-first-30-days\">checklist for the first 30 days</a> sets out what needs attention now and what can wait."
+          },
+          {
+            "t": "Property and support",
+            "p": "You do not have to be divorced to <a href=\"/service-property-settlement\">settle property</a> or to seek <a href=\"/insight-spousal-maintenance-victoria\">maintenance</a>. We find out what each of you owns, owes and earns while the records are still easy to reach, and advise on whether to settle before the divorce takes effect and the time for a claim begins to run."
+          },
+          {
+            "t": "Your will and powers of attorney",
+            "p": "In Victoria, separation alone leaves your will as it was. A divorce taking effect cancels any gift in it to your former spouse and their appointment as executor, unless it appears you wanted them to stand. Neither separation nor divorce ends an enduring power of attorney that names them, unless its terms say so. We <a href=\"/service-wills-and-estate-planning\">review both with you</a>, and your superannuation nomination."
+          }
+        ]
+      },
+      {
+        "t": "The divorce application",
+        "items": [
+          {
+            "t": "Joint applications",
+            "p": "We check that you can apply, prepare the application, help you both sign it, file it and deal with the Court until the divorce order is made. A joint application does not have to be served."
+          },
+          {
+            "t": "Sole applications",
+            "p": "Either spouse can apply alone, and the application must then be served on the other spouse, by post with an acknowledgment form or by hand by someone other than you. We arrange service, prove it and attend the hearing if the Court requires it."
+          },
+          {
+            "t": "Less straightforward applications",
+            "p": "We prepare the evidence the Court needs where you separated but stayed in the same home. Where your spouse cannot be found, we gather proof of the steps taken to find them, and ask the Court to allow service another way or to dispense with it."
+          },
+          {
+            "t": "If you have been served",
+            "p": "A response disputing the application, for example over the date you separated, must be filed and served within 28 days after service, unless the Court sets a different time. <a href=\"mailto:contact@spenceralexander.com.au?subject=Divorce%20application%20received\">Send us the application</a> the day it arrives, with a note of how and when you received it."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "How we approach a separation",
+    "paras": [
+      "A divorce application usually turns on the date you separated and, if you apply alone, on proof that your spouse was served. We make sure of the date, and of how service will be done, before anything is filed. We then set the day you can apply beside the day a property claim would run out of time, which usually shows whether to file now, settle first or start a property case.",
+      "We also ask what would happen if one of you died before anything was settled. A will that leaves everything to your spouse, or a house you own as joint tenants, can matter more this month than the divorce itself."
+    ]
+  },
+  "value": {
+    "h2": "What is worth paying for",
+    "paras": [
+      "A joint application usually costs less than a sole one, because nothing has to be served, so where it is safe and your spouse will sign we suggest applying together. Opposing a divorce is seldom worth the money. One spouse's wish to stay married is not by itself a reason for the Court to refuse, and the money usually does more good spent on finding out what the two of you own.",
+      "If you agree on the date you separated and have little to divide, you may not need us for the application, and we will say so. Advice matters more where there is property to divide, a spouse who cannot be found, or a separation under one roof to prove."
+    ]
+  },
+  "example": {
+    "title": "A wedding booked before the property is settled",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A wife in Kew separated from her husband 14 months ago. He wants her to sign a joint divorce application this month, because he has booked a wedding for the spring. They own the house as joint tenants, his company has never been valued, and her will, made 10 years ago, leaves everything to him. She wants to oppose the divorce until the property is settled."
+      },
+      {
+        "t": "The advice",
+        "p": "Opposing it is unlikely to work. The couple have been apart for more than 12 months, and wanting the property settled first is not a reason for the Court to refuse a divorce. His hurry is more useful to her than an objection. She can agree to a joint application and, in the same letter, ask for the company's accounts, a joint valuation and dates by which the property will be settled."
+      },
+      {
+        "t": "The choice",
+        "p": "She makes a new will now, because the old one leaves him everything until the divorce takes effect. The house is a harder choice. While they own it as joint tenants it passes to whichever of them survives, which could favour either, so she decides with advice whether to end the joint tenancy. If talks stall, she starts a property case within 12 months of the divorce taking effect."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You tell us the dates",
+        "d": "The day you married, the day you separated and any weeks you got back together, with your marriage certificate if you have it. If you have been served, send us the application first."
+      },
+      {
+        "t": "We advise what comes first",
+        "d": "We tell you when you can apply, whether to apply together or alone, and what to settle first about property, the children and your will."
+      },
+      {
+        "t": "You decide what to start",
+        "d": "A divorce application has a fixed fee. Anything in dispute has a written estimate, given before the work begins."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "When you can apply, and when the time for a property claim would generally run out.",
+      "Our advice on whether to apply together or alone, and what to settle before you do.",
+      "A divorce application prepared for you to read and sign, then filed with the Court.",
+      "If you apply alone, service arranged on your spouse and the affidavit that proves it.",
+      "If you have been served, the date by which a response must be filed and served."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "12 months",
+        "t": "of separation before you can apply",
+        "p": "Under the Family Law Act 1975 (Cth), you must have lived separately and apart for the 12 months immediately before the application is filed. One reconciliation of up to three months does not restart them, although the time together does not count."
+      },
+      {
+        "figure": "28 days",
+        "t": "to respond if you are served",
+        "p": "Under the Federal Circuit and Family Court of Australia's rules, a response disputing the application must be filed and served within 28 days after service, unless the Court sets a different time."
+      },
+      {
+        "figure": "1 month",
+        "t": "before the divorce takes effect",
+        "p": "A divorce order generally takes effect one month and one day after it is made, because a full month has to pass first. You can remarry only once it has taken effect."
+      },
+      {
+        "figure": "12 months",
+        "t": "to start a property or maintenance case",
+        "p": "The time runs from the day the divorce order takes effect, and once it has passed you need both spouses' consent or the Court's permission, which is not guaranteed. De facto partners generally have two years from the end of the relationship instead."
+      }
+    ]
+  },
   "process": {
-    "eyebrow": "What to expect",
     "h2": "How a divorce application proceeds",
     "steps": [
       {
@@ -97,61 +177,37 @@
     ]
   },
   "fee": {
-    "t": "Fixed fees for a divorce application",
-    "rows": [
-      [
-        "How it is charged",
-        "We prepare a divorce application for a fixed fee, confirmed in writing before any substantive work begins."
-      ],
-      [
-        "A joint application",
-        "The fee covers checking that you can apply, preparing the application, helping you both sign it, filing it and dealing with the Federal Circuit and Family Court of Australia until the order is made. It assumes at least 12 months of separation without living under one roof."
-      ],
-      [
-        "A sole application",
-        "A sole application costs more, because the fee also covers arranging service, the affidavit proving it and attending the hearing if the Court requires it. It assumes your spouse can be served in Australia and does not oppose the divorce."
-      ],
-      [
-        "What the Court charges",
-        "The Federal Circuit and Family Court of Australia's filing fee is separate. Under the Commonwealth's notice of family law fees it has been $1,170 since 1 July 2026, or $390 for people who qualify for the reduced fee, and in a joint application both of you must qualify."
-      ],
-      [
-        "What we estimate instead",
-        "Where an assumption does not hold, or for anything else, such as a property or parenting dispute, we give you a written estimate before any substantive work begins, as our <a href=\"/fees#fee-divorce-application-joint\">fees page</a> explains."
-      ]
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "A divorce application has a fixed fee, confirmed in writing before any substantive work begins. For a joint application it covers checking that you can apply, preparing the application, helping you both sign it, filing it and dealing with the Court until the divorce order is made. That fee applies where you have been separated for at least 12 months and did not live under the one roof in that time. A sole application costs more, because it adds arranging service on your spouse, the affidavit proving service and attending the hearing if the Court requires it."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Where your spouse has to be served overseas, cannot be found or opposes the divorce, or you lived under one roof after separating, the extra work is estimated in writing before it begins. So is anything beyond the application, such as a property or parenting dispute. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as a process server. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you. The Federal Circuit and Family Court of Australia's filing fee is separate. Under the Commonwealth's notice of family law fees it has been $1,170 since 1 July 2026, or $390 for people who qualify for the reduced fee, and in a joint application both of you must qualify."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#fee-divorce-application-joint",
+        "label": "What the fixed fee for a divorce application covers"
+      }
     ]
   },
-  "related": [
-    {
-      "href": "/insight-divorce-in-victoria",
-      "label": "Getting divorced in Victoria: the process, the 12-month rule and what happens next"
-    },
-    {
-      "href": "/insight-first-meeting-family-lawyer",
-      "label": "What happens at a first meeting with a family lawyer?"
-    },
-    {
-      "href": "/insight-property-after-separation",
-      "label": "How is property divided after separation?"
-    },
-    {
-      "href": "/insight-making-a-valid-will",
-      "label": "How to make a valid will in Victoria: requirements, witnesses and common mistakes"
-    },
-    {
-      "href": "/resource-separation-first-30-days",
-      "label": "Checklist: separation in Victoria, your first 30 days"
-    },
-    {
-      "href": "/family-law",
-      "label": "All family law services"
-    }
-  ],
+  "wider": {
+    "h2": "What else this touches",
+    "p": "A divorce can cancel part of your will, and it sets a time limit on claims over a house, a business or a family trust. Our lawyers can prepare <a href=\"/service-wills-and-estate-planning\">a new will</a> and <a href=\"/service-powers-of-attorney\">powers of attorney</a> while the application is under way, and read <a href=\"/service-complex-property-settlements\">the company or trust documents</a> before you agree to anything about them."
+  },
   "faq_h2": "Common questions about divorce",
   "faqs": [
     {
       "q": "Do we both have to agree to the divorce?",
-      "a": "No. Either spouse can apply alone. If the Federal Circuit and Family Court of Australia is satisfied that you have been separated for at least 12 months, that there is no reasonable likelihood of you getting back together and that the application was properly served, it can make the order whether or not the other spouse wants the divorce."
+      "a": "No. Either spouse can apply alone. The Federal Circuit and Family Court of Australia can make the order whether or not the other spouse wants it, once satisfied that you have been separated for at least 12 months and that the application was properly served. It cannot if there is a reasonable likelihood of you getting back together."
     },
     {
       "q": "Do I have to go to court for a divorce?",
@@ -159,19 +215,38 @@
     },
     {
       "q": "Can I divorce in Australia if I married overseas?",
-      "a": "Yes, if on the day the application is filed either of you is an Australian citizen, is domiciled in Australia, which broadly means living here and intending to make your home here indefinitely, or has ordinarily lived in Australia for the 12 months before that day."
+      "a": "Yes, if one of you has the connection with Australia that the Family Law Act 1975 (Cth) asks for. On the day the application is filed, at least one of you must be an Australian citizen, be domiciled in Australia, which broadly means living here and intending to make your home here indefinitely, or have ordinarily lived in Australia for the 12 months before that day."
     },
     {
       "q": "When can I remarry?",
-      "a": "Once the divorce order has taken effect, which is generally one month and one day after it is made, because a full month has to pass first. The Federal Circuit and Family Court of Australia can shorten that period if special circumstances justify it, so if a wedding is booked, tell us the date at the outset."
+      "a": "Once the divorce order has taken effect, which is generally one month and one day after it is made, because a full month has to pass first. The Federal Circuit and Family Court of Australia can shorten that period if special circumstances justify it, so if a wedding is booked, tell us the date at the outset. In Victoria, marriage also generally revokes a will that was not made with that marriage in mind, so review yours before the day."
     },
     {
       "q": "How much does a divorce cost?",
-      "a": "There are two costs, the Court's and ours. The Federal Circuit and Family Court of Australia charges a filing fee, which under the Commonwealth's notice of family law fees has been $1,170 since 1 July 2026, and a reduced fee of $390 is available to concession card holders and people in financial hardship, although for a joint application both of you must qualify. Spencer Alexander Lawyers in Box Hill, Victoria, prepares and files the application for a fixed fee, which is higher for a sole application than for a joint one, and we confirm it in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. Once we know whether you are applying together or alone, we tell you what yours is likely to cost."
+      "a": "There are two costs, the Court's and ours. The Federal Circuit and Family Court of Australia charges a filing fee, which under the Commonwealth's notice of family law fees has been $1,170 since 1 July 2026, and a reduced fee of $390 is available to concession card holders and people in financial hardship, although for a joint application both of you must qualify. Spencer Alexander Lawyers in Box Hill, Victoria, prepares and files the application for a fixed fee, higher for a sole application than a joint one, confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. When you contact us, we say what yours is likely to cost."
     }
   ],
-  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 2.17, 2.18, 2.28, 2.34, 2.35, 2.42 to 2.46, 15.06 and 15.15; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, sections 2.02, 2.04 and 2.06; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, section 14; <a href=\"https://www.legislation.gov.au/C2004A02560/latest\" rel=\"noopener\" target=\"_blank\">Domicile Act 1982 (Cth)</a>, section 10.",
+  "related": [
+    {
+      "href": "/insight-divorce-in-victoria",
+      "label": "Getting divorced in Victoria: the process, the 12-month rule and what happens next"
+    },
+    {
+      "href": "/insight-property-after-separation",
+      "label": "How is property divided after separation?"
+    },
+    {
+      "href": "/insight-first-meeting-family-lawyer",
+      "label": "What happens at a first meeting with a family lawyer?"
+    },
+    {
+      "href": "/resource-separation-first-30-days",
+      "label": "Separation in Victoria: your first 30 days"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, sections 2.02, 2.04 and 2.06; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 12 to 14; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>, Part 5; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/transfer-land-act-1958\" rel=\"noopener\" target=\"_blank\">Transfer of Land Act 1958 (Vic)</a>, sections 30 and 50; <a href=\"https://www.legislation.gov.au/C2004A02560/latest\" rel=\"noopener\" target=\"_blank\">Domicile Act 1982 (Cth)</a>, section 10.",
   "cta": {
+    "h2": "Speak with us about a separation or divorce",
     "lead": "Tell us when you separated and whether your spouse will sign, and we will say which application fits and what it is likely to cost.",
     "safe": true
   }

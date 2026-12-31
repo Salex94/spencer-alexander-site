@@ -1,160 +1,249 @@
 {
   "slug": "service-wills-and-estate-planning",
   "hub": "wills-and-estates",
-  "hub_label": "Wills &amp; Estates",
-  "crumb": "Wills and estate planning",
+  "crumb": "Wills and testamentary trusts",
   "service_name": "Wills and testamentary trusts",
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Wills and Estate Planning Lawyers Box Hill | Spencer Alexander Lawyers",
-  "h1": "Wills and Estate Planning Lawyers in Box Hill, Melbourne",
-  "description": "Wills and estate planning lawyers in Box Hill, Melbourne for wills, testamentary trusts, powers of attorney and medical treatment decision maker appointments.",
-  "lead": "We prepare wills and testamentary trusts, which decide who receives your estate, and powers of attorney and medical treatment decision maker appointments, which decide who can act for you while you are alive.",
-  "meta": [
-    "<a href=\"/fees#fee-single-will\">Fixed fees, confirmed in writing</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "h1": {
+    "service": "Wills and testamentary trusts",
+    "place": "Wills and estate planning lawyers in Box Hill, Melbourne"
+  },
+  "description": "Wills and estate planning lawyers in Box Hill, Melbourne, preparing wills, trusts and powers of attorney for families, business owners and people who remarry.",
+  "lead": "We prepare wills, testamentary trusts and powers of attorney. Some people need one clear will, while others have a business, a family trust, property, a second family or a vulnerable child, and need every document to agree with the rest.",
   "brief": {
-    "sources": [
-      "Wills Act 1997 (Vic)",
-      "Powers of Attorney Act 2014 (Vic)",
-      "Administration and Probate Act 1958 (Vic)",
-      "Superannuation Industry (Supervision) Act 1993 (Cth)"
-    ],
-    "say": "Each of these documents depends on your capacity when you sign, so the time to make them is while you are well.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for individuals, couples and families on wills, testamentary trusts, enduring powers of attorney and medical treatment decision maker appointments.",
+    "say": "A will or a power of attorney depends on your capacity when you sign it, so the time to make one is while you are well.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill preparing wills, testamentary trusts, enduring powers of attorney and medical treatment decision maker appointments for individuals, couples, families and business owners.",
     "bullets": [
       "In Victoria, a will must generally be in writing and signed by you, or by someone else in your presence and at your direction, in front of two witnesses present at the same time, who each sign it in your presence.",
-      "Without a valid will, Victoria's <a href=\"/insight-dying-without-a-will\">intestacy rules</a> decide who inherits.",
+      "Without a valid will, the <a href=\"/insight-dying-without-a-will\">intestacy rules</a> in Victoria's Administration and Probate Act 1958 decide who inherits, whatever your family understood you to want.",
       "In Victoria, once the attorney has signed a witnessed acceptance, an enduring power of attorney can be used from the day it is made unless it says otherwise, and it continues if you lose capacity.",
-      "Superannuation is paid under your fund's rules and any valid binding nomination, not automatically under your will."
+      "In Australia, superannuation is paid under your fund's rules and any valid binding nomination, not automatically under your will."
+    ],
+    "sources": [
+      "Wills Act 1997 (Vic)",
+      "Administration and Probate Act 1958 (Vic)",
+      "Powers of Attorney Act 2014 (Vic)",
+      "Superannuation Industry (Supervision) Act 1993 (Cth)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "Who we help, and when they come to us",
-      "paras": [
-        "People come to us when something has changed: a new baby, a marriage or new relationship, a separation, a business, or a parent who is finding decisions harder. We act for individuals, couples and blended families from our office at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central.",
-        "An estate plan is usually built on three documents: your will, an enduring power of attorney and a medical treatment decision maker appointment. A parent whose memory is starting to fail may still be able to make these documents, and the sooner it is done the better."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we prepare for you",
-      "items": [
-        {
-          "t": "Wills",
-          "p": "We draft a <a href=\"/insight-making-a-valid-will\">valid will</a> that appoints your executors and leaves your estate to the people you choose. Because <a href=\"/insight-superannuation-death-benefits\">superannuation</a>, property owned as joint tenants and assets in a family trust or company generally do not pass under a will, we check how everything is held. Control of a family trust generally passes under its deed, so we read the deed and plan with you who takes over."
-        },
-        {
-          "t": "Testamentary trusts",
-          "p": "A <a href=\"/insight-testamentary-trusts\">testamentary trust</a>, set up by your will, lets a trustee hold an inheritance for a child who is young, vulnerable or in business, instead of it passing to them outright. In a second marriage, it can give your partner an income or a home for life, with the capital passing to your own children afterwards. We tell you plainly when a simple will is enough."
-        },
-        {
-          "t": "Enduring powers of attorney",
-          "p": "An <a href=\"/insight-enduring-powers-of-attorney\">enduring power of attorney</a> lets someone you trust make financial decisions, personal decisions or both for you. Once the attorney has signed a witnessed acceptance, the power can be used from the day it is made unless it says otherwise, so <a href=\"/service-powers-of-attorney\">we advise on when it should begin and who should act</a>."
-        },
-        {
-          "t": "Medical treatment decision makers",
-          "p": "A power of attorney made now does not cover medical treatment, so we prepare the appointment of a medical treatment decision maker, who decides for you when you cannot. If you appoint nobody, the law looks to any guardian VCAT has appointed with power over medical treatment, then to a list headed by your spouse or domestic partner. We also draft <a href=\"/insight-advance-care-directives-victoria\">advance care directives</a>."
-        }
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: your current will, any power of attorney you have signed before, your latest superannuation statement, a rough list of your assets and debts, and your questions. If you have little on paper, that is fine too, and we can begin from what you tell us about your family and what you own. From that we can say which documents you need."
-      ]
-    }
-  ],
-  "process": {
-    "eyebrow": "What to expect",
-    "h2": "From first meeting to signed documents",
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Making your will",
+        "items": [
+          {
+            "t": "One clear will",
+            "p": "Your will appoints your executors and leaves what you own to the people you choose. First we check how each asset is held. Superannuation, property owned as joint tenants and assets in a family trust or company generally do not pass under a will."
+          },
+          {
+            "t": "Testamentary trusts",
+            "p": "A <a href=\"/insight-testamentary-trusts\">testamentary trust</a>, set up by your will, lets a trustee hold an inheritance for a child who is young, vulnerable or in business, instead of it passing to them outright. We tell you plainly when a simple will is enough."
+          },
+          {
+            "t": "Second families",
+            "p": "Your will can give your partner an income or a home for life, with the capital passing to your own children afterwards. If your partner takes everything outright, what your children receive may depend on your partner's own will, which your partner can generally change at any time."
+          },
+          {
+            "t": "Leaving someone less, or nothing",
+            "p": "We advise on <a href=\"/insight-contesting-a-will\">who could ask the court for more</a> from your estate and how to reduce the risk. We also record your reasons, because under the Administration and Probate Act 1958 (Vic) a court that orders provision from an estate must have regard to any evidence of them."
+          }
+        ]
+      },
+      {
+        "t": "Planning beyond the will",
+        "items": [
+          {
+            "t": "A business or company",
+            "p": "Shares in your own name pass under your will, but the company's constitution or a shareholder agreement may decide who can buy them and at what price. If you are the only director and shareholder, the Corporations Act 2001 (Cth) lets whoever is appointed to administer your estate name the next director. We <a href=\"/service-business-succession\">plan who runs things until then</a>."
+          },
+          {
+            "t": "A family trust",
+            "p": "Control of a family trust generally passes under its deed. We read it to find out who can replace the trustee, who takes over that power after you, and whether your will can name them or the deed can be changed. From 1 July 2028 a <a href=\"/service-business-succession#time-limits\">minimum tax of 30 per cent</a> will generally apply to discretionary trusts, so we also ask, with your accountant, whether to keep yours."
+          },
+          {
+            "t": "Superannuation",
+            "p": "<a href=\"/insight-superannuation-death-benefits\">Superannuation</a> follows the fund's rules, so we review your nominations when we prepare your will. In a self-managed fund we also look at who will control the fund after your death, because that person may decide who is paid."
+          },
+          {
+            "t": "Powers of attorney and medical decisions",
+            "p": "An <a href=\"/service-powers-of-attorney\">enduring power of attorney</a> covers financial decisions, personal decisions or both, and can start at once or at a time or event you choose. One made now does not cover medical treatment, so we also prepare the appointment of a medical treatment decision maker, who decides for you when you cannot."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "How we plan an estate",
+    "paras": [
+      "Your will may control only some of what you own, depending on how each thing is held. A home owned as joint tenants, superannuation and a family trust can leave a will with little to do. The decisions that matter then sit in the trust deed, the super nominations and any company's constitution, so we read those before we draft.",
+      "Then we test the draft against the events people find hardest to raise: a child who dies first, a marriage that ends, a partner who remarries, a business that fails. We check each document against the others, because a change to one can undo another."
+    ]
+  },
+  "value": {
+    "h2": "What planning is worth",
+    "paras": [
+      "If you have one home, some superannuation and grown children who are careful with money, a simple will, a power of attorney and a medical treatment decision maker may be all you need. A trust nobody needs still has to be run, with records and tax returns of its own.",
+      "Planning is worth more where a mistake is hard to undo: a business that has to keep trading, children from two relationships, someone who cannot manage money. There we set the cost of drafting now beside the likely cost of a dispute, which your family could end up paying for out of what you meant them to have."
+    ]
+  },
+  "example": {
+    "title": "A second marriage and two grown children",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A woman of 68 remarried three years ago. She owns a house in Kew in her own name, an investment flat and superannuation. Her will, made years before they met and silent on marriage, leaves everything to her son and daughter equally. Her husband has little of his own. Her daughter is settled, but her son has never managed money and is in debt. She asks whether the will needs updating."
+      },
+      {
+        "t": "The advice",
+        "p": "The marriage revoked that will, and if she died now the intestacy rules would give her husband a large part of her estate. We would advise a new will that lets him live in the house for life and then leaves it to her children, with a binding nomination giving him some of her superannuation to live on. Her daughter's share would pass outright, and a trustee would hold her son's."
+      },
+      {
+        "t": "The choice",
+        "p": "A home for life sounds simple until the roof leaks or he needs care, so the will should say who pays for repairs and let the house be sold and replaced. The daughter could be her brother's trustee, but deciding what he may spend could end their friendship, and an independent trustee may be worth the fee. We would record her reasons, because her husband could still ask the court for more."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
     "steps": [
       {
-        "t": "What you have, and who matters",
-        "d": "We go through your family, property, business interests and superannuation, and how each is held."
+        "t": "You tell us who matters and what you own",
+        "d": "Your family, including any earlier relationship, and a rough list of what you own and owe. An old will, a trust deed or a superannuation statement helps, but you can begin without any of them."
       },
       {
-        "t": "Signed and witnessed as the law requires",
-        "d": "We oversee signing. A will needs two witnesses present together. An enduring power of attorney or an appointment of a medical treatment decision maker needs two adult witnesses, one of them a doctor or a person authorised to witness affidavits. Some people close to you cannot witness these documents, so we settle who will before you sign."
+        "t": "We advise on what you need",
+        "d": "We look at how each asset is held, tell you which documents you need and which you do not, and ask your accountant about tax where a trust or a business is involved."
       },
       {
-        "t": "Accepted by the people you appoint",
-        "d": "Your attorneys and medical treatment decision maker each sign an acceptance, witnessed by an adult, before their appointment takes effect. We hold your originals in safe custody."
+        "t": "You read the drafts, and we change them",
+        "d": "Each draft comes with a letter that explains it in plain words. Once it says what you want, we arrange the witnesses and oversee the signing."
+      }
+    ]
+  },
+  "process": {
+    "h2": "How the documents are signed",
+    "steps": [
+      {
+        "t": "Your will",
+        "d": "You sign it, or acknowledge your signature, in front of two witnesses present together, and each of them then signs it in your presence."
+      },
+      {
+        "t": "Your power of attorney and medical decision maker",
+        "d": "An enduring power of attorney or an appointment of a medical treatment decision maker needs two adult witnesses, at least one of them a doctor or a person authorised to witness affidavits. Some people close to you cannot witness these documents, so we settle who will before you sign."
+      },
+      {
+        "t": "The people you appoint",
+        "d": "Your attorneys and medical treatment decision maker each sign an acceptance, witnessed by an adult, before their appointment takes effect. If you appoint no medical treatment decision maker, the law generally looks to any guardian VCAT has given that power, then to a list headed by your spouse or domestic partner."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "Your will, signed and witnessed, and a letter that explains it in plain words.",
+      "A schedule of your main assets, kept with the will to help your executor find them.",
+      "The power of attorney and medical treatment appointment, if you need them, signed, witnessed and accepted.",
+      "Our advice on what your will does not control, and which nomination or deed should change with it.",
+      "The original of your will held in our safe custody, or kept by you if you prefer."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "3 years",
+        "t": "before many super nominations lapse",
+        "p": "Under Commonwealth superannuation law, a binding nomination generally stops having effect three years after it was signed, or last confirmed or changed, or sooner if the fund's rules say so. Some funds offer nominations that do not lapse, and in a self-managed fund the deed has to be read."
+      },
+      {
+        "figure": "6 months",
+        "t": "for a claim on your estate",
+        "p": "Under the Administration and Probate Act 1958 (Vic), a family provision claim must generally be made within six months of the grant of probate or administration. The court can extend that time only on an application made before the estate is finally distributed."
       }
     ]
   },
   "fee": {
-    "t": "Fixed fees for wills and estate plans",
-    "rows": [
-      [
-        "An estate plan",
-        "An estate plan, with a will, an enduring power of attorney and an appointment of a medical treatment decision maker, has a fixed fee for one person or for a couple, and includes an advice meeting and a signing appointment. Any of the three documents can be prepared on its own for a fixed fee too."
-      ],
-      [
-        "A will on its own",
-        "A will on its own leaves your estate to the people you name, makes up to two specific gifts, and appoints your executors and a guardian for young children if you need one. Its fee also covers one round of changes and a signing appointment. The fee for a couple is for two wills that mirror each other."
-      ],
-      [
-        "With a testamentary trust",
-        "The fee for a will with a testamentary trust depends on what the trust has to do, and is higher where you need more than one trust or have a business, company or family trust to deal with. We tell you what yours is likely to cost before you decide, and confirm it in writing before any substantive work begins."
-      ],
-      [
-        "What we estimate instead",
-        "Anything else, such as an advance care directive, is estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-single-will\">fees page</a> explains."
-      ]
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "Our fixed fee covers a will that leaves your estate to the people you name, makes up to two specific gifts, and appoints your executors and a guardian for young children if you need one, with one round of changes and a signing appointment. An estate plan adds an enduring power of attorney, an appointment of a medical treatment decision maker and an advice meeting."
+      },
+      {
+        "t": "A written estimate",
+        "p": "A testamentary trust adds to the cost of a will, and so does having a business, company or family trust to deal with. We tell you what yours is likely to cost once we know what the trust has to do. Anything else, such as an <a href=\"/insight-advance-care-directives-victoria\">advance care directive</a>, is estimated in writing first. Extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total is confirmed in writing before any substantive work begins, and includes GST and what we expect to pay others for you, such as title and company searches. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#fee-single-will",
+        "label": "What the fixed fee for a will covers"
+      },
+      {
+        "href": "/fees#fee-estate-plan-for-one-person",
+        "label": "What the fixed fee for an estate plan covers"
+      },
+      {
+        "href": "/fees#fee-will-with-a-testamentary-trust-for-one-person",
+        "label": "What the fee for a will with a trust covers"
+      }
     ]
   },
-  "related": [
-    {
-      "href": "/insight-making-a-valid-will",
-      "label": "How to make a valid will in Victoria"
-    },
-    {
-      "href": "/insight-testamentary-trusts",
-      "label": "Testamentary trusts: protecting an inheritance in Victoria"
-    },
-    {
-      "href": "/insight-enduring-powers-of-attorney",
-      "label": "Enduring powers of attorney in Victoria"
-    },
-    {
-      "href": "/insight-advance-care-directives-victoria",
-      "label": "Advance care directives in Victoria"
-    },
-    {
-      "href": "/wills-and-estates",
-      "label": "All wills and estates services"
-    }
-  ],
+  "wider": {
+    "h2": "What else this touches",
+    "p": "A gift of shares in your will is subject to the company's constitution and any <a href=\"/service-shareholder-agreements\">shareholder agreement</a>, whether or not the will mentions them. A new marriage or a separation usually changes who your will should name, and your will should agree with any <a href=\"/service-binding-financial-agreements\">financial agreement</a> between you and your partner. We practise in commercial law and family law as well, and read the documents side by side before you sign."
+  },
   "faq_h2": "Common questions about wills and estate planning",
   "faqs": [
     {
-      "q": "How much does a will cost?",
-      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, charges a fixed fee for a will leaving your estate to the people you name, and for an estate plan that adds an enduring power of attorney and an appointment of a medical treatment decision maker. The fee is confirmed in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. What yours costs depends on your family and what you own, and a will with a testamentary trust costs more, because the trust has to be drafted for your family. When you contact us, we tell you which fee applies and what yours is likely to cost."
-    },
-    {
-      "q": "Can a parent who is losing capacity still make a power of attorney?",
-      "a": "Possibly, if they act early. The law presumes capacity unless there is evidence otherwise and judges it decision by decision, so a diagnosis such as early dementia does not by itself rule one out, but both witnesses must certify that your parent appeared to have capacity. If it has gone, the family may need to ask VCAT to appoint a guardian or administrator."
-    },
-    {
-      "q": "Who can witness my will?",
-      "a": "In Victoria, two people can witness your will if they are present together, can see you sign it and each then sign it in your presence. The Wills Act 1997 (Vic) sets no minimum age, and a witness who is a beneficiary keeps their gift, but independent adult witnesses remove an easy argument for anyone who later disputes the will."
+      "q": "Do I need a testamentary trust?",
+      "a": "Not always. In Victoria, your will can create a trust, under which a trustee holds an inheritance for a beneficiary instead of handing it over. One is worth considering where a beneficiary is young, vulnerable or in business, or may later separate, or where you want to provide for a partner while keeping capital for your children. A trust also has to be run, often for years, with its own records and tax returns, so where none of those reasons applies a simple will may be enough."
     },
     {
       "q": "Does getting married or divorced change my will?",
       "a": "Often, yes. In Victoria, marriage generally revokes an earlier will unless it was made in contemplation of that marriage, and divorce generally revokes gifts to a former spouse and their appointment as executor, unless it appears you wanted them to stand. Separation alone does neither, so review your will after any of these changes."
     },
     {
-      "q": "Do I need a testamentary trust?",
-      "a": "Not always. One is worth considering where a beneficiary is young, vulnerable or in business, or may later separate, or where you want to provide for a partner while keeping capital for your children. Otherwise a simple will may be enough."
+      "q": "Who can witness my will?",
+      "a": "In Victoria, two people can witness your will if they are present together, can see you sign it and each then sign it in your presence. The Wills Act 1997 (Vic) sets no minimum age, and a witness who is a beneficiary keeps their gift, but independent adult witnesses remove an easy argument for anyone who later disputes the will."
+    },
+    {
+      "q": "Can a parent who is losing capacity still make a power of attorney?",
+      "a": "Possibly, if they act early. What counts is their capacity when they sign. The law in Victoria presumes capacity unless there is evidence otherwise and judges it decision by decision, so a diagnosis such as early dementia does not by itself rule one out, but both witnesses must certify that your parent appeared to have capacity. If it has gone, the family may need to ask VCAT to appoint a guardian or administrator."
+    },
+    {
+      "q": "How much does a will cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, charges a fixed fee for a will leaving your estate to the people you name, and for an estate plan that adds an enduring power of attorney and an appointment of a medical treatment decision maker. The fee is confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. What yours costs depends on your family and what you own, and a will with a testamentary trust costs more, because the trust has to be drafted for your family. When you contact us, we tell you which fee applies and what yours is likely to cost."
     }
   ],
-  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 4, 7, 10, 11, 13 and 14; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/medical-treatment-planning-and-decisions-act-2016\" rel=\"noopener\" target=\"_blank\">Medical Treatment Planning and Decisions Act 2016 (Vic)</a>, Part 2 and sections 3, 26, 28, 29, 36, 55 and 58; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/guardianship-and-administration-act-2019\" rel=\"noopener\" target=\"_blank\">Guardianship and Administration Act 2019 (Vic)</a>, sections 22, 23 and 30; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>, Part IA; <a href=\"https://www.legislation.gov.au/C2004A04633/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Act 1993 (Cth)</a>, section 59.",
+  "related": [
+    {
+      "href": "/insight-making-a-valid-will",
+      "label": "How to make a valid will in Victoria: requirements, witnesses and common mistakes"
+    },
+    {
+      "href": "/insight-testamentary-trusts",
+      "label": "Testamentary trusts: protecting an inheritance in Victoria"
+    },
+    {
+      "href": "/insight-superannuation-death-benefits",
+      "label": "Superannuation death benefits: why your super does not follow your will"
+    },
+    {
+      "href": "/insight-enduring-powers-of-attorney",
+      "label": "Enduring powers of attorney in Victoria: who needs one and how they work"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 4, 7, 10, 11, 12, 13 and 14; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>, Part IA and sections 90, 90A, 91, 91A and 99; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/medical-treatment-planning-and-decisions-act-2016\" rel=\"noopener\" target=\"_blank\">Medical Treatment Planning and Decisions Act 2016 (Vic)</a>, Part 2 and sections 3, 26, 28, 29, 36, 55 and 58; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/guardianship-and-administration-act-2019\" rel=\"noopener\" target=\"_blank\">Guardianship and Administration Act 2019 (Vic)</a>, sections 22, 23 and 30; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, sections 140 and 201F; <a href=\"https://www.legislation.gov.au/C2026A00112/latest\" rel=\"noopener\" target=\"_blank\">Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Cth)</a>, Schedule 1; <a href=\"https://www.legislation.gov.au/C2026A00113/latest\" rel=\"noopener\" target=\"_blank\">Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 (Cth)</a>; <a href=\"https://www.legislation.gov.au/C2004A04633/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Act 1993 (Cth)</a>, sections 10 and 59; <a href=\"https://www.legislation.gov.au/F1996B00580/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Regulations 1994 (Cth)</a>, regulations 6.17A and 6.22.",
   "cta": {
+    "h2": "Speak with us about your will",
     "lead": "Tell us about your family and what you own, and we will say what each document is likely to cost."
   }
 }

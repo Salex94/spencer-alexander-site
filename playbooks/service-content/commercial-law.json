@@ -1,0 +1,242 @@
+{
+  "kind": "area",
+  "slug": "commercial-law",
+  "label": "Commercial Law",
+  "service_name": "Commercial Law",
+  "date": "2026-12-31",
+  "law_month": "2026-12",
+  "title": "Commercial Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
+  "description": "Commercial lawyers in Box Hill, Melbourne for business sales, shareholder agreements, leases and contracts, and for commercial disputes and litigation.",
+  "h1": {
+    "service": "Commercial Lawyers",
+    "place": "in Box Hill, Melbourne"
+  },
+  "lead": "We act for business owners on purchases and sales, shareholder agreements, leases and contracts, and we run the litigation when a deal or a partnership fails.",
+  "urgent": {
+    "strong": "If a statutory demand or a court document has arrived",
+    "text": [
+      "Each has its own deadline, and a writ can allow as little as 10 days. A company served with a statutory demand under the Corporations Act 2001 (Cth) has 21 days to pay, secure or settle the debt, or to file and serve an application to set the demand aside, and the time to apply cannot be extended.",
+      "Call us the day either arrives, or <a href=\"mailto:contact@spenceralexander.com.au?subject=Statutory%20demand%20or%20court%20document%20received\">email us a photo of it</a>. After hours contact is available for urgent matters."
+    ]
+  },
+  "brief": {
+    "say": "Before we draft anything, we ask how your business wins its work, how it is paid and who carries the risk, because the documents follow from that.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for businesses and their owners, in transactions and in disputes, throughout Melbourne and its eastern suburbs, including Balwyn, Camberwell, Kew and Doncaster.",
+    "bullets": [
+      "The structure you trade under decides your personal exposure, your tax position and how easily you can bring in partners or sell.",
+      "Your terms of trade set when payment is due and, as far as the law allows, where your liability stops.",
+      "In Victoria, the seller of a business whose goodwill, plant, equipment and fittings are priced in total at $450,000 or less must generally give the buyer a section 52 statement under the Estate Agents Act 1980 before the buyer signs or pays a deposit.",
+      "Under the Retail Leases Act 2003 (Vic), a landlord must give a retail tenant a disclosure statement at least 14 days before the lease is entered into."
+    ],
+    "sources": [
+      "Estate Agents Act 1980 (Vic)",
+      "Estate Agents (General, Accounts and Audit) Regulations 2018 (Vic)",
+      "Retail Leases Act 2003 (Vic)"
+    ]
+  },
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Advice and transactions",
+        "items": [
+          {
+            "t": "Buying or selling a business",
+            "href": "/service-buying-or-selling-a-business",
+            "p": "For buyers and sellers, from the first offer to settlement: the contract, due diligence, the lease and the staff."
+          },
+          {
+            "t": "Shareholder and partnership agreements",
+            "href": "/service-shareholder-agreements",
+            "p": "How decisions are made, what breaks a deadlock, and how an owner leaves and at what price, settled while everyone is on good terms."
+          },
+          {
+            "t": "Commercial and retail leases",
+            "href": "/service-commercial-leases",
+            "p": "For tenants and landlords, on new leases, renewals, transfers and make good, before you are locked in."
+          },
+          {
+            "t": "Business succession",
+            "href": "/service-business-succession",
+            "p": "Handing a business to family, a manager or a co-owner, and keeping it running when an owner dies or loses capacity."
+          },
+          {
+            "t": "Contracts and terms of trade",
+            "id": "svc-contracts-and-terms-of-trade",
+            "p": "We draft and review your terms, your supply and service agreements and <a href=\"/insight-contracts-for-business\">the contracts every Victorian business should have</a>, in plain English your customers can follow."
+          },
+          {
+            "t": "Business structures and formation",
+            "id": "svc-business-structures-and-formation",
+            "p": "Sole trader, partnership, company or trust: we set up and restructure businesses with your accountant, so that the legal and the tax positions agree. Our guide explains <a href=\"/insight-business-structures\">how to choose</a>."
+          }
+        ]
+      },
+      {
+        "t": "Disputes and litigation",
+        "items": [
+          {
+            "t": "Commercial disputes",
+            "href": "/service-commercial-disputes",
+            "p": "Claims over contracts, misleading statements, payment and business sales, from the first letter to an injunction or a trial."
+          },
+          {
+            "t": "Shareholder and partnership disputes",
+            "id": "shareholder-disputes",
+            "href": "/service-shareholder-disputes",
+            "p": "For co-owners who have fallen out, over access to the books, deadlock, oppression, valuation and buyout."
+          },
+          {
+            "t": "Debt recovery and statutory demands",
+            "href": "/service-debt-recovery",
+            "p": "Recovering what a customer owes you, and defending a company that has been served with a demand."
+          },
+          {
+            "t": "Building and construction disputes",
+            "id": "building-disputes",
+            "p": "For businesses in claims about building work, payment and defects, in negotiation, in the courts and at VCAT."
+          },
+          {
+            "t": "Restraint of trade claims",
+            "id": "restraint-of-trade",
+            "p": "For businesses that need a restraint enforced, and for people and businesses held to one after a sale or when an owner or an employee leaves."
+          },
+          {
+            "t": "Mediation and arbitration",
+            "id": "mediation",
+            "p": "We prepare for a mediation as carefully as for a hearing, and act in an arbitration where the contract calls for one."
+          }
+        ]
+      }
+    ],
+    "more": "We also advise on franchising, employment, intellectual property and licensing, and insolvency."
+  },
+  "meets": {
+    "h2": "A business reaches the family and the estate",
+    "lead": "We advise on all three, so you can decide about the business knowing what it does to the other two.",
+    "cols": [
+      {
+        "t": "The estate",
+        "p": "Your will can leave your shares in a company, but not what the company owns or what a family trust holds. We write the shareholder agreement, the trust deed and the will so that they agree. <a href=\"/service-business-succession\">Business succession</a>."
+      },
+      {
+        "t": "The family",
+        "p": "Under the Family Law Act 1975 (Cth), a court can divide a spouse's shares in a family company, so one owner's separation can reach everyone who owns the business. <a href=\"/service-complex-property-settlements\">Property settlements that involve a business</a>."
+      },
+      {
+        "t": "The home",
+        "p": "A personal guarantee for the company's lease or loan can put the family home at risk. We read every guarantee before you sign it, and ask for its release when you sell or leave. <a href=\"/service-commercial-leases\">Commercial leases</a>."
+      }
+    ]
+  },
+  "fee": {
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "Terms of trade, a shareholder agreement, a lease review and setting up a company each have a fixed fee, confirmed in writing before any substantive work begins. It does not change with the hours while the work stays within its scope."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Business sales, negotiations and disputes run on a written estimate that we revisit with you at each stage. If the likely cost changes, we tell you in writing as soon as we know, with the reasons."
+      },
+      {
+        "t": "Cost against result",
+        "p": "Before each step we tell you what it is likely to cost and what it can achieve, and we say so when a point is not worth what it would cost to win."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#commercial-law",
+        "label": "What each fixed fee covers"
+      }
+    ]
+  },
+  "faq_h2": "Common questions in commercial law",
+  "faqs": [
+    {
+      "q": "What should a company do if a statutory demand arrives?",
+      "a": "Act the same day you receive it. A company served with a statutory demand under the Corporations Act 2001 (Cth) has 21 days to pay the debt, to secure it or reach a compromise to the creditor's reasonable satisfaction, or to apply to court to set the demand aside. The application and its supporting affidavit must be both filed and served on the creditor within those 21 days. That deadline cannot be extended. If the company does none of these, and an application to wind it up is made within the following three months, by that creditor or anyone else, the court must presume the company is insolvent unless the contrary is proved. <a href=\"mailto:contact@spenceralexander.com.au?subject=Statutory%20demand%20received\">Send the demand to us</a> the day it comes, with a note of when and how it was served."
+    },
+    {
+      "q": "Do terms of trade really matter for a small business?",
+      "a": "Yes. Your terms of trade set when payment is due, who owns the goods until payment, what happens on default and, as far as the law allows, where your liability stops, and they have to be in place before the work is done."
+    },
+    {
+      "q": "A customer has not paid. What are my options?",
+      "a": "A letter of demand often resolves it, or opens the way to a sensible payment plan. If not, we advise on recovery through the courts. Where a company owes you at least $4,000 that is due and payable and not genuinely disputed, another course is a statutory demand under the Corporations Act 2001 (Cth), a formal notice giving the company 21 days to pay, secure or settle the debt, or to apply to set the demand aside. If the company does none of these, a court hearing a winding up application made within the following three months must presume that it is insolvent unless the contrary is proved. At every stage we weigh the cost of pursuing the debt against the realistic prospect of recovering it."
+    },
+    {
+      "q": "Do my business partner and I need a shareholder agreement?",
+      "a": "Usually, yes. Many commercial disputes are between co-owners who never agreed how decisions are made, how a deadlock breaks, or how someone exits and at what price. A shareholder or partnership agreement settles those questions while everyone is still on good terms."
+    },
+    {
+      "q": "What should I check before signing a commercial lease?",
+      "a": "The term and your options to renew, how rent reviews work, what outgoings you pay, the permitted use, fit out and make good obligations, and any personal guarantees. Many Victorian tenancies are retail leases with extra protections, including the landlord's disclosure statement, which you must be given at least 14 days before the lease is entered into. Have the lease reviewed before you sign, while its terms can still be changed."
+    },
+    {
+      "q": "How much does commercial legal work cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, charges a fixed fee for defined work such as terms of trade, a shareholder agreement or a lease review, set by how much the document has to deal with and confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. Disputes and larger transactions run on a written estimate in our engagement letter and costs agreement, and if the likely cost changes, we tell you in writing as soon as we know, with the reasons. Once we know what you need done, we tell you which applies and what the work is likely to cost."
+    }
+  ],
+  "related_h2": "Commercial law insights",
+  "related": [
+    {
+      "href": "/insight-served-with-statutory-demand",
+      "label": "Served with a statutory demand: what your company must do in 21 days"
+    },
+    {
+      "href": "/insight-buying-a-business-victoria",
+      "label": "Buying a business in Victoria: what to check before you sign"
+    },
+    {
+      "href": "/insight-business-partner-disputes-victoria",
+      "label": "Falling out with a business partner"
+    },
+    {
+      "href": "/insight-shareholder-agreements",
+      "label": "Why co-owners need a shareholder agreement"
+    },
+    {
+      "href": "/insight-retail-leases-victoria",
+      "label": "What to check in a Victorian retail lease"
+    },
+    {
+      "href": "/insight-debt-recovery-victoria",
+      "label": "Recovering an unpaid debt in Victoria"
+    },
+    {
+      "href": "/insight-contracts-for-business",
+      "label": "The contracts every Victorian business should have"
+    },
+    {
+      "href": "/insight-business-structures",
+      "label": "Choosing the right business structure"
+    },
+    {
+      "href": "/insight-directors-duties-victoria",
+      "label": "Directors' duties: what every business owner must know"
+    },
+    {
+      "href": "/insight-safe-harbour-small-business-restructuring",
+      "label": "Safe harbour and small business restructuring"
+    },
+    {
+      "href": "/insight-terms-and-conditions-template-or-lawyer",
+      "label": "Can I use a template for my terms and conditions, or do I need a lawyer?"
+    },
+    {
+      "href": "/insight-make-good-end-of-commercial-lease",
+      "label": "What do I have to do to make good when my commercial lease ends?"
+    },
+    {
+      "href": "/insight-shareholder-dispute-lawyer",
+      "label": "Do I need a lawyer for a shareholder dispute, and what will it cost?"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, sections 9, 459C, 459E to 459H and 459P; <a href=\"https://www.legislation.gov.au/F2001B00274/latest\" rel=\"noopener\" target=\"_blank\">Corporations Regulations 2001 (Cth)</a>, regulation 5.4.01AAA; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>, sections 17 and 21, and Part 5, Division 4; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/estate-agents-act-1980\">Estate Agents Act 1980 (Vic)</a>, sections 4 and 52; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/estate-agents-general-accounts-and-audit-regulations-2018\">Estate Agents (General, Accounts and Audit) Regulations 2018 (Vic)</a>, regulation 8; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\">Wills Act 1997 (Vic)</a>, section 4; <a href=\"https://www.legislation.gov.au/C2004A00275/latest\">Family Law Act 1975 (Cth)</a>, sections 79 and 90SM; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-general-civil-procedure-rules-2025\">Supreme Court (General Civil Procedure) Rules 2025 (Vic)</a>, rule 8.04.",
+  "cta": {
+    "h2": "Speak with us about your business",
+    "lead": "Tell us what you need done or what has gone wrong, and we will say whether and how we can help and what the work is likely to cost."
+  }
+}

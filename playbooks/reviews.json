@@ -1,0 +1,17 @@
+{
+  "about": "The firm's Google reviews that the website quotes, word for word as they stand on its Google listing, with the first name and the initial the site shows. Never edited, shortened or invented, and none names the principal, on Spencer's instruction of 31 December 2026. The source is the Google Business Profile's own notice of each review. scripts/check-publish.py compares the front page with this file.",
+  "reviews": [
+    {
+      "name": "Kristen H.",
+      "text": "I had a really positive experience with Spencer Alexander Lawyers. They were professional and easy to communicate with throughout the whole process. You can tell they genuinely care about their clients and take the time to understand your situation. The whole team was helpful, responsive and made the process much easier. I would definitely highly recommend this law firm to anyone looking for reliable and professional legal advice. 11/10 recommendations."
+    },
+    {
+      "name": "Mark S.",
+      "text": "Exceptionally thorough. Made the perfect trust deed for my circumstances. Always available and highly knowledgeable. I would confidently recommend this company to others."
+    },
+    {
+      "name": "Kathy S.",
+      "text": "Really good lawyers! Highly knowledgeable and experienced."
+    }
+  ]
+}

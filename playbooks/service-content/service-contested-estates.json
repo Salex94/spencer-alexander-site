@@ -1,0 +1,237 @@
+{
+  "slug": "service-contested-estates",
+  "hub": "wills-and-estates",
+  "crumb": "Contested estates",
+  "service_name": "Contested estates",
+  "date": "2026-12-31",
+  "law_month": "2026-12",
+  "title": "Contested Estate Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
+  "h1": {
+    "service": "Contested estates",
+    "place": "Contested estate lawyers in Box Hill, Melbourne"
+  },
+  "description": "Contested estate lawyers in Box Hill, Melbourne, acting for executors, trustees and beneficiaries over claims, accounts, an executor's conduct and settlement.",
+  "lead": "We act for executors, trustees and beneficiaries when an estate is in dispute, whether over a claim against it, accounts that never arrive, an executor who should be replaced, or a company, a trust or land the family cannot agree about.",
+  "urgent": {
+    "strong": "If an estate is disputed",
+    "text": "Under the Administration and Probate Act 1958 (Vic), an eligible person left too little must generally make a family provision claim within six months of the grant of probate or administration. An executor who distributes before then, or after notice of a claim, can be personally liable. Compensation from someone who misused a power of attorney must generally be sought within six months of the death. After hours contact is available for urgent matters."
+  },
+  "brief": {
+    "say": "If you are the executor, hold the distribution until the claim has been looked at. If you are a beneficiary with doubts, begin by asking to see the accounts.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for executors, trustees and beneficiaries when an estate is in dispute.",
+    "bullets": [
+      "In Victoria, an executor who properly distributes an estate more than six months after the grant, without notice of a family provision claim, is generally protected by the Administration and Probate Act 1958 (Vic). One who distributes sooner can be personally liable.",
+      "The Supreme Court of Victoria can at any time require an executor to file a full account of the estate, verified by affidavit, and can remove an executor who does not file it.",
+      "Once probate is granted, the Supreme Court can remove an executor who refuses to act, is unfit or is incapable of acting, and appoint someone else, under the Administration and Probate Act 1958 (Vic). A falling out in the family is not by itself enough.",
+      "Where someone misused an enduring power of attorney before a death, the Supreme Court or VCAT can order them to compensate the estate under the Powers of Attorney Act 2014 (Vic). The application must generally be made within six months of the death."
+    ],
+    "sources": [
+      "Administration and Probate Act 1958 (Vic)",
+      "Powers of Attorney Act 2014 (Vic)",
+      "Supreme Court (Administration and Probate) Rules 2023 (Vic)"
+    ]
+  },
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Acting for executors and trustees",
+        "items": [
+          {
+            "t": "Defending a claim",
+            "p": "When someone left out or left short makes a family provision claim, it is served on the executor and the court can require full particulars of the estate. We gather those, with evidence of the deceased's reasons and the beneficiaries' needs, and look for terms before the costs outgrow the claim. <a href=\"/service-contesting-a-will\">Contesting a will</a> explains the claimant's side."
+          },
+          {
+            "t": "Complaints of delay or conflict",
+            "p": "In Victoria an executor is not bound to distribute within a year of the death, but an executor or trustee should be able to explain the time taken. A conflict needs more care, such as where you run the estate's company or claim the superannuation yourself. We advise what to disclose and when to ask for the court's approval first."
+          },
+          {
+            "t": "Co-executors who cannot agree",
+            "p": "Land in the estate vests in all the executors who take the grant, so one who will not sign can stop a sale. We look for a way through, such as a joint valuation. Failing that, an executor or trustee can ask the Supreme Court to decide the question without handing it the whole administration."
+          },
+          {
+            "t": "Claims that property was promised",
+            "p": "Someone may say that the deceased promised them the house, or a farm they worked on for years. We test the promise against the documents and what each person did because of it. An executor can serve notice on the claimant to start proceedings within three months and, if they do not, ask the Supreme Court to bar the claim."
+          }
+        ]
+      },
+      {
+        "t": "Acting for beneficiaries",
+        "items": [
+          {
+            "t": "Information and accounts",
+            "p": "We write to the executor for the will, a list of what the estate holds and owes, and accounts of what has come in and gone out. If the accounts are refused, the Supreme Court can order them. It can also reduce an executor's commission, fees or expenses if they are excessive, although not those of State Trustees."
+          },
+          {
+            "t": "Removing or replacing an executor",
+            "p": "We tell you whether the evidence is strong enough to ask the Supreme Court to remove an executor, because an application that fails can leave you paying its costs. An executor who no longer wants the role can ask the Court to discharge them, so we often begin by proposing someone independent to take over."
+          },
+          {
+            "t": "Money taken before the death",
+            "p": "Where an attorney misused the deceased's money, the Supreme Court or VCAT can order them to compensate the estate. The executor can apply, and so can the nearest relative, among others, which matters where the executor was also the attorney. Our guide to <a href=\"/insight-power-of-attorney-misuse\">misuse of a power of attorney</a> explains what an attorney may and may not do."
+          },
+          {
+            "t": "Superannuation death benefits",
+            "p": "Superannuation does not automatically pass under a will, and without a valid, current binding nomination the fund's trustee generally chooses among the dependants and the estate. We act in objections and complaints about that decision, and in court where the fund is self-managed. Our guide to <a href=\"/insight-superannuation-death-benefits\">superannuation death benefits</a> sets out who can be paid."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "What the estate owns",
+    "paras": [
+      "Families often argue over things the estate never owned, such as superannuation paid to a dependant, a house held as joint tenants or land owned by a family trust. So we work out first what is in the estate and what is not. Then we read the accounts, the bank records and the books of any company.",
+      "A complaint about an executor usually comes down to whether they can show the figures and explain each decision. So for an executor we put the records in order before answering, and for a beneficiary we ask for the accounts before alleging anything, because an accusation made too early hardens everyone's position and is sometimes wrong."
+    ]
+  },
+  "value": {
+    "h2": "What the family is left to share",
+    "paras": [
+      "Legal costs paid by an estate come out of what the family would have shared, so we set the likely cost of each stage against the share in issue. A beneficiary entitled to a quarter gains only a quarter of whatever the estate recovers, and that can decide whether a claim is worth bringing.",
+      "A dispute has usually gone far enough when the answer would not change what anyone receives, when a mistake can be put right by agreement, or when an offer is already close to what a court could realistically order. If the family would still own a company or land together afterwards, we look for terms that separate them."
+    ]
+  },
+  "example": {
+    "title": "A son who runs the company and the estate",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A mother leaves her estate equally to her son and two daughters. It holds half the shares in the family's plant nursery company and the land in Monbulk that the company occupies without a written lease. The son owns the other half of the company, runs it, and is her executor. Two years on, nothing has been distributed, the rent is well under the market, and his sisters want him removed."
+      },
+      {
+        "t": "The advice",
+        "p": "The sisters should not start with his removal. The Supreme Court does not remove an executor simply because a family has fallen out, and appointing another would not by itself change who runs the company. The rent is the stronger point, because the son gains as a shareholder from the low rent he should be raising as executor. We would write asking for accounts, a share valuation and a market rent."
+      },
+      {
+        "t": "The choice",
+        "p": "Shares in a company their brother runs would earn the sisters nothing unless it paid a dividend, while the land can be rented or sold. We would aim for the son to take the shares and his sisters the land, with the lost rent counted, the tax worked out and a balancing payment. If he will not produce accounts, the Court can order them, and a refusal strengthens the case for his removal."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You send us what you have",
+        "d": "The will, the grant, any accounts and the letters so far. One letter from a lawyer is enough for us to start."
+      },
+      {
+        "t": "We read it and advise",
+        "d": "We tell you which time limits apply, what a court is likely to look at and what should not be done in the meantime."
+      },
+      {
+        "t": "You choose the next step",
+        "d": "It may be a letter that asks for accounts or answers a complaint, a proposal to settle, or an application to the court."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "Our advice on how strong each claim or complaint is, and why.",
+      "A list of what belongs to the estate and what passes outside it.",
+      "The time limits that apply to you, and the event each one runs from.",
+      "The likely cost of each stage, in writing, before you commit to it.",
+      "If the dispute settles, a deed or consent orders that record the terms."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "6 months",
+        "t": "to wait after the grant before distributing",
+        "p": "Under the Administration and Probate Act 1958 (Vic), an executor who properly distributes after that time, without notice of a family provision claim, is generally protected. One who distributes earlier, or after notice of a claim, can be personally liable."
+      },
+      {
+        "figure": "6 months",
+        "t": "from the death to claim against an attorney",
+        "p": "Under the Powers of Attorney Act 2014 (Vic), an application for compensation must be made within six months of the death of the person who gave the power, or of the attorney if they died first, unless the Supreme Court or VCAT extends the time."
+      },
+      {
+        "figure": "3 months",
+        "t": "to start a claim after an executor's notice",
+        "p": "Under the Administration and Probate Act 1958 (Vic), an executor who knows of a claim against the estate can serve notice requiring the claimant to start proceedings within three months of receiving it. If they do not, the executor can ask the Supreme Court to bar the claim, although it can instead allow more time."
+      },
+      {
+        "figure": "28 days",
+        "t": "to answer a superannuation fund's notice",
+        "p": "If a fund that is not self-managed tells you how it proposes to pay a death benefit, object within the 28 days its notice allows. Under the Corporations Act 2001 (Cth), a person who misses that time, and the 28 days to complain once notified of the decision, cannot complain about it to the Australian Financial Complaints Authority."
+      }
+    ]
+  },
+  "fee": {
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "What the estimate covers",
+        "p": "An estate dispute has no fixed fee, because what it costs depends on what the other side does as well as on what we do. Before any substantive work begins we give you a written estimate of the total cost, and we revisit it with you at each stage."
+      },
+      {
+        "t": "What adds to it",
+        "p": "The number of people taking part, how much of the history is disputed, and whether a company, a trust or a property has to be valued. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as court filing fees, a valuer, a mediator or a barrister. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#when-a-fixed-fee-does-not-fit",
+        "label": "How a written estimate works"
+      }
+    ]
+  },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "When a shareholder dies, their executor usually takes on the same rights in the company, so a contested estate can also become a <a href=\"/service-shareholder-disputes\">dispute between shareholders</a>. Planning for <a href=\"/service-business-succession\">business succession</a> deals with the shares and the will together, before either is needed. A beneficiary who is separating may also need advice on how an inheritance is treated in a <a href=\"/service-property-settlement\">property settlement</a>."
+  },
+  "faq_h2": "Common questions about contested estates",
+  "faqs": [
+    {
+      "q": "Can an executor be removed?",
+      "a": "Yes, by the Supreme Court of Victoria. Once a grant has been made, the Administration and Probate Act 1958 (Vic) allows the Court to remove an executor who refuses to act, is unfit or incapable of acting, or stays out of Victoria for more than two years, and to appoint another person or a trustee company. The Court has a discretion, and does not use it simply because a beneficiary dislikes the executor or the family has fallen out. What tends to matter is conduct that puts the estate at risk, such as mixing its money with their own or putting their own interests first. Asking for proper accounts usually comes first, because they show whether there is a case."
+    },
+    {
+      "q": "What information can a beneficiary ask an executor for?",
+      "a": "In Victoria, anyone named in a will can inspect it and make a copy at their own expense, and so can a spouse, domestic partner, parent or child of the person who died, among others. A beneficiary can also expect to be told what the estate holds and owes, and to see accounts of what has come in and gone out. If an executor will not provide them, the Supreme Court of Victoria can require a full account verified by affidavit. You do not need to suspect dishonesty to ask. What a beneficiary cannot do is run the administration, because decisions such as when to sell belong to the executor, within the terms of the will and the law."
+    },
+    {
+      "q": "Can an executor settle a claim without every beneficiary agreeing?",
+      "a": "Often, yes. Under the Trustee Act 1958 (Vic), unless the will says otherwise, an executor can compromise a claim relating to the estate, and is not responsible for a loss that results from doing so in good faith. The beneficiaries usually bear the cost, so we advise telling them what is proposed, and why, before anything is signed. Where a beneficiary objects, or the executor stands to gain from the terms, the executor can ask the Supreme Court of Victoria to approve them first. In a proceeding there, a settlement of a claim by or against a child, or an adult who cannot manage their own affairs in the case, is not valid without the Court's approval."
+    },
+    {
+      "q": "What happens when two executors cannot agree?",
+      "a": "The administration can stall until they agree or a court decides the point. In Victoria, land in an estate vests in all the executors who take the grant, so each of them must sign to sell or transfer it, and banks generally want every signature as well. Either of them can ask the Supreme Court of Victoria to decide a question that has arisen, or to approve a sale, without the Court taking over the whole estate. The Court can also replace an executor who refuses or is unfit to act. An independent valuation or a barrister's opinion on the point often costs less than an application, and gives both of them something to rely on."
+    },
+    {
+      "q": "What does an estate dispute cost, and who pays?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, acts in estate disputes on a written estimate, confirmed before any substantive work begins, and charges for the time the work takes at the hourly rates in your costs agreement. Any price you have seen for our work elsewhere may be out of date. The cost rises with the number of people taking part, the facts in dispute and any company or property that has to be valued. In Victoria the court decides who pays the costs of a proceeding, unless the parties agree. An executor is generally entitled to have properly incurred costs paid from the estate, but the court can order any party, an executor included, to pay costs personally."
+    }
+  ],
+  "related": [
+    {
+      "href": "/insight-executor-not-distributing-estate",
+      "label": "What can beneficiaries do when an executor will not distribute the estate?"
+    },
+    {
+      "href": "/insight-executor-duties",
+      "label": "An executor's duties in Victoria: the complete checklist"
+    },
+    {
+      "href": "/service-contesting-a-will",
+      "label": "Contesting a will"
+    },
+    {
+      "href": "/insight-cost-of-contesting-a-will",
+      "label": "What does it cost to contest a will in Victoria, and who pays?"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>, rule 6.03; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-general-civil-procedure-rules-2025\" rel=\"noopener\" target=\"_blank\">Supreme Court (General Civil Procedure) Rules 2025 (Vic)</a>, rules 15.01, 15.08, 54.02 and 63.26; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/trustee-act-1958\" rel=\"noopener\" target=\"_blank\">Trustee Act 1958 (Vic)</a>, sections 2, 3, 19 and 36; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, section 50; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>, sections 77, 78 and 79; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/supreme-court-act-1986\" rel=\"noopener\" target=\"_blank\">Supreme Court Act 1986 (Vic)</a>, section 24; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/county-court-act-1958\" rel=\"noopener\" target=\"_blank\">County Court Act 1958 (Vic)</a>, section 78A; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, sections 1053, 1056 and 1072A; <a href=\"https://www.legislation.gov.au/C2004A04633/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Act 1993 (Cth)</a>, section 59; <a href=\"https://www.legislation.gov.au/F1996B00580/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Regulations 1994 (Cth)</a>, regulations 6.17A and 6.22.",
+  "cta": {
+    "h2": "Speak with us about an estate",
+    "lead": "Tell us who the executor is, whether a grant has been made and what has gone wrong, and we will say whether and how we can help and what the first stage is likely to cost."
+  }
+}

@@ -1,95 +1,171 @@
 {
   "slug": "service-property-settlement",
   "hub": "family-law",
-  "hub_label": "Family Law",
   "crumb": "Property settlement",
-  "service_name": "Property and financial settlement",
-  "date": "2026-12-26",
+  "service_name": "Property settlement",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Property Settlement Lawyers Box Hill | Spencer Alexander Lawyers",
-  "h1": "Property Settlement Lawyers in Box Hill, Melbourne",
+  "h1": {
+    "service": "Property settlement",
+    "place": "Property settlement lawyers in Box Hill, Melbourne"
+  },
   "description": "Property settlement lawyers in Box Hill, Melbourne for married and de facto couples, with a fixed fee for consent orders once you have agreed on the division.",
-  "lead": "Our lawyers help separated spouses and de facto partners divide a home, a business, superannuation and debts, by agreement where that is possible and in court where it is not.",
-  "meta": [
-    "<a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">A fixed fee where the settlement is agreed</a>",
-    "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "lead": "We help separated spouses and de facto partners divide the home, savings, superannuation and debts, by agreement or in court. If there is a business or a trust, see <a href=\"/service-complex-property-settlements\">complex property settlements</a>.",
   "urgent": {
     "strong": "If you are divorced, or separated from a de facto partner",
-    "text": "Under the Family Law Act 1975 (Cth), a property application must generally be made within 12 months of the divorce order taking effect, or two years after a de facto relationship ends, and after that it needs both people's consent or the court's permission."
+    "text": "Under the Family Law Act 1975 (Cth), a property application must generally be made within 12 months of the divorce order taking effect, or within two years after a de facto relationship ends, and after that it needs both people's consent or the court's permission. If you are in immediate danger, call <a href=\"tel:000\">000</a>. If it is not safe to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so."
   },
   "brief": {
-    "sources": [
-      "Family Law Act 1975 (Cth)"
-    ],
-    "say": "A private agreement, even a signed one, does not stop either of you applying to the court later, which is why an agreed settlement is made binding by consent orders or a binding financial agreement.",
+    "say": "A property settlement starts with everything either of you owns or owes, whoever's name it is in, including superannuation, a business and what each of you brought with you.",
     "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for separated spouses and de facto partners in property and financial settlements, by agreement or in court.",
     "bullets": [
+      "Under the Family Law Act 1975 (Cth), a private agreement, even a signed one, does not stop either of you applying to the court later, which is why an agreed settlement is made binding by consent orders or a binding financial agreement.",
       "Under the Family Law Act 1975 (Cth), there is no automatic equal split. The court weighs each person's contributions and current and future circumstances, and makes orders only if it is satisfied they are just and equitable.",
-      "In Australia, you do not have to wait for a divorce to settle property.",
-      "For de facto partners, the Family Law Act 1975 (Cth) lets a court make property orders only if the relationship lasted at least two years, there is a child of the relationship, the relationship was registered, or the person applying made substantial contributions and refusing an order would cause them serious injustice."
+      "In Australia, a married couple does not have to wait for a divorce to settle property, but once a divorce order takes effect they generally have 12 months to apply to the court.",
+      "Under the Family Law Act 1975 (Cth), a court can divide a de facto couple's property only if the relationship lasted at least two years or was registered, they have a child, or the applicant made substantial contributions and refusal would cause them serious injustice."
+    ],
+    "sources": [
+      "Family Law Act 1975 (Cth)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "When people come to us about property",
-      "paras": [
-        "People come to us when they have just separated and want to know where they stand before agreeing to anything, when they have agreed and want it made binding, or when a former partner will not disclose, will not negotiate or has already filed in court. We act for spouses and de facto partners, whether you hold most of the assets or few of them, including people who separated years ago and never formalised anything."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do in a property settlement",
-      "items": [
-        {
-          "t": "Advice on where you stand",
-          "p": "We work through what the Family Law Act asks: what you own and owe, what each of you contributed, including as a parent or homemaker, each person's current and future circumstances, and whether the result is just and equitable. Since <a href=\"/insight-property-reforms-2025\">the 2025 reforms</a>, the Act expressly lists the effect of any family violence on what a person could contribute and on their circumstances. It also lists the effect of any material waste of property or financial resources caused intentionally or recklessly."
-        },
-        {
-          "t": "Disclosure and negotiation",
-          "p": "Each of you owes the other full and frank disclosure while preparing for a property case. We gather and exchange the statements and valuations a fair outcome depends on, then negotiate, by letter or at mediation."
-        },
-        {
-          "t": "A business or a company",
-          "p": "If either of you owns a business, or holds shares in the company that runs one, that interest counts in the property to be divided. Its value has to be agreed or worked out by a valuer, and the settlement has to deal with who keeps it and what the other receives in its place. We practise commercial law as well as family law, so the company, its loans and any shareholder agreement are dealt with in the same advice."
-        },
-        {
-          "t": "Consent orders and financial agreements",
-          "p": "We prepare consent orders that work in practice: who transfers the home and when, what happens to the mortgage and how the super is split. Where a <a href=\"/insight-binding-financial-agreements\">binding financial agreement</a> suits you better, <a href=\"/service-binding-financial-agreements\">we draft it, or advise you on one drafted elsewhere</a>."
-        },
-        {
-          "t": "Court, when agreement is not possible",
-          "p": "If your former partner will not disclose or negotiate, or has already filed, we take the steps the court's rules require, then file or respond and run your case in the Federal Circuit and Family Court of Australia.",
-          "id": "court"
-        }
-      ]
-    },
-    {
-      "eyebrow": "Time limits",
-      "h2": "The deadlines for a property claim",
-      "paras": [
-        "For a married couple the 12 months run from the date the divorce order takes effect, not from separation, so a couple long separated but never divorced are not out of time. For de facto partners the two years run from the end of the relationship, a date that can itself be disputed, as our guide to <a href=\"/insight-de-facto-separation\">de facto separation</a> explains.",
-        "After that, a claim needs both people's consent or the court's permission, and filing before the deadline means you need neither. The court gives permission for a property claim only if it is satisfied that hardship would otherwise be caused. After a marriage, that means hardship to either spouse or a child, and after a de facto relationship, hardship to the person applying or a child. If your divorce has taken effect or your de facto relationship has ended, and nothing has been filed or formalised, note the date, because the time limit runs from it."
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: a rough list of what each of you owns and owes, recent statements for your accounts, loans and super, your divorce order if there is one, and any letters or court documents from the other side.",
-        "If you have little on paper, that is fine too, and your best recollection is a good place to start. Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-      ]
-    }
-  ],
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Advice and agreement",
+        "items": [
+          {
+            "t": "Advice on where you stand",
+            "p": "We work through what the Family Law Act asks: what you own and owe, what each of you contributed, including as a parent or homemaker, and each person's circumstances now and later. Since <a href=\"/insight-property-reforms-2025\">the 2025 reforms</a>, it expressly lists the effect of any family violence, and of material waste caused intentionally or recklessly."
+          },
+          {
+            "t": "Disclosure and negotiation",
+            "p": "Each of you owes the other full and frank disclosure while preparing for a property case. We gather and exchange the statements and valuations a fair outcome depends on, then negotiate, by letter or at mediation."
+          },
+          {
+            "t": "Consent orders and financial agreements",
+            "p": "We prepare consent orders that work in practice: who transfers the home and when, what happens to the mortgage and how the super is split. One application can cover agreed <a href=\"/service-parenting-arrangements\">parenting arrangements</a> as well. Where a <a href=\"/service-binding-financial-agreements\">binding financial agreement</a> suits you better, we draft it, or advise you on one drafted elsewhere."
+          },
+          {
+            "t": "A business, a trust or a loan from family",
+            "p": "A business, or shares in the company that runs one, counts in the property to be divided, and its value has to be agreed or worked out by a valuer. Where there is one, or a family trust or money owed to parents, our page on <a href=\"/service-complex-property-settlements\">complex property settlements</a> explains how we act."
+          }
+        ]
+      },
+      {
+        "t": "When you cannot agree",
+        "id": "court",
+        "items": [
+          {
+            "t": "When a deadline is close",
+            "p": "An application filed in time needs neither your former partner's consent nor the court's permission. If talks are drifting and the date is near, we can file to protect your claim and keep negotiating. If you were never married, our guide to <a href=\"/insight-de-facto-separation\">de facto separation</a> says what helps to prove when the relationship ended."
+          },
+          {
+            "t": "Court, when agreement is not possible",
+            "p": "If your former partner will not disclose or negotiate, or has already filed, we take the steps the court's rules require, then file or respond and run your case in the Federal Circuit and Family Court of Australia."
+          },
+          {
+            "t": "Money to live on in the meantime",
+            "p": "Under the Family Law Act, a former partner who can reasonably afford it can be ordered to support one who cannot support themselves adequately. Where the need is immediate, the court can order payments before anything else is decided. Our guide to <a href=\"/insight-spousal-maintenance-victoria\">spousal maintenance</a> explains the test."
+          },
+          {
+            "t": "Orders that are not carried out",
+            "p": "If your former partner will not sign what a court order requires, the court can appoint someone to sign in their name. It has other ways to <a href=\"/insight-enforcing-property-orders\">enforce property orders</a>, and we advise which one is likely to work for what is still owed to you."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "Figures before argument",
+    "paras": [
+      "We start with the list, because most arguments about who gets what turn out to be about what there is and what it is worth. Once the home, the loans and the super have figures you both accept, there are usually only one or two things left to argue about.",
+      "The rest usually depends on who will care for the children, and on what each of you can earn and borrow. We ask early whether the person who wants the home can keep it on their own income, because an agreement that no bank will lend on has to be made again."
+    ]
+  },
+  "value": {
+    "h2": "The cost of another month",
+    "paras": [
+      "Under the Family Law Act 1975 (Cth), each side generally pays its own costs, so every month of argument comes out of what the two of you are dividing. We tell you what the next step is likely to cost, and what it could change, before you take it.",
+      "If you have agreed already, the right advice is often to make it final and stop. Where an offer is within the range a court might reasonably order, arguing for a little more can cost more than it brings. We advise going on where disclosure is missing, or where an offer leaves out something that should be counted, such as superannuation."
+    ]
+  },
+  "example": {
+    "title": "Keeping the home",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A couple with two children at primary school separate after 14 years. Their home is worth $1,000,000, with a mortgage of $450,000 in both names. He has $500,000 in superannuation. She has very little, because she cut back her work when the children were born, and they will live mainly with her. He offers her the home, with the mortgage, if he keeps his super. She wants to accept today."
+      },
+      {
+        "t": "The advice",
+        "p": "The figures look close to even, but an even split is not the test. The court must take into account her care of the children and what she can now earn, so a larger share may be fair. The offer also depends on the bank. Until it releases him, it can generally ask either of them for the whole mortgage, so before she answers she needs to know what she can borrow alone."
+      },
+      {
+        "t": "The choice",
+        "p": "If the bank will lend enough, the orders should set a date to refinance and say how the home is sold, and the money shared, if she misses it. If it will not, holding out for the home could cost more than it gives her, and a smaller one with part of his super may suit her better. We would argue over a few per cent only if it changed which home she could afford."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You tell us where things stand",
+        "d": "We ask for a rough list of what each of you owns and owes, recent statements for your accounts, loans and super, your divorce order if there is one, and anything the other side has sent. Send what you have, and tell us what is missing."
+      },
+      {
+        "t": "We read it and advise",
+        "d": "We tell you which time limit applies, what still has to be disclosed, what a fair division could look like and how to make it binding."
+      },
+      {
+        "t": "You decide what happens next",
+        "d": "If you have agreed and no company, trust or business is involved, consent orders have a fixed fee. Otherwise we give you a written estimate before the work begins."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "The time limit that applies to you, and the date it runs from.",
+      "A schedule of what you both own and owe, superannuation included.",
+      "Our advice on what a fair division could look like, and why.",
+      "Consent orders or a financial agreement drafted for you, once there is agreement.",
+      "The likely cost of each stage, in writing, before it begins."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "12 months",
+        "t": "to apply after a divorce",
+        "p": "The time runs from the day the divorce order takes effect, not from separation. After it, the Family Law Act 1975 (Cth) generally requires both people's consent or the court's permission, which for a property claim is given only if hardship would otherwise be caused to either spouse or a child."
+      },
+      {
+        "figure": "2 years",
+        "t": "to apply after a de facto relationship",
+        "p": "The time runs from the end of the relationship, a date that can itself be disputed. After the two years, a property claim generally needs both people's consent or the court's permission, given only if hardship would otherwise be caused to the person applying or a child."
+      },
+      {
+        "figure": "28 days",
+        "t": "for notice to a super fund",
+        "p": "Where consent orders will bind a superannuation fund, the court's rules require it to be notified at least 28 days before the application is filed, unless it consents sooner in writing."
+      },
+      {
+        "figure": "90 days",
+        "t": "to file signed consent orders",
+        "p": "Under the court's rules, the other person's consent lapses unless the application is filed within 90 days of the day the first of you signed its statement of truth. We therefore settle the wording with any super fund before anyone signs."
+      }
+    ]
+  },
   "process": {
-    "eyebrow": "What to expect",
     "h2": "How a property settlement proceeds",
     "steps": [
       {
         "t": "Full and frank disclosure",
-        "d": "Each of you must disclose your finances to the other, and the court's rules expect a schedule of assets, income and liabilities and key documents to be exchanged early."
+        "d": "Each of you must disclose your finances to the other, and the court's rules expect a schedule of assets, income and liabilities, and a list of the relevant documents, to be exchanged early."
       },
       {
         "t": "A genuine attempt to settle",
@@ -102,34 +178,59 @@
     ]
   },
   "fee": {
-    "t": "A fixed fee to make an agreement final",
-    "rows": [
-      [
-        "Consent orders",
-        "We prepare consent orders for an agreed property settlement for a fixed fee, confirmed in writing before any substantive work begins. A price quoted for us anywhere else may be out of date."
-      ],
-      [
-        "What it covers",
-        "The fee covers advice on your agreement, the application and proposed orders, including one super split and one property transfer, the notice to the super fund, filing and the sealed orders. It assumes full financial disclosure has been exchanged and no company, trust or business is involved."
-      ],
-      [
-        "With parenting as well",
-        "If you have agreed the parenting arrangements as well, one application can cover both."
-      ],
-      [
-        "A financial agreement instead",
-        "A <a href=\"/service-binding-financial-agreements\">binding financial agreement</a> has its own fixed fee, for the person we act for, and the other party needs a lawyer of their own."
-      ],
-      [
-        "What the court charges",
-        "The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate."
-      ],
-      [
-        "What we estimate instead",
-        "Negotiation, a settlement that involves a company, a trust or a business, a disputed settlement and court proceedings are estimated in writing before any substantive work begins, and our <a href=\"/fees#fee-consent-orders-for-an-agreed-property-settlement\">fees page</a> explains how each kind of fee works."
-      ]
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "Consent orders for an agreed property settlement have a fixed fee, confirmed in writing before any substantive work begins. It covers advice on the agreement you have reached, the application for consent orders and the proposed orders, including splitting one superannuation interest and transferring one property, the notice the court's rules require to the super fund, filing and the sealed orders. It assumes you have exchanged full financial disclosure and no company, trust or business is involved."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Negotiation, a disputed settlement, court proceedings and any settlement that <a href=\"/service-complex-property-settlements\">involves a company, a trust or a business</a> are estimated in writing before the work begins. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as searches and valuations. The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#fee-consent-orders-for-an-agreed-property-settlement",
+        "label": "What the fixed fee for consent orders covers"
+      },
+      {
+        "href": "/fees#fee-binding-financial-agreement",
+        "label": "What the fixed fee for a financial agreement covers"
+      }
     ]
   },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "In Victoria, separation on its own leaves your will as it was, so a former partner named in it can still inherit or act as your executor. We can prepare a new <a href=\"/service-wills-and-estate-planning\">will</a> and <a href=\"/service-powers-of-attorney\">powers of attorney</a> while the orders are being drafted. Where there is a family company, we deal with its loans, its guarantees and any <a href=\"/service-shareholder-agreements\">shareholder agreement</a> in the same advice, because we also act for companies and their owners."
+  },
+  "faq_h2": "Common questions about property settlement",
+  "faqs": [
+    {
+      "q": "Do we need a divorce first, and is there a time limit?",
+      "a": "You do not need a divorce first, but there is a time limit. Under the Family Law Act 1975 (Cth), married couples can settle property before or without a <a href=\"/service-divorce\">divorce</a>, and de facto partners once the relationship has ended. Married couples generally have 12 months from the date the divorce order takes effect, and de facto couples two years from the end of the relationship. After that you can apply only with both people's consent or the court's permission, and permission is not guaranteed. A married couple who separated years ago and never divorced are not out of time."
+    },
+    {
+      "q": "Is superannuation part of a property settlement?",
+      "a": "Yes. The Family Law Act 1975 (Cth) treats superannuation as property, so it can be split by court order or a binding financial agreement. Splitting it does not usually turn it into cash, because the money generally stays in a fund until a condition such as retirement is met. For consent orders that split it, the court's rules require the fund to be notified at least 28 days before filing, unless it consents sooner in writing."
+    },
+    {
+      "q": "What if my former partner will not disclose their finances?",
+      "a": "The Federal Circuit and Family Court of Australia can order disclosure, take the failure into account and order costs, and it can set aside orders where a failure to disclose has caused a miscarriage of justice. Each of you owes the other full and frank disclosure while preparing for a property case, and owes it to the court as well once a case starts."
+    },
+    {
+      "q": "Can one lawyer act for both of us?",
+      "a": "For a binding financial agreement, no. Each of you needs independent legal advice before signing, one of the steps the Family Law Act 1975 (Cth) sets for the agreement to be binding. For consent orders the law requires no lawyer, and we act for one of you alone."
+    },
+    {
+      "q": "How much does a property settlement cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, prepares consent orders for an agreed property settlement for a fixed fee, confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. Without an agreement, or where a company, trust or business is involved, we work on a written estimate, which depends on how much has to be disclosed, valued and argued. The Federal Circuit and Family Court of Australia's filing fee for an application for consent orders, $215 under the Commonwealth's notice of family law fees since 1 July 2026, is separate. Tell us what you have agreed so far, and we will say what the work is likely to cost."
+    }
+  ],
   "related": [
     {
       "href": "/insight-property-after-separation",
@@ -145,38 +246,12 @@
     },
     {
       "href": "/resource-separation-first-30-days",
-      "label": "Checklist: separation in Victoria, your first 30 days"
-    },
-    {
-      "href": "/family-law",
-      "label": "All family law services"
+      "label": "Separation in Victoria: your first 30 days"
     }
   ],
-  "faq_h2": "Common questions about property settlement",
-  "faqs": [
-    {
-      "q": "Do we have to be divorced before we settle property?",
-      "a": "No. Under the Family Law Act 1975 (Cth), married couples can settle property before or without a divorce, and de facto partners once the relationship has ended. The <a href=\"/service-divorce\">divorce</a> still matters, because a married couple's 12-month limit runs from the date the divorce order takes effect."
-    },
-    {
-      "q": "Is there a time limit on a property settlement?",
-      "a": "Yes. Under the Family Law Act 1975 (Cth), married couples generally have 12 months from the date the divorce order takes effect, and de facto couples two years from separation. After that you can apply only with both people's consent or the court's permission, and permission is not guaranteed."
-    },
-    {
-      "q": "Is superannuation part of a property settlement?",
-      "a": "Yes. The Family Law Act 1975 (Cth) treats superannuation as property, so it can be split by court order or a binding financial agreement. For consent orders that split it, the court's rules require the fund to be notified at least 28 days before filing, unless it consents sooner in writing."
-    },
-    {
-      "q": "What if my former partner will not disclose their finances?",
-      "a": "The Federal Circuit and Family Court of Australia can order disclosure, take the failure into account and order costs, and it can set aside orders where a failure to disclose has caused a miscarriage of justice. Each of you owes the other full and frank disclosure while preparing for a property case, and owes it to the court as well once a case starts."
-    },
-    {
-      "q": "Can one lawyer act for both of us?",
-      "a": "For a binding financial agreement, no. Each of you needs independent legal advice before signing, one of the steps the Family Law Act 1975 (Cth) sets for the agreement to be binding. For consent orders the law requires no lawyer, and we act for one of you alone."
-    }
-  ],
-  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 4.01, 10.04, 10.06 and 10.07, and Schedule 1, Part 1; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, section 2.02 and Schedule 1, item 6.",
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 4.01, 10.04, 10.06, 10.07, 10.08, 11.01 and 11.05, and Schedule 1, Part 1; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, section 2.02 and Schedule 1, item 6; <a href=\"https://www.legislation.gov.au/F1996B00580/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Regulations 1994 (Cth)</a>, regulations 6.18, 7A.12, 7A.16 and 7A.18; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, section 12.",
   "cta": {
+    "h2": "Speak with us about your property settlement",
     "lead": "Tell us where things stand, and we will say which time limit applies to you, how an agreement is made binding and what the work is likely to cost.",
     "safe": true
   }

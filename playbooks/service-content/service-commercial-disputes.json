@@ -1,0 +1,234 @@
+{
+  "slug": "service-commercial-disputes",
+  "hub": "commercial-law",
+  "crumb": "Commercial disputes",
+  "service_name": "Commercial disputes",
+  "date": "2026-12-31",
+  "law_month": "2026-12",
+  "title": "Commercial Litigation Lawyers Box Hill | Spencer Alexander Lawyers",
+  "h1": {
+    "service": "Commercial disputes",
+    "place": "Commercial litigation lawyers in Box Hill, Melbourne"
+  },
+  "description": "Commercial litigation lawyers in Box Hill, Melbourne, acting for business owners on contracts, misleading conduct, building payment claims and injunctions.",
+  "lead": "We act for business owners and their companies when a contract is broken, a business is not what its seller described, a payment claim arrives or a former owner starts to compete, from the first letter to the end of a trial.",
+  "urgent": {
+    "strong": "If a payment claim or court papers have arrived",
+    "text": "Under the Building and Construction Industry Security of Payment Act 2002 (Vic), a business that does not answer a payment claim with a payment schedule within 10 business days, or any shorter time in its contract, becomes liable for the whole claim. A writ can allow as little as 10 days. Call us or email it to <a href=\"mailto:contact@spenceralexander.com.au?subject=Served%20with%20a%20document\">contact@spenceralexander.com.au</a>. After hours contact is available for urgent matters."
+  },
+  "brief": {
+    "say": "Three things should be known before you sue or defend a claim: what it is worth, what winning would cost and whether the loser could pay.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for business owners and companies in commercial disputes, from the first letter to trial.",
+    "bullets": [
+      "Under the Limitation of Actions Act 1958 (Vic), a claim for breach of an ordinary contract generally has to be brought within six years of the breach, and a claim on a deed within 15 years.",
+      "Under the Australian Consumer Law in the Competition and Consumer Act 2010 (Cth), a business that loses money because of misleading conduct can claim damages from the business responsible and from anyone knowingly involved, within six years of the claim arising.",
+      "Under the Building and Construction Industry Security of Payment Act 2002 (Vic), a business that does not answer a payment claim with a payment schedule within 10 business days, or any shorter time in the contract, becomes liable to pay the whole amount claimed.",
+      "In Victoria, the Magistrates' Court can hear claims of up to $100,000, larger ones usually go to the County Court or the Supreme Court, and most retail lease disputes go to VCAT, generally after mediation."
+    ],
+    "sources": [
+      "Limitation of Actions Act 1958 (Vic)",
+      "Competition and Consumer Act 2010 (Cth)",
+      "Building and Construction Industry Security of Payment Act 2002 (Vic)",
+      "Magistrates' Court Act 1989 (Vic)",
+      "Retail Leases Act 2003 (Vic)"
+    ]
+  },
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Before proceedings",
+        "items": [
+          {
+            "t": "Contract disputes",
+            "p": "We read the contract, the messages around it and what each side did afterwards, and tell you who is in breach and what the breach has cost. Take advice before you stop paying or end the contract, because ending one without the right to do so can put you in breach yourself."
+          },
+          {
+            "t": "Misleading conduct",
+            "p": "Where you signed because of something that turned out to be wrong, the Australian Consumer Law may give you a claim for damages against the business that said it and against anyone who knowingly took part. The statement need not appear in the contract, and we look for it in the emails, the brochure and the spreadsheet you were shown."
+          },
+          {
+            "t": "Payment claims for building work",
+            "p": "A payment claim under Victoria's security of payment law puts both sides on a short timetable. We check that the Act covers the contract, then prepare the claim or the payment schedule that answers it. Any reason for paying less must be in the schedule, because it cannot be raised later, in the adjudication that decides quickly what is payable now."
+          },
+          {
+            "t": "Claims after buying a business",
+            "p": "Warranties in <a href=\"/service-buying-or-selling-a-business\">a business sale contract</a> usually run for a set time and call for written notice, and we give that notice first. We then compare the seller's figures with the records and look at what you still owe, since an instalment not yet paid is easier to negotiate over than money the seller has spent."
+          }
+        ]
+      },
+      {
+        "t": "In court or at VCAT",
+        "items": [
+          {
+            "t": "Restraints and urgent injunctions",
+            "p": "If a former owner breaks a restraint, the Supreme Court of Victoria can order them to stop before the case is decided and, where it is urgent, before a claim is filed. The court usually asks for your promise to pay for the harm done if the order should not have been made. We weigh that risk with you first."
+          },
+          {
+            "t": "Choosing the court",
+            "p": "Where a case runs affects what it costs and how much of that can be recovered. A claim of up to $100,000 can go to the Magistrates' Court and larger claims usually go to the County Court or the Supreme Court, while at VCAT each side generally pays its own lawyers whatever the result."
+          },
+          {
+            "t": "Defending a claim",
+            "p": "Once the time in a writ has run out, judgment can be entered against you without further notice. We file the appearance, which tells the court you are taking part, test the claim against the documents and raise any claim of your own. If theirs has no real prospect of success, we can ask the court to end it early."
+          },
+          {
+            "t": "Mediation, offers and trial",
+            "p": "Work that prepares a case for trial also helps to settle it. A formal offer is worth making early, because under the courts' rules a party who does not accept one and does no better at trial generally pays more of the other side's costs from then on. If the case does not settle, we run the trial with a barrister."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "What the documents will show",
+    "paras": [
+      "We begin with the documents written at the time, because an email sent on the day usually carries more weight with a judge than what either side remembers two years later. From them we build a dated account of what was promised, what was done and what it cost, and then we read that account as the other side's lawyer would.",
+      "Two things then shape the advice: whether the other side could pay a judgment, and what your business needs once the dispute is over, which may be the money, the customer or simply an end to it. They often decide whether we write, mediate, sue or let a point go."
+    ]
+  },
+  "value": {
+    "h2": "When a case is worth running",
+    "paras": [
+      "Before a claim is filed we set what you are likely to recover beside what it will probably cost, in fees and in time away from the business. We tell you how much of the fees the losing side is usually ordered to repay, and what you would owe if you lost. We look at the figures again at each stage, since a claim worth starting may not be worth finishing.",
+      "We advise against spending more where the other side cannot pay, where your own records will not prove the loss, or where the argument has become about who was right. Where the documents are strong and the other side is solvent, we look for the early step that could settle the rest."
+    ]
+  },
+  "example": {
+    "title": "A laundry with an unpaid night shift",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A company buys a commercial laundry in Mitcham for $860,000, of which $200,000 is payable a year after settlement. In month seven it learns why the profit had looked so strong. Two relatives of the seller's director had run the night shift for no wages, and nobody had said so. The contract allows no deduction from the last payment and asks for written notice of any warranty claim within 12 months."
+      },
+      {
+        "t": "The advice",
+        "p": "The buyer should give the warranty notice now and plan to make the last payment, because the contract allows no deduction and withholding it would probably be a breach. Beside the warranty claim there may be one for misleading conduct under the Australian Consumer Law, which can also reach a director of the seller who knew the figures left out that work and took part in the sale."
+      },
+      {
+        "t": "The choice",
+        "p": "The seller has already passed most of the price to its owners, so a judgment against it alone could be hard to collect. A claim against the director, and five months in which to negotiate over the last payment, are worth more to the buyer than a writ issued today. Since the laundry still makes money once the night shift is paid, we would aim for a smaller last payment and releases on both sides."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You send us what you have",
+        "d": "The contract, any letter or court document and the emails that matter most, with a note of when and how each reached you, because that is where a time limit usually starts."
+      },
+      {
+        "t": "We find the next date and the real issue",
+        "d": "We tell you what has to be done and by when, how strong each side looks on the documents, and what is missing."
+      },
+      {
+        "t": "You choose the route",
+        "d": "You have our written advice on each course, with what it is likely to cost and what it could achieve, before anything goes to the other side."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "The date by which you must respond, and what follows if you do not.",
+      "Our written view of each side's case, its strengths and its gaps.",
+      "A dated account of events with the documents behind it, ready for a letter, a mediation or a trial.",
+      "The likely cost of each stage, set beside what you stand to recover or lose.",
+      "Where the dispute settles, an agreement drafted to end all of it."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "10 business days",
+        "t": "to answer a payment claim",
+        "p": "Under the Building and Construction Industry Security of Payment Act 2002 (Vic), the written reply, called a payment schedule, must be served within 10 business days after the claim is served, or any shorter time the contract sets. Weekends, statewide public holidays and 22 December to 10 January are not counted."
+      },
+      {
+        "figure": "10 days",
+        "t": "the least a writ can allow",
+        "p": "A writ from the Supreme Court or the County Court that is served in Victoria gives at least 10 days to file an appearance, and a Magistrates' Court complaint at least 21 days to give notice of a defence. The days from 24 December to 9 January are not counted unless the court orders otherwise."
+      },
+      {
+        "figure": "6 years",
+        "t": "to sue for breach of contract",
+        "p": "In Victoria the time generally runs from the breach. A claim on a deed has 15 years, and a claim for damages under the Australian Consumer Law has six years from when the right to claim arose."
+      }
+    ]
+  },
+  "fee": {
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "What the estimate covers",
+        "p": "A commercial dispute has no fixed fee. Before any substantive work begins we give you a written estimate of the total cost and the stages within it, from reading the papers and advising you to letters and negotiation, court documents, evidence, mediation and trial."
+      },
+      {
+        "t": "What adds to it",
+        "p": "The work is charged on the time it takes, at the hourly rates in your costs agreement. More documents, more witnesses, an urgent application or an opponent who will not cooperate all add to it. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as court filing fees, a barrister, a mediator or a valuer. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#when-a-fixed-fee-does-not-fit",
+        "label": "How a written estimate works"
+      }
+    ]
+  },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "A claim by or against a business can change what the business is worth, which matters when an owner is separating or an estate is being shared out. We act in those matters as well, so we can settle a dispute with <a href=\"/service-complex-property-settlements\">a property settlement</a> in view, or advise <a href=\"/service-probate\">an executor</a> whether to carry on a claim the deceased had begun."
+  },
+  "faq_h2": "Common questions about commercial disputes",
+  "faqs": [
+    {
+      "q": "Do I have to try to settle a commercial dispute in Victoria?",
+      "a": "Usually, yes. Once a dispute is in a Victorian court, the Civil Procedure Act 2010 (Vic) requires the parties and their lawyers to use reasonable endeavours to resolve it by agreement, unless that is not in the interests of justice or only a court can properly decide it. The court can also send the parties to mediation at any stage without their consent. Some disputes have a step that comes first. A contract may require a meeting or a mediation before anyone sues, and most retail lease disputes can reach VCAT only once the Small Business Commission has certified that mediation has failed or is unlikely to resolve them."
+    },
+    {
+      "q": "Will I get my legal costs back if I win?",
+      "a": "Usually some of them, and rarely all. In the Supreme Court and the County Court of Victoria the court decides who pays, and it commonly orders the losing side to pay the winner's costs on the standard basis, which allows costs that were reasonably incurred and of a reasonable amount. The Magistrates' Court works from a scale in its rules, and at VCAT each side generally pays its own. A formal offer can change the position, because a party who does not accept one and does no better at trial generally pays more of the other side's costs from that point."
+    },
+    {
+      "q": "The person who sold me their business has opened nearby. Can I stop them?",
+      "a": "You may be able to, if the contract of sale contains a restraint. A Victorian court enforces a restraint on a seller only where it goes no further than is reasonably necessary to protect the goodwill you bought, in activity, area and length of time, so the wording and the facts decide it. Where waiting for a trial would cost you customers, the Supreme Court of Victoria can grant an injunction earlier, and in an urgent case before a claim is filed. Move quickly, because delay can count against you, and keep a dated record of what the seller is doing and which customers have gone."
+    },
+    {
+      "q": "How long do I have to sue for breach of contract in Victoria?",
+      "a": "Generally six years from the breach. Under the Limitation of Actions Act 1958 (Vic) the time runs from when the right to sue arose, which for a broken contract is generally the day it was broken rather than the day you found out. A claim on a deed has 15 years, and a claim for damages under the Australian Consumer Law has six. Time can start later where there was fraud or the claim arises from a mistake. Defective building work has a limit of its own, and a contract can set a shorter period for giving notice of a claim, so have the dates checked early."
+    },
+    {
+      "q": "How much does a commercial dispute cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, estimates every commercial dispute in writing before any substantive work begins. It is charged on the time the work takes, at the hourly rates in your costs agreement, because the cost depends on what the other side does as well as on what we do. Any price you have seen for our work elsewhere may be out of date. The cost turns mostly on whether the dispute settles or goes to trial, how many issues and documents there are, and whether anything has to be done urgently. Once we have read the papers, we tell you what the work is likely to cost."
+    }
+  ],
+  "related": [
+    {
+      "href": "/insight-buying-a-business-victoria",
+      "label": "Buying a business in Victoria: what to check before you sign"
+    },
+    {
+      "href": "/insight-debt-recovery-victoria",
+      "label": "Recovering unpaid debts in Victoria: from letter of demand to statutory demand"
+    },
+    {
+      "href": "/insight-make-good-end-of-commercial-lease",
+      "label": "What do I have to do to make good when my commercial lease ends?"
+    },
+    {
+      "href": "/service-shareholder-disputes",
+      "label": "Shareholder and partnership disputes"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00109/latest\" rel=\"noopener\" target=\"_blank\">Competition and Consumer Act 2010 (Cth)</a>, Schedule 2, the Australian Consumer Law, sections 2, 18 and 236; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/building-and-construction-industry-security-payment-act-2002\" rel=\"noopener\" target=\"_blank\">Building and Construction Industry Security of Payment Act 2002 (Vic)</a>, sections 4, 7, 14, 15, 18, 21, 22 and 47; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/civil-procedure-act-2010\" rel=\"noopener\" target=\"_blank\">Civil Procedure Act 2010 (Vic)</a>, sections 4, 10, 22, 62, 63 and 66; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/limitation-actions-act-1958\" rel=\"noopener\" target=\"_blank\">Limitation of Actions Act 1958 (Vic)</a>, sections 5 and 27; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/building-act-1993\" rel=\"noopener\" target=\"_blank\">Building Act 1993 (Vic)</a>, section 134; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/magistrates-court-act-1989\" rel=\"noopener\" target=\"_blank\">Magistrates' Court Act 1989 (Vic)</a>, sections 3, 100 and 131; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/county-court-act-1958\" rel=\"noopener\" target=\"_blank\">County Court Act 1958 (Vic)</a>, sections 37 and 78A; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/supreme-court-act-1986\" rel=\"noopener\" target=\"_blank\">Supreme Court Act 1986 (Vic)</a>, sections 24 and 37; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>, sections 81, 87, 89 and 92; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/victorian-civil-and-administrative-tribunal-act-1998\" rel=\"noopener\" target=\"_blank\">Victorian Civil and Administrative Tribunal Act 1998 (Vic)</a>, section 109; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-general-civil-procedure-rules-2025\" rel=\"noopener\" target=\"_blank\">Supreme Court (General Civil Procedure) Rules 2025 (Vic)</a>, Orders 3, 4, 5, 8, 21, 26, 38 and 63; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/county-court-civil-procedure-rules-2018\" rel=\"noopener\" target=\"_blank\">County Court Civil Procedure Rules 2018 (Vic)</a>, Orders 3, 5, 8, 21, 26 and 63A; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/magistrates-court-general-civil-procedure-rules-2020\" rel=\"noopener\" target=\"_blank\">Magistrates' Court General Civil Procedure Rules 2020 (Vic)</a>, Orders 3, 8, 21, 26 and 63.",
+  "cta": {
+    "h2": "Speak with us about a dispute",
+    "lead": "Tell us what was agreed, what has gone wrong and any date you have been given, and we will say whether and how we can help and what it is likely to cost."
+  }
+}

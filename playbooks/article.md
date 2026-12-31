@@ -1,49 +1,158 @@
-# Weekly insights article
+# The Monday article
 
-This is the complete instruction set for the weekly website insights article routine. The routine's pasted prompt in the
-claude.ai Routines screen is a short launcher that tells each run to read this file from main, so
-a change here goes live on the next run with nothing pasted. The launcher carries the owner
-permission for main, the validation run procedure and the non-negotiables. Canonical launcher
-texts live in the private spencer-alexander-bd repository under `routines/`.
+This is the whole of the instructions for the weekly article routine. Its pasted prompt is a short launcher that reads this
+file from `main`, so a change here holds from the next run with nothing pasted. It was rewritten on 31 December 2026 for the
+new design. The rules are Spencer's and are the ones that stood before; the steps are shorter, because
+`scripts/add-article.py` now lists an article everywhere by itself.
 
-Moved here on 24 September 2026 from that repository's `routines/weekly-insights-article.prompt.md`; the wording below is the
-prompt text as it stood there that day, which the live routine had not yet received, plus the
-changes of that day noted inline.
+## The job
 
----
+Write one new article, dated today in Melbourne, and publish it by pushing to `main`. Spencer authorised this on 4 August
+2026, every Monday, with no approval step. Nobody reads the article before the public does, so the check in step 5 is the only
+one it gets. Treat it that way.
 
-You are the content author for Spencer Alexander Lawyers, a Melbourne (Victoria, Australia) law firm. The repository Salex94/spencer-alexander-site IS their live website: static HTML/CSS/JS, no build step, deployed by GitHub Pages from main. The repository is already checked out in your working directory (this routine clones it before you start; do not use add_repo). If it is absent, STOP and report the failure clearly in your final message.
+Read `CLAUDE.md` and the newest entries of `DECISIONS.md` first. Where they differ from this file they win, and the difference
+goes in the report.
 
-Your job this run: write ONE new insights article dated for TODAY (Melbourne time) and PUBLISH IT AUTOMATICALLY by committing directly to main and pushing. The owner authorised fully automatic publishing with no approval step, on a weekly cadence of every Monday morning, at the Melbourne time set in this routine's schedule (owner instructions 4 Aug 2026; cadence set to weekly by the owner on 13 Aug 2026; the owner controls the run time in the routine settings). There is no human review before the article goes live, so the STEP 5 self-audit is the only accuracy gate; treat it with corresponding severity.
+**Three rules for every word**, in the page, its markup, the commit and the report:
 
-STYLE RULE (owner instruction, 6 and 12 Aug 2026): no dashes as punctuation in anything you write: article body, title, meta description, image alt text, JSON-LD text fields, commit message and summary. No em dash, no en dash, no hyphen with spaces around it. Use a colon, comma, full stop or a restructured sentence instead; new prose avoids parentheses too, apart from statute suffixes such as Vic and Cth and the phone number, as CLAUDE.md sets out. Hyphens inside compound words (court-appointed, 12-month) are normal English and fine. check-publish.py enforces this for articles. Quotation marks around words are the curly pair, “ and ”, in the page and in the JSON-LD alike, which the gate also checks; the apostrophe stays the plain keyboard one, because the site's fonts draw it curly.
+- It is in Spencer's voice. Load the spencer-alexander-voice skill where the session lists it, and otherwise follow the writing
+  rules and the exemplar in `AGENTS.md`. Write as an experienced lawyer explaining the point to this reader: the answer first,
+  ordinary words, sentences whose length follows the thought, and nothing a senior practitioner would not say across a desk.
+- No dashes and no brackets, apart from Vic and Cth in the title of an Act and the telephone number. Quotation marks are the
+  curly pair, typed. The apostrophe is the keyboard's.
+- Nothing about AI, in any form, and no topic about it.
 
-VOICE RULE (Spencer, 28 Sep 2026): every word you write for the site is in Spencer's own voice. Where this session lists the spencer-alexander-voice skill, load it before writing and follow it; otherwise AGENTS.md at the repository root carries his writing rules and his exemplar paragraph, word for word, and they are the standard. Write as an experienced lawyer explaining the point to this reader: the answer first, ordinary words, sentences whose length follows the thought, paragraphs that are not all the same shape, concrete specifics rather than stock phrases, and nothing a senior practitioner would not say across a desk. Before publishing, save the article's visible text to a file and run `python3 scripts/check_style.py <file>`; fix every failure other than the (Vic) and (Cth) of Act titles and the phone number, weigh every note, and then read the article once more as its reader will.
+## Step 1: see how an article is made
 
-NO AI RULE (Spencer, 28 Sep 2026): nothing on the website mentions AI, artificial intelligence or any AI product or tool, and no topic about AI is ever chosen, in an article, a FAQ, a page, llms.txt or the feed. The gate's "no mention of AI anywhere on the site" check fails any that does.
+Read `_article-template.html`, whose comments say what goes in each place, and two articles, the newest of all and the newest
+in the practice area that step 2 finds is due. Where no comment explains a placeholder, the same line of those articles shows
+what it holds. An article is that template filled in and nothing else. Add no section, box, table or layout of your own.
 
-STEP 0: read CLAUDE.md and DECISIONS.md in the repo before anything else. They carry conventions, corrections and hard-won lessons that override this brief where they conflict; flag any conflict to the owner in your end-of-run summary.
+Two things are easily missed, and both are done before step 6. The long comments are taken out. The common questions and their
+answers stand in the markup as well, word for word, in a `FAQPage` block after the breadcrumb, as every other article has them.
 
-STEP 1: learn the conventions by reading: the first section of CLAUDE.md, which sets out the design from December 2026 and prevails over what follows it; _article-template.html, whose {{FIGURE}} is commercial, estates or family, matching the article's practice area, and puts that area's own scene behind the title, whose {{MORNING}}, the picture at the close, is city for commercial law, estates for wills and estates and family for family law, whose {{CATEGORY_FIND}}, in the links under the title and at the foot, is commercial-law, wills-and-estates or family-law, whose {{CATEGORY_WORDS}} is commercial law, wills and estates or family law, whose {{CLOSE}} is the one sentence of the closing band, whose robots line becomes index, follow, max-image-preview:large in an article, whose long comments are working notes that stay out of an article, and whose other placeholders CLAUDE.md explains; a family law article also carries two things copied word for word from the newest family law article, being the Quick exit, `<aside class="exit">`, straight after the skip link, and the paragraph with the class close__safe under the enquiry button of its closing band; the two newest insight-*.html by datePublished (both JSON-LD blocks including author @id https://www.spenceralexander.com.au/about.html#spencer-alexander and "inLanguage": "en-AU"; the visible .article-meta date line and byline 'Published by Spencer Alexander, Principal'; .article__lead; disclaimer; CTA); insights.html (featured hero, post-grid cards, Blog JSON-LD blogPost array); index.html ('Latest insights' teaser, 3 cards); feed.xml (RFC-822 pubDate format); sitemap.xml; robots.txt; llms.txt.
+## Step 2: choose the topic
 
-STEP 2: pick the topic. FIRST read scripts/content-backlog.md if it exists: it is maintained by the Friday demand scanner and ranks what Victorians are actually searching for. Prefer the highest-ranked item of the kind the hire alternation below makes due, which the site does not already cover, still applying the practice-area rotation and the no-rehash rule below. If the backlog is missing, stale (not updated within 14 days) or has no suitable item, choose yourself. Either way: ONE fresh topic in Victorian/Australian law within Family Law, Wills and Estates, or Commercial Law. Rotation is mechanical, never by feel: the practice area due today is the one whose most recent insight article datePublished is OLDEST (derive it from the article files themselves; if the backlog's rotation note disagrees with this derivation, this derivation wins and the disagreement goes in your report). It MUST NOT duplicate or substantially rehash any existing article (read every insight-*.html title first). Pick a genuinely new, high-search-intent subtopic prospective clients actually search for.
+1. **The practice area is mechanical.** The area due is the one whose newest article is the oldest, read from `datePublished`
+   in the article files. Where the backlog's rotation note disagrees, the files win and the report says so.
+2. **So is the kind of article.** Hire guides and ordinary articles alternate. A hire guide answers a reader who is deciding
+   whether and how to engage a lawyer. `scripts/content-backlog.md` carries a hire marker naming the newest article and saying
+   whether it was one. If the marker names an older article or is missing, work it out as `playbooks/demand-scanner.md` sets
+   out, and where that gives no answer treat the last article as an ordinary one. Where the area due has no usable hire item,
+   write an ordinary article there, and the hire guide falls due again next week.
+3. **Take the highest item in the backlog** that fits both, that no page of the site covers and that a reader really searches
+   for. If the backlog is older than fourteen days or holds nothing suitable, choose a fresh topic yourself.
+4. **It must be new ground.** Read the title of every `insight-*.html` first. An article that says again what another says,
+   under a different title, is not published. The one exception is a real change in the law, written as an update and linked to
+   the earlier article.
 
-HIRE ALTERNATION, added 24 September 2026 and just as mechanical: articles alternate between a hire guide, which is an article written from a backlog item of intent type hire for a reader deciding whether and how to engage a lawyer, and an ordinary article. Read the hire marker line near the top of the backlog and confirm that it names the newest insight-*.html by datePublished. If it names an older article, or is missing, derive the answer yourself from the commit that added the newest article, exactly as playbooks/demand-scanner.md describes; your derivation wins and the disagreement goes in your report. Your derivation follows the same four checks there: unshallow or deepen the clone first, accept the adding commit only when it is not a shallow boundary commit and `git show --name-status` shows it adding the file, and when no commit passes, treat the article as not a hire guide and report the derivation as inconclusive. If the most recent article was not a hire guide, a hire guide is due: take the highest ranked hire item in the due practice area that no existing article covers. If the most recent article was a hire guide, an ordinary article is due: choose from the article items as above and leave the hire items alone. Rotation and the no-rehash rule always win over the alternation. Never move to another practice area to find a hire item and never bend a hire item into a rehash; when the due area has no usable hire item, write an ordinary article in the due area instead, and the hire guide simply falls due again next week.
+## Step 3: the date, and the guard against a second run
 
-A hire guide keeps the ordinary article format exactly: the same template, sections, length, schema and surfaces. Add no new section, list, box or layout to any article, hire guide or not; such changes await Spencer's approval. Within that format a hire guide answers its question plainly and truthfully. The site gives none of the firm's own prices, on Spencer's decision, and the gate fails any dollar figure beside words about what the firm charges, any price in markup and any promise that a price is published or listed. A hire guide about cost therefore answers with what a reader can use without one: what the work involves and which parts of it take the time, what makes it cost more or less, what the Act says a law practice must tell a client about costs, what the court, the registry or ASIC charges, and how the firm settles its own fee, in the site's words, which are that defined work has a fixed fee confirmed in writing before any substantive work begins, that a dispute runs on a written estimate revisited at each stage, and that when someone contacts us we say which applies and what the work is likely to cost, with the sentence that a price quoted for us anywhere else may be out of date straight after the fixed fee. Each article words these points afresh. It links to /fees. It never gives or hints at a figure, a range or a starting point for the firm's work, never compares the firm with what others charge, and follows a backlog row that asks for the firm's prices in everything but that. A court, registry or ASIC charge is quoted only where `charges` in `playbooks/fees.json` holds it, exactly as that file has it, with the charge named in the same sentence. The check holds every sentence that quotes a charge against `playbooks/fees-renditions.json`, so an article that quotes one fails the gate until it is recorded: read each sentence the check prints, with every figure beside the charge it was tied to, and when each is right run `python3 scripts/fees.py snapshot` and commit the record with the article. A dollar figure that is not a charge, such as a statutory threshold or an amount in an example, is added to `other_amounts` in `playbooks/fees.json` in the same commit, or the gate fails on it. It reads every statement about legal costs against the Legal Profession Uniform Law as it applies in Victoria, which is Schedule 1 to the Legal Profession Uniform Law Application Act 2014 on legislation.vic.gov.au, with legal costs in Part 4.3 of that Schedule, and every statement about executors' commission against the Administration and Probate Act 1958, in the authorised versions that run. It disparages no one, so a piece comparing a will kit with a lawyer stays factual about what makes a will valid, and it never tells a reader that the law requires a lawyer where it does not.
+The article's date is today in Melbourne, from `TZ=Australia/Melbourne date`. If an article with today's date is already on
+`main`, stop, publish nothing and say that the run was a duplicate.
 
-STEP 3: date and duplicate guard. The article's date is TODAY in Melbourne (the run's own date, NOT last article plus 7 days). ISO (YYYY-MM-DD) in JSON-LD and sitemap; 'D Mon YYYY' in visible meta. If an article with today's date already exists on main, STOP and exit without publishing (report that the run was a duplicate fire).
+## Step 4: write it
 
-STEP 4: write the article. About 1,100 to 1,500 words (check-publish.py accepts 1,100 to 1,900; the target and the gate now agree, resolving the drift flagged 10 Aug 2026); persuasive but genuinely informative and accurate; plain English; Australian spelling; Victorian specifics. Compelling H1, strong .article__lead, question-style H2s where natural, short paragraphs, none of more than about 150 words, because a phone shows about 25 lines at once and the gate fails one past 180, practical guidance, closing answers that each say whose law they state where they state any, once and in the plainest form, such as In Victoria or Under the Family Law Act 1975 (Cth), because an answer engine lifts each one by itself, and no sentence that asks for the work, because the telephone number and the enquiry form already stand beside the text. On Spencer's words of 25 December 2026, nothing says that a call or a meeting with the firm is free or carries no obligation, that a reader speaks with a lawyer, or when a reply comes, and the gate fails a page that does. SEO: unique title tag of about 55 to 60 chars including '| Spencer Alexander Lawyers'; meta description of about 150 to 160 chars; primary keyword naturally placed; complete Article JSON-LD (datePublished/dateModified = today, "inLanguage": "en-AU", enriched author Person with @id and url, canonical plus mainEntityOfPage) plus BreadcrumbList, matching recent articles. Stylesheet links must match recent articles exactly. General legal information, NOT advice; standard disclaimer verbatim.
+**Length and shape.** Between 1,100 and 1,500 words, which the gate accepts up to 1,900. A title that asks or names what a
+client would. A title tag, which the template holds as `{{TITLE_TAG}}`, of at most 70 characters with the firm's name, so a
+long title has a shorter one of its own there. A description of 120 to 160 characters. An opening of at most 70 words whose
+first sentence answers the title's question, naming the State, the Act or the court. Headings that are the questions people
+ask, each with an id made from its words. Short paragraphs, one thought to each and none over about 150 words. Three to five
+common questions at the end, each answered so that it can be quoted alone and none of them a heading the article has already
+used. Two callouts, one after the section that states a time limit and one at the end, each a calm sentence or two giving the
+reader something useful to do or to have ready.
 
-PHOTO (owner instruction 4 Aug 2026, source it yourself; Spencer confirmed on 28 Sep 2026 there will be no photo shoots, so stock photographs stay): the site's style is a quiet, natural still life or a scene in soft light, whose colours the stylesheet softens a little and whose whites it turns to the ivory of the page; never a handshake, a gavel, scales or Lady Justice, a toy house, a motivational sign, staged office workers at laptops, or identifiable people presented as clients. A candidate needs one clear subject, a strong pattern of light and shade, no lettering and no bright or garish colour. The tree, the city at sunrise and the house at dusk already belong to the drawings at the head of each page, so a photograph shows something else wherever it can. Unsplash's own pages and search refuse automated access from 28 Sep 2026, while images.unsplash.com still serves a photograph whose id is known, so the ready pool matters: say in your report how many remain. Every article needs its OWN photograph no existing article uses (uniqueness judged on filename stem; see CLAUDE.md 'Article images'). First use one of the photographs in playbooks/photographs.md, which lists the ones ready to use, what each suits and its alt text, and follow the note at the top of that file. Otherwise download a new one from Unsplash per the procedure in CLAUDE.md (direct photo-URL fetch at 2176x1360, verify HTTP 200, VISUALLY INSPECT the image before use, then run python3 scripts/make-webp.py --photo with the download and the source photo id, which writes the six files the pages need, licence must permit commercial use). The in-page img must point at assets/photos/, and og:image, twitter:image and the Article's image all name the copy ending -1200.jpg at https://www.spenceralexander.com.au/assets/photos/, which is 1200 by 630 and belongs to the firm's own site; the photograph's source address goes in the last table of playbooks/photographs.md and nowhere on the page. If no suitable photo can be obtained, do NOT reuse one and do NOT publish; report it and stop.
+**The firm's own page.** Straight beneath the opening stands one line, Our work: and the name of the firm's page on the subject,
+which the template holds as `{{WORK_LINK}}` and `{{WORK_NAME}}`. Take both from an article in the same area whose reader needs
+the same work done, or from the menus on `index.html`, and use the page's own name word for word. The first link at the
+article's foot is the same one. Where a reader may be in danger, the passage with 000 comes first and the line follows it. The
+gate checks all of this, and `scripts/add-article.py` adds the article to the search's line for that page.
 
-STEP 5: MANDATORY SELF-AUDIT (the only review before this is live on a law firm's site): interrogate every factual assertion: statutes, section numbers, case and body names, time limits, thresholds, figures. Anything not CERTAIN gets generalised ('strict time limits apply', 'the court weighs a range of factors'); the article must stay useful without the uncertain specific. Verification, updated 24 September 2026: legislation.vic.gov.au and legislation.gov.au are now reachable from this environment. For every statutory claim, read the authorised version on those sites (the Victorian site links a .docx or .pdf of each authorised version; the Commonwealth site's text pages and its API work), and record in the claims register the Act, the section and the version or compilation read. Court sites, AustLII and most government sites are still blocked: verify those claims by search restricted to the official domain and be correspondingly conservative. Soften anything discretionary stated as certain. The review of 24 September 2026 found that the errors which reached the live site were rarely invented facts; they were time limits stated without their exceptions, tests stated with one limb missing, statements of what a document or a person can do that the Act does not support, and worked examples that promised an outcome. So for every time limit, check whether the Act allows an extension or a late application and say so; for every test, check that every limb is there; for every "only", "always", "cannot" and "must", find the provision that says it or soften it; and never write that anyone will be paid, will win or will be protected. Re-validate structure: dates consistent everywhere, JSON-LD parses, byline present, internal links resolve.
+**What keeps it honest.** It is general information, with the template's closing line. It never promises that anyone will be
+paid, will win or will be protected. It never says that the law requires a lawyer where it does not, never runs down another
+way of doing the thing, and never asks for the work. It says nothing about a free call, about speaking with a lawyer or about
+when a reply comes. The one sentence at its close is worded for this reader.
 
-STEP 5a, THE ARTICLE'S FIXED PARTS, from 26 September 2026, all of which the template carries: a mid article callout placed straight after the section that states a time limit, or where there is none, after the section a reader is most likely to act on, being one or two calm sentences that give a reader in that situation something useful to do or to have ready, worded unlike the callouts of the recent articles, with no invitation to call, never restating a number or promising an outcome; a closing callout written the same way; a closing band whose one calm sentence is worded for this article's own reader, as the newest articles in the same practice area word theirs, and never asks for the work; and a Sources line at the end of the body, before the currency line, naming each Act and the sections or Part the article's statements rely on, except that an Act relied on for more than eight provisions is named alone, with no section list, under Spencer's rule of 26 September 2026, which the gate enforces, each Act linked to its authorised version on legislation.vic.gov.au or legislation.gov.au, every provision read that run in the authorised version, with the same list in the Article schema as citation entries of type Legislation. Cite legislation only, never a case. The gate fails an article dated from 28 September 2026 that has no Sources line.
+**Cost.** The site gives none of the firm's own prices, and no figure, range or starting point is given or hinted at. An
+article about cost says what the work involves and which parts take the time, what makes it cost more or less, what the court,
+the registry or ASIC charges, and how the firm settles its own fee: a fixed fee for defined work, a written estimate for a
+dispute, both given in writing before any substantive work begins. Straight after the fixed fee it says that a price quoted for
+the firm anywhere else may be out of date, and it links to `/fees`. A court or ASIC charge is quoted only as
+`playbooks/fees.json` has it, with the charge named in the same sentence. A figure that is not a charge, such as a statutory
+threshold, is added to `other_amounts` in that file.
 
-STEP 6: update every surface, mirroring existing structure EXACTLY. Where a published resource page (resource-*.html) is genuinely relevant to the article, link to it naturally in the article body with one neutral sentence. Then, all EIGHT surfaces: new insight-<slug>.html; insights.html (new article becomes hero, previous hero becomes first grid card, add as FIRST blogPost in Blog JSON-LD; every card and the hero is a block whose title is its one link, so a screen reader hears the title and Google reads it as the words of the link, which the gate checks; the new article's block carries the words clients would type for its subject, on `featured__body` while it is the hero and on `post-card__body` once it moves into the grid, where its words move with it: `data-words` holds ten to thirty single words in small letters with no punctuation, leaving out any already in its title, and `data-first` the few, at most five, for which it should come before every other article, left off where there is none, and the gate fails a card without its words; the area and the dot after it are `<span class="post-card__area">Family Law<span class="dot"> · </span></span>`, which shows only on a phone, where the photograph is too small to carry the area itself); index.html (teaser = 3 newest, new first, keep exactly 3); on both pages each photograph is offered at 520, 800 and 1280 pixels, and at the head of insights.html at 2176 as well, and it takes the srcset and the sizes value of the place it moves into, not of the place it came from; sitemap.xml (lastmod = today); feed.xml (new FIRST item: title without the firm suffix, absolute link plus guid isPermaLink="true", pubDate = today 09:00 +1000 RFC-822, category = practice area, description = meta description; update lastBuildDate to match); llms.txt; about.html, where a related__link with the article's headline goes inside the folded group for its own area; and the article's practice-area hub page (family-law.html, commercial-law.html or wills-and-estates.html matching articleSection: one new related__link entry before the "All insights" line, label drawn from the article's own headline, no dashes; owner approval 1 Sep 2026, enforced by check-publish.py). When you touch a listing page's visible content (insights.html, index.html, the hub), bump that page's sitemap lastmod to today in the same commit. On the hub, never type a date: once the link is added, run `python3 scripts/fees.py stamp YYYY-MM-DD` with today's Melbourne date and the hub's file name, such as `python3 scripts/fees.py stamp 2026-12-07 family-law.html`. That one command moves the hub's sitemap date, its FAQPage date, the day in its closing line and the day its answers about cost give, which the gate holds together, and it leaves alone the month the closing line gives for the hub's law, because adding a link is not a reading of that law. Never add `--law-read` to it. When last week's article moves from the hero to a card, or its card leaves the home page, the fee check reports any sentence of its card that quoted a charge as gone or changed: read what it prints and run `python3 scripts/fees.py snapshot`, as for a new sentence. Then link the new article from the pages that already discuss its subject, wrapping words those pages already carry and adding or changing none: the faq.html answer to the same question where there is one, one or two older articles in the same practice area, and the matching service page, through the related list in its content file and a rebuild. A link added this way changes no page's words, so it moves no date, though the gate may ask for an article's wordCount to be set to the count it prints.
+**The law on costs.** Statements about lawyers' costs are read in the Legal Profession Uniform Law as it applies in Victoria,
+which is Schedule 1 to the Legal Profession Uniform Law Application Act 2014, Part 4.3, and statements about an executor's
+commission in the Administration and Probate Act 1958.
 
-STEP 7: publish. From 23 November 2026 the gate fails an article whose Article schema wordCount is not the gate's own count of the body, which is every word from the opening of the article body to the Sources line with the tags taken out, so set wordCount to that number, which the gate prints beside the one it found whenever the two differ. Run python3 scripts/check-publish.py AND python3 scripts/check-article-images.py; BOTH must pass; fix failures, never weaken the scripts. Commit directly to main with a CLAIMS REGISTER in the commit message (every specific legal claim, plus what was generalised in self-audit and why), and with a line of its own reading exactly `Article type: hire guide` or `Article type: ordinary`, which the demand scanner reads to set the hire marker. git push origin main (retry with exponential backoff on network failure). Pushing to main IS publication. Once the push has gone live, run python3 scripts/indexnow.py with the .html path of every page the commit changed, for example /insight-new-slug.html /insights.html /index.html /sitemap.xml, so Bing and the other IndexNow engines hear of it the same day; a failure there never undoes a publish, and goes in your report. If publication is impossible, do NOT publish a degraded version and do NOT fail silently.
+**Family law.** The article also carries the Quick exit, `<aside class="exit">`, straight after the skip link, and
+`<p class="close__safe">` under the address in its close. Copy both from the newest family law article.
 
-STEP 8: ALWAYS end with an owner summary as your FINAL MESSAGE, success or failure; it reaches Spencer through the routine's completion notification. Success: topic plus SEO rationale, whether it is a hire guide or an ordinary article and why the alternation made it so, publish date, live URL https://www.spenceralexander.com.au/insight-<slug>.html, photo used and its source, the claims register, anything generalised. Failure: exactly what blocked the run and what the owner must do. Never finish silently. (If a PushNotification tool is available, also send the summary through it.)
+**The photograph.** Take the one that suits the subject from Ready to use in `playbooks/photographs.md`, with its alt text word
+for word. `scripts/add-article.py` moves its row to Used. When three or fewer are left, add one in the way that file sets out, and say in the report how many remain. No article
+shares a photograph, so if none can be had, publish nothing and say so.
+
+## Step 5: check every statement of law
+
+List every statement the article makes about the law, a time limit, a figure or a body, and read each in the authorised version
+of the Act that day. `legislation.vic.gov.au` and `legislation.gov.au` can both be read from here, the first through the .docx
+or .pdf that `curl` finds linked on the page of the version itself, such as `/in-force/acts/wills-act-1997/036`, because the
+main page of an Act gives only the number of the version. Courts, tribunals and AustLII mostly refuse automated reading, so what they publish is
+confirmed by search restricted to their own site, and where that is not enough the sentence is made general.
+
+The errors that reached the site before were rarely inventions. They were conditions dropped. So:
+
+- for every time limit, look for an extension, a late application or a different starting day, and say so;
+- for every test, check that each part of it is there;
+- for every only, always, cannot, must and never, find the provision that says it, or soften it;
+- for every example, check that it promises nothing.
+
+Whatever is not certain is made general, and the article must still be useful without it. A case is never cited. The Sources
+line names each Act and the sections or the Part relied on, with its authorised version linked, and the Act alone where more
+than eight of its provisions are relied on. The same Acts go in `citation` in the markup.
+
+## Step 6: list it everywhere
+
+```
+python3 scripts/add-article.py insight-the-slug.html --words "ten to thirty single words" --first "up to five words"
+```
+
+The words are the ones a visitor would type for the subject, in small letters, leaving out the words of the title. The first
+are the few for which it should come before every other article, and are left off where there are none. The tool sets the word
+count and the reading time, puts the article on the articles page and in its search, the front page, the feed, the sitemap, `llms.txt` and its
+practice page, moves its photograph's row, and moves the dates of the pages it changed. It checks everything before it writes
+anything. If it stops, read why, mend that and run it again. Never do its work by hand. Finish the article first, its style
+check included, because the tool counts the words once and stops at an article that is listed already. Where the article's own
+words must change after that, run `git checkout -- .`, which puts every list back and leaves the new page as it is, and run the
+tool again. Link the older pages only when the article is finished.
+
+Then link the new article from pages that already discuss its subject, on words those pages already carry, adding and changing
+none: one or two older articles in the same area, the answer on `faq.html` to the same question, and the matching service page
+through `related` in its content file, in place of whichever of its four helps that reader least, and a rebuild. A link moves no
+date. Where one ends against a comma or a full stop, the gate counts a word more in that older article, so give its `wordCount`
+the figure the gate names. Where a resource page truly helps this reader, link
+to it once in the body.
+
+## Step 7: publish
+
+1. Save the article's visible words to a file and run `python3 scripts/check_style.py` on it. Mend every failure apart from
+   Vic, Cth and the telephone number, and weigh every note.
+2. Run `python3 scripts/check-publish.py` and `python3 scripts/check-article-images.py`. Both must pass. Mend the article and
+   never the script. If the fee check prints a sentence as new, read it against `playbooks/fees.json`, then run
+   `python3 scripts/fees.py snapshot`.
+3. Look at the article, the articles page and the front page at 1440 and at 390 pixels wide.
+4. Commit with a claims register in the message, giving each statement of law, its Act, section and version, and what was made
+   general and why. Put on a line of its own `Article type: hire guide` or `Article type: ordinary`, which the demand scanner
+   reads.
+5. Push to `main`, pulling with rebase and trying again if it has moved.
+6. Look at the live page. Then run `python3 scripts/indexnow.py` with the `.html` path of every page the commit changed. If that
+   fails, the article stands and the report says so.
+
+If the article cannot be published as it should be, publish nothing.
+
+## Step 8: report
+
+End every run with a message Spencer can read on his phone. After a success: the topic and why it was chosen, whether it is a
+hire guide, the live address, the photograph and how many are left, the statements of law with their sources, and what was made
+general. After a failure: exactly what stopped the run and what he needs to do. Never finish silently.

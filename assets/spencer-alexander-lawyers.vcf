@@ -1,9 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Alexander;Spencer;;;
-FN:Spencer Alexander
+N:;;;;
+FN:Spencer Alexander Lawyers
 ORG:Spencer Alexander Lawyers
-TITLE:Principal
+X-ABShowAs:COMPANY
 TEL;TYPE=WORK,VOICE:+61391258355
 EMAIL;TYPE=WORK:contact@spenceralexander.com.au
 ADR;TYPE=WORK:;;Suite 10\, 1 Main Street;Box Hill;VIC;3128;Australia
