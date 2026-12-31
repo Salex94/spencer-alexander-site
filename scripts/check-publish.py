@@ -789,13 +789,18 @@ def main():
           and "data-ready" in form and "data-copy" in form and 'href="tel:+61391258355"' in form
           and 'to = "contact@spenceralexander.com.au"' in script and "A copy stays in your sent mail" in form,
           "missing: %s; %d safety answers" % (", ".join(x for x in need if x not in names) or "nothing", len(safe)))
-    out_bad = []
+    # Without its script the form still opens an email, from the address on its button. An email address on the form itself
+    # makes many versions of Chrome tell the visitor, beside the field, that the form is not secure.
+    out_bad = [] if re.search(r'<button[^>]*type="submit"[^>]*formaction="mailto:contact@spenceralexander\.com\.au\?subject=Website%20enquiry"', form) else ["the form's button does not open an email when its script is missing"]
     for f in sorted(glob.glob("*.html")):
         h = read(f)
         for tag in re.findall(r"<form\b[^>]*>", h):
             to = re.search(r'\saction="([^"]*)"', tag)
-            if to and not to.group(1).startswith("mailto:contact@spenceralexander.com.au"):
-                out_bad.append("%s sends a form to %s" % (f, to.group(1)[:60]))
+            if to:
+                out_bad.append("%s sends a form to %s, and the address belongs on its button" % (f, to.group(1)[:60]))
+        for to in re.findall(r'\sformaction="([^"]*)"', h):
+            if not to.startswith("mailto:contact@spenceralexander.com.au"):
+                out_bad.append("%s sends a form to %s" % (f, to[:60]))
         if re.search(r"formsubmit\.co|formspree|web3forms", h, re.I):
             out_bad.append(f + " names an outside form service")
         pol = re.search(r'Content-Security-Policy" content="([^"]+)"', h)

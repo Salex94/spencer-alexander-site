@@ -166,7 +166,7 @@
           <div class="form-card" id="enquiry">
             <h2 class="h3" id="appointment" data-form-title>Send an enquiry</h2>
             <p class="form-card__d"><span id="enquiry-hint">A phone number or an email is enough</span>. If it is urgent, please call <a href="tel:+61391258355">(03)&nbsp;9125&nbsp;8355</a>. If you are in immediate danger, call <a href="tel:000">000</a>.</p>
-            <form class="form" name="contact" method="post" enctype="text/plain" action="mailto:contact@spenceralexander.com.au?subject=Website%20enquiry">
+            <form class="form" name="contact" method="post" enctype="text/plain">
               <fieldset class="choice">
                 <legend>What would you like?</legend>
                 <label><input type="radio" name="request" value="A reply" checked> A reply</label>
@@ -232,7 +232,7 @@
                 <textarea id="message" name="message" aria-describedby="message-hint"></textarea>
               </div>
               <p class="form__how" id="send-how">Your enquiry opens as an email to us, for you to read over and send. A copy stays in your sent mail, so if somebody else can read your email, please call us instead, on a phone that nobody else checks.</p>
-              <button class="btn btn--primary" type="submit" aria-describedby="send-how">Continue in your email</button>
+              <button class="btn btn--primary" type="submit" formaction="mailto:contact@spenceralexander.com.au?subject=Website%20enquiry" aria-describedby="send-how">Continue in your email</button>
               <div class="form__ready" role="group" aria-labelledby="ready-h" data-ready tabindex="-1" hidden>
                 <p><strong id="ready-h">Please press send in your email.</strong> Your enquiry should now be open there, and it reaches us once you send it. If no email opened, copy your enquiry and send it to <a href="mailto:contact@spenceralexander.com.au">contact@spenceralexander.com.au</a>, or call us on <a href="tel:+61391258355">(03)&nbsp;9125&nbsp;8355</a>.</p>
                 <p data-cut hidden>Your enquiry was too long to go across whole, so please copy it here and paste it into the email.</p>

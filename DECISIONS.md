@@ -47,6 +47,11 @@ middling phone with a slow connection the first words show in about one second a
 faults planted in a copy it caught every one. A stand-in article was published on a copy for each practice area. No real visitor was
 asked, so the enquiries that follow are the test that counts.
 
+**A warning on the enquiry form was found and taken away.** The form held an email address for the few visitors whose browser runs no script.
+Chrome's published code shows that many of its versions, 146 among them, answer such a form with the words This form is not secure, beside the
+field, and stop filling it in for the visitor. The address now stands on the form's button, which does the same work and raises no warning, and
+the gate keeps it there.
+
 ---
 
 ## 2026-12-31: The site made new again, with real Melbourne buildings, shorter pages and the firm before the man
