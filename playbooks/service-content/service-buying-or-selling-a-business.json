@@ -1,85 +1,143 @@
 {
   "slug": "service-buying-or-selling-a-business",
   "hub": "commercial-law",
-  "hub_label": "Commercial Law",
   "crumb": "Buying or selling a business",
   "service_name": "Buying or selling a business",
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "law_month": "2026-12",
-  "title": "Business Sale Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
-  "h1": "Business Sale Lawyers in Box Hill, Melbourne",
-  "description": "Business sale lawyers in Box Hill, Melbourne for buyers and sellers, from the contract and due diligence to the lease, the staff and settlement.",
-  "lead": "Our lawyers act for buyers and sellers of small and medium businesses, on the contract, due diligence, the lease transfer and staff, through to settlement.",
-  "meta": [
-    "<a href=\"/fees#fee-review-of-a-contract-to-buy-a-business\">Your fee confirmed in writing</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "title": "Business Sale and Acquisition Lawyers Box Hill | Spencer Alexander Lawyers",
+  "h1": {
+    "service": "Buying or selling a business",
+    "place": "Business sale lawyers in Box Hill, Melbourne"
+  },
+  "description": "Business sale and acquisition lawyers in Box Hill, Melbourne, acting for buyers and sellers of businesses and companies, from due diligence to settlement.",
+  "lead": "We act for buyers and sellers on business sales and acquisitions, whether the deal is for the business or for the company that owns it, from the structure and due diligence to the contract, the lease, the staff and settlement.",
   "urgent": {
-    "strong": "If you signed to buy a small business without a proper section 52 statement",
-    "text": "Under section 52 of the Estate Agents Act 1980 (Vic), you can generally end the contract by written notice to the seller or the agent within three months after you first signed and before you take possession of the business, and the section gives no way to extend that time."
+    "strong": "If you have been sent an offer or a contract",
+    "text": "<a href=\"mailto:contact@spenceralexander.com.au?subject=Business%20sale%20or%20purchase\">Send it to us</a> before you sign or pay a deposit. If you have already signed to buy a small business without a proper statement under section 52 of the Estate Agents Act 1980 (Vic), you can generally end the contract by written notice to the seller or the agent within three months after you first signed and before you take possession of the business. The section gives no way to extend that time."
   },
   "brief": {
+    "say": "Advice on a business sale is worth most before anything is signed, including an offer or heads of agreement, because even a short document can bind you.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for buyers and sellers of businesses, and of the companies that own them, from the first offer to settlement.",
+    "bullets": [
+      "In Victoria, the seller of a business whose goodwill, plant, equipment and fittings are priced in total at $450,000 or less must generally give the buyer a section 52 statement under the Estate Agents Act 1980 before the buyer signs or pays a deposit.",
+      "A landlord can refuse consent to the transfer of a retail lease only on one of the four grounds the Retail Leases Act 2003 (Vic) lists.",
+      "In Australia, whoever buys the shares in a company takes the company with its debts, contracts and staff, so the seller is usually asked to give warranties about its past and to meet any tax it owed before the sale.",
+      "Under the Taxation Administration Act 1953 (Cth), a person who becomes a director of a company with overdue PAYG withholding, GST or superannuation guarantee charge can become personally liable for a penalty of the same amount if it is still unpaid 30 days later."
+    ],
     "sources": [
       "Estate Agents Act 1980 (Vic)",
-      "Retail Leases Act 2003 (Vic)"
-    ],
-    "say": "Advice on a business sale is worth most before anything is signed, because a signed contract generally binds you.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for buyers and sellers of small and medium businesses.",
-    "bullets": [
-      "In Victoria, the seller of a small business must generally give the buyer a section 52 statement under the Estate Agents Act 1980 before the buyer signs or pays a deposit.",
-      "A landlord can refuse consent to the transfer of a retail lease only on one of the four grounds the Retail Leases Act 2003 (Vic) lists.",
-      "Where the business carries on, a seller who gives the landlord and the buyer an accurate and complete disclosure statement when assigning a retail lease is not liable to perform the lease or pay what the buyer owes under it, and nor is the seller's guarantor."
+      "Estate Agents (General, Accounts and Audit) Regulations 2018 (Vic)",
+      "Retail Leases Act 2003 (Vic)",
+      "Taxation Administration Act 1953 (Cth)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "When people come to us about a business sale",
-      "paras": [
-        "We act for buyers and sellers of small and medium businesses. People usually come to us at one of three points: a buyer has been handed a contract by the seller's broker, a seller has found a buyer and needs a contract and a plan for the lease, or the owners of a family company have agreed to sell.",
-        "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central. For the law in detail, read our guide to <a href=\"/insight-buying-a-business-victoria\">buying a business in Victoria</a>."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do on a business sale",
-      "items": [
-        {
-          "t": "Reviewing the contract before you sign",
-          "p": "We read the contract and the seller's disclosure and report on what matters: what is included, how the price is paid, the conditions, warranties and restraint, the staff and settlement. Then we negotiate the changes you need before you are bound."
-        },
-        {
-          "t": "Due diligence",
-          "p": "With your accountant testing the figures, we check the seller's other claims against the records: the Personal Property Securities Register for finance over the equipment, the contracts and licences the business depends on, and each employee's service and entitlements."
-        },
-        {
-          "t": "Transferring the lease",
-          "p": "Transferring the lease usually needs the landlord's consent. For a seller, we run the assignment through the steps the lease and, for a retail lease, the Retail Leases Act require. For a buyer, we check the rent, the outgoings, the term left and any options to renew, and our <a href=\"/service-commercial-leases\">commercial leases page</a> explains the rest of our lease work."
-        },
-        {
-          "t": "Acting for sellers",
-          "p": "We prepare the contract, the section 52 statement for a small business and, on a retail lease, the disclosure statement the Retail Leases Act asks of an outgoing tenant, and we deal with the buyer's lawyer through to settlement."
-        }
-      ]
-    },
-    {
-      "eyebrow": "Time limits",
-      "h2": "The dates that decide a sale",
-      "paras": [
-        "The three-month limit for ending the contract under section 52 applies whether the statement was never given, was not in the prescribed form, left out particulars the regulations require or stated any of them inaccurately. If you have signed and the statement was missing or wrong, have the contract looked at before you take possession of the business, because the right to end the contract under section 52 must be used before then.",
-        "On a retail lease, a landlord that gives no written answer within 28 days after a request for consent to an assignment is taken to have consented, if the seller has followed every step section 61 of the Retail Leases Act requires. A landlord granting the buyer a new retail lease instead must give its disclosure statement and the proposed lease at least 14 days before the lease is entered into, and if it gives them less than 14 days before, the term is taken to start 14 days after they are given."
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: for a buyer, the listing or information memorandum, any offer, the draft contract and the section 52 statement if you have one; for a seller, the lease and your latest financial statements; and your questions. If some of it has not reached you yet, begin with what you have and tell us what is still to come."
-      ]
-    }
-  ],
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Buying a business",
+        "items": [
+          {
+            "t": "Assets or shares",
+            "p": "Buying the assets generally leaves the seller's debts behind, although long service leave and finance over equipment can follow the business. Buying the shares brings the company with everything it owes, and can attract duty where the company holds Victorian land worth $1 million or more. We settle the choice with your accountant before the price is fixed."
+          },
+          {
+            "t": "Due diligence",
+            "p": "While your accountant tests the figures, we read the contracts, licences and lease for anything that lets them end when the business changes hands, search the Personal Property Securities Register for finance over the equipment, and check each employee's service and entitlements. What we find becomes a condition, a warranty, an indemnity or a lower price."
+          },
+          {
+            "t": "Price, warranties and indemnities",
+            "p": "We settle how stock, debtors and unpaid bills adjust the price, how much of it is held back, and how any earn-out, the part that depends on later results, is measured. A warranty gives you a claim if what the seller promised proves untrue, and an indemnity makes the seller meet a particular loss, such as a tax debt."
+          },
+          {
+            "t": "Conditions and settlement",
+            "p": "The contract should return your deposit if finance, the landlord's consent or a licence you cannot trade without is refused. We write that in, have finance over the equipment released at settlement, and agree which staff you take on, how long the seller stays to hand over, and how far the seller is restrained from competing with you afterwards."
+          }
+        ]
+      },
+      {
+        "t": "Selling a business",
+        "items": [
+          {
+            "t": "Getting ready to sell",
+            "p": "A buyer's lawyer will look for the unsigned lease, the contract that ends when you leave and the trade mark in the wrong name. We look first, and put right or disclose each one before the price is agreed. We prepare a confidentiality agreement for anyone who sees your figures and, for a small business, the section 52 statement."
+          },
+          {
+            "t": "The contract and your warranties",
+            "p": "We set out what is sold and what stays yours. If you sell the business, the price is adjusted for stock, rent and staff, and the contract says who bears any GST. If you sell the shares, the price is usually adjusted for cash, debt and working capital. We limit what you promise, how much a buyer can claim and for how long, and we disclose the exceptions in writing."
+          },
+          {
+            "t": "Being paid in full",
+            "p": "Where part of the price is paid later, or depends on results under the new owner, we write in how the business must be run in the meantime and which accounts you can see. We draft the guarantee and the security for the balance, and register the security before the business changes hands."
+          },
+          {
+            "t": "Leaving cleanly",
+            "p": "On a <a href=\"/service-commercial-leases\">retail lease</a> we take each step that protects you and your guarantor once the buyer takes over. We ask the bank and your suppliers to release the guarantees you have given them, and we negotiate a restraint that protects what the buyer has paid for and still lets you earn a living."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "What leaves with the owner",
+    "paras": [
+      "Much of what a buyer pays for is the lease, a handful of customers, a licence, or the two or three people who know how everything works. Any of them can be lost when the owner leaves, so a seller has to show that they will last, and we build the contract around keeping them.",
+      "Most of a buyer's protection is won before signing, and most of a seller's risk lies in what was never disclosed. For either, we do the careful reading early, while the price can still change and nobody is bound."
+    ]
+  },
+  "value": {
+    "h2": "How much checking to pay for",
+    "paras": [
+      "A small shop with a sound lease and no staff may need no more than a review of the contract. A company with employees, finance and long contracts repays a closer examination, because a debt or a lost customer found after settlement is usually the buyer's to bear.",
+      "If the first reading turns up something no contract can fix, such as a lease with a year to run and no option, we would have you settle that first or walk away. A seller's money usually goes furthest in limiting how much a buyer can claim and for how long, because that decides how much of the price is safe to spend."
+    ]
+  },
+  "example": {
+    "title": "A company with unpaid tax and one large customer",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "Two buyers are about to sign a contract for all the shares in a packaging company in Bayswater, at $1.8 million. The company owes the Tax Office superannuation guarantee charge and tax withheld from wages, which the seller promises to pay after settlement. One customer provides 40 per cent of its sales, under a contract the customer can end if the company changes hands."
+      },
+      {
+        "t": "The advice",
+        "p": "A promise to pay after settlement is worth only what the seller still has by then. Under Commonwealth tax law, a new director can become personally liable for a penalty equal to both debts if they are unpaid 30 days after the appointment. We would have them paid out of the price at settlement, with an indemnity for anything found later, or buy the business and its equipment instead of the shares."
+      },
+      {
+        "t": "The choice",
+        "p": "The customer matters more than the tax, because it can leave whichever way the sale is made. We would make its written agreement to stay a condition of settlement, and tie part of the price to its still buying a year later. A seller who is sure of that customer gives up little by agreeing. One who refuses has told the buyers something about the price while they can still change it."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You show us the deal so far",
+        "d": "For a buyer, the listing or information memorandum, any offer, the draft contract and the section 52 statement if you have one. For a seller, the lease, your latest financial statements and any offer. Whatever has not reached you yet can follow."
+      },
+      {
+        "t": "We find where the risk lies",
+        "d": "We tell you what the papers commit you to, what is missing from them and what should be settled before anyone signs, and we work with your accountant on the structure and the tax."
+      },
+      {
+        "t": "You decide what the deal needs",
+        "d": "A buyer's review of the contract has a fixed fee. Everything else, from due diligence to settlement and all our work for a seller, has a written estimate, given before the work begins."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "For a buyer, a written report on the main risks in the contract and the seller's disclosure.",
+      "The change we recommend for each risk, and our view of which are worth holding out for.",
+      "For a seller, a contract of sale and, for a small business, a section 52 statement ready to sign.",
+      "Where we act to settlement, a list of every consent, release and payment it depends on.",
+      "The questions to put to your accountant about the structure and the tax."
+    ]
+  },
   "process": {
-    "eyebrow": "What to expect",
     "h2": "The steps the law sets for a sale",
     "steps": [
       {
@@ -92,25 +150,97 @@
       },
       {
         "t": "The landlord's consent",
-        "d": "The seller asks for consent in writing, with what the landlord reasonably needs to know about the buyer's finances and business experience, and the landlord can refuse only on the grounds the Retail Leases Act lists."
+        "d": "The seller asks for consent in writing, with what the landlord reasonably needs to know about the buyer's finances and business experience, and the landlord can refuse only on the grounds the Retail Leases Act 2003 (Vic) lists."
+      },
+      {
+        "t": "Or a new lease",
+        "d": "A landlord granting the buyer a new retail lease instead must give its disclosure statement and the proposed lease at least 14 days before the lease is entered into. If they come later than that, the term is taken to start 14 days after they are given."
+      }
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "3 months",
+        "t": "to end a contract signed without a proper statement",
+        "p": "The limit in section 52 of the Estate Agents Act 1980 (Vic) applies whether the statement was never given, was not in the prescribed form, left out particulars the regulations require or stated any of them inaccurately. The right must also be used before you take possession of the business."
+      },
+      {
+        "figure": "28 days",
+        "t": "for the landlord to answer",
+        "p": "On a retail lease in Victoria, a landlord that gives no written answer within 28 days after a request for consent to an assignment is taken to have consented, if the seller has followed every step section 61 of the Retail Leases Act 2003 requires."
+      },
+      {
+        "figure": "30 days",
+        "t": "after a buyer becomes a director",
+        "p": "A buyer who becomes a director of the company has 30 days to see its overdue PAYG withholding, GST and superannuation guarantee charge paid. After that, the Taxation Administration Act 1953 (Cth) can make the new director personally liable for a penalty equal to whatever is still unpaid."
+      },
+      {
+        "figure": "6 months",
+        "t": "in which security registered late can be lost",
+        "p": "Where a company buys your business and gives you security for an unpaid price, register it within 20 business days after the agreement takes effect. Registered later, it is generally lost under the Corporations Act 2001 (Cth) if the company goes into administration, restructuring or liquidation within six months after the registration."
       }
     ]
   },
   "fee": {
-    "t": "Fees for buying or selling a business",
-    "rows": [
-      [
-        "Reviewing the contract",
-        "For a buyer, we review the contract for a fixed fee, confirmed in writing before any substantive work begins."
-      ],
-      [
-        "What it covers",
-        "The fee covers a written report on the main risks in the contract and in the seller's disclosure, and a call to go through it. A franchise or a purchase of shares costs more."
-      ],
-      [
-        "What we estimate instead",
-        "Acting on a purchase through to settlement, acting for a seller and any dispute are each estimated in writing before any substantive work begins, as our <a href=\"/fees#fee-review-of-a-contract-to-buy-a-business\">fees page</a> explains."
-      ]
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "For a buyer, a review of the contract. It covers a written report on the main risks in the contract and the seller's disclosure, including price, stock and equipment, the seller's restraint, employees, conditions and settlement, with a call to go through it, and it is confirmed in writing before any substantive work begins. A franchise or a purchase of shares costs more."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Due diligence, acting on a purchase through to settlement, acting for a seller and any dispute are each estimated in writing before the work begins. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as company and title searches and registrations on the Personal Property Securities Register. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#fee-review-of-a-contract-to-buy-a-business",
+        "label": "What the fixed fee for a contract review covers"
+      }
+    ]
+  },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "The name a business is bought in decides what happens to it later. One you own yourself passes under your will, while one held in a family trust generally does not, and either may have to be valued if a relationship ends. We advise on the purchase with <a href=\"/service-wills-and-estate-planning\">your will</a>, <a href=\"/service-business-succession\">who takes over from you</a> and any <a href=\"/service-property-settlement\">property settlement</a> in mind, and a will that leaves the business to someone needs reading again once it is sold."
+  },
+  "faq_h2": "Common questions about buying or selling a business",
+  "faqs": [
+    {
+      "q": "Does my business sale need a section 52 statement?",
+      "a": "Generally yes, if it is a small business under Victoria's Estate Agents Act 1980, which currently means one whose goodwill, plant, equipment and fittings, not counting stock, are sold for a total of $450,000 or less. The seller or the seller's agent must give the buyer the statement, signed by the seller, before the buyer signs anything meant to bind them or pays a deposit, unless the business cannot lawfully trade without its liquor licence. It sets out the trading figures for the current accounting period and generally the two before it. An accountant certifies only that they agree with the seller's own books, so the statement does not replace due diligence."
+    },
+    {
+      "q": "Can the landlord refuse to transfer the lease to the buyer?",
+      "a": "For a retail lease, only on one of the four grounds in section 60 of the Retail Leases Act 2003 (Vic). The landlord can refuse if the buyer proposes a use the lease does not permit, or if the landlord considers the buyer lacks the financial resources or business experience to meet the lease obligations. It can also refuse if the seller has not complied with reasonable assignment provisions in the lease or, where the business will carry on, has not given the buyer the business records for the last three years, or for the shorter time the seller has traded there."
+    },
+    {
+      "q": "Will I still be liable on the lease after I sell?",
+      "a": "On a retail lease in Victoria, generally not, if you follow the Retail Leases Act 2003 (Vic). If the business will carry on, give the landlord and the buyer a disclosure statement in the prescribed form, with nothing false, misleading or materially incomplete in it. Once the lease is assigned, neither you nor your guarantor is liable to perform it or to pay what the buyer owes under it. In any other case the answer depends on the lease and on the terms on which the landlord consents, so ask for a written release before settlement."
+    },
+    {
+      "q": "What happens to the staff when a business is sold?",
+      "a": "Their entitlements can follow them. In Victoria, a new owner must not refuse a continuing employee long service leave that accrued before the sale. Under the Fair Work Act 2009 (Cth), an employee's service with the seller can count as service with the buyer, although a buyer not associated with the seller can decide not to recognise it for annual leave and redundancy pay, and the seller may then have to pay those out. The contract should therefore say whom the buyer takes on, which service it recognises and how accrued entitlements are adjusted at settlement."
+    },
+    {
+      "q": "How much does a lawyer cost for buying or selling a business?",
+      "a": "For a buyer, Spencer Alexander Lawyers in Box Hill, Victoria, reviews the contract for a fixed fee, which covers a written report on the main risks and a call to go through it, and which we confirm in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. A franchise or a purchase of shares costs more. Acting through to settlement, or acting for a seller, is estimated in writing before any substantive work begins, so the cost depends on which side you are on, what is being sold and how far you want us to take it. Once we know those, we tell you what the work is likely to cost."
+    }
+  ],
+  "rail_quiet": {
+    "t": "Before you buy a business",
+    "d": "What to check before you sign, from the figures to the lease.",
+    "links": [
+      {
+        "href": "/insight-buying-a-business-victoria",
+        "label": "Read the buyer's guide"
+      }
     ]
   },
   "related": [
@@ -129,47 +259,11 @@
     {
       "href": "/insight-contracts-for-business",
       "label": "The contracts every Victorian business should have"
-    },
-    {
-      "href": "/commercial-law",
-      "label": "All commercial law services"
     }
   ],
-  "faq_h2": "Common questions about buying or selling a business",
-  "faqs": [
-    {
-      "q": "Does my business sale need a section 52 statement?",
-      "a": "Generally yes, if it is a small business under Victoria's Estate Agents Act 1980, a test that turns on the total price of the goodwill, plant, equipment and fittings. The seller or the seller's agent must give the buyer the statement, signed by the seller, before the buyer signs anything meant to bind them or pays a deposit, unless the business cannot lawfully trade without its liquor licence."
-    },
-    {
-      "q": "Can the landlord refuse to transfer the lease to the buyer?",
-      "a": "For a retail lease, only on one of the four grounds in section 60 of the Retail Leases Act 2003 (Vic). The landlord can refuse if the buyer proposes a use the lease does not permit, or if the landlord considers the buyer lacks the financial resources or business experience to meet the lease obligations. It can also refuse if the seller has not complied with reasonable assignment provisions in the lease or, where the business will carry on, has not given the buyer the business records for the last three years, or for the shorter time the seller has traded there."
-    },
-    {
-      "q": "Will I still be liable on the lease after I sell?",
-      "a": "On a retail lease in Victoria, generally not, if you follow the Retail Leases Act 2003 (Vic). Where the business will carry on, a seller who gives the landlord and the buyer a disclosure statement in the prescribed form, with nothing false, misleading or materially incomplete in it, is not liable to perform the lease or to pay what the buyer owes under it, and neither is the seller's guarantor."
-    },
-    {
-      "q": "What happens to the staff when a business is sold?",
-      "a": "Their entitlements can follow them. Federal workplace law can count an employee's service with the seller as service with the buyer, and in Victoria a new owner must not refuse a continuing employee long service leave that accrued before the sale. The contract should therefore say whom the buyer takes on and how their accrued entitlements are adjusted at settlement."
-    },
-    {
-      "q": "How much does a lawyer cost for buying or selling a business?",
-      "a": "For a buyer, Spencer Alexander Lawyers in Box Hill, Victoria, reviews the contract for a fixed fee, which covers a written report on the main risks and a call to go through it, and which we confirm in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. Acting through to settlement, or acting for a seller, is estimated in writing before any substantive work begins, so the cost depends on which side you are on and how far you want us to take it. Once we know both, we tell you what the work is likely to cost."
-    }
-  ],
-  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/estate-agents-act-1980\" rel=\"noopener\" target=\"_blank\">Estate Agents Act 1980 (Vic)</a>, sections 4 and 52; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>, sections 17, 60, 61 and 62; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulation 12 and Schedule 4; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/long-service-leave-act-2018\" rel=\"noopener\" target=\"_blank\">Long Service Leave Act 2018 (Vic)</a>, section 11; <a href=\"https://www.legislation.gov.au/C2009A00028/latest\" rel=\"noopener\" target=\"_blank\">Fair Work Act 2009 (Cth)</a>, sections 22 and 311; <a href=\"https://www.legislation.gov.au/C2009A00130/latest\" rel=\"noopener\" target=\"_blank\">Personal Property Securities Act 2009 (Cth)</a>, section 148.",
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/estate-agents-act-1980\" rel=\"noopener\" target=\"_blank\">Estate Agents Act 1980 (Vic)</a>, sections 4 and 52; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/estate-agents-general-accounts-and-audit-regulations-2018\" rel=\"noopener\" target=\"_blank\">Estate Agents (General, Accounts and Audit) Regulations 2018 (Vic)</a>, regulation 8 and Form 2; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/retail-leases-act-2003\" rel=\"noopener\" target=\"_blank\">Retail Leases Act 2003 (Vic)</a>, sections 17, 60, 61 and 62; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/retail-leases-regulations-2023\" rel=\"noopener\" target=\"_blank\">Retail Leases Regulations 2023 (Vic)</a>, regulation 12 and Schedule 4; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/long-service-leave-act-2018\" rel=\"noopener\" target=\"_blank\">Long Service Leave Act 2018 (Vic)</a>, section 11; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000\" rel=\"noopener\" target=\"_blank\">Duties Act 2000 (Vic)</a>, sections 71, 78, 79 and 86; <a href=\"https://www.legislation.gov.au/C2009A00028/latest\" rel=\"noopener\" target=\"_blank\">Fair Work Act 2009 (Cth)</a>, sections 22, 90, 91, 119, 122 and 311; <a href=\"https://www.legislation.gov.au/C1953A00001/latest\" rel=\"noopener\" target=\"_blank\">Taxation Administration Act 1953 (Cth)</a>, Schedule 1, sections 269-10 to 269-35; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, sections 588FL to 588FN; <a href=\"https://www.legislation.gov.au/C2009A00130/latest\" rel=\"noopener\" target=\"_blank\">Personal Property Securities Act 2009 (Cth)</a>, sections 32, 43, 46 and 148; <a href=\"https://www.legislation.gov.au/C2004A00446/latest\" rel=\"noopener\" target=\"_blank\">A New Tax System (Goods and Services Tax) Act 1999 (Cth)</a>, section 38-325.",
   "cta": {
-    "lead": "Tell us where the deal is up to and what has been signed, and we will say how we can help and what the work is likely to cost."
-  },
-  "rail_quiet": {
-    "t": "Before you buy a business",
-    "d": "What to check before you sign, from the figures to the lease.",
-    "links": [
-      {
-        "href": "/insight-buying-a-business-victoria",
-        "label": "Read the buyer's guide"
-      }
-    ]
+    "h2": "Speak with us about a sale or a purchase",
+    "lead": "Tell us where the deal is up to and what has been signed, and we will say whether and how we can help and what the work is likely to cost."
   }
 }

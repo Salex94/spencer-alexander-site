@@ -1,86 +1,133 @@
 {
   "slug": "service-probate",
   "hub": "wills-and-estates",
-  "hub_label": "Wills &amp; Estates",
-  "crumb": "Probate",
+  "crumb": "Probate and letters of administration",
   "service_name": "Probate and letters of administration",
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Probate Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
-  "h1": "Probate Lawyers in Box Hill, Melbourne",
-  "description": "Probate lawyers in Box Hill, Melbourne for executors and families, with a fixed fee, confirmed in writing, for the application in a straightforward estate.",
-  "lead": "We act for executors and families after a death, preparing and filing applications for probate and letters of administration, and guiding or taking on the administration that follows.",
-  "meta": [
-    "<a href=\"/resource-executor-first-steps\">An executor's first steps</a>",
-    "<a href=\"/fees#fee-probate-application\">A fixed fee for a straightforward application</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "h1": {
+    "service": "Probate and letters of administration",
+    "place": "Probate lawyers in Box Hill, Melbourne"
+  },
+  "description": "Probate lawyers in Box Hill, Melbourne, acting for executors and families on grants of probate, letters of administration and the administration of estates.",
+  "lead": "We act for executors and families after a death. Our lawyers prepare and file applications for probate and letters of administration, and guide you through the administration that follows or take it on for you.",
   "urgent": {
-    "strong": "Before you distribute an estate",
-    "text": "Under the Administration and Probate Act 1958 (Vic), a family provision claim must generally be made within six months of the grant, and a late claim needs the court's permission, which can only be sought before final distribution. Take advice before anything is paid out. After hours contact is available for urgent matters."
+    "strong": "If you have just been named as executor",
+    "text": "Keep the original will safe, exactly as you found it, and take advice before you pay any beneficiary. Under the Administration and Probate Act 1958 (Vic), a family provision claim, which asks the court for a share or a larger share of an estate, must generally be made within six months of the grant, or later with the court's permission, sought before final distribution. Our <a href=\"/resource-executor-first-steps\">checklist for the first weeks</a> takes the steps in order."
   },
   "brief": {
+    "say": "An executor is personally responsible for doing three things in order: securing the assets, paying the debts and tax, and only then distributing what remains.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for executors, administrators and families in applying for probate and letters of administration and in administering estates.",
+    "bullets": [
+      "Probate is the Supreme Court of Victoria's confirmation that a will is valid and the executor may act. Where there is no will, or no executor able and willing to act, the grant is letters of administration.",
+      "In Victoria, land in the deceased's sole name passes with the grant to the executor or administrator, who holds it for the estate, and a sale of it generally cannot be completed without that grant.",
+      "In Victoria, an executor is not bound to distribute the estate until a year has passed since the death.",
+      "In Victoria, an estate's debts and the costs of administering it come ahead of the beneficiaries, and an executor who distributes before paying them can be personally liable for the shortfall."
+    ],
     "sources": [
       "Administration and Probate Act 1958 (Vic)",
-      "Supreme Court (Administration and Probate) Rules 2023 (Vic)"
-    ],
-    "say": "An executor is personally responsible for getting it right: securing the assets, paying the debts, then distributing what remains. The order matters, because debts and the costs of administration come ahead of the beneficiaries.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for executors, administrators and families in applying for probate and letters of administration and in administering estates.",
-    "bullets": [
-      "Probate is the Supreme Court of Victoria's confirmation that a will is valid and the executor may act. Where there is no will, or no executor able to act, the grant is letters of administration.",
-      "Land in the deceased's sole name vests in the executor or administrator on the grant, and a sale of it generally cannot be completed without one.",
-      "In Victoria, an executor is not bound to distribute the estate until a year has passed since the death."
+      "Supreme Court (Administration and Probate) Rules 2023 (Vic)",
+      "Transfer of Land Act 1958 (Vic)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "For executors and families dealing with an estate",
-      "paras": [
-        "Most people who come to us have just been named as executor, or are the closest family of someone who died without a will, and want to know whether the estate needs a grant and what to do first. We also act where executors disagree or cannot act, and for people interstate or overseas when the person who died left property in Victoria."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do for executors and administrators",
-      "items": [
-        {
-          "t": "Whether a grant is needed",
-          "p": "We look at what the person owned and how it was held, and tell you whether a grant is needed and who should apply. The law lets a bank or other holder release money or other personal property up to a set threshold without one, if it chooses to."
-        },
-        {
-          "t": "Probate applications",
-          "p": "We post the notice of intention, prepare the executor's affidavit and inventory, file the application, answer the Probate Office's routine questions and send you the grant. If the original will is missing, damaged or not properly signed, we first tell you what the court will need."
-        },
-        {
-          "t": "Letters of administration",
-          "p": "We work out who can apply and who inherits, and obtain any consents. Without a will, the applicant must set out their right to administer, the surviving relatives and their search for a will, and we prepare that evidence. Where a will has no executor able to act, we prepare and file the application for letters of administration with the will annexed."
-        },
-        {
-          "t": "Administering the estate",
-          "p": "After the grant we guide you or take on the whole administration: collecting assets, paying debts, publishing the statutory notice inviting claims, keeping accounts and distributing when it is safe. An estate that cannot pay its debts in full follows the bankruptcy rules, and we tell you early if yours might."
-        }
-      ]
-    },
-    {
-      "eyebrow": "Time limits",
-      "h2": "The dates an executor works to",
-      "paras": [
-        "There is usually no pressing deadline to apply. If an executor has neither applied nor renounced within six weeks of the death, though, anyone interested in the estate, or a creditor, can ask the court to call on that executor to do one or the other, or to explain why not. An application first made more than three years after the death must explain the delay by affidavit.",
-        "The six months after the grant matter most, because a family provision claim must generally be made within that time. The court can extend it, but only on an application made before final distribution, and an extension cannot disturb anything distributed before it was sought. An executor who distributes properly after the six months, with no notice of a claim, is generally protected. Our guide to <a href=\"/insight-contesting-a-will\">contesting a will in Victoria</a> explains who can claim. If someone has <a href=\"/service-contesting-a-will\">raised a claim</a>, hold the distribution until you have had advice on it."
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: the will or a copy, the death certificate if it has arrived, any letters from banks or super funds, and your questions. Keep the original will safe, exactly as you found it. If you have little on paper yet, that is fine too, and we can begin from what you know of the estate. Once we know what the person owned and how it was held, we can tell you whether a grant is needed and what the work is likely to cost.",
-        "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-      ]
-    }
-  ],
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Obtaining the grant",
+        "items": [
+          {
+            "t": "Whether a grant is needed",
+            "p": "We look at what the person owned and how it was held, and tell you whether a grant is needed and who should apply. The law lets a bank or other holder release money or other personal property up to a set threshold without one, if it chooses to."
+          },
+          {
+            "t": "Probate applications",
+            "p": "We post the notice of intention, prepare the executor's affidavit and inventory, file the application, answer the Probate Office's routine questions and send you the grant. If the original will is missing, damaged or not properly signed, we first tell you what the court will need."
+          },
+          {
+            "t": "Letters of administration",
+            "p": "We work out who can apply and who inherits, and obtain any consents. Without a will, the applicant must set out their right to administer, the surviving relatives and their search for a will, and we prepare that evidence. Where a will has no executor able and willing to act, the application is for letters of administration with the will annexed."
+          },
+          {
+            "t": "Executors who disagree or live elsewhere",
+            "p": "We act for an executor who wants to apply when another cannot agree or will not act. The public notice before an application must name each executor and say why any of them is not applying, so a disagreement is better settled first. We also act for people interstate or overseas when the person who died left property in Victoria."
+          }
+        ]
+      },
+      {
+        "t": "Administering the estate",
+        "id": "administration",
+        "items": [
+          {
+            "t": "Collecting what was owned",
+            "p": "After the grant we guide you through the administration or take on the whole of it. Each asset is released or transferred, whatever has to be sold is sold, and we keep a full account of what comes in and what goes out."
+          },
+          {
+            "t": "Paying what was owed",
+            "p": "We publish the statutory notice inviting claims, so that debts nobody knew about can come forward before you distribute, and work out which part of the estate the debts come out of. If the estate may not cover them all, the bankruptcy rules decide who is paid first, so that has to be known before anyone is paid."
+          },
+          {
+            "t": "When someone raises a claim",
+            "p": "Hold the distribution until you have had advice. We act for executors when <a href=\"/service-contested-estates\">an estate is contested</a>, and tell you early whether a claim should be defended or settled. Our guide to <a href=\"/insight-contesting-a-will\">contesting a will in Victoria</a> explains who can claim."
+          },
+          {
+            "t": "Distributing the estate",
+            "p": "We prepare the final accounts, hold back what is needed for tax and costs, and record what each beneficiary receives. An executor who distributes properly more than six months after the grant, with no notice of a family provision claim, is generally protected against one made later."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "When it is safe to pay",
+    "paras": [
+      "The dates decide the order of the work. Beneficiaries cannot insist on being paid until a year after the death, and the home the person lived in can generally be sold without capital gains tax within two years of it. But the six months for a claim start only with the grant, so a grant left late can hold up every later step.",
+      "What beneficiaries most want to know is when they will be paid. So at the start we set out the order in which things will be done, what has to happen before anyone can safely be paid, and what to hold back for tax, costs and any claim. You then have an answer to give them."
+    ]
+  },
+  "value": {
+    "h2": "Where help is worth its cost",
+    "paras": [
+      "A grant is worth its cost when something cannot be sold or released without one, or when a claim is possible and you want its six months to start running. Where everything was jointly owned, or the banks will release what is left and nobody is likely to claim, we tell you that a grant would add cost and little else.",
+      "After the grant, an executor with the time can do much of the work, such as the forms, the calls and the closing of accounts. Our time is better spent on the meaning of the will, the debts, any claim, the tax questions to put to an accountant and the final distribution."
+    ]
+  },
+  "example": {
+    "title": "A brother who needs his share early",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A father in Surrey Hills left his home and his savings to his two children equally. His daughter is the executor, and probate was granted last month. Her brother has found a flat to buy and wants part of his share within weeks. The will does not mention the father's adult stepson, who has told a cousin that he was left out unfairly."
+      },
+      {
+        "t": "The advice",
+        "p": "If she pays him now, the risk is hers. A stepchild can make a family provision claim, and an executor who distributes within six months of the grant can be personally liable if one succeeds. In Victoria, an adult with capacity who has consented in writing to a payment cannot sue the executor for properly making it. But asking the stepson for that consent may itself prompt the claim."
+      },
+      {
+        "t": "The choice",
+        "p": "We would suggest that her brother ask the seller for a settlement date after the six months. Waiting is likely to cost the family far less than a claim would, and if the stepson does claim, nothing has left the estate. If the seller refuses, brother and sister can decide together whether the flat is worth the risk of asking him, since a successful claim would come out of what they share."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You tell us about the estate",
+        "d": "Send us the will or a copy, the death certificate if it has arrived, and any letters from banks or super funds. Keep the original will safe, exactly as you found it. If you have little on paper yet, begin with what you know."
+      },
+      {
+        "t": "We tell you what it needs",
+        "d": "We advise whether a grant is needed, who should apply, which dates matter and what the work is likely to cost. If you would rather not act as executor, tell us before you deal with anything."
+      },
+      {
+        "t": "You choose how much we do",
+        "d": "We prepare and file the application. After the grant you can run the administration with our advice, hand us parts of it, or leave the whole of it to us."
+      }
+    ]
+  },
   "process": {
-    "eyebrow": "What to expect",
     "h2": "How a grant is made",
     "steps": [
       {
@@ -89,39 +136,107 @@
       },
       {
         "t": "The application",
-        "d": "We file the application online with the applicant's affidavit, which exhibits the will if there is one, a certified copy of the death certificate and the inventory of assets and liabilities the Registrar requires. Any original will is then filed with the Probate Office within 28 days."
+        "d": "We file the application online with the applicant's affidavit, which exhibits the will if there is one, a certified copy of the death certificate and the inventory of assets and liabilities the Registrar requires. Any original will is then filed with the Probate Office within 28 days. An application first made more than three years after the death must also explain the delay by affidavit."
       },
       {
         "t": "The grant",
-        "d": "The Registrar makes the grant once satisfied, but a court order is needed while a caveat stands or where it is doubtful whether a grant should be made. The estate can then be collected and, in time, distributed."
+        "d": "The Registrar makes the grant once satisfied. A court order is needed instead where it is doubtful whether a grant should be made, or while a caveat stands, which is a notice lodged with the court by someone who objects to the grant."
+      },
+      {
+        "t": "The administration",
+        "d": "The assets are collected, the debts and tax are paid and what remains is distributed, generally not before the six months for claims have passed. In Victoria, a straightforward estate commonly takes nine to 12 months to finalise."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "Our advice on whether a grant is needed, who should apply and which dates matter.",
+      "The application, prepared and filed, with every court document read by the principal before it leaves the firm.",
+      "The grant, once the court has made it.",
+      "If we administer the estate, an account of what came in, what was paid and what each beneficiary received.",
+      "The likely cost of anything after the grant, in writing, before the work begins."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "6 weeks",
+        "t": "before an executor can be called on",
+        "p": "In Victoria there is usually no pressing deadline to apply. But if an executor has neither applied nor formally given up the role within six weeks of the death, a beneficiary or a creditor can ask the court to make them do one or the other, or explain why not."
+      },
+      {
+        "figure": "6 months",
+        "t": "to make a family provision claim",
+        "p": "Under the Administration and Probate Act 1958 (Vic), the time runs from the grant. The court can extend it, but only on an application made before final distribution, and an extension cannot disturb anything distributed before it was sought."
+      },
+      {
+        "figure": "1 year",
+        "t": "before you can be made to distribute",
+        "p": "In Victoria, an executor is not bound to distribute until a year has passed since the death. A gift of money still unpaid then generally earns interest."
+      },
+      {
+        "figure": "2 years",
+        "t": "to sell the deceased's home",
+        "p": "Under the Income Tax Assessment Act 1997 (Cth), a capital gain on the home is generally not taxed where it was the deceased's main residence just before the death and was not then earning income, and the sale is completed within two years of the death. The Commissioner of Taxation can allow longer."
       }
     ]
   },
   "fee": {
-    "t": "Fixed fees for a straightforward grant",
-    "rows": [
-      [
-        "How it is charged",
-        "In a straightforward estate we prepare and file the application for probate, or for letters of administration where there is no will, for a fixed fee, confirmed in writing before any substantive work begins. How our fee will be met is confirmed in writing at the start as well."
-      ],
-      [
-        "What is straightforward",
-        "For probate, straightforward means a properly signed original will, executors able to apply, assets in Victoria and no caveat or challenge. For letters of administration, it means an applicant with the first right to apply, no dispute about who inherits and no surety guarantee required by the court."
-      ],
-      [
-        "What it covers",
-        "The fee covers preparing and filing the application, publishing the notice of intention to apply and paying its fee, answering the Probate Office's routine questions and sending you the grant."
-      ],
-      [
-        "What the court charges",
-        "The Supreme Court of Victoria's filing fee is separate and depends on the gross value of the estate's assets in Victoria: nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with <a href=\"/fees#court-and-government-charges\">higher fees from $2 million</a>, as the court's fee list has stood since 1 July 2026."
-      ],
-      [
-        "What we estimate instead",
-        "Estate administration after the grant, disputes, litigation and anything else are estimated in writing before any substantive work begins."
-      ]
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "Our fixed fee for probate is for a straightforward estate, meaning an original will that was properly signed, executors who are able to apply, assets in Victoria and no caveat or challenge. We prepare and file the application, publish the notice of intention to apply and pay its fee, answer the Probate Office's routine questions and send you the grant. Letters of administration have a fixed fee as well, where there is no will, the person applying has the first right to do so, nobody disputes who inherits and the court asks for no surety guarantee. Each fee, and how it will be met, is confirmed in writing before any substantive work begins."
+      },
+      {
+        "t": "An estimate, and who pays",
+        "p": "Administering the estate after the grant, any dispute and any other work are estimated in writing before any substantive work begins. A business, an overseas asset or a disagreement adds to the cost, and extra work waits until you say to go ahead, unless something urgent cannot wait. The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant. A lawyer's charge for the ordinary work of obtaining the grant is different. The Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and the fee for publishing the notice. The Supreme Court of Victoria's filing fee is separate and depends on the gross value of the estate's assets in Victoria: nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with <a href=\"/fees#court-and-government-charges\">higher fees from $2 million</a>, as the court's fee list has stood since 1 July 2026. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#fee-probate-application",
+        "label": "What the fixed fee for probate covers"
+      },
+      {
+        "href": "/fees#fee-letters-of-administration",
+        "label": "What the fixed fee for letters of administration covers"
+      }
     ]
   },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "Under the Corporations Act 2001 (Cth), where a company's only director was also its only shareholder, the executor or administrator can appoint a new director, so <a href=\"/service-business-succession\">a business that has lost its owner</a> may be waiting on the grant to pay its staff. Under the Family Law Act 1975 (Cth), a <a href=\"/service-property-settlement\">property settlement</a> case already before the court when one of a separated couple died can be continued by or against the estate. We read the will, the company and the family position together, so that nothing is distributed while one of them is still open."
+  },
+  "faq_h2": "Common questions about probate",
+  "faqs": [
+    {
+      "q": "Do I need probate if everything was jointly owned?",
+      "a": "Often not. In Victoria, property owned as joint tenants passes to the surviving owner, generally without a grant. For a home, the surviving owner applies to the Registrar of Titles, with proof of the death, to have the title put in their name. A share owned as tenants in common is different: it forms part of the estate, and the executor generally needs a grant to deal with it. A title search shows which kind of ownership it is."
+    },
+    {
+      "q": "What if there is no will?",
+      "a": "In Victoria, the grant is letters of administration, usually to the closest next of kin, and the estate passes under the intestacy rules in the Administration and Probate Act 1958 (Vic). Until the grant is made, the law treats the estate as held by State Trustees, so relatives generally cannot sell or transfer what was left, even when everyone agrees. Our guide to <a href=\"/insight-dying-without-a-will\">dying without a will in Victoria</a> explains who inherits."
+    },
+    {
+      "q": "Do I have to act as executor?",
+      "a": "No. In Victoria, an executor can renounce, and their rights as executor then end as if they had never been appointed. Renouncing is generally straightforward only until you start dealing with the estate, so take advice first. Keeping the role does not mean doing all of the work yourself, because the Trustee Act 1958 (Vic) allows an executor to employ a lawyer or another agent to do the work of administering the estate."
+    },
+    {
+      "q": "Can I apply for probate myself?",
+      "a": "Yes, the Supreme Court of Victoria's rules allow an executor to apply without a lawyer. Help is most worthwhile when the will is missing, damaged or not properly signed, when executors disagree or a claim is in view, and in the decisions after the grant about debts, tax and when to distribute."
+    },
+    {
+      "q": "How much does probate cost?",
+      "a": "There are two costs, the court's and ours. The court's filing fee depends on the gross value of the estate's assets in Victoria. Since 1 July 2026 the Supreme Court of Victoria has charged nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with higher fees from $2 million.</p> <p>In a straightforward estate, Spencer Alexander Lawyers in Box Hill, Victoria, prepares and files the application for a fixed fee, confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. We tell you whether the fixed fee fits, and what the work is likely to cost, before you decide."
+    }
+  ],
   "related": [
     {
       "href": "/insight-probate-victoria",
@@ -138,51 +253,11 @@
     {
       "href": "/resource-executor-first-steps",
       "label": "Executor first steps: a Victorian checklist"
-    },
-    {
-      "href": "/wills-and-estates",
-      "label": "All wills and estates services"
     }
   ],
-  "faq_h2": "Common questions about probate",
-  "faqs": [
-    {
-      "q": "Do I need probate if everything was jointly owned?",
-      "a": "Often not. In Victoria, property owned as joint tenants passes to the surviving owner, generally without a grant. A share owned as tenants in common is different: it forms part of the estate, and the executor generally needs a grant to deal with it."
-    },
-    {
-      "q": "What if there is no will?",
-      "a": "In Victoria, the grant is letters of administration, usually to the closest next of kin, and the estate passes under the intestacy rules. Our guide to <a href=\"/insight-dying-without-a-will\">dying without a will in Victoria</a> explains who inherits."
-    },
-    {
-      "q": "How much does probate cost?",
-      "a": "There are two costs, the court's and ours. The court's filing fee depends on the gross value of the estate's assets in Victoria. Since 1 July 2026 the Supreme Court of Victoria has charged nothing where that is less than $250,000, $544 from $250,000, $1,088 from $500,000 and $2,538.70 from $1 million, with higher fees from $2 million.</p> <p>In a straightforward estate, Spencer Alexander Lawyers in Box Hill, Victoria, prepares and files the application for a fixed fee, which includes the fee for publishing the notice of intention to apply and is confirmed in writing before any substantive work begins. A price quoted for us anywhere else may be out of date. Whether the fixed fee fits depends on what the estate holds, and we tell you that, and what the work is likely to cost, before you decide.</p> <p>The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant. A lawyer's charge for the ordinary work of obtaining the grant is different, because the Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it."
-    },
-    {
-      "q": "Do I have to act as executor?",
-      "a": "No. In Victoria, an executor can renounce, and their rights as executor then end as if they had never been appointed. Renouncing is generally straightforward only until you start dealing with the estate, so take advice first."
-    },
-    {
-      "q": "Can I apply for probate myself?",
-      "a": "Yes, the Supreme Court of Victoria's rules allow an executor to apply without a lawyer. Help is most worthwhile when the will is missing, damaged or not properly signed, when executors disagree or a claim is in view, and in the decisions after the grant about debts, tax and when to distribute."
-    }
-  ],
-  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-fees-regulations-2018\" rel=\"noopener\" target=\"_blank\">Supreme Court (Fees) Regulations 2018 (Vic)</a>, Schedule 1, items 4.1 and 4.2; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/trustee-act-1958\" rel=\"noopener\" target=\"_blank\">Trustee Act 1958 (Vic)</a>, sections 33 and 36.",
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-fees-regulations-2018\" rel=\"noopener\" target=\"_blank\">Supreme Court (Fees) Regulations 2018 (Vic)</a>, Schedule 1, items 4.1 and 4.2; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/trustee-act-1958\" rel=\"noopener\" target=\"_blank\">Trustee Act 1958 (Vic)</a>, sections 28, 33 and 36; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/transfer-land-act-1958\" rel=\"noopener\" target=\"_blank\">Transfer of Land Act 1958 (Vic)</a>, sections 49 and 50; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, section 201F; <a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>, sections 79 and 90SM; <a href=\"https://www.legislation.gov.au/C2004A05138/latest\" rel=\"noopener\" target=\"_blank\">Income Tax Assessment Act 1997 (Cth)</a>, section 118-195.",
   "cta": {
-    "lead": "Tell us about the estate, and we will say how we can help and what the work is likely to cost."
-  },
-  "rail_quiet": {
-    "t": "If you have been named as executor",
-    "d": "Our checklist puts the first weeks in order, including what can wait until the grant.",
-    "links": [
-      {
-        "href": "/resource-executor-first-steps",
-        "label": "Executor first steps"
-      },
-      {
-        "href": "/insight-executor-duties",
-        "label": "The duties of an executor"
-      }
-    ]
+    "h2": "Speak with us about probate",
+    "lead": "Tell us about the estate, and we will say whether and how we can help and what the work is likely to cost."
   }
 }

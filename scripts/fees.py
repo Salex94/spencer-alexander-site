@@ -179,6 +179,17 @@ def real_date(text):
     return text
 
 
+def content_files():
+    """The content files of the three practice pages and of every service page, each of which its page is built from."""
+    return sorted(glob.glob(os.path.join(ROOT, "playbooks", "service-content", "*.json")))
+
+
+def content_of(page):
+    """The content file a page is built from, or None for a page that is written by hand."""
+    path = os.path.join(ROOT, "playbooks", "service-content", os.path.basename(page)[:-5] + ".json")
+    return path if page.endswith(".html") and os.path.exists(path) else None
+
+
 def files():
     """Every file that can carry a fee, in a fixed order."""
     out = sorted(f for f in glob.glob(os.path.join(ROOT, "*.html")) if not os.path.basename(f).startswith("_"))
@@ -188,8 +199,7 @@ def files():
         if top not in ("playbooks", "scripts", "assets", "styles", "node_modules") and not top.startswith((".", "_")):
             out.append(sub)
     out += [os.path.join(ROOT, "llms.txt"), os.path.join(ROOT, "feed.xml")]
-    out += sorted(glob.glob(os.path.join(ROOT, "playbooks", "service-content", "service-*.json")))
-    return out
+    return out + content_files()
 
 
 def rel(path):
@@ -855,11 +865,11 @@ def snapshot():
 # ---------------------------------------------------------------- built pages
 
 def stale_builds():
-    """A service page is whatever its content file builds. One edited by hand, or left behind by a change to
-    its content file, to its hub or to the builder, is an error."""
+    """A practice page and a service page are whatever their content files build. One edited by hand, or left behind
+    by a change to its content file, to the shared parts or to the builder, is an error."""
     out = []
     builder = os.path.join(ROOT, "scripts", "build-service-page.py")
-    cfs = sorted(glob.glob(os.path.join(ROOT, "playbooks", "service-content", "service-*.json")))
+    cfs = content_files()
     with tempfile.TemporaryDirectory() as tmp:
         run = subprocess.run([sys.executable, builder, "--out", tmp] + cfs, capture_output=True, text=True)
         if run.returncode != 0:
@@ -951,7 +961,7 @@ def says(text):
     p_ = _Says()
     p_.feed(text)
     out = re.sub(r"\s+", " ", " ".join(p_.parts)).strip()
-    return re.sub(r"Last reviewed \d{1,2} [A-Z][a-z]+ \d{4}", "Last reviewed", out)
+    return re.sub(r"Updated \d{1,2} [A-Z][a-z]+ \d{4}", "Updated", out)
 
 
 def changed_since(ref):
@@ -1493,8 +1503,13 @@ def stamp(path, text, date, law_read=False):
     text = re.sub(r'(<meta property="article:modified_time" content=")[^"]*(")', r"\g<1>%s\2" % date, text)
     text = re.sub(r'("dateModified":\s*")\d{4}-\d{2}-\d{2}(")', r"\g<1>%s\2" % date, text)
     text = re.sub(r'([Uu]pdated <time datetime=")\d{4}-\d{2}-\d{2}(">)[^<]*(</time>)', r"\g<1>%s\g<2>%s\3" % (date, short), text)
+    # an article or a checklist that changes for the first time since it was published says so from then on
+    first = re.search(r'"datePublished":\s*"([^"]+)"', text)
+    if base.startswith(("insight-", "resource-")) and "Updated <time datetime" not in text and first and first.group(1) != date:
+        text = re.sub(r'(\n\s*)(<span class="post-meta">(?:(?!</span>).)*min read</span>)', lambda m: m.group(0) + m.group(1)
+                      + '<span class="post-meta post-meta__new">Updated <time datetime="%s">%s</time></span>' % (date, short), text, count=1)
     if base == "faq.html":
-        text = re.sub(r"(<span>Last reviewed )[^<]*(</span>)", r"\g<1>%s\2" % long_date(date), text)
+        text = re.sub(r"(<span>Updated )[^<]*(</span>)", r"\g<1>%s\2" % long_date(date), text)
     if base not in HUBS or law_read:
         text = CURRENCY_RX.sub(lambda m: m.group(1) + month_of(date), text)
     # a hub's closing line, written in the page itself: "updated on" and the long form of the day
@@ -1521,13 +1536,12 @@ class BuildFailed(Exception):
 
 
 def service_pages():
-    return [os.path.join(ROOT, os.path.basename(cf)[:-5] + ".html")
-            for cf in sorted(glob.glob(os.path.join(ROOT, "playbooks", "service-content", "service-*.json")))]
+    return [os.path.join(ROOT, os.path.basename(cf)[:-5] + ".html") for cf in content_files()]
 
 
 def rebuild_service_pages():
     built = []
-    for cf in sorted(glob.glob(os.path.join(ROOT, "playbooks", "service-content", "service-*.json"))):
+    for cf in content_files():
         page = os.path.join(ROOT, os.path.basename(cf)[:-5] + ".html")
         before = open(page, encoding="utf-8").read() if os.path.exists(page) else ""
         run = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build-service-page.py"), cf],
@@ -1672,8 +1686,7 @@ def stamp_files(date, names, law_read=False, named=True):
     for name in names:
         base = os.path.basename(name)
         path = os.path.join(ROOT, name)
-        if base.startswith("service-") and base.endswith(".html"):
-            path = os.path.join(ROOT, "playbooks", "service-content", base[:-5] + ".json")
+        path = content_of(name) or path
         if os.path.exists(path) and not base.startswith("_"):
             targets.append(path)
     refuse_backwards(targets, date)
@@ -1684,12 +1697,10 @@ def stamp_files(date, names, law_read=False, named=True):
         path = os.path.join(ROOT, name)
         if base.startswith("_"):
             continue
-        if base.startswith("service-") and base.endswith(".html"):
-            path = os.path.join(ROOT, "playbooks", "service-content", base[:-5] + ".json")
+        path = content_of(name) or path
         if not os.path.exists(path):
             continue
-        if not (path.endswith(".html") or (path.endswith(".json") and "service-content" in path and base.startswith("service-")
-                                           and not base.endswith("-claims.md"))):
+        if not (path.endswith(".html") or path == content_of(name)):
             continue
         text = open(path, encoding="utf-8").read()
         new = stamp(path, text, date, law_read and (named or base not in HUBS))
@@ -1751,7 +1762,7 @@ def apply(date=None, law_read=False):
     pending, stops, strangers, missing = {}, [], [], []
     for path in files():
         base = os.path.basename(path)
-        built = base.startswith("service-") and base.endswith(".html")     # rebuilt from its content file below
+        built = bool(content_of(path))                 # rebuilt from its content file below
         text = open(path, encoding="utf-8").read()
         pool = {k: list(v) for k, v in index.get(rel(path), {}).items()}
         edits = []
@@ -1842,9 +1853,9 @@ def apply(date=None, law_read=False):
     if pending:
         refuse_backwards(list(pending), date)
         refuse_new_month(list(pending), date, law_read)
-    # --law-read speaks for the pages apply named when it stopped, which never include a hub, so a hub keeps
-    # the month its law was read; that month moves only with stamp, the hub's own name and --law-read
-    built = write_and_build({path: stamp(path, new_text, date, law_read and os.path.basename(path) not in HUBS)
+    # --law-read speaks for the pages apply named when it stopped, which are never a practice or a service page, so each of
+    # those keeps the month its law was read; that month moves only with stamp, the page's own name and --law-read
+    built = write_and_build({path: stamp(path, new_text, date, law_read and not path.endswith(".json"))
                              for path, new_text in pending.items()})
     dated = {os.path.basename(p_)[:-5] + ".html" for p_ in pending if p_.endswith(".json") and "service-content" in p_}
     pages = sorted(set([rel(p_) for p_ in pending if p_.endswith(".html")] + [rel(p_) for p_ in built if rel(p_) in dated]))

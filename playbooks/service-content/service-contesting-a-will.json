@@ -1,134 +1,193 @@
 {
   "slug": "service-contesting-a-will",
   "hub": "wills-and-estates",
-  "hub_label": "Wills &amp; Estates",
-  "crumb": "Will disputes",
-  "service_name": "Contesting and defending wills",
-  "date": "2026-12-26",
+  "crumb": "Contesting or defending a will",
+  "service_name": "Contesting or defending a will",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Will Dispute Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
-  "h1": "Will Dispute Lawyers in Box Hill, Melbourne",
-  "description": "Will dispute lawyers in Box Hill for contesting or defending a will. A family provision claim must generally be made within six months of the grant.",
-  "lead": "We act for people contesting a will, and for the executors and beneficiaries defending one, through negotiation, mediation and any hearing.",
-  "meta": [
-    "For claimants, executors and beneficiaries",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
+  "h1": {
+    "service": "Contesting or defending a will",
+    "place": "Will dispute lawyers in Box Hill, Melbourne"
+  },
+  "description": "Will dispute lawyers in Box Hill, Melbourne, for people left out of a will or who doubt it is valid. Family provision claims generally have a six month limit.",
+  "lead": "We act for people left out of a will or left too little, and for those who doubt a will or want it upheld, through negotiation, mediation and any hearing. If you are an executor facing a claim, see <a href=\"/service-contested-estates\">contested estates</a>.",
   "urgent": {
-    "strong": "If you have been left out of a will, or served with a claim",
+    "strong": "If you have been left out of a will",
     "text": "Under the Administration and Probate Act 1958 (Vic), a family provision claim must generally be made within six months of the grant of probate or administration. The court can extend the time, but only on an application made before the estate is finally distributed, and a late claim cannot disturb a distribution already made. After hours contact is available for urgent matters."
   },
   "brief": {
+    "say": "Being left out of a will is not enough by itself. A court asks whether the law lets you claim, what you need and what the estate can bear.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for people who contest a will and for the executors and beneficiaries who defend one.",
+    "bullets": [
+      "Contesting a will usually means a family provision claim under Part IV of the Administration and Probate Act 1958 (Vic), asking the court to order provision from the estate.",
+      "In Victoria, the court can order provision only for an eligible person, where the deceased had a moral duty at the time of death to provide for them and the distribution of the estate fails to make adequate provision for their proper maintenance and support.",
+      "Under the Administration and Probate Act 1958 (Vic), some eligible people, such as a grandchild, a member of the household or a registered caring partner, can be given provision only if they were wholly or partly dependent on the deceased.",
+      "A challenge to the will's validity, such as for lack of capacity or undue influence, is a separate claim in the Supreme Court of Victoria, usually raised by a caveat before probate is granted, or after it by an application to revoke the grant."
+    ],
     "sources": [
       "Administration and Probate Act 1958 (Vic)",
       "Supreme Court (Administration and Probate) Rules 2023 (Vic)"
-    ],
-    "say": "The first thing to find out is the date of the grant, because the six months for a family provision claim run from that day and not from the date of death.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for people who contest a will and for the executors and beneficiaries who defend one.",
-    "bullets": [
-      "Contesting a will usually means a family provision claim under Part IV of the Administration and Probate Act 1958 (Vic), asking the court to order provision from the estate.",
-      "The court must be satisfied that the claimant is an eligible person, that the deceased had a moral duty at the time of death to provide for them, and that the distribution of the estate fails to make adequate provision for their proper maintenance and support. Some eligible people, such as a grandchild, must also show they were wholly or partly dependent on the deceased.",
-      "A challenge to the will's validity, such as for lack of capacity or undue influence, is a separate claim, usually raised by a caveat before probate is granted, or after it by an application to revoke the grant."
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "When a will is in dispute",
-      "paras": [
-        "People come to us when a parent or partner has died and the will leaves them out or short, or when they doubt the will is valid at all. Executors come when a claimant's lawyers have written or a caveat has held up probate.",
-        "If nobody has shown you the will, asking to see it is usually the first step. In Victoria, whoever holds the will of someone who has died must let anyone named in it, and the spouse, domestic partner, parents and children of the person who died, among others, inspect it and make a copy at their own expense.",
-        "We act on either side, and for beneficiaries too. Unless the court orders otherwise, the beneficiaries bear the cost of any provision it orders for a claimant, in proportion to the value of their interests."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do in a will dispute",
-      "items": [
-        {
-          "t": "Making a family provision claim",
-          "p": "We advise whether you are an eligible person and how the court's test applies to you, prepare the claim and your evidence, and act for you through negotiation, mediation and any hearing. Our <a href=\"/insight-contesting-a-will\">guide to contesting a will</a> sets out the law."
-        },
-        {
-          "t": "Challenging or upholding a will",
-          "p": "A will can be challenged for reasons such as lack of capacity, undue influence, <a href=\"/insight-fraudulent-calumny-victoria\">fraudulent calumny</a> or a signing that did not meet the Wills Act 1997. We gather the evidence and lodge caveats. We also act to uphold wills, including a will that was not properly signed, which the Supreme Court can admit to probate if it is satisfied the person intended it to be their will.",
-          "id": "validity"
-        },
-        {
-          "t": "Defending an estate",
-          "p": "An executor served with a claim needs to protect the estate while the claim is decided. We gather the evidence of the deceased's reasons, which the court must take into account if it makes an order, and advise on <a href=\"/insight-executor-duties\">when it is safe to distribute</a>."
-        },
-        {
-          "t": "Protecting a beneficiary's share",
-          "p": "When a claim threatens a gift you were left, we put your own circumstances and needs before the court, which can weigh them alongside the claimant's."
-        }
-      ]
-    },
-    {
-      "eyebrow": "Time limits",
-      "h2": "The dates that decide what you can do",
-      "paras": [
-        "The six-month limit for a family provision claim runs from the date of the grant, not the date of death. The court can extend it, even after it has expired, but only on an application made before the estate is finally distributed, and an extension does not disturb anything distributed before that application.",
-        "A validity challenge is usually raised by a caveat before the grant, and while the caveat stands the registrar cannot make a grant without a court order. A caveat expires six months after it is lodged, so a fresh one may be needed. Once someone applies for a grant, the caveat lapses 30 days after the caveator is notified, unless grounds of objection are filed and served in that time or a judge orders otherwise. If probate has been granted, or you have been told that someone has applied for a grant, one of these periods may already be running, so note the date and take advice at once."
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: a copy of the will if you have one, the grant of probate or letters of administration if one has been made, any letters from the executor, a claimant or their lawyers, and your questions. If you have not seen the will, that is fine too, and we can begin from what you know. With the will and the date of any grant in front of us, we can say which time limit applies and what the first stage is likely to cost.",
-        "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-      ]
-    }
-  ],
-  "process": {
-    "eyebrow": "What to expect",
-    "h2": "How a will dispute proceeds",
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "When you have been left out",
+        "items": [
+          {
+            "t": "Making a family provision claim",
+            "p": "We advise whether you are an eligible person and how the court's test applies to you, prepare the claim and your evidence, and act through negotiation, mediation and any hearing. The claim is filed in the Supreme Court or the County Court and served on the executor or administrator. Our <a href=\"/insight-contesting-a-will\">guide to contesting a will</a> sets out the law."
+          },
+          {
+            "t": "What the court weighs",
+            "p": "In making an order the court must consider any evidence of the deceased's reasons and, for most adult children, how far they can provide for themselves by reasonable means. It can weigh a beneficiary's needs against yours. Unless it orders otherwise, what it gives you comes out of the beneficiaries' shares in proportion to their value."
+          },
+          {
+            "t": "When the six months have passed",
+            "p": "A late claim needs the court to extend the time, and the application has to be made before the estate is finally distributed. So our first letter asks the executor what has been paid out, what is left and whether they will hold it, while we prepare the application."
+          },
+          {
+            "t": "When there was no will",
+            "p": "A claim can also be made where there was no will and the rules of intestacy leave an eligible person without adequate provision. These claims often set a second partner against the children of an earlier relationship. Our guide to <a href=\"/insight-dying-without-a-will\">dying without a will</a> explains who inherits."
+          }
+        ]
+      },
+      {
+        "t": "When you doubt the will",
+        "id": "validity",
+        "items": [
+          {
+            "t": "Challenging a will",
+            "p": "A will can be challenged for reasons such as lack of capacity, undue influence, a signing that did not meet the Wills Act 1997, or <a href=\"/insight-fraudulent-calumny-victoria\">a deliberate lie that turned the will maker against you</a>. We begin by asking for the medical records and the file of whoever prepared the will, because they usually decide whether to go on."
+          },
+          {
+            "t": "Holding up a grant",
+            "p": "Anyone may lodge a caveat, a formal notice against the making of a grant, and while it stands the registrar cannot make one without a court order. It gives time to obtain records, but once someone applies you have to file grounds of objection and ask the court to set the next steps, so we advise on the evidence first."
+          },
+          {
+            "t": "After probate has been granted",
+            "p": "A will can still be challenged after probate, by applying to the Supreme Court to revoke the grant. The estate may be paid out in the meantime, so we ask the executor to hold it until the question is decided and, if they will not, advise on asking the Court to stop them."
+          },
+          {
+            "t": "Upholding a will",
+            "p": "We also act for executors and beneficiaries who want a will to stand, including one that was not properly signed, which the Supreme Court can admit to probate if it is satisfied the person intended it to be their will. Where the dispute is about an executor, accounts or a claim you must defend, see <a href=\"/service-contested-estates\">contested estates</a>."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "The dates and the evidence",
+    "paras": [
+      "We look first for the date of any grant, because it tells us which time limits are running. Then we ask what would happen if the will failed, since an earlier will or the rules of intestacy would take its place, and a person can win that argument and receive no more than the will already gave them.",
+      "A family provision claim rests on evidence of need and of the relationship, set against the size of the estate and the needs of the people the will benefits. So we ask early for the papers that do not help you as well as those that do, because the other side is likely to ask for them."
+    ]
+  },
+  "value": {
+    "h2": "What a claim is worth",
+    "paras": [
+      "On a family provision claim the court cannot order more than is necessary for your proper maintenance and support, so a large estate does not by itself make a large claim. We set what you could realistically receive against the likely cost of each stage and the risk that you are ordered to pay the other side's costs. The court can send the dispute to mediation at any stage, so we have those figures ready early.",
+      "The time to stop is when the estate has already been paid out, when the medical records do not support a doubt about capacity, or when the next stage would cost more than the gap between the last offer and a realistic result."
+    ]
+  },
+  "example": {
+    "title": "A will with very little in it",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A mother of 71 leaves everything to her second husband and nothing to her son, who wants to contest the will. The couple owned their house as joint tenants, and the estate is a car and a small bank account. Her superannuation is worth far more, but she left no binding nomination. The fund has given her son 28 days to object to its proposal to pay it all to her husband."
+      },
+      {
+        "t": "The advice",
+        "p": "The will is the wrong thing to fight over. In Victoria a court can order provision only out of the estate, and the house became the husband's when she died, so there is little to win. Superannuation is different, because a child of any age can be paid. He should object to the fund within the 28 days, with evidence of his circumstances, the relationship and anything his mother said she wanted."
+      },
+      {
+        "t": "The choice",
+        "p": "Objecting costs far less than going to court, and most of the money is in the superannuation. The son may not receive a large share, because the fund can also weigh what the husband needs. We would keep the six months for a claim on the estate in view until the fund decides, because if it pays the estate instead, the money comes within reach of that claim."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
     "steps": [
       {
-        "t": "Checking the grant",
-        "d": "We find out whether a grant of probate or administration has been made and when, because its date starts the time limit for a family provision claim."
+        "t": "You tell us what you know",
+        "d": "A copy of the will helps. In Victoria, whoever holds it must let anyone named in it, and the deceased's spouse, domestic partner, parents and children, among others, inspect and copy it at their own expense."
       },
       {
-        "t": "Filing the claim or the caveat",
-        "d": "A family provision claim is filed in the Supreme Court or the County Court and served on the executor or administrator. A caveator notified of an application for a grant files and serves grounds of objection, then applies for directions."
+        "t": "We find the date of the grant",
+        "d": "We search the Supreme Court's records for a grant, tell you which time limits apply and advise whether a claim or a challenge is worth making."
       },
       {
-        "t": "Mediation or a hearing",
-        "d": "The court can refer the dispute to mediation at any stage. If it does not settle, the court decides whether the will is admitted to probate, or whether to order provision and how much."
+        "t": "You decide how far to go",
+        "d": "It may be a letter to the executor, a caveat, a claim or nothing more, and each has a written estimate before the work begins."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "Whether you have a claim or a challenge, and how strong it is.",
+      "The time limits that apply to you, and the date each one runs from.",
+      "If you doubt the will, what would take effect in its place.",
+      "What a claim could realistically add, set against its likely cost.",
+      "The likely cost of each stage, in writing, before you take it."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "6 months",
+        "t": "to make a family provision claim",
+        "p": "Under the Administration and Probate Act 1958 (Vic), the time runs from the grant and not from the death. The court can extend it, even after it has expired, but only on an application made before the estate is finally distributed, and an extension does not disturb anything distributed before that application."
+      },
+      {
+        "figure": "30 days",
+        "t": "to give grounds after notice of an application",
+        "p": "Under the Supreme Court (Administration and Probate) Rules 2023 (Vic), a caveat you have lodged lapses 30 days after you are notified that someone has applied for a grant, unless you file and serve grounds of objection in that time or a judge orders otherwise. A fresh caveat does not then hold up the same application."
+      },
+      {
+        "figure": "6 months",
+        "t": "before a caveat against a grant expires",
+        "p": "In Victoria, a caveat expires six months after it is lodged, and once it has expired it no longer prevents a grant. A fresh one can be lodged before or after that day, so keep a note of the date."
+      },
+      {
+        "figure": "6 months",
+        "t": "to ask for a mistake in a will to be corrected",
+        "p": "Under the Wills Act 1997 (Vic), the Supreme Court can correct a will that does not carry out the person's intentions because of a clerical error or because it departs from their instructions. The application must be made within six months of the grant of probate, unless the Court extends the time before the estate is finally distributed."
       }
     ]
   },
   "fee": {
-    "t": "Costs, estimated in writing",
-    "p": "An estate dispute runs on a written estimate rather than a fixed fee, as our <a href=\"/fees#when-a-fixed-fee-does-not-fit\">fees page</a> explains. After we understand what you need, an engagement letter and costs agreement set out a written estimate before any substantive work begins, and if the likely cost changes, we do not start the extra work until you tell us to go ahead, unless something urgent cannot wait. <a href=\"/insight-cost-of-contesting-a-will\">Who pays the costs of the dispute itself</a> is for the court to decide or the parties to agree."
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "What the estimate covers",
+        "p": "A will dispute is charged on the time it takes, because the cost depends partly on what the other side does. Before any substantive work begins we give you a written estimate of the total, and we go over it with you again at each stage."
+      },
+      {
+        "t": "What adds to it",
+        "p": "Medical evidence, the number of people taking part, and whether the dispute settles at mediation or goes to a hearing. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as court filing fees, medical records, a mediator or a barrister. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#when-a-fixed-fee-does-not-fit",
+        "label": "How a written estimate works"
+      }
+    ]
   },
-  "related": [
-    {
-      "href": "/insight-contesting-a-will",
-      "label": "Contesting a will in Victoria: your rights and the time limits"
-    },
-    {
-      "href": "/insight-cost-of-contesting-a-will",
-      "label": "What does it cost to contest a will in Victoria, and who pays?"
-    },
-    {
-      "href": "/insight-fraudulent-calumny-victoria",
-      "label": "Fraudulent calumny in Victoria: can a lie invalidate a will?"
-    },
-    {
-      "href": "/insight-executor-duties",
-      "label": "An executor's duties in Victoria: the complete checklist"
-    },
-    {
-      "href": "/insight-power-of-attorney-misuse",
-      "label": "Misuse of a power of attorney in Victoria: what can you do?"
-    },
-    {
-      "href": "/wills-and-estates",
-      "label": "All wills and estates services"
-    }
-  ],
+  "wider": {
+    "h2": "What else this touches",
+    "p": "In Victoria a husband or wife who has separated but not divorced is still a spouse and can claim as one, and a former partner may be able to claim where the death has prevented a <a href=\"/service-property-settlement\">property settlement</a>. Where the person who died ran a company or a family trust, much of what they controlled may not pass under the will, so we read the trust deed and the company's papers, as we do in <a href=\"/service-business-succession\">business succession</a>, before advising what a claim is worth."
+  },
   "faq_h2": "Common questions about will disputes",
   "faqs": [
     {
@@ -140,20 +199,39 @@
       "a": "In Victoria, a grandchild can, and so can a member of the deceased's household or a registered caring partner, but the court can make an order for them only if they were wholly or partly dependent on the deceased. A sibling or a carer who fits none of the categories of eligible person in the Administration and Probate Act 1958 (Vic) cannot make a family provision claim."
     },
     {
-      "q": "Can I distribute the estate if a claim has been threatened?",
-      "a": "Not before you have taken advice. In Victoria, an executor who properly distributes after six months from the grant, without notice of a claim, is generally protected, but a distribution made earlier, or after notice of a claim, can fall outside that protection and leave you personally liable."
-    },
-    {
-      "q": "Who pays the legal costs of a will dispute?",
-      "a": "In a will dispute in Victoria, the court generally decides who pays the costs of a proceeding and how much, and it can order a party to pay costs personally, although a settlement can deal with costs by agreement. It cannot be assumed that the estate pays everyone's costs."
+      "q": "Can the executor pay out the estate before I make a claim?",
+      "a": "They can, but not always safely. In Victoria, an executor who properly distributes more than six months after the grant, without notice of a claim, is generally protected. You can suspend that protection by giving them written notice, signed by you or your lawyer, that you intend to make a family provision claim. Unless you make the claim and tell them so in writing within three months after they receive it, the protection returns, and the notice cannot be renewed. It does not extend your own six months. An executor who distributes early, or while a notice is running, can be personally liable. Our page on <a href=\"/service-contested-estates\">contested estates</a> explains the executor's side."
     },
     {
       "q": "Can a will be challenged if it was not signed and witnessed properly?",
       "a": "Yes. The Wills Act 1997 (Vic) says a will is not valid unless it is signed and witnessed as the Act requires. The Supreme Court of Victoria can still admit a document to probate if satisfied the person intended it to be their will, so a signing error does not always decide the dispute."
+    },
+    {
+      "q": "What does it cost to contest a will, and who pays?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, acts in will disputes on a written estimate, confirmed before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. What moves the cost is how far the dispute goes, how much medical and other evidence it needs and how many people take part. In a will dispute in Victoria, the court generally decides who pays the costs of a proceeding and how much, and it can order a party to pay costs personally, although a settlement can deal with costs by agreement. It cannot be assumed that the estate pays everyone's costs."
     }
   ],
-  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>, sections 12 and 58 and Part IV; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 7, 9 and 50; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>, Orders 8 and 11; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/civil-procedure-act-2010\" rel=\"noopener\" target=\"_blank\">Civil Procedure Act 2010 (Vic)</a>, section 66; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/supreme-court-act-1986\" rel=\"noopener\" target=\"_blank\">Supreme Court Act 1986 (Vic)</a>, section 24; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/county-court-act-1958\" rel=\"noopener\" target=\"_blank\">County Court Act 1958 (Vic)</a>, section 78A.",
+  "related": [
+    {
+      "href": "/insight-contesting-a-will",
+      "label": "Contesting a will in Victoria: your rights and the time limits"
+    },
+    {
+      "href": "/insight-cost-of-contesting-a-will",
+      "label": "What does it cost to contest a will in Victoria, and who pays?"
+    },
+    {
+      "href": "/insight-superannuation-death-benefits",
+      "label": "Superannuation death benefits: why your super does not follow your will"
+    },
+    {
+      "href": "/service-contested-estates",
+      "label": "Contested estates"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>, sections 3, 12 and 58 and Parts IA and IV; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 7, 9, 31 and 50; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>, Orders 8 and 11; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-general-civil-procedure-rules-2025\" rel=\"noopener\" target=\"_blank\">Supreme Court (General Civil Procedure) Rules 2025 (Vic)</a>, rule 54.02; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/civil-procedure-act-2010\" rel=\"noopener\" target=\"_blank\">Civil Procedure Act 2010 (Vic)</a>, section 66; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/supreme-court-act-1986\" rel=\"noopener\" target=\"_blank\">Supreme Court Act 1986 (Vic)</a>, section 24; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/county-court-act-1958\" rel=\"noopener\" target=\"_blank\">County Court Act 1958 (Vic)</a>, section 78A; <a href=\"https://www.legislation.gov.au/C2004A04633/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Act 1993 (Cth)</a>, section 10; <a href=\"https://www.legislation.gov.au/F1996B00580/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Regulations 1994 (Cth)</a>, regulation 6.22; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, section 1056.",
   "cta": {
+    "h2": "Speak with us about a will",
     "lead": "Tell us what has happened and, if you know it, when probate was granted, and we will say which time limit applies and what the first stage is likely to cost."
   }
 }

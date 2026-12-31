@@ -1,97 +1,105 @@
-# Claims register: service-powers-of-attorney, 9 November 2026
+# Claims register: service-powers-of-attorney, 31 December 2026
 
-Page: Powers of attorney and medical treatment decision makers, built on 9 November 2026 (Melbourne) after Spencer approved the site audit of that day, which lifted the service page limit to twelve and named this page first of the four new ones. Hub: wills-and-estates.html, block `svc-powers-of-attorney-and-medical-decisions`. Matching article: insight-enduring-powers-of-attorney.html.
+Every statement of law on the page, with the provision it rests on. Every provision below was read again on 31 December 2026 in the authorised text, from legislation.vic.gov.au for Victoria, where the version read is the one marked In force, and from legislation.gov.au for the Commonwealth, where the compilation read is the one marked latest and current. The registers before it are in this file's own history.
 
-## Versions read today, 9 November 2026
+## Versions read
 
-Each Victorian Act was read in the authorised Word version linked from its legislation.vic.gov.au page, where it is marked In force with no later version listed. Working copies are in the session scratchpad under `np/leg/`, outside the repository.
+| Short name | Title | Version | Read |
+|---|---|---|---|
+| POA Act | Powers of Attorney Act 2014 (Vic) | Version 007, amendments as at 26 April 2021 | 31 Dec 2026 |
+| POA Regulations | Powers of Attorney Regulations 2025 (Vic) | Version 001, 10 August 2025 | 31 Dec 2026 |
+| MTPD Act | Medical Treatment Planning and Decisions Act 2016 (Vic) | Version 012, amendments as at 1 July 2024 | 31 Dec 2026 |
+| GAA | Guardianship and Administration Act 2019 (Vic) | Version 010, amendments as at 15 April 2026 | 31 Dec 2026 |
+| Corporations Act | Corporations Act 2001 (Cth) | Compilation 151, C2026C00553, 4 December 2026 | 31 Dec 2026 |
 
-- Powers of Attorney Act 2014 (Vic), version 007, incorporating amendments as at 26 April 2021 (14-57a007.docx).
-- Medical Treatment Planning and Decisions Act 2016 (Vic), version 012, incorporating amendments as at 1 July 2024 (16-69a012.docx).
-- Guardianship and Administration Act 2019 (Vic), version 010, incorporating amendments as at 15 April 2026 (19-13a010.docx).
+## The table
 
-## Legal statements on the page
+| Where on the page | Statement | Provision, and what it says | Version and date read |
+|---|---|---|---|
+| In brief, the large line | A will speaks only after death. These documents decide who acts while you are alive, and can be made only while you have the capacity to make them | POA Act s 23(1)(b), decision making capacity to make the power, and the Act's rule that the power is revoked on the principal's death; Medical Treatment Act s 26(1), an adult who has decision-making capacity may appoint | POA Act version 007, Medical Treatment Act, 31 Dec 2026 |
+| Urgent notice | An enduring power of attorney can be made only by an adult who has the capacity to make it | POA Act s 23(1)(a) and (b). Kept from the live page | POA Act version 007, 31 Dec 2026 |
+| Urgent notice, and the third question | A diagnosis does not by itself rule out making a power, but delay can | POA Act s 4(2), capacity is presumed unless there is evidence to the contrary, and s 4(4)(a), a person may have capacity for some matters and not others. The Act does not mention a diagnosis; the sentence is what those two rules mean for one. That delay can rule it out follows from s 23(1)(b) | POA Act version 007, 31 Dec 2026 |
+| In brief 1 | An enduring power can cover financial matters, personal matters or both | POA Act s 22(1) and (2) | POA Act version 007, 31 Dec 2026 |
+| In brief 1, the third step of How a power takes effect, and the first question | Once the attorney has signed a witnessed acceptance, the power can be used from the day it is made unless it says otherwise. A later time, circumstance or occasion can be chosen | POA Act ss 37(1), 39(1) and (2). The settled form of 24 November 2026, kept word for word | POA Act version 007, 31 Dec 2026 |
+| In brief 2, the third step, and the first question | It keeps working if the person loses capacity, and making it does not take away their own power to decide | POA Act ss 22(3) and 42 | POA Act version 007, 31 Dec 2026 |
+| In brief 3 | An enduring power made today does not cover medical treatment, which needs a separate appointment of a medical treatment decision maker | POA Act s 3, personal matter does not include any matter that relates to medical treatment; MTPD Act s 26(1). "Made today" because MTPD Act s 103 and POA Act s 155 keep the medical powers in some older documents | POA Act version 007; MTPD Act version 012, 31 Dec 2026 |
+| In brief 4 | Each document is signed in front of two adult witnesses, at least one of them a doctor or a person authorised to witness affidavits | POA Act ss 33(1)(b), 35(1)(b) and (2)(a); MTPD Act s 36(1)(a) and (c) with s 3, authorised witness, a registered medical practitioner or an authorised affidavit taker. The live page said "one of them"; the MTPD Act says at least one, and the new words fit both | POA Act version 007; MTPD Act version 012, 31 Dec 2026 |
+| Enduring powers of attorney | Attorneys can act together, alone or by majority; there can be alternatives, a chosen starting time, conditions and instructions | POA Act s 30(3)(a), joint, several, joint and several or majority; s 31(1); s 39(1); s 24 | POA Act version 007, 31 Dec 2026 |
+| Enduring powers of attorney | Each person chosen must be eligible, and the document is in a prescribed form | POA Act ss 28 and 32; POA Regulations reg 6(1), Part 1 of Form 1 | POA Act version 007; POA Regulations version 001, 31 Dec 2026 |
+| Medical treatment decision makers | The person appointed decides when the person cannot, and must make the decision they reasonably believe the person would have made | MTPD Act ss 58(1) and 61(1) | MTPD Act version 012, 31 Dec 2026 |
+| Medical treatment decision makers | More than one person can be listed, and the first who is reasonably available, willing and able acts | MTPD Act s 28(1)(e) and (2) | MTPD Act version 012, 31 Dec 2026 |
+| Advance care directives | A directive records instructions or values about future medical treatment | MTPD Act ss 6 and 12(1) and (2) | MTPD Act version 012, 31 Dec 2026 |
+| Advance care directives | At least one of the two adult witnesses to a directive must be a registered medical practitioner | MTPD Act s 17(1)(a) and (c). This is stricter than for the other two documents, where an authorised affidavit taker will do, so it is said. New on this page | MTPD Act version 012, 31 Dec 2026 |
+| Changing or cancelling a power | A person can revoke an enduring power while they have the capacity to make one giving the same power | POA Act s 44. New on this page, from the question held in reserve since November 2026 | POA Act version 007, 31 Dec 2026 |
+| Changing or cancelling a power | The revocation is in a prescribed form, signed and witnessed in the same way, and the attorneys must be told | POA Act ss 45, 46(1) and 48; POA Regulations reg 7, Form 2; POA Act s 50(1), reasonable steps to inform any attorneys | POA Act version 007; POA Regulations version 001, 31 Dec 2026 |
+| Changing or cancelling a power | A later enduring power revokes an earlier one unless the later one says otherwise | POA Act s 55(1) and (2) | POA Act version 007, 31 Dec 2026 |
+| What an attorney must do | An attorney must act honestly, diligently and in good faith and with reasonable skill and care, avoid conflicts unless authorised, and keep accurate records and accounts | POA Act s 63(1)(a), (b), (d) and (f), and s 66. The page does not say the list is complete: s 63(1)(c) and (e), on profit and confidence, are left out for length | POA Act version 007, 31 Dec 2026 |
+| What an attorney must do | An attorney for financial matters must keep their property separate from the person's, apart from joint property | POA Act s 69(1) and (2) | POA Act version 007, 31 Dec 2026 |
+| What an attorney must do | Once the person cannot decide, the attorney must still follow their wishes as far as is practicable and appropriate | POA Act s 21(2)(a) | POA Act version 007, 31 Dec 2026 |
+| When a power may be misused | VCAT can order an attorney's accounts to be lodged and audited, and suspend, vary or revoke the power | POA Act s 116(1)(e) and (f), and s 120(1)(a), (c) and (d) | POA Act version 007, 31 Dec 2026 |
+| When a power may be misused | VCAT can remove an attorney who is not complying with the Act, if the person has lost the capacity to make a new power | POA Act s 120(1)(b), and s 120(2), before revoking an appointment VCAT must be satisfied of both (a), that the attorney is not complying with the Act, and (b), that the principal does not have the capacity to make a power giving the same power. The live page left the condition out, see the last heading | POA Act version 007, 31 Dec 2026 |
+| Recovering what was lost | VCAT or the Supreme Court can order an attorney to compensate the person for a loss caused by breaching the Act | POA Act s 77(1). "Can" because s 77(3) leaves out a loss dealt with under Division 3 | POA Act version 007, 31 Dec 2026 |
+| Recovering what was lost | Who can apply for compensation | POA Act s 78(a) to (f), every person listed; s 77(2)(b), after the person's death it is payable to the estate | POA Act version 007, 31 Dec 2026 |
+| When no power was made | Without a power the family may need to ask VCAT for an administrator or a guardian, and VCAT makes an order only if satisfied, among other things, that the person needs one | GAA ss 22 and 23; s 30(2)(a) to (c); s 31(b), VCAT must consider whether the decision may more suitably be made informally or through negotiation, which is why we look at that first | GAA version 010, 31 Dec 2026 |
+| When a simple power will do | An administrator must lodge accounts every year unless VCAT directs otherwise | GAA s 61(2) | GAA version 010, 31 Dec 2026 |
+| Example, the facts | The son can be appointed | POA Act s 28(1)(d) shuts out a care worker, and s 3 limits that to a person who is paid. "Without pay" is there for that reason | POA Act version 007, 31 Dec 2026 |
+| Example, the facts | She may still make the power | POA Act ss 4(1) and (2), and 23(1)(b) and (2) | POA Act version 007, 31 Dec 2026 |
+| Example, the advice | An attorney who buys from the person he acts for is in a conflict, and generally may do so only if that person or VCAT has authorised it | POA Act s 64(1); s 65(1) and (4). "Generally" for s 64(2), property the two already own together among other things, and for s 65(2), (3) and (5), approval given afterwards | POA Act version 007, 31 Dec 2026 |
+| Example, the choice | Attorneys can be given different ways of acting for different matters | POA Act s 30(2), (3), "as to all or any of the matters under the power", and (4) | POA Act version 007, 31 Dec 2026 |
+| Example, the choice | A sale to the son can be authorised in the power, on a condition | POA Act s 65(1)(a) and (b), and s 24 | POA Act version 007, 31 Dec 2026 |
+| Example, the choice | Her own doctor may witness the power, and certifies that she appeared to have capacity | POA Act s 35(1)(b) and (2); s 3, a care worker does not include a health provider, so treating her does not shut the doctor out; s 36(1)(a)(ii) | POA Act version 007, 31 Dec 2026 |
+| How a power takes effect 1 | The two witnesses certify that the person appeared to sign freely and to have capacity | POA Act ss 33(1)(b) and 36(1)(a); MTPD Act s 36(1) and (2). Kept word for word | POA Act version 007; MTPD Act version 012, 31 Dec 2026 |
+| How a power takes effect 1 | Who cannot be a witness | POA Act s 35(2)(c) and (d); MTPD Act s 36(2)(d). Kept word for word. The person who signs for someone at their direction, s 35(2)(b), is left out | POA Act version 007; MTPD Act version 012, 31 Dec 2026 |
+| How a power takes effect 2 | Each attorney accepts in a witnessed statement before the power is effective for them, and each medical treatment decision maker accepts in writing, witnessed by an adult, before the appointment comes into effect | POA Act ss 37(1) and 38(1); MTPD Act ss 28(1)(g) and 29. Kept word for word | POA Act version 007; MTPD Act version 012, 31 Dec 2026 |
+| How a power takes effect 3 | A medical treatment decision maker acts only when the person does not have the capacity to decide about the treatment | MTPD Act s 58(1) | MTPD Act version 012, 31 Dec 2026 |
+| First time limit | After a death, a claim for compensation must be made within six months of the death of the person or of the attorney, whichever comes first, and the Supreme Court or VCAT can extend the time | POA Act s 79(1)(a) to (c) and (2). Where only one has died the time runs from that death, which is the first | POA Act version 007, 31 Dec 2026 |
+| Second time limit | A party can generally ask VCAT for a rehearing within 28 days after the day of the order | POA Act ss 125(1), 130(1)(a) and 133(1); GAA ss 150(1) and 152(1). See the note on section 152 below the table. "Generally" because an order made by the President, or on a rehearing, cannot be reheard, POA Act s 126(b) and (c) and GAA s 153, because compensation orders are outside s 125, and because the time runs later where written reasons are asked for after oral ones, POA Act s 133(2) and GAA s 152(2) | POA Act version 007; GAA version 010, 31 Dec 2026 |
+| Second time limit | An urgent order appointing a guardian or administrator, or an order suspending a power, cannot be reheard | GAA s 150(1), other than an urgent order; POA Act s 126(a) | GAA version 010; POA Act version 007, 31 Dec 2026 |
+| Third time limit | VCAT can make an urgent order where there is an immediate risk of harm to health, welfare or property | GAA s 36(1) | GAA version 010, 31 Dec 2026 |
+| Third time limit | An urgent order lasts up to 21 days and can be renewed once for up to 21 days | GAA s 36(3)(a) and (b) | GAA version 010, 31 Dec 2026 |
+| What else this touches | A power for financial matters reaches a person's shares and a business run in their own name | POA Act s 3, financial matter, examples (e), carrying on any trade or business of the principal, (k) and (l), investments and shares | POA Act version 007, 31 Dec 2026 |
+| What else this touches | A power does not make the attorney a director of the person's company | Corporations Act s 201D(1), a director is appointed only with their own signed consent; ss 201F to 201H, who may appoint one. A power is not among the ways | Corporations Act compilation 151, 31 Dec 2026 |
+| What else this touches | Separation does not by itself end an enduring power given to a partner | POA Act Part 5, every section read, ss 43 to 55: an enduring power ends by its terms, by the principal's own revocation, on a death, on the attorney's loss of capacity, insolvency or ineligibility, or by a later power. Separation and divorce are not mentioned. "By itself" because s 43 lets the document say so | POA Act version 007, 31 Dec 2026 |
+| First question | Where a later start is chosen and capacity is lost first, the attorney can act | POA Act s 39(3) | POA Act version 007, 31 Dec 2026 |
+| Second question | Who can be appointed as an attorney | POA Act s 28(1)(a) to (d), with s 3, care worker and offence involving dishonesty; s 28(2) and (3), a trustee company and the Public Advocate; ss 30 and 31. Kept word for word | POA Act version 007, 31 Dec 2026 |
+| Third question | What capacity means, and that both witnesses certify it | POA Act ss 4(1)(a) to (d), 23(2) and 36(1)(a)(ii). Kept word for word | POA Act version 007, 31 Dec 2026 |
+| Fourth question | Who decides about medical treatment where no one has been appointed | MTPD Act s 55(2) and (3). "Generally" for s 55(5), mental health patients. Kept word for word | MTPD Act version 012, 31 Dec 2026 |
 
-| Where | Statement | Authority read |
-|---|---|---|
-| Lead, brief bullet 1, FAQ 1 | An enduring power of attorney lets someone you trust make financial decisions, personal decisions or both, and once the attorney has signed a witnessed acceptance it can be used from the day it is made, unless it says otherwise. | POA ss 22(1), (2), 37(1) and 39(1), (2), sections 37 and 39 read again on 24 December 2026. |
-| Lead, brief bullet 2 | It keeps working if you lose capacity, and making one does not take away your own power to decide. | POA ss 22(3) and 42. |
-| Urgent strip, time limits | It can be made only by an adult who has the capacity to make it. | POA s 23(1)(a), (b); MTPD s 26(1) for the medical appointment. The strip's "while they can still understand what they are signing" follows the audit's verified W9 wording. |
-| Brief bullet 3, medical block | A power made today does not cover medical treatment; that needs an appointed medical treatment decision maker. | POA s 3, definition of personal matter, which excludes medical treatment; MTPD s 26. "Made today" because MTPD s 103 and POA s 155 keep medical powers in some older instruments. |
-| Brief bullet 4, process step 2 | Two adult witnesses, one a doctor or a person authorised to witness affidavits, who sign in front of the person and each other and certify that the person appeared to sign freely and to have capacity. | POA ss 33(1)(b), 35(1)(b), 35(2)(a), 36(1)(a); MTPD s 36(1)(a) to (c) and (2)(a), (b), with s 3, definition of authorised witness. "In front of" includes presence by audio visual link under the remote witnessing procedure, POA ss 5A and 33(4), which the page does not describe. |
-| Process step 2 | An attorney cannot witness the power that appoints them, and neither can the person's relatives, an attorney's relatives, the person's care worker or accommodation provider; a medical treatment decision maker cannot witness their own appointment. (Shortened on 24 Dec 2026) | POA s 35(2)(c) and (d)(i) to (iii); MTPD s 36(2)(d), both read again on 24 Dec 2026. The limb on a person signing at the person's direction, s 35(2)(b), is no longer stated, and the page does not say the list is complete. Following the Act's words, the bar is not extended to an alternative attorney, which the accuracy routine settled on 27 October 2026. |
-| Process step 3 | Each attorney signs a witnessed acceptance before the power is effective for them; each medical treatment decision maker accepts in writing, witnessed by an adult, before the appointment comes into effect. | POA ss 37(1) and 38(1); MTPD ss 28(1)(g) and 29. |
-| EPA block | Attorneys can act together, alone or by majority; alternatives; when the power starts; conditions and instructions; the prescribed form; eligibility checked. | POA ss 24, 30(3), 31, 32 and 39; Powers of Attorney Regulations 2025 (Vic) reg 6(1), which prescribes the form section 32 requires, read 23 Nov 2026 in version 001. |
-| FAQ 2 | Eligibility: an adult, not insolvent under administration, not the person's paid care worker, health provider or accommodation provider, and for financial matters a person convicted or found guilty of an offence involving dishonesty only if disclosed and recorded. | POA s 28(1)(a) to (d), with s 3, definitions of care worker and offence involving dishonesty. Every limb is stated. Trustee companies, s 28(2), are left out so no condition goes missing. |
-| Medical block | An appointed decision maker decides when the person lacks capacity, must make the decision they reasonably believe the person would have made, and more than one can be listed in order, the first reasonably available, willing and able acting. | MTPD ss 26, 28(1)(e), 28(2), 55(1), 58(1) and 61(1). |
-| Medical block | Advance care directives record instructions or values about treatment. | MTPD ss 6 and 12. Named only. |
-| Acting as an attorney block | Duties: honesty, diligence and good faith, reasonable skill and care, avoiding conflicts unless authorised, accurate records and accounts; for financial matters, keeping property separate apart from joint property; giving all practicable and appropriate effect to the person's wishes when they cannot decide. | POA ss 21(2)(a), 63(1)(a), (b), (d), (f), 66 and 69(1), (2). Introduced with "including", so the list is not presented as complete. |
-| Misuse block | VCAT can order accounts lodged and audited and revoke the power or an attorney's appointment; VCAT or the Supreme Court can order compensation; who can apply. | POA ss 77(1), 78, 116(1)(e), (f), 120(1)(a), (b) and 122(1). Every applicant category in s 122(1) is named, and s 78(c) adds the executor or administrator for compensation, added in the final audit of 9 Nov 2026. |
-| Time limits | The law presumes capacity unless there is evidence otherwise and judges it decision by decision; a diagnosis does not by itself rule out a power. | POA s 4(2) and (4)(a); MTPD s 4(2) and (4)(a). The conclusion about a diagnosis follows from the functional test; the Acts do not say it in terms. |
-| FAQ 3 | Capacity means being able to understand the information and its effect, retain it, use or weigh it, and communicate a decision; both witnesses certify it. | POA ss 4(1)(a) to (d), 23(2) and 36(1)(a)(ii). All four limbs are stated. |
-| Time limits, FAQ 3 | Without a power, the family may need to ask VCAT for an administrator or a guardian, and VCAT orders only if satisfied, among other things, that the person needs one. | G&A ss 22, 23, 30(2)(b) and 31. "May" because s 31(b) lets VCAT find informal means enough. |
-| Time limits, FAQ 4 | Where nobody has been appointed, the law names a medical treatment decision maker: a VCAT guardian with medical power, then the first of spouse or domestic partner, primary carer, adult child, parent and adult sibling, oldest first within a class, with a close and continuing relationship and reasonably available, willing and able. | MTPD s 55(2) and (3). The time limits sentence is the audit's verified W9 wording. "Generally" in FAQ 4 covers s 55(5), mental health patients. |
-| Time limits | Once the principal or the attorney has died, a compensation application must be made within six months after that death, or the first death if both have died, and the Supreme Court or VCAT can extend that time. | POA s 79(1)(a) to (c) and (2). The extension rule is stated with the limit. |
+A note on the 28 days. Section 133(1) of the POA Act says plainly "within 28 days after the day of the order". Section 152(1) of the GAA says "within 28 days after the day on which VCAT makes the order on the rehearing or the reassessment", which read by itself would start the time from the wrong order. Section 150, which gives the right, and section 152(2), under which the day of the written reasons "is taken to be the day on which the order is made", show that the order meant is the one the party wants reheard. The page follows that reading. VCAT's own site could not be opened from here, but a search kept to that site returned its Practice Note PNG1 saying within 28 days after the order, which agrees. The note itself was not read, so nothing on the page rests on it.
 
-## Generalised or left out, and why
+## Left out, and why
 
-- Supportive attorney appointments, POA Part 7, were read but left out to keep the page to the documents on the fees page.
-- Revocation was moved off the page when the questions were cut to five; it is the spare question below.
-- The remote witnessing procedure, POA s 5A, is not described; the page's "in front of" is true of it.
-- No statement that an attorney must notify anyone before acting, POA s 40, because it depends on what the instrument says.
-- Practice statements, not law: people usually call when something has changed, many make these documents with a will, and we act on either side of VCAT applications.
-- What to have with you names an earlier power or appointment, the current will and the names of the people being considered, all things a person planning these documents plainly holds or knows, states no legal requirement to bring anything, and keeps the line that having little on paper is fine.
+- Signing over a video link, sections 5A and 33(2) to (4). In front of remains true of it, because section 33(4) treats a person on the link as present.
+- Supportive attorneys, Part 7, and support persons under the MTPD Act, to keep the page to the documents the firm's fees page names.
+- An attorney's duty to tell certain people before acting, section 40, because it applies only where the document asks for it.
+- The rules on gifts, on paying an attorney and on certified copies, sections 67, 70 and 82, and the duties not to profit and to keep confidences, for length.
+- That a trustee company's acceptance needs no witness, section 37(1)(b). The page speaks of the people a client chooses.
+- Powers made under older law or in another State, which need advice on the document itself.
+- VCAT's application fees. The regulations that set them were not read, and the site gives no indexed amount apart from the court charges on its fees page.
+- That VCAT must reassess a guardianship or administration order within 12 months, which the guide on those orders covers.
+- Offences by an attorney, section 135, which the guide on misuse covers.
+- Whether an attorney can appoint a director where a company's only director and shareholder has lost capacity, section 201F(2)(b) of the Corporations Act, because whether an attorney is a personal representative for that purpose is not settled by the words of the Act. The page says only that a power does not make the attorney a director.
 
-## Fees
+## Statements of practice, not law
 
-Until December 2026 the page gave the fees for an enduring power of attorney, the appointment of a medical treatment decision maker and an estate plan. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. The advance care directive and VCAT applications are said to be estimated in writing, so the page does not imply that a directive is part of an estate plan, which the content review raised.
+- Disputes about a power often begin with something it did not say, a simple power is usually enough where a couple trust each other and their children get on, and a letter asking for the accounts is sometimes enough. The firm's judgement.
+- That the advance care directive is usually signed with the client's doctor follows from section 17(1)(c) of the MTPD Act and is practice.
+- The advice in the example is judgement resting on the rows above. The example is invented, the people have roles and no names, and it promises no result.
+- That we act on either side of a VCAT application, arrange the signing and the witnesses, and hold signed originals in safe custody or give them to the client, are statements about the firm.
+- How the work is charged, that the principal reads every piece of advice before it leaves the firm, and that money in trust stays the client's until the work is done and billed, are the firm's settled statements. The scope of each fixed fee is the fees page's own.
 
-## The brief asked for six questions; the gate requires five
+## For whoever puts the page together
 
-The task brief asked for six FAQs. `playbooks/service-pages.md` and the gate's "service pages meet the playbook standard" check, which the central pass of 9 November 2026 left unchanged apart from the page limit, require exactly five, so the page carries five. If the limit on questions is raised, this spare question was read against the Act today and can be added as the fifth, before the cost question:
+- Keys of the old shape that are gone because the new shape replaces them: meta, brief.say, sections, fee.t, fee.rows, rail_quiet and the eyebrows. Every statement of law they held is on the new page, with the condition in section 120(2) added.
+- Changing or cancelling a power is new. It uses the answer that was read and held in reserve in November 2026, and all of it was read again today.
+- process is used, because the law itself sets how a power is signed, accepted and used.
+- There is no dollar amount on the page.
 
-- Q: Can I change or cancel my enduring power of attorney?
-- A: Yes, while you have the capacity to make one giving the same power. A revocation must be made in the prescribed form and signed and witnessed in the same way as the power itself, and you must take reasonable steps to tell your attorneys. A later enduring power of attorney also revokes an earlier one unless the later one says otherwise.
-- Authority: POA ss 44, 45, 46, 48, 50(1) and 55.
+## Wrong or incomplete elsewhere on the site
 
-## Checks run
+Section 120(2) of the POA Act lets VCAT revoke an attorney's appointment only where it is satisfied both that the attorney is not complying with the Act and that the person no longer has the capacity to make a power giving the same power. While the person has that capacity, the remedy is for them to revoke the power themselves, or for VCAT to revoke all or part of the power under section 120(1)(a). These passages leave the condition out:
 
-- Built with `scripts/build-service-page.py`: 2,112 visible words in `<main>`, including the hub's rail cards.
-- `scripts/check_style.py` on the page's visible text: PASS. Its notes are the hub's own "!" urgent mark, paragraph shape and the length of the Sources line.
-- `scripts/check-publish.py` in this branch: the page adds no failure of its own. The failures it shares with the other new pages come from files outside this task: the page limit of eight, which the central pass raised to twelve, and the hub link, sitemap and llms.txt entries, which the central pass and integration add. In a test copy of the central branch with sitemap and llms.txt entries added, the service page checks pass for this page.
-
-## For the integrator
-
-- The rail call card, header menus and footer come from the hub when the page is built, so rebuilding after the hubs change brings in the settled rail wording.
-- The hub block, the fees rows and the OfferCatalog already link `/service-powers-of-attorney` on the central branch.
-
-## The In brief line, 23 November 2026
-
-From 23 November 2026 the page builder ends the In brief block with one line: Published by Spencer Alexander,
-Principal, the day the page was updated, and the legislation behind the block's statements. The names are in `sources`
-under `brief` in the content file. They were taken from the rows of this register on 23 November 2026, statement by
-statement, and each is in the page's own Sources line. No provision was read again for this purpose and no statement
-of law on the page changed. Bullet 1 rests on the Powers of Attorney Act 2014 (Vic). Bullet 2 rests on the Powers of
-Attorney Act 2014 (Vic). Bullet 3 rests on the Powers of Attorney Act 2014 (Vic) and the Medical Treatment Planning
-and Decisions Act 2016 (Vic). Bullet 4 rests on the Powers of Attorney Act 2014 (Vic) and the Medical Treatment
-Planning and Decisions Act 2016 (Vic).
-
-## Names added on 23 November 2026
-
-The urgent strip now opens with the name of its Act, the Powers of Attorney Act 2014 (Vic), which the rows above
-already give as its authority. The statement itself is unchanged.
-
-From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
-the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
-is a statement about the firm's own fees and not a statement of law.
-
-## The sentences in large type, 25 December 2026
-
-The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: A will speaks only after death. These documents decide who acts for
-you while you are alive, and they can be made only while you have the capacity to make them. It rests on the rows
-above for capacity, section 23(1) of the Powers of Attorney Act 2014 (Vic) and section 26(1) of the Medical Treatment
-Planning and Decisions Act 2016 (Vic), and on the general rule that a will takes effect at death. No provision was
-read again for it.
-
-The page closes with its own sentence: Tell us what you have in mind, and we will say what each document is likely to
-cost. It replaces the closing words any row above records, and like them it promises no advice on first contact.
+- The live service-powers-of-attorney page: "VCAT can order an attorney's accounts to be lodged and audited, and can revoke the power or an attorney's appointment". Mended on the new page.
+- faq.html: "which has power to review the attorney's conduct, order compensation and revoke the appointment".
+- insight-enduring-powers-of-attorney.html: "VCAT can review an attorney's conduct, order compensation, and revoke an appointment".
+- insight-power-of-attorney-misuse.html, opening answer: "can review the attorney's conduct, revoke the appointment and order compensation". The body of that guide states both conditions correctly.

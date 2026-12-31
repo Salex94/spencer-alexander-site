@@ -10,15 +10,15 @@ exclude:
 - scripts/prepare-home-video.py
 - scripts/refresh-google-rating.py
 - scripts/propagate-chrome.py
-- scripts/sync-sitemap-dates.py
 - playbooks
 - scripts/accuracy-ledger.md
 - scripts/indexnow.py
 - scripts/make-webp.py
 - scripts/build-service-page.py
+- scripts/add-article.py
+- scripts/parts.py
 - scripts/check_style.py
 - scripts/fees.py
-- styles/tokens
 - scripts/set-apostrophe.py
 - scripts/core-fonts.py
 # The introduction film, off the site since Dec 2026 and kept here in case it returns

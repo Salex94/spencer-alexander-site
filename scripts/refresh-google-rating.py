@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Refresh the Google rating and review count shown across the site.
 
-The site shows the firm's Google star rating in several places, marked up
-as <span data-google-rating>5.0</span> (the hero on index.html and
-contact.html, the reviews section on index.html and the rail card on every
-hub and article). The number must match what a visitor sees on Google, so
+The site shows the firm's Google star rating on index.html and contact.html,
+marked up as <span data-google-rating>5.0</span>. The number must match what a visitor sees on Google, so
 this script reads it from Google's public Maps embed for the listing (no API
 key needed) and rewrites every marked span. The review count is read for
 information only and is never written to the site: the owner does not want
@@ -34,6 +32,8 @@ def live():
 
 def main():
     check = "--check" in sys.argv
+    if set(sys.argv[1:]) - {"--check"}:
+        raise SystemExit(__doc__)
     try:
         rating, count = live()
     except Exception as e:

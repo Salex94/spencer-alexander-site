@@ -1,0 +1,251 @@
+{
+  "kind": "area",
+  "slug": "wills-and-estates",
+  "label": "Wills and Estates",
+  "service_name": "Wills and Estates",
+  "date": "2026-12-31",
+  "law_month": "2026-12",
+  "title": "Wills & Estates Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
+  "description": "Wills and estates lawyers in Box Hill, Melbourne for wills, testamentary trusts, powers of attorney, probate, estate administration and contested estates.",
+  "h1": {
+    "service": "Wills and Estates Lawyers",
+    "place": "in Box Hill, Melbourne"
+  },
+  "lead": "We prepare wills, testamentary trusts and powers of attorney, guide executors through probate, and act for families and executors when an estate is contested.",
+  "urgent": {
+    "strong": "A claim on an estate has a time limit",
+    "text": [
+      "In Victoria, a family provision claim must generally be made within six months of the grant of probate or administration. Once that period passes, an executor who has had no notice of a claim is generally protected if they properly distribute the estate, and a late claim cannot undo a distribution already made.",
+      "If you do not know whether or when probate was granted, we can search the Supreme Court's records. After hours contact is available for urgent matters."
+    ]
+  },
+  "brief": {
+    "say": "An estate plan is usually built on three documents: a will, an enduring power of attorney and an appointment of a medical treatment decision maker.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill advising individuals and families on wills, powers of attorney, probate and estate administration, and acting in contested estates, throughout Melbourne and its eastern suburbs, including Balwyn, Camberwell, Kew and Doncaster.",
+    "bullets": [
+      "In Victoria, a will must generally be in writing and signed by you, or by someone else in your presence and at your direction, in front of two witnesses present at the same time, and both witnesses must sign it in your presence.",
+      "Without a valid will, a fixed legal formula under Victorian law decides who inherits, and it may not match what you would have chosen.",
+      "Probate is the Supreme Court of Victoria's confirmation that a will is valid and the executor may act.",
+      "In Australia, superannuation does not automatically pass under your will, and neither does property owned as joint tenants or held in a family trust or company, so we check how everything is held."
+    ],
+    "sources": [
+      "Wills Act 1997 (Vic)",
+      "Administration and Probate Act 1958 (Vic)",
+      "Powers of Attorney Act 2014 (Vic)",
+      "Medical Treatment Planning and Decisions Act 2016 (Vic)",
+      "Superannuation Industry (Supervision) Act 1993 (Cth)"
+    ]
+  },
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Planning and administration",
+        "items": [
+          {
+            "t": "Wills and testamentary trusts",
+            "href": "/service-wills-and-estate-planning",
+            "p": "One clear will, or one with a trust inside it that gives a partner a home or an income for life and keeps the capital for your children."
+          },
+          {
+            "t": "Powers of attorney",
+            "href": "/service-powers-of-attorney",
+            "p": "Who makes your financial, personal and medical decisions if you cannot, and when their power begins."
+          },
+          {
+            "t": "Probate and letters of administration",
+            "href": "/service-probate",
+            "p": "We advise whether the estate needs a grant from the Supreme Court of Victoria, and prepare and file the application."
+          },
+          {
+            "t": "Estate administration",
+            "href": "/service-probate#administration",
+            "id": "svc-estate-administration",
+            "p": "An executor is personally responsible for securing the assets, paying the debts and distributing the estate. We guide you through each step or take on the whole administration. Our guide sets out <a href=\"/insight-executor-duties\">an executor's duties</a>."
+          },
+          {
+            "t": "Superannuation death benefits",
+            "id": "svc-superannuation-and-death-benefits",
+            "p": "We prepare binding death benefit nominations that agree with the rest of your plan, and act in disputes with fund trustees. Our guide explains <a href=\"/insight-superannuation-death-benefits\">who is paid</a>."
+          }
+        ]
+      },
+      {
+        "t": "Disputes and litigation",
+        "items": [
+          {
+            "t": "Contested estates",
+            "href": "/service-contested-estates",
+            "p": "For executors, trustees and beneficiaries once an estate is in dispute, including estates that hold companies, trusts and property."
+          },
+          {
+            "t": "Contesting or defending a will",
+            "href": "/service-contesting-a-will",
+            "p": "For people left out of a will or left too little, and for those who want a will upheld."
+          },
+          {
+            "t": "Will validity and capacity",
+            "href": "/service-contesting-a-will#validity",
+            "p": "Where there is doubt about capacity, undue influence or a lie told to the person who made the will. A doubt is best raised before probate is granted."
+          },
+          {
+            "t": "Executor and trustee disputes",
+            "href": "/service-contested-estates#what-we-do",
+            "id": "executor-disputes",
+            "p": "Delay, conflict, missing accounts and breach of trust, for executors and for beneficiaries. Our guide explains <a href=\"/insight-executor-not-distributing-estate\">what to do when an executor will not distribute</a>."
+          },
+          {
+            "t": "Guardianship and administration",
+            "id": "guardianship",
+            "p": "Applications to VCAT where someone has lost capacity and has made no power of attorney. Our guide explains <a href=\"/insight-guardianship-administration-orders\">the orders it can make</a>."
+          }
+        ]
+      }
+    ],
+    "more": "We also prepare <a href=\"/insight-advance-care-directives-victoria\">advance care directives</a> and estate accounts, and advise on what an unclear will means."
+  },
+  "meets": {
+    "h2": "An estate reaches the business and the family",
+    "lead": "We advise on all three, so your will is written with the business and the family in view.",
+    "cols": [
+      {
+        "t": "The business",
+        "p": "A company can be left with nobody to sign for it when its only director dies. We settle who takes the shares, who runs the business and who can act in the meantime. <a href=\"/service-business-succession\">Business succession</a>."
+      },
+      {
+        "t": "The marriage",
+        "p": "In Victoria, separation alone does not change your will, while a divorce generally revokes a gift to a former spouse. Read the will, the powers of attorney and the superannuation nomination again when a relationship begins or ends. <a href=\"/service-divorce\">Divorce and separation</a>."
+      },
+      {
+        "t": "The second family",
+        "p": "A partner who needs the home and children who expect to inherit it can both be provided for, if the will says how. A trust in the will can give the partner the use of it and the children the capital. <a href=\"/insight-testamentary-trusts\">Testamentary trusts</a>."
+      }
+    ]
+  },
+  "fee": {
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "A will, an enduring power of attorney, a medical treatment decision maker appointment and a probate application for a straightforward estate each have a fixed fee, confirmed in writing before any substantive work begins. A will with a testamentary trust costs more, because there is more to advise on and to draft."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Estate administration and disputes run on a written estimate that we revisit with you at each stage. If the likely cost changes, we tell you in writing as soon as we know, with the reasons."
+      },
+      {
+        "t": "Cost against result",
+        "p": "In a dispute, legal costs can come out of what the family would have shared. We set the likely cost of each stage against the share in issue, and say when an offer is worth taking."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#wills-and-estates",
+        "label": "What each fixed fee covers"
+      }
+    ]
+  },
+  "faq_h2": "Common questions about wills and estates",
+  "faqs": [
+    {
+      "q": "Who can contest my will, and can I reduce the risk?",
+      "a": "In Victoria, certain people, typically a spouse or partner, children and some dependants, can ask the court for a share, or a larger share, of an estate if they were left without adequate provision. The risk can never be removed entirely, but careful drafting and a clear record of your reasons can reduce it. We advise you where your will is exposed and what to do about it."
+    },
+    {
+      "q": "Does my superannuation follow my will?",
+      "a": "Not automatically. In Australia, superannuation is paid by your fund's trustee, and unless you have a valid, current binding death benefit nomination, the trustee generally decides who receives it. For many people super is one of their largest assets, so we make sure your nomination and your will work together rather than against each other."
+    },
+    {
+      "q": "What is the difference between a power of attorney and a medical treatment decision maker?",
+      "a": "In Victoria, an enduring power of attorney lets someone you trust make financial and personal decisions for you from the day it is made, unless the document says otherwise, and it is effective for each attorney only once they have signed a witnessed acceptance. You can choose a later time, circumstance or occasion instead, such as when you no longer have capacity for the matter. An appointed medical treatment decision maker makes medical treatment decisions for you if you do not have the capacity to make them yourself. Both operate while you are alive, and a will takes effect only on death. Most estate plans are built on these three, and superannuation and anything held in a company or a family trust are dealt with beside them."
+    },
+    {
+      "q": "I have been named executor. What do I actually have to do?",
+      "a": "In Victoria, an executor locates the will, secures the assets, applies for probate where needed, pays the estate's debts and distributes what remains, and is personally responsible for doing it properly. That can feel like a lot at a difficult time. We can guide you through it step by step, or take on the administration for you."
+    },
+    {
+      "q": "How much does a will cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, charges a fixed fee for a single will, for wills for a couple, and for a will prepared with an enduring power of attorney and a medical treatment decision maker appointment, each confirmed in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. What yours costs depends on your family and what you own, and a will establishing a testamentary trust or dealing with business interests costs more, because there is more to advise on and to draft. Tell us about your family and what you own, and we will tell you which fee applies and what yours is likely to cost. Our <a href=\"/fees\">fees page</a> explains how each kind of fee works."
+    },
+    {
+      "q": "Can I just use a will kit?",
+      "a": "In Victoria you can, but home-made wills are where many estate disputes begin: unclear wording, witnessing errors, and assets the will cannot actually deal with. If a kit will fails, the cost of sorting it out often comes out of your estate, which leaves less for the people you meant to provide for."
+    }
+  ],
+  "related_h2": "Wills and estates insights",
+  "related": [
+    {
+      "href": "/resource-executor-first-steps",
+      "label": "Executor first steps: a Victorian checklist"
+    },
+    {
+      "href": "/insight-probate-victoria",
+      "label": "How probate works in Victoria"
+    },
+    {
+      "href": "/insight-contesting-a-will",
+      "label": "Contesting a will in Victoria: your rights and the time limits"
+    },
+    {
+      "href": "/insight-making-a-valid-will",
+      "label": "Making a valid will in Victoria"
+    },
+    {
+      "href": "/insight-enduring-powers-of-attorney",
+      "label": "Enduring powers of attorney explained"
+    },
+    {
+      "href": "/insight-testamentary-trusts",
+      "label": "When a testamentary trust makes sense"
+    },
+    {
+      "href": "/insight-dying-without-a-will",
+      "label": "What happens if you die without a will?"
+    },
+    {
+      "href": "/insight-executor-duties",
+      "label": "The duties of an executor"
+    },
+    {
+      "href": "/insight-superannuation-death-benefits",
+      "label": "Superannuation and death benefits"
+    },
+    {
+      "href": "/insight-fraudulent-calumny-victoria",
+      "label": "Fraudulent calumny: can a lie invalidate a will?"
+    },
+    {
+      "href": "/insight-advance-care-directives-victoria",
+      "label": "Advance care directives: who decides if you cannot"
+    },
+    {
+      "href": "/insight-guardianship-administration-orders",
+      "label": "Guardianship and administration orders in Victoria"
+    },
+    {
+      "href": "/insight-power-of-attorney-misuse",
+      "label": "Misuse of a power of attorney in Victoria: what can you do?"
+    },
+    {
+      "href": "/insight-trustee-company-or-lawyer-will",
+      "label": "Trustee company or lawyer for your will"
+    },
+    {
+      "href": "/insight-executor-not-distributing-estate",
+      "label": "What can beneficiaries do when an executor will not distribute the estate?"
+    },
+    {
+      "href": "/insight-cost-of-contesting-a-will",
+      "label": "What does it cost to contest a will, and who pays?"
+    },
+    {
+      "href": "/insight-power-of-attorney-aged-care",
+      "label": "Can you use a parent's power of attorney to move them into aged care?"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958\" rel=\"noopener\" target=\"_blank\">Administration and Probate Act 1958 (Vic)</a>, sections 3, 5 and 6 and Parts IA and IV; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\" rel=\"noopener\" target=\"_blank\">Wills Act 1997 (Vic)</a>, sections 3, 7, 8A, 13 and 14; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014\" rel=\"noopener\" target=\"_blank\">Powers of Attorney Act 2014 (Vic)</a>, sections 22, 37, 39 and 51; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/medical-treatment-planning-and-decisions-act-2016\" rel=\"noopener\" target=\"_blank\">Medical Treatment Planning and Decisions Act 2016 (Vic)</a>, sections 6, 12, 26, 55 and 61; <a href=\"https://www.legislation.vic.gov.au/in-force/statutory-rules/supreme-court-administration-and-probate-rules-2023\" rel=\"noopener\" target=\"_blank\">Supreme Court (Administration and Probate) Rules 2023 (Vic)</a>, rules 2.03, 4.01 and 8.06; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/guardianship-and-administration-act-2019\" rel=\"noopener\" target=\"_blank\">Guardianship and Administration Act 2019 (Vic)</a>, sections 22, 23 and 30; <a href=\"https://www.legislation.gov.au/C2004A04633/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Act 1993 (Cth)</a>, section 59; <a href=\"https://www.legislation.gov.au/F1996B00580/latest\" rel=\"noopener\" target=\"_blank\">Superannuation Industry (Supervision) Regulations 1994 (Cth)</a>, regulation 6.17A; <a href=\"https://www.legislation.gov.au/C2004A00818/latest\" rel=\"noopener\" target=\"_blank\">Corporations Act 2001 (Cth)</a>, section 201F.",
+  "cta": {
+    "h2": "Speak with us about a will or an estate",
+    "lead": "Tell us about your family and what you own, or what has happened, and we will say whether and how we can help and what the work is likely to cost."
+  }
+}

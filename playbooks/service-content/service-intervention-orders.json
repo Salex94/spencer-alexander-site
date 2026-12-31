@@ -1,86 +1,175 @@
 {
   "slug": "service-intervention-orders",
   "hub": "family-law",
-  "hub_label": "Family Law",
   "crumb": "Intervention orders",
-  "service_name": "Family violence and intervention orders",
-  "date": "2026-12-26",
+  "service_name": "Intervention orders",
+  "date": "2026-12-31",
   "law_month": "2026-12",
   "title": "Intervention Order Lawyers Box Hill | Spencer Alexander Lawyers",
-  "h1": "Intervention Order Lawyers in Box Hill, Melbourne",
+  "h1": {
+    "service": "Intervention orders",
+    "place": "Intervention order lawyers in Box Hill, Melbourne"
+  },
   "description": "Intervention order lawyers in Box Hill, Melbourne for people who need protection and for people served with an application, with advice on parenting orders too.",
   "lead": "Our lawyers act for people who need the protection of a family violence intervention order, and for people served with an application for one.",
-  "meta": [
-    "For people who need protection and people who must respond",
-    "<a href=\"/contact#enquiry\">Tell us how it is safe to reply</a>",
-    "Suite 10, 1 Main Street, Box Hill"
-  ],
   "urgent": {
-    "strong": "If you are in danger, or have been served with an interim order",
+    "strong": "If you are in danger, or have been served",
     "text": [
       "If you are in immediate danger, call <a href=\"tel:000\">000</a>. For confidential family violence counselling at any time, call <strong>1800RESPECT</strong> on <a href=\"tel:1800737732\">1800 737 732</a>.",
       "Otherwise call us now, including after hours, and tell us it is urgent.",
-      "If you have been served with an interim order, keep to every condition in it, even if you disagree with it, because breaching it is a criminal offence.",
-      "Under the Family Violence Protection Act 2008 (Vic), if an interim order was made against you when you were not present, you generally have 21 days after it was served on you to ask the court's permission to have it varied or revoked, and the court can extend that time only in exceptional circumstances.",
+      "If you have been served with an interim order or a police safety notice, keep to every condition in it, even if you disagree with it, because breaching it is a criminal offence.",
+      "If an interim order was made against you when you were not present, you generally have 21 days after it was served on you to ask the court's permission to have it varied or revoked under the Family Violence Protection Act 2008 (Vic). The court can extend that time only in exceptional circumstances.",
       "If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe. The Quick exit button leaves this site at once, though it does not clear your browsing history."
     ]
   },
   "closer": "none",
   "brief": {
-    "sources": [
-      "Family Violence Protection Act 2008 (Vic)"
-    ],
-    "say": "We act for people who need protection and for people responding to an order, and we explain plainly what each condition would mean for home, children and work.",
-    "entity": "Spencer Alexander Lawyers is a Box Hill, Melbourne law firm acting for people who apply for family violence intervention orders and for people who respond to them.",
+    "say": "An intervention order works through its conditions, such as where a person can live, whom they can contact and how they may see their children, so every one of them matters.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting for people who apply for family violence intervention orders and for people who respond to them, and explaining what each condition would mean for home, children and work.",
     "bullets": [
-      "A family violence intervention order is a civil order of the Magistrates' Court of Victoria or the Children's Court of Victoria that protects a family member through conditions, such as a ban on contact.",
-      "The court can make a final order if it is satisfied, on the balance of probabilities, that the respondent has committed family violence against the family member and is likely to continue to do so or do so again.",
-      "Breaching an order is a criminal offence once the respondent has been served with it or had it explained by the court, punishable by a fine, imprisonment or both."
+      "A family violence intervention order is a civil order, usually made by the Magistrates' Court or Children's Court of Victoria. It protects a family member with conditions, such as a ban on contact, that the person it is made against, called the respondent, must keep.",
+      "Under the Family Violence Protection Act 2008 (Vic), the court can make a final order if it is satisfied, on the balance of probabilities, that the respondent has committed family violence against the family member and is likely to continue or repeat it.",
+      "In Victoria, breaching a family violence intervention order is a criminal offence once the respondent has been served with it or had it explained by the court, punishable by a fine, imprisonment or both.",
+      "In Victoria, family members include past and present spouses and partners, relatives, and a child who normally or regularly lives with the person. For others, such as neighbours, there is a personal safety intervention order under the Personal Safety Intervention Orders Act 2010 (Vic)."
+    ],
+    "sources": [
+      "Family Violence Protection Act 2008 (Vic)",
+      "Personal Safety Intervention Orders Act 2010 (Vic)"
     ]
   },
-  "sections": [
-    {
-      "eyebrow": "Who we act for",
-      "h2": "When people come to us about an intervention order",
-      "paras": [
-        "Some people come to us because they need protection from a partner, a former partner or a relative, and want to know whether to go through the police or apply to the court themselves. Others have been served with an application or an interim order and have a court date within days. We act for both.",
-        "The Family Violence Protection Act 2008 (Vic) defines family violence broadly. It covers behaviour towards a family member that is physically or sexually abusive, emotionally or psychologically abusive, economically abusive, threatening or coercive, and behaviour that in any other way controls or dominates a family member and causes them to fear for their own or another person's safety or wellbeing. Behaviour that causes a child to hear, witness or otherwise be exposed to the effects of that behaviour is itself family violence.",
-        "A family member includes a spouse or domestic partner, a former partner, a person with whom there is or has been an intimate personal relationship, a relative, and a child who normally or regularly lives with the person. For conflict outside the family, such as with a neighbour, the parallel order is a personal safety intervention order, which the court can make only where the two people are not family members."
-      ]
-    },
-    {
-      "eyebrow": "How we help",
-      "h2": "What we do in intervention order matters",
-      "items": [
-        {
-          "t": "Applying for protection",
-          "p": "We advise whether to go through the police or apply to the Magistrates' Court of Victoria yourself, prepare your application and your evidence, and appear with you at court. An adult who needs protection can apply for themselves, and another person can generally apply for them only with their written consent. For a child, a parent can apply, or another person with a parent's written consent or the court's permission."
-        },
-        {
-          "t": "Responding to an application",
-          "p": "We explain what the application alleges and what each proposed condition would mean, then act for you in the course you choose: consenting without admissions, negotiating the conditions, offering an undertaking where appropriate, or contesting the application at a final hearing. The court can make a final order by consent whether or not the respondent admits any of what is alleged. Since 10 November 2026 it has also had to consider, as far as practicable, whether the wrong person has been named as the respondent, and it can refuse to make a final order by consent if it believes that has happened."
-        },
-        {
-          "t": "Interim orders made in your absence",
-          "p": "The court can make an interim order whether or not the respondent has been served with the application or is present. If that has happened to you, the court can give you permission to apply to have the order varied or revoked where that is in the interests of justice, having regard to why you were not there. You must generally ask for that permission within 21 days after the order was served on you, and the court can extend the time only in exceptional circumstances."
-        },
-        {
-          "t": "Children, parenting and the rest of your matter",
-          "p": "An order can protect children alongside a parent, and under a change that began on 10 November 2026 it continues to protect a child who turns 18 while it is in force. Intervention orders and parenting orders are made in different courts about the same family, so we advise on both together, because a step taken in one court can affect your position in the other. Read more about <a href=\"/service-parenting-arrangements\">how we help with parenting arrangements</a>."
-        }
-      ]
-    },
-    {
-      "eyebrow": "How a matter begins",
-      "h2": "What to have ready when you contact us",
-      "paras": [
-        "Whatever you have to hand: the application and any interim order, a note of the key incidents with their dates, relevant messages or photographs, and any court dates you have been given. If you have little on paper, that is fine too, and you can tell us what has happened in your own words.",
-        "Our office is at Suite 10, 1 Main Street, Box Hill, a short walk from Box Hill station, with parking at Box Hill Central."
-      ]
-    }
-  ],
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "If you need protection",
+        "id": "protection",
+        "items": [
+          {
+            "t": "What the law covers",
+            "p": "Family violence is wider than physical harm. In Victoria it includes sexual, emotional, psychological and economic abuse, threats, coercion, and other behaviour that controls a family member and makes them fear for someone's safety or wellbeing. Causing a child to hear or witness it is family violence too. Behaviour can be family violence even where it is not a crime."
+          },
+          {
+            "t": "Applying to the court",
+            "p": "We advise whether to go through the police or apply yourself, prepare your application and evidence, and appear with you at the Magistrates' Court of Victoria. Someone else can generally apply for an adult only with that adult's written consent. For a child, a parent can apply, or someone else with a parent's written consent or the court's permission."
+          },
+          {
+            "t": "Conditions that fit your life",
+            "p": "An order can ban contact and attempts to find you, keep someone away from your work or your child's school, and exclude them from the home whoever owns it. If the police applied, you are a party too, but without your consent a final order generally carries only limited conditions. We tell the police and the court what you need."
+          },
+          {
+            "t": "Children and parenting orders",
+            "p": "An order can protect your children as well as you. Since 10 November 2026 it goes on protecting a child who turns 18 while it is in force. <a href=\"/service-parenting-arrangements\">Parenting orders</a> are usually made in a different court about the same family. A step in one can affect the other, so we advise on both together."
+          }
+        ]
+      },
+      {
+        "t": "If you have been served",
+        "id": "served",
+        "items": [
+          {
+            "t": "Before the court date",
+            "p": "Keep to every condition of an interim order or a police safety notice, and do not contact the protected person about the case. They cannot give you permission to breach it. <a href=\"mailto:contact@spenceralexander.com.au?subject=Intervention%20order%20application\">Send us the application</a>, any order and the court date. If you have been served and do not attend, the court can make a final order that day."
+          },
+          {
+            "t": "Choosing how to answer",
+            "p": "You can generally agree to an order without admitting what is alleged, ask for different conditions, offer a written promise called an undertaking if the applicant will accept one, or contest the application at a final hearing. The court can make an order by consent whether or not you admit any of it. We explain what each would mean."
+          },
+          {
+            "t": "If you cannot go home",
+            "p": "An order can exclude you from the home whoever owns it. It can also let you return with a police officer or another named person to collect your belongings, though not the furniture and appliances the household needs. If yours does not, do not go back. Tell us what you need, and we can ask the police or the court."
+          },
+          {
+            "t": "If the wrong person has been named",
+            "p": "Sometimes the person named is the one who has been harmed, or acted to protect themselves or someone else. Since 10 November 2026 the court must consider, as far as practicable, whether that has happened, looking at the whole relationship. If it believes so, it can refuse a final order even when both sides consent. We gather that history for you."
+          }
+        ]
+      }
+    ]
+  },
+  "approach": {
+    "h2": "Preparing for the court date",
+    "paras": [
+      "We ask first whether you are safe today and how it is safe to reach you. Then we look past the last incident. A contested final order depends on whether family violence has happened and whether it is likely to continue or happen again. Most people come ready to talk about the first, so we gather the messages, dates and earlier orders that bear on the second.",
+      "If you have been served with an interim order, we read its conditions before the allegations. They bind you now, while the allegations may not be tested until a later hearing. We mark each one that touches your home, your children or your work, and negotiate those first."
+    ]
+  },
+  "value": {
+    "h2": "When a hearing is worth it",
+    "paras": [
+      "Each side generally pays its own costs, so money spent on a hearing seldom comes back. Where the police have applied for you, they run the case. You may not need us at every court date, and we tell you which ones matter.",
+      "If you have been served, agreeing to conditions you can keep usually costs far less than a contested hearing. A hearing can be worth its cost where the order would keep you from your home, your work or your children and the evidence gives you a real answer. Where your safety depends on an order, we do not suggest giving it up to save money."
+    ]
+  },
+  "example": {
+    "title": "A promise in place of an order",
+    "cols": [
+      {
+        "t": "The facts",
+        "p": "A mother in Blackburn applied for an order herself, and the court made an interim order against her former partner. It lets him write to her about their two children. His messages now come late at night and are mostly about her. Before the next court date he offers an undertaking, a written promise to leave her alone, if she withdraws. She is tired and wants it finished."
+      },
+      {
+        "t": "The advice",
+        "p": "She should not withdraw, because the interim order would end at once. Breaking an undertaking is not an offence in itself, so the police might be unable to act. He is already straying past a court order, which is a reason not to rely on a promise. We would keep the messages, help her show them to the police, and answer him ourselves so that she does not have to."
+      },
+      {
+        "t": "The choice",
+        "p": "He seems to want an end without a hearing or a finding against him. A final order by consent can give him that, because he need not admit anything, and it spares her the same hearing. We would propose one that allows messages about the children only. Each side usually bears its own costs either way, so the undertaking would save her little. The court still decides whether to make the order."
+      }
+    ]
+  },
+  "first": {
+    "h2": "The first steps",
+    "steps": [
+      {
+        "t": "You tell us what has happened",
+        "d": "Begin with how it is safe to reach you. Send us the application, any order and the court date, with any messages or photographs. If you have little on paper, tell us in your own words."
+      },
+      {
+        "t": "We advise on the next court date",
+        "d": "We tell you what the court can do that day, what each condition would mean for you, and what to avoid before then."
+      },
+      {
+        "t": "You decide how to proceed",
+        "d": "You choose whether to agree, negotiate or go to a hearing. The work has a written estimate, given before it begins."
+      }
+    ]
+  },
+  "receive": {
+    "h2": "What you receive",
+    "items": [
+      "Whether to apply yourself or go through the police, and why.",
+      "What each condition would allow and forbid, in plain words.",
+      "Your evidence set out by date, ready for the court.",
+      "If an order was made without you, the last day to ask the court to change it.",
+      "The likely cost of each further step, in writing, before you take it."
+    ]
+  },
+  "limits": {
+    "h2": "Time limits",
+    "items": [
+      {
+        "figure": "21 days",
+        "t": "to challenge an order made without you",
+        "p": "Under the Family Violence Protection Act 2008 (Vic), if an interim order was made when you were not there, you generally have 21 days after it is served on you to ask the court's permission to have it varied or revoked. The court can extend that time only in exceptional circumstances."
+      },
+      {
+        "figure": "30 days",
+        "t": "to appeal against a final order",
+        "p": "A notice of appeal must be filed within 30 days after the day of the decision. The order stays in force during the appeal unless the court that made it decides otherwise, and there is no appeal against an interim order."
+      },
+      {
+        "figure": "14 days",
+        "t": "from a police safety notice to court",
+        "p": "A family violence safety notice is taken to be an application for an order, and the first court date must be no later than 14 days after the notice is served. Breaching the notice is an offence once it has been served and explained."
+      },
+      {
+        "figure": "24 months",
+        "t": "for a final order that states no period",
+        "p": "That is the period for a final order made on or after 10 November 2026, unless it is revoked or set aside first. Before it ends, the protected person or the police can ask the court to extend it."
+      }
+    ]
+  },
   "process": {
-    "eyebrow": "What to expect",
     "h2": "How an intervention order matter moves forward",
     "steps": [
       {
@@ -98,9 +187,55 @@
     ]
   },
   "fee": {
-    "t": "Costs, estimated in writing",
-    "p": "Intervention order work runs on a written estimate rather than a fixed fee, as our <a href=\"/fees#when-a-fixed-fee-does-not-fit\">fees page</a> explains. After we understand what you need, an engagement letter and costs agreement set out a written estimate before any substantive work begins, and if the likely cost changes, we do not start the extra work until you tell us to go ahead, unless something urgent cannot wait."
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "What the estimate covers",
+        "p": "Intervention order work has no fixed fee, because the cost depends on whether the order is agreed or contested. Before any substantive work begins we give you a written estimate of the total cost and the stages within it, from reading the papers and advising you to each court date and, if it comes to that, the final hearing."
+      },
+      {
+        "t": "What adds to it",
+        "p": "The work is charged on the time it takes, at the hourly rates in your costs agreement. More court dates, more witnesses and a contested final hearing all add to it. If the likely cost changes we tell you why in writing, and extra work waits until you say to go ahead, unless something urgent cannot wait."
+      },
+      {
+        "t": "What the total includes",
+        "p": "The total we give you includes GST and what we expect to pay others for you, such as a barrister. What you pay into our trust account stays yours until the work is done and billed, or until we pay a court or another party for you."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#when-a-fixed-fee-does-not-fit",
+        "label": "How a written estimate works"
+      }
+    ]
   },
+  "wider": {
+    "h2": "What else this touches",
+    "p": "An order can keep someone out of a home they own, or stop two people who run a business together from speaking, without deciding who owns either. Because the firm practises in commercial law, wills and estates and family law, we can deal with <a href=\"/service-property-settlement\">the property settlement</a> and <a href=\"/service-shareholder-disputes\">the business</a> at the same time, and replace <a href=\"/service-powers-of-attorney\">a power of attorney</a> that still names the other person."
+  },
+  "faq_h2": "Common questions about intervention orders",
+  "faqs": [
+    {
+      "q": "How quickly can an intervention order be made?",
+      "a": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. Under the Family Violence Protection Act 2008 (Vic), the Magistrates' Court of Victoria can make an interim order at any time after an application is made and before it is finally decided, whether or not the respondent has been served or is present. One ground is that the court is satisfied, on the balance of probabilities, that an interim order is necessary to ensure the family member's safety. Police who attend an incident can also apply for a family violence safety notice, which is issued by a sergeant or more senior officer and is taken to be an application to the court."
+    },
+    {
+      "q": "I have been served with an intervention order application. What should I do?",
+      "a": "Being served with an application does not make you guilty of anything, but what you do next matters. Where an interim order is in place, comply with every condition and do not contact the protected person about the case. Under the Family Violence Protection Act 2008 (Vic), breaching an order is a criminal offence once it has been served on you or explained to you by the court.</p> <p>Take advice before the first court date. You can generally consent without admissions, negotiate the conditions, offer an undertaking where appropriate, or contest the application at a final hearing. Attend court, because if you have been served and do not, the court can make a final order that day."
+    },
+    {
+      "q": "Will an intervention order give me a criminal record?",
+      "a": "No. A family violence intervention order made under the Family Violence Protection Act 2008 (Vic) is a civil order, so the order itself brings no conviction and no criminal record, although breaching it is a criminal offence. An order can still have lasting consequences. Under a final order a firearms licence must be suspended or cancelled, whatever conditions the order carries, and an interim order can suspend one, which is one reason to take advice before you agree to an order."
+    },
+    {
+      "q": "How long does an intervention order last, and can it be changed?",
+      "a": "Under the Family Violence Protection Act 2008 (Vic), a final order made on or after 10 November 2026 that states no period lasts 24 months, unless it is revoked or set aside on appeal first. The court can set a shorter, longer or indefinite period. A final order against a respondent under 18 must state its period, at most 12 months unless there are exceptional circumstances. An earlier final order with no stated period stays in force until revoked or set aside.</p> <p>The protected person or the police can apply to vary, extend or revoke an order. A respondent needs the court's permission to apply, generally given only where circumstances have changed in a way that may justify it."
+    },
+    {
+      "q": "How much does an intervention order lawyer cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, acts in intervention order matters on a written estimate, given before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. The cost turns mostly on whether the order is agreed or contested, how much evidence there is and how many court dates the matter needs. Under the Family Violence Protection Act 2008 (Vic), each side pays its own costs unless the court decides that exceptional circumstances warrant otherwise, or finds that an application was vexatious, frivolous or made in bad faith. Tell us what has happened, and we will tell you what the work is likely to cost."
+    }
+  ],
   "related": [
     {
       "href": "/insight-intervention-orders",
@@ -111,48 +246,18 @@
       "label": "Parenting arrangements after separation: how the law decides what is best"
     },
     {
-      "href": "/insight-divorce-in-victoria",
-      "label": "Getting divorced in Victoria: the process, the 12-month rule and what happens next"
-    },
-    {
-      "href": "/insight-property-reforms-2025",
-      "label": "The 2025 family law property reforms: what separating couples need to know"
-    },
-    {
       "href": "/insight-de-facto-separation",
       "label": "De facto separation in Victoria: your property and parenting rights"
     },
     {
-      "href": "/family-law",
-      "label": "All family law services"
+      "href": "/resource-separation-first-30-days",
+      "label": "Separation in Victoria: your first 30 days"
     }
   ],
-  "faq_h2": "Common questions about intervention orders",
-  "faqs": [
-    {
-      "q": "How quickly can an intervention order be made?",
-      "a": "If you are in immediate danger, call <a href=\"tel:000\">000</a>. Under the Family Violence Protection Act 2008 (Vic), the Magistrates' Court of Victoria can make an interim order at any time after an application is made and before it is finally decided, whether or not the respondent has been served or is present. Police who attend an incident can also apply for a family violence safety notice, which is issued by a sergeant or more senior officer and is taken to be an application to the court."
-    },
-    {
-      "q": "I have been served with an intervention order application. What should I do?",
-      "a": "Being served with an application does not make you guilty of anything, but what you do next matters. Where an interim order is in place, comply with every condition and do not contact the protected person about the case, because under the Family Violence Protection Act 2008 (Vic) breaching an order is a criminal offence once it has been served on you or explained to you by the court. Take advice before the first court date, where your options are generally to consent without admissions, negotiate the conditions, offer an undertaking where appropriate, or contest the application at a final hearing."
-    },
-    {
-      "q": "Will an intervention order give me a criminal record?",
-      "a": "No. A family violence intervention order made under the Family Violence Protection Act 2008 (Vic) is a civil order, so the order itself brings no conviction and no criminal record, although breaching it is a criminal offence. An order can still have lasting consequences. Under a final order a firearms licence must be suspended or cancelled, whatever conditions the order carries, and an interim order can suspend one, which is one reason to take advice before you agree to an order."
-    },
-    {
-      "q": "How long does an intervention order last?",
-      "a": "Under the Family Violence Protection Act 2008 (Vic), a final order made on or after 10 November 2026 that states no period lasts 24 months, unless a court revokes it or it is set aside on appeal first. The court can set a different period, which can be shorter, longer or indefinite. A final order against a respondent under 18 must state its period, which can be no more than 12 months unless there are exceptional circumstances. A final order made before that date without a stated period stays in force until a court revokes it or it is set aside on appeal."
-    },
-    {
-      "q": "Can an intervention order be changed or cancelled?",
-      "a": "Yes, but not on equal terms. Under the Family Violence Protection Act 2008 (Vic), the protected person or the police can apply to vary, extend or revoke an order. A respondent must first obtain the court's permission, which is generally given only where there has been a change in circumstances since the order was made that may justify changing it. Where an interim order was made in the respondent's absence, the court can instead give permission if that is in the interests of justice, provided the respondent asks for it within 21 days after the order was served on them, a time the court can extend only in exceptional circumstances. If an order no longer fits the family's circumstances, the answer is to ask the court to change it, because a respondent who ignores it can be charged."
-    }
-  ],
-  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/family-violence-protection-act-2008\" rel=\"noopener\" target=\"_blank\">Family Violence Protection Act 2008 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/personal-safety-intervention-orders-act-2010\" rel=\"noopener\" target=\"_blank\">Personal Safety Intervention Orders Act 2010 (Vic)</a>, section 61; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/firearms-act-1996\" rel=\"noopener\" target=\"_blank\">Firearms Act 1996 (Vic)</a>, sections 3, 46 and 47A.",
+  "sources": "<a href=\"https://www.legislation.vic.gov.au/in-force/acts/family-violence-protection-act-2008\" rel=\"noopener\" target=\"_blank\">Family Violence Protection Act 2008 (Vic)</a>; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/personal-safety-intervention-orders-act-2010\" rel=\"noopener\" target=\"_blank\">Personal Safety Intervention Orders Act 2010 (Vic)</a>, section 61; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/firearms-act-1996\" rel=\"noopener\" target=\"_blank\">Firearms Act 1996 (Vic)</a>, sections 3, 46 and 47A; <a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>, sections 68P to 68R.",
   "cta": {
-    "lead": "Tell us what has happened and any court date you have been given, and we will say how we can help and what the work is likely to cost.",
+    "h2": "Speak with us about an intervention order",
+    "lead": "Tell us what has happened and any court date you have been given, and we will say whether and how we can help and what the work is likely to cost.",
     "safe": true
   },
   "rail_quiet": {

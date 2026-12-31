@@ -1,0 +1,242 @@
+{
+  "kind": "area",
+  "slug": "family-law",
+  "label": "Family Law",
+  "service_name": "Family Law",
+  "date": "2026-12-31",
+  "law_month": "2026-12",
+  "title": "Family Lawyers Box Hill, Melbourne | Spencer Alexander Lawyers",
+  "description": "Family lawyers in Box Hill, Melbourne for divorce, parenting, property and financial agreements, by agreement where possible and in court where it is not.",
+  "h1": {
+    "service": "Family Lawyers",
+    "place": "in Box Hill, Melbourne"
+  },
+  "lead": "We act on divorce, parenting, property and financial agreements. We settle where agreement is possible and go to court where it is not.",
+  "urgent": {
+    "strong": "If the matter is urgent",
+    "text": [
+      "If you are in immediate danger, call <a href=\"tel:000\">000</a>. For confidential family violence counselling at any time, call 1800RESPECT on <a href=\"tel:1800737732\">1800 737 732</a>.",
+      "For an urgent application, an intervention order, an imminent court date or a child at risk, call us now, including after hours, and tell us it is urgent.",
+      "If it is not safe for us to email you or leave a message, the <a href=\"/contact#enquiry\">enquiry form</a> lets you say so, and we reply only in the way you tell us is safe. The Quick exit button leaves this site at once, though it does not clear your browsing history."
+    ]
+  },
+  "brief": {
+    "say": "Separation usually raises three questions: where the children will live, how property will be divided and what support will be paid. Each has its own rules.",
+    "entity": "Spencer Alexander Lawyers is a Melbourne law firm in Box Hill acting in divorce, parenting arrangements, property settlement, financial agreements and intervention orders, for people throughout Melbourne and its eastern suburbs, including Balwyn, Camberwell, Kew and Doncaster.",
+    "bullets": [
+      "In Australia, a divorce needs 12 months of separation, and it does not decide parenting or property. Neither has to wait for a divorce.",
+      "Under the Family Law Act 1975 (Cth), a property settlement application must generally be made within 12 months of a divorce order taking effect, or within two years of a de facto separation.",
+      "Under the Family Law Act 1975 (Cth), most parenting matters require an attempt at family dispute resolution before a court application, unless the court grants an exemption, as it can for urgency or family violence.",
+      "De facto couples have the same parenting obligations as married parents, and can generally seek a property settlement once the relationship qualifies under the Family Law Act 1975 (Cth)."
+    ],
+    "sources": [
+      "Family Law Act 1975 (Cth)"
+    ]
+  },
+  "work": {
+    "h2": "What we do",
+    "groups": [
+      {
+        "t": "Advice and agreements",
+        "items": [
+          {
+            "t": "Divorce and separation",
+            "href": "/service-divorce",
+            "p": "The application, the timing, and what a separation means for your finances, your children and your will."
+          },
+          {
+            "t": "Parenting arrangements",
+            "href": "/service-parenting-arrangements",
+            "p": "Parenting plans and consent orders about where children live, the time they spend with each of you and how decisions are made, which many people still call custody."
+          },
+          {
+            "t": "Property settlement",
+            "href": "/service-property-settlement",
+            "p": "There is no automatic equal split. We explain what a court would weigh, then work towards a settlement that binds you both."
+          },
+          {
+            "t": "Binding financial agreements",
+            "href": "/service-binding-financial-agreements",
+            "p": "Prenups and agreements made during or after a relationship, drafted or reviewed against every requirement of the Family Law Act."
+          },
+          {
+            "t": "Child support and spousal maintenance",
+            "id": "svc-child-support-and-spousal-maintenance",
+            "p": "Binding child support agreements, and maintenance where one of you cannot adequately support themselves and the other can afford to pay. Our guides explain <a href=\"/insight-child-support-australia\">child support</a> and <a href=\"/insight-spousal-maintenance-victoria\">spousal maintenance</a>."
+          }
+        ]
+      },
+      {
+        "t": "Disputes and litigation",
+        "items": [
+          {
+            "t": "Complex property settlements",
+            "href": "/service-complex-property-settlements",
+            "p": "For separations with a business, a family trust, several properties, large superannuation or money owed to family."
+          },
+          {
+            "t": "Parenting proceedings",
+            "href": "/service-parenting-arrangements#court",
+            "p": "Where agreement on the children is not possible, or a child has been moved or not returned."
+          },
+          {
+            "t": "Property proceedings",
+            "href": "/service-property-settlement#court",
+            "p": "Where a former partner will not disclose, will not negotiate or will not comply with orders already made."
+          },
+          {
+            "t": "Urgent applications and injunctions",
+            "id": "urgent-applications",
+            "p": "Recovery orders, orders that stop a sale or a move, and other orders that cannot wait. Our guide explains <a href=\"/insight-child-not-returned\">what to do when a child is not returned</a>."
+          },
+          {
+            "t": "Intervention orders",
+            "href": "/service-intervention-orders",
+            "p": "Applying for an order, responding to one, and what it means for the children and the home."
+          }
+        ]
+      }
+    ],
+    "more": "We also advise on de facto relationships, surrogacy and family dispute resolution."
+  },
+  "meets": {
+    "h2": "A separation reaches the business and the estate",
+    "lead": "We advise on all three, so you can settle knowing what else it changes.",
+    "cols": [
+      {
+        "t": "The business",
+        "p": "A company or a family trust has to be understood before it can be valued, and it has to survive the settlement. We act on the family law, the shares and the guarantees together. <a href=\"/service-complex-property-settlements\">Complex property settlements</a>."
+      },
+      {
+        "t": "The will",
+        "p": "In Victoria, separation alone does not change your will, so a former partner may still inherit. A new will and new powers of attorney belong among the first steps. <a href=\"/service-wills-and-estate-planning\">Wills and estate planning</a>."
+      },
+      {
+        "t": "The parents",
+        "p": "Whether money from a parent was a gift or a loan can change a settlement, and what was written down at the time often decides it. We advise families before the money is paid as well as after. <a href=\"/service-binding-financial-agreements\">Financial agreements</a>."
+      }
+    ]
+  },
+  "fee": {
+    "h2": "Fees",
+    "cols": [
+      {
+        "t": "A fixed fee",
+        "p": "A divorce application, and consent orders for terms you have settled, each have a fixed fee, confirmed in writing before any substantive work begins. It does not change with the hours while the work stays within its scope."
+      },
+      {
+        "t": "A written estimate",
+        "p": "Contested parenting and property matters run on a written estimate that we revisit with you at each stage. If the likely cost changes, we tell you in writing as soon as we know, with the reasons."
+      },
+      {
+        "t": "Cost against result",
+        "p": "Before each step we tell you what it is likely to cost and what a court is likely to consider fair, and we say when an offer is worth taking."
+      }
+    ],
+    "links": [
+      {
+        "href": "/fees#family-law",
+        "label": "What each fixed fee covers"
+      }
+    ]
+  },
+  "faq_h2": "Common questions in family law",
+  "faqs": [
+    {
+      "q": "Is there a time limit on property settlement?",
+      "a": "Yes. Under the Family Law Act 1975 (Cth), married couples generally have 12 months from the day the divorce order takes effect. De facto couples have two years from separation. Outside those limits you can apply only with both people's consent or the court's permission, and permission is not guaranteed, so work out the date early, even if you are not ready to act."
+    },
+    {
+      "q": "Do we have to attend mediation before going to court?",
+      "a": "Usually, for parenting matters. Under the Family Law Act 1975 (Cth), most parents must attempt family dispute resolution, a structured form of mediation, and obtain a certificate before applying for parenting orders. The court can grant an exemption, for example where a matter is urgent or where there has been family violence or there is a risk of it. We advise which path applies to you."
+    },
+    {
+      "q": "How much does a family lawyer cost?",
+      "a": "Spencer Alexander Lawyers in Box Hill, Victoria, charges a fixed fee for defined steps, such as a divorce application or consent orders for terms you have settled, and confirms it in writing before any substantive work begins. Any price you have seen for our work elsewhere may be out of date. Beyond those, the cost depends on how much you and your former partner already agree on. A dispute runs on a written estimate, set out in a costs agreement before any substantive work begins, and because most of the cost sits in resolving property and parenting, reaching agreement early keeps it down.</p>\n        <p>The court's filing fees are separate. Since 1 July 2026 the Federal Circuit and Family Court of Australia has charged $1,170 for a divorce application, or $390 at the reduced rate, and $215 for an application for consent orders, and our <a href=\"/fees#court-and-government-charges\">fees page</a> explains who qualifies for the reduced fee. We tell you at the start whether the work has a fixed fee or needs an estimate, and what it is likely to cost."
+    },
+    {
+      "q": "My safety, or my children's safety, is at risk. What can be done quickly?",
+      "a": "If you are in immediate danger, call <a href=\"tel:000\">000</a> first. Beyond that, the law in Victoria can move quickly: intervention orders, urgent parenting applications and recovery orders can be sought at short notice. Tell us the matter is urgent and we will treat it that way from the start."
+    },
+    {
+      "q": "Do the same rules apply to de facto couples?",
+      "a": "Largely, yes. De facto couples, including same-sex couples, have the same parenting obligations as married parents, because parenting law applies to every parent whatever the relationship. De facto partners can also seek a property settlement and maintenance under the Family Law Act 1975 (Cth), generally where the relationship lasted two years, there is a child of the relationship, the relationship is registered, or the partner applying made substantial contributions and refusing an order would cause them serious injustice. The main difference is the time limit: property claims must generally be made within two years of separation."
+    },
+    {
+      "q": "How long does a property settlement take?",
+      "a": "When both people are ready to resolve it, a settlement can be agreed within a few months and formalised through consent orders made by the Federal Circuit and Family Court of Australia. Contested matters take longer, and a case that runs to a final hearing can take well over a year. The sooner both of you have disclosed what you own, owe and earn, the sooner it can settle."
+    }
+  ],
+  "related_h2": "Family law insights",
+  "related": [
+    {
+      "href": "/resource-separation-first-30-days",
+      "label": "Checklist: separation in Victoria, your first 30 days"
+    },
+    {
+      "href": "/insight-property-after-separation",
+      "label": "How is property divided after separation?"
+    },
+    {
+      "href": "/insight-divorce-in-victoria",
+      "label": "Applying for divorce in Victoria"
+    },
+    {
+      "href": "/insight-parenting-arrangements",
+      "label": "Making parenting arrangements that last"
+    },
+    {
+      "href": "/insight-de-facto-separation",
+      "label": "De facto separation and your rights"
+    },
+    {
+      "href": "/insight-intervention-orders",
+      "label": "Intervention orders and your safety"
+    },
+    {
+      "href": "/insight-binding-financial-agreements",
+      "label": "How binding financial agreements work"
+    },
+    {
+      "href": "/insight-child-support-australia",
+      "label": "How is child support calculated in Australia?"
+    },
+    {
+      "href": "/insight-spousal-maintenance-victoria",
+      "label": "Spousal maintenance: when you can claim support"
+    },
+    {
+      "href": "/insight-grandparents-rights-victoria",
+      "label": "Grandparents' rights: can you apply to see your grandchildren?"
+    },
+    {
+      "href": "/insight-property-reforms-2025",
+      "label": "The 2025 family law property reforms"
+    },
+    {
+      "href": "/insight-agreed-property-settlement",
+      "label": "We have agreed how to split everything. Do we still need lawyers?"
+    },
+    {
+      "href": "/insight-enforcing-property-orders",
+      "label": "My ex will not comply with our property orders. What can I do?"
+    },
+    {
+      "href": "/insight-parenting-consent-orders",
+      "label": "We agree on the children. Do we need a lawyer for consent orders?"
+    },
+    {
+      "href": "/insight-child-not-returned",
+      "label": "My ex will not return the children. What can I do?"
+    },
+    {
+      "href": "/insight-first-meeting-family-lawyer",
+      "label": "What happens at a first meeting with a family lawyer?"
+    }
+  ],
+  "sources": "<a href=\"https://www.legislation.gov.au/C2004A00275/latest\" rel=\"noopener\" target=\"_blank\">Family Law Act 1975 (Cth)</a>; <a href=\"https://www.legislation.gov.au/F2021L01197/latest\" rel=\"noopener\" target=\"_blank\">Federal Circuit and Family Court of Australia (Family Law) Rules 2021 (Cth)</a>, rules 4.02, 5.11, 10.04, 10.07, 11.76 and 15.06; <a href=\"https://www.legislation.gov.au/F2023L00022/latest\" rel=\"noopener\" target=\"_blank\">Family Law (Fees) Regulations 2022 (Cth)</a>, sections 2.02 and 2.06 and Schedule 1, items 2 and 6; <a href=\"https://www.legislation.gov.au/C2004A03872/latest\" rel=\"noopener\" target=\"_blank\">Child Support (Assessment) Act 1989 (Cth)</a>, section 80C; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/family-violence-protection-act-2008\" rel=\"noopener\" target=\"_blank\">Family Violence Protection Act 2008 (Vic)</a>, sections 42, 53 and 54; <a href=\"https://www.legislation.vic.gov.au/in-force/acts/wills-act-1997\">Wills Act 1997 (Vic)</a>, sections 12 and 14.",
+  "cta": {
+    "h2": "Speak with us about your family",
+    "lead": "Tell us where things stand, and we will say which time limits apply and what the work is likely to cost."
+  }
+}

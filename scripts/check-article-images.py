@@ -70,12 +70,13 @@ def main():
     on_disk = {os.path.basename(p) for p in glob.glob("insight-*.html")}
     missing = sorted(on_disk - articles)
 
-    # A spare is ready only when every size a page asks for exists, and playbooks/photographs.md says what each one shows
-    # (24 Dec 2026). The others are older photographs that do not suit the present design.
-    ready = {x for x in all_photos if all(os.path.exists("assets/photos/%s%s" % (x, e)) for e in (".webp", "-520.webp", "-1280.webp", "-1200.jpg"))}
-    listed = re.search(r"## Not for this design\n(.*?)(?=\n## |\Z)", open("playbooks/photographs.md", encoding="utf-8").read(), re.S)
-    unfit = set(re.findall(r"^\| (\d+)", listed.group(1), re.M)) if listed else set()
-    spare = sorted(ready - set(used) - unfit)
+    # A spare is ready only when every size a page asks for exists, and playbooks/photographs.md says what each one shows.
+    ready = {x for x in all_photos if all(os.path.exists("assets/photos/%s%s" % (x, e)) for e in (".webp", "-520.webp", "-1280.webp", "-2176.webp", "-1200.jpg"))}
+    listed = open("playbooks/photographs.md", encoding="utf-8").read().split("## How to add one")[0]
+    named = set(re.findall(r"^\| ([a-z0-9-]+) \|", listed, re.M))
+    spare = sorted(ready - set(used))
+    if set(spare) != named:
+        failures.append("playbooks/photographs.md lists %s as ready and the folder holds %s" % (sorted(named), spare))
 
     print("photographs in assets/photos : %d" % len(all_photos))
     print("insight articles with a card : %d" % len(articles))
@@ -84,12 +85,12 @@ def main():
         print("articles with no listing card: %s" % ", ".join(missing))
 
     if failures:
-        print("\nFAIL - duplicate photographs:")
+        print("\nFAIL:")
         for f in failures:
             print("  - %s" % f)
         print(
-            "\nFix: give the newer article its own photograph. If none is free, a new\n"
-            "image must be added to assets/photos/ before that article can publish."
+            "\nFix: give the newer article its own photograph from the ready list in\n"
+            "playbooks/photographs.md, and move the row of one that is taken to Used."
         )
         return 1
 
@@ -97,7 +98,7 @@ def main():
     if not spare:
         print(
             "WARNING: no spare photographs remain. The next new article needs a new\n"
-            "image added to assets/photos/ (see CLAUDE.md, 'Article images')."
+            "one, added in the way playbooks/photographs.md sets out."
         )
     return 0
 

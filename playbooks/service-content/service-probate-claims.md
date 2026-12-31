@@ -1,167 +1,110 @@
-# Claims register: service-probate, 28 September 2026
+# Claims register: service-probate, 31 December 2026
 
-Every legal statement on the page, with the provision behind it and the version read today on
-legislation.vic.gov.au. Fee figures come from fees.html, not from law.
+Every statement of law on the page, with the provision it rests on. Every provision below was read again on 31 December 2026 in the authorised text, from legislation.vic.gov.au for Victoria, where the version read is the one marked In force, and from legislation.gov.au for the Commonwealth, where the compilation read is the one marked latest and current. The registers before it, with how the wording on what an estate can pay for a grant was settled on 9 November 2026, are in this file's own history.
 
-## Change of 25 December 2026
+## Versions read
 
-Process 1 now gives the notice in the one form every page uses, at least 14 days before the application, with the
-Court's online system accepting the application from the 15th day after the notice. Read today: the Supreme Court
-(Administration and Probate) Rules 2023 (Vic), version 002, as at 11 November 2024, rr 1.11, 2.03, 3.02.1 and 4.03, on
-legislation.vic.gov.au, and the help page of the Court's online probate system, redcrest.com.au/probate/help.aspx, which
-says applications can be made only 15 days or more after the notice and that the Probate Office cannot waive the time.
+| Short name | Title | Version | Read |
+|---|---|---|---|
+| APA | Administration and Probate Act 1958 (Vic) | Version 130, amendments as at 22 October 2025 | 31 Dec 2026 |
+| Probate Rules | Supreme Court (Administration and Probate) Rules 2023 (Vic) | Version 002, amendments as at 11 November 2024 | 31 Dec 2026 |
+| Fees Regulations | Supreme Court (Fees) Regulations 2018 (Vic) | Version 003, amendments as at 18 November 2024 | 31 Dec 2026 |
+| Trustee Act | Trustee Act 1958 (Vic) | Version 127, amendments as at 1 September 2023 | 31 Dec 2026 |
+| TLA | Transfer of Land Act 1958 (Vic) | Version 184, amendments as at 22 October 2025 | 31 Dec 2026 |
+| Corporations Act | Corporations Act 2001 (Cth) | Compilation 151, C2026C00553, 4 December 2026 | 31 Dec 2026 |
+| FLA | Family Law Act 1975 (Cth) | Compilation 101, C2025C00341, 10 June 2025 | 31 Dec 2026 |
+| ITAA 1997 | Income Tax Assessment Act 1997 (Cth) | Compilation 269, C2026C00558, 1 December 2026 | 31 Dec 2026 |
 
-## Changes of 9 November 2026
+The Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Cth) changes the ITAA 1997 from 1 January 2027. It was read today, and nothing in it amends section 118-195 or 118-200, so the two year statement holds after that day as well.
 
-Made from the audit of 9 Nov 2026 that Spencer approved, in playbooks/audit-2026-11-09/. The page's FAQPage
-dateModified and its currency line move to 9 Nov 2026 and November 2026; the sitemap lastmod is synced by the
-central pass.
+## The table
 
-Read today in the authorised versions on legislation.vic.gov.au, each the version marked In force:
+| Where on the page | Statement | Provision, and what it says | Version and date read |
+|---|---|---|---|
+| In brief, the large line | An executor is personally responsible for securing the assets, paying the debts and tax, and only then distributing what remains | General law. APA ss 37 and 39A(2), the estate is assets for its debts, and expenses, debts and liabilities are met from it first; see the rows for In brief 4 | APA version 130, 31 Dec 2026 |
+| Urgent notice, first sentence | A family provision claim asks the court for a share or a larger share of an estate and must generally be made within six months of the grant | APA ss 90A(1) and 91(1), provision out of the estate for an eligible person; s 99(1), within 6 months after the date of the grant. "Generally" for s 99(2), which lets the court extend the time | APA version 130, 31 Dec 2026 |
+| Urgent notice, second sentence | A late claim needs the court's permission, which can only be sought before final distribution | APA s 99(2), and s 99(3), an application for an extension must be made before the final distribution of the estate | APA version 130, 31 Dec 2026 |
+| In brief 1 | Probate is the Supreme Court of Victoria's confirmation that a will is valid and the executor may act. Without a will, or an executor able to act, the grant is letters of administration | APA ss 3 and 6, the Court and its jurisdiction; s 5(1), administration includes administration with the will annexed; ss 16(1) and 25; Probate Rules Orders 2 to 4. Kept word for word from the live page | APA version 130; Probate Rules version 002, 31 Dec 2026 |
+| In brief 2 | In Victoria, land in the deceased's sole name passes with the grant to the executor or administrator, who holds it for the estate | APA s 13(1), land vests as from the death in the executor or administrator to whom the grant is made; TLA s 49(1) and (2), the personal representative is then registered on application and holds subject to the equities on which the deceased held. "Passes with the grant" stands for "vests on the grant", the live page's words, because the reader may not know the word | APA version 130; TLA version 184, 31 Dec 2026 |
+| In brief 2, and the first question | A sale of that land generally cannot be completed without the grant | TLA s 49(1), registration as personal representative needs the applicant's authority in that behalf. "Generally" because the rest is practice, see the last list | TLA version 184, 31 Dec 2026 |
+| In brief 3, approach, and the third time limit | An executor is not bound to distribute until a year has passed since the death, so beneficiaries cannot insist on being paid before then | APA s 49, one year from the death. The bullet is kept word for word from the live page | APA version 130, 31 Dec 2026 |
+| In brief 4 | An estate's debts and the costs of administering it come ahead of the beneficiaries | APA s 37, the estate is assets for payment of the deceased's debts; s 39A(2), funeral, testamentary and administration expenses, debts and liabilities are met from the estate; s 39(2) and (3) where it is insolvent | APA version 130, 31 Dec 2026 |
+| In brief 4 | An executor who distributes before paying them can be personally liable for the shortfall | General law, an executor who parts with the assets answers for unpaid debts out of their own pocket. Trustee Act s 33(3) confirms it from the other side, because it frees from liability only an executor who has advertised, and only for claims of which they had no notice | See the last list |
+| Whether a grant is needed | A bank or other holder may release money or other personal property up to a set threshold without a grant, if it chooses to | APA s 31A(1), "may", and (2), the threshold amount. The amount is indexed under s 31B, so no figure is given. Kept word for word | APA version 130, 31 Dec 2026 |
+| Probate applications | What a probate application needs: notice of intention, the executor's affidavit and the inventory | Probate Rules rr 2.03(1), 2.04(1) and (2)(d)(iii), the inventory so far as the Registrar requires. Kept word for word | Probate Rules version 002, 31 Dec 2026 |
+| Letters of administration | Without a will, the applicant must set out their right to administer, the surviving relatives and their search for a will | Probate Rules r 4.04(2)(b)(vii), (ix) and (x), with (viii), anyone entitled in priority, which is why we work out who can apply | Probate Rules version 002, 31 Dec 2026 |
+| Letters of administration | Where a will has no executor able to act, the grant is letters of administration with the will annexed | APA s 25; Probate Rules r 3.02 | APA version 130; Probate Rules version 002, 31 Dec 2026 |
+| Executors who disagree or live elsewhere | The public notice before an application must name each executor and say why any of them is not applying | Probate Rules r 2.03(2)(c), "the names of the persons identified in the will as the executors of the will, including who is applying and, if applicable, why any executor is not applying"; r 3.02.1(2)(e) says the same where the grant is with the will annexed. New on this page | Probate Rules version 002, 31 Dec 2026 |
+| Executors who disagree or live elsewhere | We act for people elsewhere when the person who died left property in Victoria | APA s 6; Probate Rules r 2.04(2)(b)(ii), the affidavit states that the testator died leaving property in Victoria | APA version 130; Probate Rules version 002, 31 Dec 2026 |
+| Paying what was owed | The statutory notice lets debts nobody knew about come forward before the estate is distributed | Trustee Act s 33(1), notice by advertisement requiring claims within a time of not less than two months; s 33(3), after that time the personal representative may distribute having regard only to claims of which they had notice | Trustee Act version 127, 31 Dec 2026 |
+| Paying what was owed | The law settles which part of the estate the debts come out of | APA s 39A(2)(a) to (c), first property charged with or set aside for debts, then residue, then specific gifts, subject to a contrary intention in the will | APA version 130, 31 Dec 2026 |
+| Paying what was owed | If the estate may not cover its debts, the bankruptcy rules decide who is paid first | APA s 39(1) to (3), an insufficient estate must be administered in accordance with the bankruptcy rules, which govern the priorities of debts | APA version 130, 31 Dec 2026 |
+| Distributing the estate | An executor who distributes properly more than six months after the grant, with no notice of a family provision claim, is generally protected against one made later | APA s 99A(3)(a). The live page said protected without saying against what. "Generally" because sub-s (3) requires a distribution properly made, and (3)(b) and (4) make a separate rule for a notice of intention | APA version 130, 31 Dec 2026 |
+| Approach, first paragraph | The home the person lived in can generally be sold without capital gains tax within two years of the death | ITAA 1997 s 118-195(1), item 1 in each column. The conditions are set out in the fourth time limit | ITAA 1997 compilation 269, 31 Dec 2026 |
+| Approach, first paragraph | The six months for a claim start only with the grant | APA s 99(1), after the date of the grant | APA version 130, 31 Dec 2026 |
+| Value, first paragraph | A grant starts the time for bringing a claim | APA s 99(1) | APA version 130, 31 Dec 2026 |
+| Value, first paragraph | Where everything was jointly owned, or the banks will release what is left, a grant may add little | TLA s 50, the survivor is registered on proof of the death; APA s 31A(1) | TLA version 184; APA version 130, 31 Dec 2026 |
+| Example, the advice | A stepchild can make a family provision claim | APA s 90, eligible person, para (f), a child or stepchild not referred to in para (b) or (c), which covers an adult; s 90A(1). The page says he can claim, not that he would succeed: s 91(2)(c) and (d) need a moral duty and inadequate provision | APA version 130, 31 Dec 2026 |
+| Example, the advice | An executor who distributes within six months of the grant can be personally liable if a claim succeeds | General law, read with APA s 99A(3), under which the protection starts only after 6 months. "Can" because s 99A(1) protects a proper distribution for the maintenance of a dependent partner or child, and s 99A(2) one made after consent | See the last list |
+| Example, the advice | An adult with capacity who has consented in writing to a payment cannot sue the executor for properly making it | APA s 99A(2)(a), a person of full legal capacity who has notified the personal representative in writing that they consent, where the distribution is properly made after that. The page does not say that the person gives up the claim itself, because the section does not | APA version 130, 31 Dec 2026 |
+| Example, the choice | A successful claim would come out of what the two children share | APA s 97(2), unless the court otherwise orders the burden falls on those entitled in proportion to their interests. They are the only two beneficiaries | APA version 130, 31 Dec 2026 |
+| How a grant is made 1 | The notice goes up at least 14 days before the application, the system accepts the application from the 15th day, and only the court or the Registrar can shorten the time | Probate Rules rr 2.03(1), 3.02.1(1) and 4.03(1), not less than 14 days; r 1.11(1), the Court or the Registrar may abridge time; the help page of the Court's online probate system, www.redcrest.com.au/probate/help.aspx, for "15 days or more after advertising". Kept word for word | Probate Rules version 002; Court's help page, 31 Dec 2026 |
+| How a grant is made 2 | What the affidavit exhibits, and the original will filed within 28 days | Probate Rules rr 2.04(2)(d) and (3), 4.04(2)(d) and (3); r 2.02.1, the original within 28 days after the application is submitted. Kept word for word | Probate Rules version 002, 31 Dec 2026 |
+| How a grant is made 2 | An application first made more than three years after the death must explain the delay by affidavit | Probate Rules r 6.02(a). Moved here from the live page's time limits | Probate Rules version 002, 31 Dec 2026 |
+| How a grant is made 3 | The Registrar makes the grant once satisfied. A court order is needed where it is doubtful whether a grant should be made, or while a caveat stands | APA s 12(1); s 12(2)(a), a caveat that has not expired or been withdrawn, and (b), where it appears doubtful | APA version 130, 31 Dec 2026 |
+| How a grant is made 3 | A caveat is a notice lodged with the court by someone who objects to the grant | APA s 58, any person may lodge with the registrar a caveat against the making of a grant | APA version 130, 31 Dec 2026 |
+| How a grant is made 4 | What remains is distributed, generally not before the six months for claims have passed | APA s 99A(3), the reason for waiting. "Generally" because the Act does not forbid an earlier distribution | APA version 130, 31 Dec 2026 |
+| First time limit | If an executor has neither applied nor given up the role within six weeks of the death, a beneficiary or a creditor can ask the court to make them do one or the other, or explain why not | APA s 15, any party interested under the will or in the estate, State Trustees or any creditor may apply for an order calling on the executor to show cause why they should not prove or renounce. "Formally given up the role" is renouncing probate, s 16(1)(c). State Trustees is left out as a detail no reader needs | APA version 130, 31 Dec 2026 |
+| Second time limit | The time runs from the grant, can be extended only on an application made before final distribution, and an extension cannot disturb an earlier distribution | APA s 99(1) to (4) | APA version 130, 31 Dec 2026 |
+| Third time limit | A gift of money still unpaid after a year generally earns interest | APA s 39B(3), interest on a pecuniary legacy not paid within 12 months of the death. "Generally" because the section is headed solvent estates and a small estate or an abated gift may leave nothing to pay it on | APA version 130, 31 Dec 2026 |
+| Fourth time limit | A gain on the home is generally not taxed where it was the deceased's main residence just before the death and was not then earning income, and the sale is completed within two years. The Commissioner can allow longer | ITAA 1997 s 118-195(1), table, column 2 item 1 and column 3 item 1, "your ownership interest ends within 2 years of the deceased's death, or within a longer period allowed by the Commissioner". "Generally" because para (c) shuts out a deceased who was an excluded foreign resident, and because a home bought before 20 September 1985, or lived in afterwards by the people item 2 lists, has easier conditions | ITAA 1997 compilation 269, 31 Dec 2026 |
+| Fees, first column | The court can require a surety guarantee on a grant of administration | APA s 57(1); Probate Rules r 7.01. The scope is the fees page's own | APA version 130; Probate Rules version 002, 31 Dec 2026 |
+| Fees, second column | The court's fees and ordinarily the costs of administering the estate come out of it. A lawyer's charge for the ordinary work of obtaining the grant does so only up to the scale, unless the beneficiaries who would bear the rest agree in writing | Probate Rules r 9.01 and the Appendix, with r 9.03 on expenses and special or unusual work; Trustee Act s 36(2); APA s 39A(2). The settled wording, kept word for word from the live page's answer on cost | Probate Rules version 002; Trustee Act version 127; APA version 130, 31 Dec 2026 |
+| Fees, third column, and the fifth question | What the Supreme Court charges to file, by the gross value of the estate's assets in Victoria | Fees Regulations Sch 1 item 4.2, and the amounts in playbooks/fees.json under charges, which the site dates 1 July 2026. Both sentences are kept word for word. The Court's own fee page refuses automated reading from here, so the dollar amounts rest on that record and on the fee units in the Regulations | Fees Regulations version 003, 31 Dec 2026 |
+| Fees, third column | The total includes the fee for publishing the notice | Fees Regulations Sch 1 item 4.1(a), the fee for a notice of intention to apply. That the firm's fee includes it is the fees page's own term | Fees Regulations version 003, 31 Dec 2026 |
+| What else this touches | Where a company's only director was also its only shareholder, the executor or administrator can appoint a new director | Corporations Act s 201F(2)(a), the personal representative appointed to administer the estate may appoint a director, and (4), including themselves | Corporations Act compilation 151, 31 Dec 2026 |
+| What else this touches | A property settlement case already before the court when one of a separated couple died can be continued by or against the estate | FLA s 79(8)(a), and s 90SM(8)(a) for a de facto couple. "Already before the court" is the condition: the sections speak of a party who dies before the proceedings are completed | FLA compilation 101, 31 Dec 2026 |
+| First question | For a jointly owned home, the surviving owner applies to the Registrar of Titles with proof of the death | TLA s 50. That joint property passes to the survivor and a share as tenants in common does not is general law, see the last list | TLA version 184, 31 Dec 2026 |
+| Second question | Until administration is granted, the estate of a person who died without a will is treated as held by State Trustees | APA s 19 | APA version 130, 31 Dec 2026 |
+| Second question | Without a will the estate passes under the intestacy rules | APA Part IA | APA version 130, 31 Dec 2026 |
+| Third question | An executor can renounce, and their rights then end as if they had never been appointed | APA s 16(1)(c). Kept word for word | APA version 130, 31 Dec 2026 |
+| Third question | An executor may employ a lawyer or another agent to do the work of administering the estate | Trustee Act s 28(1), trustees or personal representatives may, instead of acting personally, employ and pay an agent, whether a legal practitioner or another person, in the administration of the estate | Trustee Act version 127, 31 Dec 2026 |
+| Fourth question | An executor can apply without a lawyer | Probate Rules rr 2.03(2)(d)(i) and 2.04(2)(a), the applicant gives the notice and makes the affidavit. Kept word for word | Probate Rules version 002, 31 Dec 2026 |
 
-- Administration and Probate Act 1958 (Vic), version 130, amendments as at 22 October 2025: ss 12, 39A, 49, 57, 58,
-  90, 90A, 91, 97, 99 and 99A.
-- Supreme Court (Administration and Probate) Rules 2023 (Vic), version 002, as at 11 November 2024: rr 1.11, 2.02,
-  2.02.1, 2.03, 2.04, 4.04, 7.01, 8.01 to 8.08, 9.01 and 9.03 and the Appendix.
-- Supreme Court (Fees) Regulations 2018 (Vic), version 003, as at 18 November 2024: Sch 1 items 4.1(a), the fee for
-  posting a notice of intention to apply for a grant, and 4.2(a), nil filing fee under $250,000 gross.
-- Trustee Act 1958 (Vic), version 127, as at 1 September 2023: s 36(2).
+## Left out, and why
 
-| Where | Change | Authority |
-|---|---|---|
-| Description, og, JSON-LD | Probate lawyers in Box Hill for executors and families, and the fixed fee confirmed in writing | Fee list approved 9 Nov 2026 |
-| Lead | "in deceased estates" added | No law changed. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
-| Hero meta | Linked price, /fees#fee-probate-application | Fee list |
-| In brief 3 | "until a year has passed since the death" | APA s 49 |
-| Block 3 | Reordered so it opens with what we do; "and we prepare that evidence" added | Rules r 4.04(2)(b)(vii), (ix), (x) |
-| Time limits 2 | Sentences joined; a call prompt linking the will disputes page added | APA ss 99(1) to (4), 99A(3)(a) |
-| Process 1 to 3 | Recast as full sentences, substance unchanged | Rules rr 2.03(1), 1.11(1), 2.04(2)(d), 2.02.1; APA s 12(2)(a), (b) |
-| Fee note | What the fixed fee covers, being preparing and filing, publishing the notice, routine requisitions and the grant; the fee for publishing the notice included, because ACL s 48(7)(a) counts a known charge payable to the firm in the single price; filing fee separate; administration assumes no surety guarantee; how our fee will be met confirmed in writing | Fees Regulations Sch 1 items 4.1(a), 4.2; APA s 57(1); Rules r 7.01. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
-| FAQ 3 | How the fixed fee is settled, then the full rule 9.01 wording | Rules rr 9.01, 9.03, Appendix; Trustee Act s 36(2); APA s 39A(2) |
-| Sources | APA s 57; Rules rr 7.01, 9.01, 9.03 and the Appendix; Fees Regulations item 4.1 | As above |
-| Call to action | "we will tell you plainly whether and how we can help and what it is likely to cost", the settled wording, replacing a promise to say on the call whether a grant is needed | Rule 36 check B5 in the audit |
-| Schema offers | Probate application 1980 | Fee list |
+- The threshold in section 31A and the statutory legacy of a surviving partner, because both are indexed each year.
+- The dollar amounts on the scale in the Appendix to the Probate Rules, because the settled wording on what an estate can pay does without them.
+- Section 99A(1), (3)(b) and (4), which protect payments for the maintenance of dependants and set the three month rule for a notice of an intended claim. The page states the ordinary rule and says generally.
+- The rule in section 70C(1) that a person shares on intestacy only if they survive by at least 30 days. The page sends that reader to the guide on dying without a will.
+- Wills that were not properly signed, or were signed over a video link. The page says only that we tell the client first what the court will need.
+- An executor's commission, because its conditions are long and belong in advice on the particular will.
+- How long the Probate Office takes. The Court's pages could not all be read from here, so no processing time is given.
+- What final distribution means, what counts as dealing with an estate so that renouncing is no longer simple, and when an executor is personally liable, beyond the plain statements above, because they rest on judgments, which cannot be read from here.
+- The other capital gains tax rules for a home: homes bought before 20 September 1985, a home a surviving partner stays in, the partial exemption and foreign residents.
+- That State Trustees can also ask the court to call on an executor, section 15, as a detail no reader of this page needs.
 
-Not changed: the urgent strip, whose APA s 99 was re-read today, and FAQs 1, 2, 4 and 5, which rest on provisions
-not re-read today, APA s 16 and Part IA among them, and were left word for word as verified on 28 Sep 2026.
+## Statements of practice or general law, not statute
 
-## Versions read on 28 September 2026
+- A straightforward estate commonly takes nine to 12 months. The sentence is the site's settled one, word for word from the FAQ page, and rests on the range State Trustees publishes. It is not a rule and not a promise.
+- There is usually no pressing deadline to apply. No provision read fixes a day by which an executor must apply. The page goes straight on to section 15 and, further up, to rule 6.02.
+- Property held as joint tenants passes to the survivor, and a share held as tenants in common does not. General law.
+- A sale of land generally needs a grant. Section 49 of the Transfer of Land Act 1958 (Vic) and conveyancing practice.
+- The grant without a will usually goes to the closest next of kin. Practice: rule 4.04(2)(b)(viii) and (ix) make the applicant show their right and name anyone with priority, without setting an order.
+- Renouncing is generally straightforward only until the executor starts dealing with the estate. General law.
+- An executor who distributes too early, or before the debts are paid, can be personally liable. General law, stated the same way on the FAQ page and in the guides for executors.
+- What beneficiaries most want to know, what an executor can do without us, and that asking for a consent may itself prompt a claim, are the firm's judgement. So is the advice in the example. The example is invented, the people have roles and no names, and it promises no result.
+- What we do, how the work is charged, that the principal reads every court document before it leaves the firm, and that money in trust stays the client's until the work is done and billed, are the firm's settled statements. The scope of each fixed fee is the fees page's own.
 
-- Administration and Probate Act 1958 (Vic), version 130, incorporating amendments as at
-  22 October 2025, the version in force (file 58-6191a130.docx). Read: ss 3 (Court), 5, 6, 7 to 16,
-  24A to 35, 36 to 39A, 48, 49, 65 to 65E, Part IV ss 90, 90A, 91, 97, 98, 99, 99A.
-  Section 33 is repealed, by No. 80/2014 s 17, so nothing on the page relies on it; the statutory
-  notice to claimants the page mentions is Trustee Act 1958 s 33.
-- Supreme Court (Administration and Probate) Rules 2023 (Vic), version 002, as at 11 November 2024,
-  in force (23-125sr002.docx). Read: rules 1.04, 1.05, 1.08 to 1.11, Order 2 (2.01 to 2.09),
-  Order 3 (3.01 to 3.03), Order 4 (4.01 to 4.04), Order 6 (6.01 to 6.05).
-- Supreme Court (Fees) Regulations 2018 (Vic), version 003, as at 18 November 2024, in force
-  (18-135sr003.docx). Read: Schedule 1, Part 4, items 4.1 to 4.3.
-- Trustee Act 1958 (Vic), version 127, as at 1 September 2023, in force (58-6401a127.docx).
-  Read: s 3 definitions of personal representative and trustee, ss 33 to 36.
+## For whoever puts the page together
 
-## Statements on the page
+- The two passages that give the court's filing fee are unchanged, word for word, but one now stands in the third fee column, under a new heading, and the other in an answer whose later sentences are new. scripts/fees.py records each sentence that quotes a figure with its paragraph and its heading, so it will report both until they are read and python3 scripts/fees.py snapshot is run. There is no new dollar amount on the page.
+- The settled wording on rule 9.01 has moved from the answer on cost to the second fee column, unchanged.
+- Keys of the old shape that are gone because the new shape replaces them: meta, brief.say, sections, fee.t, fee.rows, rail_quiet and the eyebrows. Every statement of law they held is on the new page, apart from those listed above as left out.
+- process is used, because the law itself sets the stages of a grant.
 
-| Where | Statement | Authority |
-|---|---|---|
-| Urgent strip | A family provision claim must generally be made within six months of the grant | APA s 99(1); "generally" because s 99(2) allows an extension |
-| Urgent strip | A late claim needs the court's permission, which can only be sought before final distribution | APA s 99(2), (3) |
-| In brief 1 | Probate is the Supreme Court's confirmation that a will is valid and the executor may act | APA ss 3 (Court means the Supreme Court of Victoria), 6; hub wording kept |
-| In brief 1 | Without a will, or without an executor able to act, the grant is letters of administration | APA s 5(1) definition of administration, including with the will annexed; ss 16(1), 25; Rules Orders 3 and 4 |
-| In brief 2 | Land in the deceased's sole name vests in the executor or administrator on the grant | APA s 13(1), which vests it as from the death |
-| In brief 2 | A sale of it generally cannot be completed without a grant | Generalised practice, consistent with faq.html; the Transfer of Land Act 1958 was not read |
-| In brief 3 | An executor is not bound to distribute the estate until a year has passed since the death (reworded 9 Nov 2026) | APA s 49, re-read 9 Nov 2026 |
-| In brief 3 | Debts and the costs of administration come ahead of the beneficiaries | APA ss 37, 39A(2) |
-| Who we act for | People interstate or overseas, where the deceased left property in Victoria | APA s 6 |
-| Block 1 | The law lets a bank or other holder release a smaller amount without a grant, if it chooses to | APA s 31A(1), "may"; the threshold is indexed under s 31B, so no figure is stated |
-| Block 2 | Notice of intention, affidavit, inventory | Rules 2.03, 2.04(2)(d)(iii), the inventory being required so far as the Registrar requires |
-| Block 3 | Without a will the applicant must set out their right to administer, the surviving relatives and their search for a will | Rule 4.04(2)(b)(vii), (ix), (x) |
-| Block 3 | Letters of administration with the will annexed where no executor can act | APA s 25; Rules Order 3 |
-| Block 4 | The statutory notice inviting claims | Trustee Act s 33(1), (3) |
-| Block 4 | An estate that cannot pay its debts in full follows the bankruptcy rules | APA s 39(1) to (3) |
-| Time limits 1 | Six weeks after the death, anyone interested in the estate can ask the court to call on an executor who has neither applied nor renounced | APA s 15, which also names creditors and State Trustees; the page does not say only |
-| Time limits 1 | An application first made over three years after the death must explain the delay | Rule 6.02 |
-| Time limits 1 | There is usually no pressing deadline to apply | Generalised: no provision read today fixes a date by which an executor must apply; softened with "usually" |
-| Time limits 2 | Family provision claim within six months; extension only on an application made before final distribution; an extension cannot disturb anything distributed before it was sought | APA s 99(1) to (4) |
-| Time limits 2 | An executor who distributes properly after six months, with no notice of a claim, is generally protected | APA s 99A(3)(a); stated as a sufficient condition, not as the only protection |
-| Process 1 | Notice at least 14 days before the application; the Court's online system accepts the application from the 15th day after the notice; only the Court or the Registrar can shorten that time | Rules 2.03(1), 3.02.1(1), 4.03(1), 1.11(1); the Court's online probate help page for the 15th day |
-| Process 2 | Affidavit exhibiting the will, a certified copy of the death certificate and, where the Registrar asks, an inventory | Rules 2.04(2)(d), (3), 4.04(2)(d), (3) |
-| Process 3 | The Registrar makes the grant when satisfied; a doubtful application, or one met by a caveat, goes to the court | APA s 12(1), (2) |
-| Fee note and FAQ 3 | What each fixed fee covers and assumes, the fee for publishing the notice included in each under ACL s 48(7)(a), and for administration no surety guarantee required (9 Nov 2026) | Notice fee Supreme Court (Fees) Regulations 2018 Sch 1 item 4.1(a); surety APA s 57(1) and Rules r 7.01. The amounts were taken out of this register in December 2026, when Spencer decided that the site gives none of the firm's own prices. |
-| FAQ 3 | The court's filing fee depends on the gross value of the estate's assets in Victoria: nil where that is less than $250,000, then $544, $1,088 and $2,538.70 for the next three bands | Fees Regulations Sch 1 item 4.2(a) to (h), and the Court's Probate Office fee list effective 1 July 2026, read 23 Nov 2026. The worked total went with the prices in December 2026. The amounts come from `charges` in playbooks/fees.json and move with it |
-| FAQ 3 | The court's fees come out of the estate, and so ordinarily do the legal costs of administering it after the grant (9 Nov 2026, replacing "Before any work begins, we confirm in writing how these costs will be paid", which had itself replaced "These costs are ordinarily paid from the estate" on 28 Sep 2026) | Trustee Act s 36(2) with s 3, trustee including a personal representative; APA s 39A(2); "ordinarily" kept. The wording is the rule 9.01 wording verified by three independent checks in playbooks/audit-2026-11-09/legal-corrections.md |
-| FAQ 3 | A lawyer's charge for the ordinary work of obtaining the grant is different: the Supreme Court's rules set a scale for how much of it can be paid from the estate, and any amount above that scale falls to the executor unless the beneficiaries whose shares would bear it agree in writing to the estate paying it | Rules r 9.01 and the Appendix, with r 9.03 allowing fees, charges and expenses and special or unusual work on top; the consequence is the general law position recorded in the audit's rule 9.01 analysis, used in the audit's verified words. The page never says the grant fee is paid from the estate |
-| FAQ 1 | Joint tenancy property passes to the survivor; a share held as tenants in common forms part of the estate | General law of survivorship, not statute; consistent with the probate article and checklist |
-| FAQ 2 | Letters of administration usually go to the closest next of kin; the estate passes under the intestacy rules | APA Part IA for the intestacy rules; "usually" is practice, since the Rules require the applicant to show their right and name anyone with priority, rule 4.04(2)(b)(viii), (ix), without setting an order |
-| FAQ 4 | An executor can renounce, and their rights then end as if never appointed | APA s 16(1)(c) |
-| FAQ 4 | Renouncing is generally straightforward only until you start dealing with the estate | General law of intermeddling, not statute; consistent with the checklist and the executor duties article |
-| FAQ 5 | The court's rules allow an executor to apply without a lawyer | Rules 2.03(2)(d)(i), 2.04(2)(a) |
+## Wrong or incomplete elsewhere on the site
 
-## What to bring to the first call
-
-The will or a copy of it, the death certificate if it has arrived, any letters from banks or super
-funds, and questions. These are documents an executor or next of kin plainly holds. No legal
-requirement to hold or bring anything is stated. "Keep the original will safe, exactly as you found
-it" is practical guidance matching the executor checklist; rule 2.04(2)(d)(i) is why the original
-matters.
-
-## Generalised or not verified
-
-- Court procedure is described only as the Rules set it out. Court sites were not read, and no
-  processing time is stated.
-- Joint tenancy, tenants in common and renunciation after intermeddling are general law, stated with
-  "generally" and consistent with the site's articles.
-- The sale of land needing a grant is stated as "generally", from practice and faq.html; the
-  Transfer of Land Act 1958 was not read.
-- Section 99A(1), (2), (3)(b) and (4), which protect maintenance distributions, distributions made
-  after written consent, and distributions after a notice of intended claim lapses at three months,
-  are left out for length. The page states only the no notice limb, as a sufficient condition.
-- From 23 Nov 2026 the page states the Court's filing fee for the first four bands, each dated since 1 July 2026 and drawn from `charges` in playbooks/fees.json, which the fee check reads. The $250,000 band is confirmed in item 4.2(a).
-
-## Wrong in law elsewhere, for Spencer
-
-- wills-and-estates.html urgent strip: "an estate can be distributed once that period passes"
-  leaves out that the executor's protection depends on having no notice of a claim, s 99A(3), and
-  that a late claim cannot undo an earlier distribution, s 99(4). Today's audit, item 13, has the
-  corrected text.
-- wills-and-estates.html In brief: "witnessed by two adults" states an age requirement the Wills Act
-  does not impose. This is today's audit item 8; I did not re-read the Wills Act.
-- fees.html: "nil for an estate worth less than $250,000". Item 4.2(a) turns on the gross value of
-  the estate, so an estate with gross assets over $250,000 pays a fee even if its net worth is less.
-  "whose gross value is less than $250,000" is accurate.
-- faq.html, probate cost answer: "a smaller charge for publishing the notice" is not smaller for an
-  estate under $250,000 gross, where the filing fee is nil and the notice fee under item 4.1(a) still
-  applies. A minor imprecision.
-
-## The In brief line, 23 November 2026
-
-From 23 November 2026 the page builder ends the In brief block with one line: Published by Spencer Alexander,
-Principal, the day the page was updated, and the legislation behind the block's statements. The names are in `sources`
-under `brief` in the content file. They were taken from the rows of this register on 23 November 2026, statement by
-statement, and each is in the page's own Sources line. No provision was read again for this purpose and no statement
-of law on the page changed. Bullet 1 rests on the Administration and Probate Act 1958 (Vic) and the Supreme Court
-(Administration and Probate) Rules 2023 (Vic). Bullet 2 rests on the Administration and Probate Act 1958 (Vic). Bullet
-3 rests on the Administration and Probate Act 1958 (Vic). Part of what the block says rests on general law or
-practice, as the rows for those statements record, so the line names legislation only, as the page's Sources line
-does.
-
-## Names added on 23 November 2026
-
-The urgent strip now opens with the name of its Act, the Administration and Probate Act 1958 (Vic), which the rows
-above already give as its authority. The statement itself is unchanged.
-
-From 23 November 2026 the fee note opens, and each answer that quotes one of the firm's fees ends, with one sentence
-the page builder writes: whose fees they are, where, in Australian dollars, the day, who published them and where. It
-is a statement about the firm's own fees and not a statement of law.
-
-## The sentences in large type, 25 December 2026
-
-The sentence that lists what the firm does and where now opens the Published by line at the foot of In brief, in its shortest form, and the large type above the list says: An executor is personally responsible for getting it right:
-securing the assets, paying the debts, then distributing what remains. The order matters, because debts and the costs
-of administration come ahead of the beneficiaries. It rests on the rows above for the order in which debts and the
-costs of administration are met, sections 37 and 39A(2) of the Administration and Probate Act 1958 (Vic), and on the
-general law of an executor's duties. No provision was read again for it.
-
-The page closes with its own sentence: Tell us about the estate, and we will say how we can help and what the work is
-likely to cost. It replaces the closing words any row above records, and like them it promises no advice on first
-contact.
+- insight-executor-duties.html, step 6: "The statutory protection is generally available only for distributions made after the six months without notice of a claim". Section 99A(1), (2) and (3)(b) also protect some earlier payments, some made with written consent and some made after a notice of an intended claim has lapsed. An imprecision.
+- insight-dying-without-a-will.html does not say that a person shares on intestacy only if they survive the deceased by at least 30 days, section 70C(1). An omission.
+- The live service-probate page says that an executor who distributes after six months with no notice of a claim "is generally protected" without saying against what. Section 99A(3) is about distributions and family provision claims, so the new page says so.
