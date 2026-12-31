@@ -104,10 +104,10 @@ the front page, because its picture may stand there too.
 
 ## The footage of the film
 
-The film at the top of the front page is made of nine real clips from Coverr, used under the licence at https://coverr.co/license
+The film at the top of the front page is made of eighteen real clips from Coverr, used under the licence at https://coverr.co/license
 as it stood on 31 December 2026. It gives the right to copy, change and use a clip for nothing, in commercial work, with no credit
-and no permission. Each clip's own record was read that night, and none of the nine is one of Coverr's paid clips or one it marks as
-made by AI. Many of the clips it has published since 2023 are made by AI, so a new one is never used until its record has been read.
+and no permission. Each clip's own record was read before it was used, and none of them is one of Coverr's paid clips or one it marks
+as made by AI. Many of the clips it has published since 2023 are made by AI, so a new one is never used until its record has been read.
 
 | Clip | Published | Its page | In the film |
 |---|---|---|---|
@@ -120,12 +120,32 @@ made by AI. Many of the clips it has published since 2023 are made by AI, so a n
 | Taking photos of a house under construction | 28 January 2021 | https://coverr.co/videos/taking-photos-of-a-house-under-construction-7xw4achadb | The home you made |
 | Old man walking out onto his balcony | 21 April 2021 | https://coverr.co/videos/old-man-walking-out-onto-his-balcony-8pj0gwbsub | The home you made |
 | Kids playing at Salote Lake in Vilnius | 7 July 2020 | https://coverr.co/videos/kids-playing-at-salote-lake-in-vilnius-97aehsvuk4 | The family you raised |
+| Blurred car lights | 25 April 2016 | https://coverr.co/videos/blurred-car-lights-f9c1kbdrwo | The way we work is new |
+| Coding sequences | 15 August 2016 | https://coverr.co/videos/coding-sequences-ewazwxuxd7 | Fast where it helps |
+| Escalator going up | 23 May 2016 | https://coverr.co/videos/escalator-going-up-pc34ecpuuv | Fast where it helps |
+| Timelapse of circular highways | 25 April 2020 | https://coverr.co/videos/timelapse-of-circular-highways-1thyt9rotw | Fast where it helps |
+| Browsing on laptop | 7 November 2016 | https://coverr.co/videos/browsing-on-laptop-55wccangus | Fast where it helps |
+| Steel construction | 8 March 2022 | https://coverr.co/videos/steel-construction-3rsftiewl4 | Fast where it helps |
+| A finger moving over piano keys | 13 September 2021 | https://coverr.co/videos/a-finger-moving-over-piano-keys-eqqp2yyhtp | Careful where it counts |
+| Woman writing in her notebook | 17 November 2020 | https://coverr.co/videos/woman-writing-in-her-notebook-49fmekjv7f | You tell us what happened |
+| A loving couple holding hands | 11 February 2022 | https://coverr.co/videos/a-loving-couple-holding-hands-dlwq5e1ysf | We find what matters |
 
-**What was changed in them.** They were cropped and given the colours of the night by `scripts/make-film.py`. The bonfire, the welding
-and the turning pages run at half their pace, so that nothing flashes, and the bonfire is a little softer than it was filmed. The
-people beside the lake were darkened into silhouettes, and the woman at the house and the man at his window are seen from behind,
-so nobody in the film can be known by their face. None of it was filmed in Melbourne, which the privacy page says, and the city that
-follows it is the photograph at the top of the front page. Nothing was added to any clip.
+Two things in the film are the firm's own to use and did not come from Coverr. The dome beneath The law is old is the photograph
+called `dome` in the table below, in its full size, and only a photograph under CC0 or a plain CC BY licence is ever put in the film.
+The principal is a third of a second of the firm's own film of him, `assets/video/spencer-alexander-intro-1080.mp4`, which is kept off
+the site, cut out by `scripts/cut-principal.py`.
+
+**What was changed in them.** The clips were cropped and given the colours of the night by `scripts/make-film.py`. The bonfire, the welding
+and the turning pages run at half their pace, so that nothing flashes, and the bonfire is a little softer than it was filmed. The lights of
+the road, the steel, the letter and the two hands run a little slower than they were filmed, and the piano at about a third of its pace,
+with the frames in between found from how far everything had moved. The code, the escalator and the roads run faster. The people beside the
+lake were darkened into silhouettes, the woman at the house and the man at his window are seen from behind, and everyone else is a pair of
+hands, so nobody but the principal can be known by their face. None of the clips was filmed in Melbourne, which the privacy page says, and
+the city that follows them is the photograph at the top of the front page. Nothing was added to any of them. The woman's notebook held
+lines of a published poem, whose rights are not the footage's to give, so each word was turned the other way up in its own place and the
+page cannot be read. Look for writing at the full size of a new clip before it is used. The principal keeps his own face, colour and
+movement. The room he stood in and the title beside him gave way to a plain wall in the firm's wine, the green cast of that room was taken
+out of his clothes, and his moment is slowed until it lasts for five seconds.
 
 ## Where each came from
 

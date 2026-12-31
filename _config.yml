@@ -15,6 +15,7 @@ exclude:
 - scripts/indexnow.py
 - scripts/make-webp.py
 - scripts/make-film.py
+- scripts/cut-principal.py
 - scripts/build-service-page.py
 - scripts/add-article.py
 - scripts/parts.py

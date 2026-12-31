@@ -1,24 +1,29 @@
-/* Spencer Alexander Lawyers: the film at the top of the front page. It tells one story, which is the client's and not the firm's. The
-   lights of the city go down and a match is struck. Sparks fly, and the screen divides into the page's own three columns: the business
-   you built, the home you made, the family you raised. Then one word fills it, ours, and a single gold letter makes it yours. The view
-   passes through the letter o and out over Melbourne, where the lights come on again beneath the firm's name.
-   The footage is real, in the page's own wine and gold, and is one small silent file. The words, the lines and the plain wine are drawn
-   by the page itself, so they are sharp on every screen and exactly the page's colour. The film begins and ends on the city and the
-   headline. The two buttons and the number never leave the screen, and one press stops it or starts it again.
-   It never holds up the page. It is fetched only once everything else has arrived, and wherever it cannot play well the city stays. */
+/* Spencer Alexander Lawyers: the film at the top of the front page, a little over a minute long. The page opens by itself, in its styles
+   alone: gold lines run in from every side to the firm's name. This script takes over as the name rises to the head of the page. A match
+   is struck, and the screen divides into the page's own three columns: the business you built, the home you made, the family you raised.
+   The law is old, and the way we work is new, fast where it helps and careful where it counts. The principal stands behind it. You tell us
+   what happened, and we find what matters. Then the smallest print of all comes up to fill the screen, every page is read, every word is
+   weighed, and one word is left. A single gold line comes down into it, and the word becomes a world. The view passes through its letter o
+   and out over Melbourne, where the lights come on and the same gold lines lead back to the firm's name.
+   The footage is real, in the page's own wine and gold, and is one silent file. The words, the lines and the plain wine are drawn by the
+   page itself, so they are sharp on every screen and exactly the page's colour. The two buttons and the number never leave the screen.
+   The film begins again by itself. It never holds up the page, and wherever it cannot play well the city and the headline stand instead. */
 (function () {
   "use strict";
   var hero = document.querySelector(".hero"), root = document.documentElement, asks = window.matchMedia.bind(window);
-  if (!hero || !hero.animate || !("IntersectionObserver" in window) || !window.CSS || !CSS.supports("width", "1cqw")) return;
+  if (!hero || !hero.animate || !hero.getAnimations || !("IntersectionObserver" in window) || !window.CSS || !CSS.supports("width", "hypot(1cqw, 1px)")) return;
   var low = asks("(max-height: 30em) and (orientation: landscape)"), upright = asks("(max-aspect-ratio: 1/1)");
   if (low.matches || asks("(forced-colors: active)").matches) return;
 
-  var LONG = 22.2, REST = 9;                   // seconds the film lasts, and seconds the headline then has to itself before the film comes round again
-  var ROLL = 1.1, CUT = 15.05;                 // when the footage begins, in the dark, and when the last of it has been covered
+  var LONG = 64.7, REST = 8.5;                 // seconds the film lasts, and seconds the headline then has to itself before the film comes round again
+  var ROLL = 1.1, CUT = 41.55;                 // when the footage begins, in the dark, and when the last of it has been covered
   var SCENES = [[4.05, 6.5], [7.85, 9.8], [11.95, 14.15]];      // when each practice area has its name on the screen
-  var THROUGH = [17.5, 18.8];                  // when the view passes through the letter
+  var LEFT = 50.5, THROUGH = [58.2, 59.5], CLOSE = 59.1;        // when one word is left, when the view passes through its letter, and when the lines set out for the firm's name
+  var JOIN = .45, TURN = 3.3, WAIT = 2.5;      // the second of the film that meets the opening, the second of the opening at which the name leaves, and how long the name will wait for the footage
   var OUT = "cubic-bezier(.16, .84, .24, 1)", SWING = "cubic-bezier(.7, 0, .2, 1)";
-  var pic = hero.querySelector(".hero__pic"), stage, video, stop, word, tracks = [], tall, wide, lit = -1, frame = 0, timer = 0;
+  var list = function (nodes) { return Array.prototype.slice.call(nodes); };
+  var pic = hero.querySelector(".hero__pic"), lead = hero.querySelector(".film--lead"), logo = list(document.querySelectorAll(".site-header .sa-logo > *")), words = list(hero.querySelectorAll(".hero__words > *"));
+  var stage, video, stop, word, tracks = [], parts = [], mine = null, tall, wide, lit = -1, frame = 0, timer = 0;
   var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, spent = 0, last = 0, drawn = 0, waiting = 0, mended = 0, moved = 0, at = 0;
 
   /* 1. THE STAGE ----------------------------------------------------------- */
@@ -28,34 +33,46 @@
     return e;
   };
   // A track is one element and what it looks like at each second. It keeps that look until the next. Every track is as long as the film
+  var keep = function (a) { a.pause(); (mine || tracks).push(a); };
   var track = function (el, keys) {
-    var all = keys.slice(), last = keys[keys.length - 1];
+    var all = keys.slice(), end = keys[keys.length - 1];
     if (keys[0][0] > 0) all.unshift([0, keys[0][1]]);
-    if (last[0] < LONG) all.push([LONG, last[1]]);
-    var a = el.animate(all.map(function (k) {
+    if (end[0] < LONG) all.push([LONG, end[1]]);
+    keep(el.animate(all.map(function (k) {
       var f = { offset: k[0] / LONG, easing: k[2] || "linear" };
       for (var p in k[1]) f[p] = k[1][p];
       return f;
-    }), { duration: LONG * 1000, fill: "both" });
-    a.pause(); tracks.push(a);
+    }), { duration: LONG * 1000, fill: "both" }));
   };
-  // The stage is divided in three along its longer side. A move is a share of the thing that moves, so it is right in every window
-  var along = function (n) { n = (n * 100).toFixed(2) + "%"; return { transform: tall ? "translate3d(0," + n + ",0)" : "translate3d(" + n + ",0,0)" }; };
-  var across = function (n) { n = n * 101 + "%"; return { transform: tall ? "translate3d(" + n + ",0,0)" : "translate3d(0," + n + ",0)" }; };
-  var drawnTo = function (n, s) { var f = along(n); f.transform += tall ? " scale(" + s + ",1)" : " scale(1," + s + ")"; return f; };
-  var gone = { opacity: 0 }, there = { opacity: 1 };
+  // The stage is divided along its longer side, in thirds or in halves. A move is a share of the thing that moves, so it is right in every window
+  var move = function (along, across, s) {
+    var x = (along * 100).toFixed(2) + "%", y = ((across || 0) * 101).toFixed(2) + "%";
+    return { transform: "translate3d(" + (tall ? y + "," + x : x + "," + y) + ",0)" + (s === undefined ? "" : tall ? " scale(" + s + ",1)" : " scale(1," + s + ")") };
+  };
+  var gone = { opacity: 0 }, there = { opacity: 1 }, still = { transform: "none" };
   var two = function (f) { f("a", -1); f("b", 1); };
-
-  var say = function (name, pieces, from, to) {
-    var line = make("p", "film__line film__line--" + name, stage);
-    pieces.forEach(function (text, i) {
-      var t = from + i * .16;
-      track(make("b", "", make("span", "", line), text), [[t, { transform: "translateY(115%)", opacity: 1 }, OUT], [t + .85, { transform: "none", opacity: 1 }], [to, { transform: "none", opacity: 1 }, "ease-in"], [to + .3, { transform: "none", opacity: 0 }]]);
-    });
+  var on = function (el, from, to) { track(el, [[from, gone], [from, there], [to, there], [to, gone]]); };
+  // A line of words rises out of nothing, stands, and fades
+  var rise = function (el, from, to, how) { track(el, [[from, { transform: "translateY(115%)", opacity: 1 }, OUT], [from + .85, { transform: "none", opacity: 1 }], [to, { transform: "none", opacity: 1 }, "ease-in"], [to + (how || .3), { transform: "none", opacity: 0 }]]); };
+  var line = function (name, pieces, parent) {
+    var p = make("p", "film__line film__line--" + name, parent);
+    return pieces.map(function (text) { return make("b", "", make("span", "", p), text); });
   };
+  // Whatever belongs to one passage only stands on the stage for that passage, and is taken away after it
+  var during = function (from, to, build) { parts.push({ from: from, to: to, build: build }); };
+  var say = function (name, pieces, from, to) {
+    during(from - .6, to + .5, function (place) { line(name, pieces, place).forEach(function (b, i) { rise(b, from + i * .16, to); }); });
+  };
+
+  // Three pages of the kind the firm works on, one from each practice area. They pass behind the words, and were made up for the film
+  var PAGES = [
+    "The Seller sells and the Buyer buys the Business, free from every encumbrance, on the Completion Date. The Price is adjusted at Completion for the Stock, for prepaid rent and for the accrued leave of each Transferring Employee. Each Seller Warranty is true on the date of this Agreement and will be true at Completion. The Seller must carry on the Business in its ordinary course until then, and must not, without the Buyer’s written consent, dispose of an Asset or vary the Lease. If a Condition Precedent is not satisfied or waived by the Sunset Date, either party may end this Agreement by notice. For two years after Completion the Seller must not carry on a business that competes with the Business within the Restraint Area. ",
+    "This is my last will. I revoke every will I have made before it. I appoint my husband as my executor and trustee and, if he does not survive me by thirty days, I appoint my sister in his place. I give my whole estate to my trustee, to pay my debts, my funeral expenses and the costs of administering my estate, and to hold what remains for my children in equal shares. If a child of mine dies before me and leaves children who survive me, those children take, in equal shares, the share their parent would have taken. My trustee may apply income and capital for the maintenance, education and advancement of a beneficiary who is under twenty five. ",
+    "By consent, the Court orders that the parents have joint decision making responsibility for the major long term issues of the children. The children live with their parents in alternate weeks, and change homes at the end of school each Friday. Each parent must keep the other informed of an address, a telephone number and an email address, and must tell the other as soon as practicable of any illness or injury that needs treatment. The parents share the long summer holidays equally. Neither parent may take a child outside Australia without the written consent of the other or an order of the Court. Each party has leave to apply on seven days’ notice. "
+  ];
 
   var build = function () {
-    tall = upright.matches; wide = window.innerWidth;
+    tall = upright.matches; wide = window.innerWidth; parts = [];
     stage = make("div", "film"); stage.setAttribute("aria-hidden", "true");
     video = video || (function () {
       var v = make("video", "film__shot");
@@ -63,105 +80,183 @@
       ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(function (n) { v.setAttribute(n, ""); });
       return v;
     }());
-    stage.appendChild(video);
     // The lights go down. On a computer the city's own windows go out, one by one, and elsewhere the whole picture sinks into the dark
-    track(make("i", "film__dim", stage), [[.1, gone], [.7, { opacity: .9 }], [17.5, { opacity: .9 }], [20.6, gone]]);
-    track(make("i", "film__dark", stage), [[.45, gone, "ease-in"], [1.05, there], [17.3, there], [17.3, gone]]);
+    track(make("i", "film__dim", stage), [[.1, gone], [.7, { opacity: .9 }], [THROUGH[0], { opacity: .9 }], [THROUGH[0] + 3.2, gone]]);
+    track(make("i", "film__dark", stage), [[JOIN, gone, "ease-in"], [1.05, there], [THROUGH[0] - .2, there], [THROUGH[0] - .2, gone]]);
     stage.appendChild(video);
-    [video, make("i", "film__shade", stage)].forEach(function (e) { track(e, [[1.06, gone], [1.06, there], [CUT, there], [CUT, gone]]); });
-    track(make("i", "film__foot", stage), [[7.25, gone], [7.25, there], [9.95, there, "ease-out"], [10.45, gone]]);
-    track(make("i", "film__deep", stage), [[11, gone, "ease-in"], [11.5, there], [CUT, there], [CUT, gone]]);
-    track(make("i", "film__base", stage), tall ? [[1.06, gone], [1.06, there], [CUT, there], [CUT, gone]] : [[11, gone, "ease-in"], [11.4, there], [CUT, there], [CUT, gone]]);
+    [video, make("i", "film__shade", stage)].forEach(function (e) { on(e, 1.06, CUT); });
+    track(make("i", "film__foot", stage), [[7.25, gone], [7.25, there], [9.95, there, "ease-out"], [10.45, gone], [29, gone], [29, there], [34.7, there], [34.7, gone]]);
+    // A little depth behind the words that stand on a picture: in the clouds above the lake, in the night above the road and over the piano, and at the foot of the dome
+    track(make("i", "film__deep", stage), [[11, gone, "ease-in"], [11.5, there], [15.1, there], [15.1, gone], [18.9, gone], [19.4, there], [21.7, there], [22, gone], [24.4, gone], [25, there], [28.95, there], [28.95, gone]]);
+    track(make("i", "film__base", stage), (tall ? [[1.06, gone], [1.06, there]] : [[11, gone, "ease-in"], [11.4, there]]).concat(tall ? [[15.1, there], [15.1, gone]] : [[17.9, there], [18.5, gone]]));
 
-    // The doors of plain wine: one to each third of the stage, and two that meet in the middle. The outer two draw apart as he opens his curtains
+    // The doors of plain wine, one to each third of the stage, and two that meet in the middle
     two(function (side, way) {
-      track(make("i", "film__door film__door--" + side, stage), [[6.5, across(1), SWING], [7.15, across(0)], [9.95, across(0), SWING], [10.95, along(way * 1.01)]]);
+      var late = side === "a" ? 0 : .16;       // on an upright screen the principal has the upper two thirds, so two doors open on him
+      track(make("i", "film__door film__door--" + side, stage), [[6.5, move(0, 1), SWING], [7.15, move(0)], [9.95, move(0), SWING], [10.95, move(way * 1.01)], [20, move(way * 1.01)], [20, move(0, 1)], [28.3 + late, move(0, 1), SWING], [28.8 + late, move(0)]]
+        .concat(tall && side === "a" ? [[29.3, move(0), SWING], [29.95, move(0, -1)], [34.1, move(0, -1), SWING], [34.7, move(0)]] : [], [[34.72, move(0)], [34.72, move(0, 1)]]));
     });
-    track(make("i", "film__door film__door--m", stage), [[2.95, across(1), SWING], [3.5, across(0)], [7.25, across(0), SWING], [7.9, across(-1)]]);
+    track(make("i", "film__door film__door--m", stage), [[2.95, move(0, 1), SWING], [3.5, move(0)], [7.25, move(0), SWING], [7.9, move(0, -1)], [20, move(0, -1)], [20, move(0, 1)], [28.38, move(0, 1), SWING], [28.88, move(0)],
+      [29.3, move(0), SWING], [29.95, move(0, -1)], [34.1, move(0, -1), SWING], [34.7, move(0)], [34.72, move(0)], [34.72, move(0, 1)]]);
+    track(make("i", "film__door film__door--half-a", stage), [[14.35, move(-1.01), SWING], [15.02, move(0)], [15.2, move(0), SWING], [15.9, move(-1.01)], [34.72, move(-1.01)], [34.72, move(0)], [34.8, move(0), SWING], [35.45, move(0, -1)], [40.9, move(0, -1)], [40.9, move(.996, 1), SWING], [41.5, move(.996)], [CUT, move(.996)], [CUT, move(-1.01)]]);
+    track(make("i", "film__door film__door--half-b", stage), [[14.35, move(1.01), SWING], [15.02, move(0)], [15.2, move(0), SWING], [15.9, move(1.01)], [34.72, move(1.01)], [34.72, move(0)], [37.65, move(0), SWING], [38.45, move(-.996)], [CUT, move(-.996)], [CUT, move(1.01)]]);
+    // One level line is drawn across the road, and opens into a band. The quick pictures run above it and beneath it
+    track(make("i", "film__band", stage), [[21.7, { transform: "scaleY(0)" }, SWING], [22.2, still], [24.25, still, SWING], [24.7, { transform: "scaleY(0)" }]]);
     two(function (side, way) {
-      var half = make("i", "film__door film__door--half-" + side, stage);
-      track(half, [[14.35, along(way * 1.01), SWING], [15.02, along(0)]]); track(half, [[15.2, there], [15.2, gone]]);
+      var level = function (y, x) { return { transform: "translateY(" + y * way * -50 + "%) scaleX(" + x + ")" }; };
+      track(make("i", "film__level film__level--" + side, stage), [[21.2, level(1, 0), SWING], [21.7, level(1, 1), SWING], [22.2, level(0, 1)], [24.25, level(0, 1), SWING], [24.7, level(1, 1), SWING], [25.2, level(1, 0)]]);
     });
-    word = make("canvas", "film__word", stage); track(word, [[CUT, gone], [CUT, there], [THROUGH[1] + .03, there], [THROUGH[1] + .03, gone]]);
-    track(make("i", "film__ground", stage), [[1.06, gone], [1.06, there], [17.6, there], [18.7, gone]]);      // whatever moves above it, the foot of the stage melts into the page
-    // The two gold lines. They divide the sparks in three, widen to the edges with the curtains, and meet as the doors close
+    track(make("i", "film__plain", stage), [[CUT - .04, gone], [CUT - .04, there], [THROUGH[0] - .3, there], [THROUGH[0] - .3, gone]]);
+    // Behind the last of the words a light moves slowly across the wine, as a lamp does over a page that is being read
+    var lamp = function (t, on) { var p = (t - CUT) / (THROUGH[0] - CUT); return [t, { opacity: on, transform: "translate(" + (18 * p - 9).toFixed(1) + "%," + (5 - 10 * p).toFixed(1) + "%) scale(" + (1.05 + .2 * p).toFixed(3) + ")" }]; };
+    track(make("i", "film__glow", stage), [lamp(CUT, 0), lamp(42.4, 1), lamp(THROUGH[0] - .9, 1), lamp(THROUGH[0] - .35, 0)]);
+    var acts = make("div", "film__acts", stage);
+    track(make("i", "film__ground", stage), [[1.06, gone], [1.06, there], [THROUGH[0] + .1, there], [THROUGH[0] + 1.2, gone]]);      // whatever moves above it, the foot of the stage melts into the page
+    // The two gold lines. They divide the sparks in three, open the curtains and the dome, frame the principal, and pass over between the one who
+    // tells and the ones who listen. On a wide screen both begin beneath the head of the page, so that neither ever runs through a word there
     two(function (side, way) {
-      var line = make("i", "film__rule film__rule--" + side, stage), edge = way * 1.018, meet = way * -.5;
-      track(line, [[2.7, drawnTo(0, 0), SWING], [3.5, drawnTo(0, 1)], [9.95, drawnTo(0, 1), SWING], [10.95, drawnTo(edge, 1)], [14.35, drawnTo(edge, 1), SWING], [15.02, drawnTo(meet, 1)]]);
-      track(line, [[15.1, there, "ease-out"], [15.45, gone]]);
+      var edge = way * 1.018, meet = way * -.5, frames = tall && side === "a" ? edge : 0;
+      track(make("i", "film__rule film__rule--" + side, stage), [[2.7, move(0, 0, 0), SWING], [3.5, move(0, 0, 1)], [9.95, move(0, 0, 1), SWING], [10.95, move(edge, 0, 1)], [14.35, move(edge, 0, 1), SWING], [15.02, move(meet, 0, 1)], [15.2, move(meet, 0, 1), SWING], [15.9, move(edge, 0, 1)],
+        [28.35, move(edge, 0, 1), SWING], [29, move(frames, 0, 1)], [34.1, move(frames, 0, 1), SWING], [34.7, move(meet, 0, 1)]]
+        .concat(side === "a" ? [[37.65, move(meet, 0, 1), SWING], [38.45, move(edge, 0, 1)]] : [[37.65, move(meet, 0, 1)], [37.65, move(edge, 0, 1), SWING], [38.45, move(meet, 0, 1)], [40.9, move(meet, 0, 1), SWING], [41.5, move(meet, 0, 0)]]));
     });
+    stage.appendChild(acts);
 
+    during(0, LONG + 1, function () { words.forEach(function (e) { track(e, [[0, there, "ease-in"], [.4, gone], [CLOSE + 4.5, gone, "ease-out"], [CLOSE + 5.4, there]]); }); });
     say("one", ["The business", "you built."], 3.6, 6.35);
     say("two", ["The home", "you made."], 7.4, 9.65);
     say("three", ["The family", "you raised."], 11.4, 14.15);
-
-    // The firm's name, which then rises to its place at the head of the page
-    var name = make("p", "film__name", stage); make("span", "", name, "SPENCER"); name.appendChild(document.createTextNode(" ")); make("span", "", name, "ALEXANDER"); make("small", "", name, "LAWYERS");
-    var areas = make("p", "film__area", stage);
-    ["Commercial Law", "Wills and Estates", "Family Law"].forEach(function (text, i) {
-      var s = SCENES[i]; track(make("span", "", areas, text), [[s[0], gone, "ease-out"], [s[0] + .6, there], [s[1], there, "ease-in"], [s[1] + .3, gone]]);
+    say("old", ["The law is old."], 15.75, 17.8);
+    say("new", ["The way we", "work is new."], 19.2, 21.35);
+    say("fast", ["Fast where", "it helps."], 22.05, 24.1);
+    say("care", ["Careful where", "it counts."], 25, 28.05);
+    say("led", ["Principal", "led."], 29.7, 31.5);
+    say("pride", ["Our name is", "on the line."], 31.85, 34);
+    say("tell", ["You tell us", "what happened."], 35.3, 37.4);
+    say("find", ["We find", "what matters."], 38.45, 40.7);
+    during(3, 15, function (place) {
+      var areas = make("p", "film__area", place);
+      ["Commercial Law", "Wills and Estates", "Family Law"].forEach(function (text, i) { var s = SCENES[i]; track(make("span", "", areas, text), [[s[0], gone, "ease-out"], [s[0] + .6, there], [s[1], there, "ease-in"], [s[1] + .3, gone]]); });
     });
-    hero.insertBefore(stage, hero.querySelector(".hero__words"));
-
-    var logo = document.querySelector(".site-header .sa-logo"), small = { opacity: 0, transform: "scale(1.05)" }, stands = { opacity: 1, transform: "none" };
-    if (logo.offsetWidth && asks("(min-width: 68.75em)").matches) {
-      // It is the header's own wordmark at a larger size, so it comes to rest exactly upon it: left edge to left edge and line to line
-      var top = function (e) { return e.getBoundingClientRect(); }, big = top(name), a = top(name.firstChild), b = top(logo.querySelector(".sa-logo__name"));
-      var k = parseFloat(getComputedStyle(logo.querySelector(".sa-logo__name")).fontSize) / parseFloat(getComputedStyle(name).fontSize), midX = big.left + big.width / 2, midY = big.top + big.height / 2;
-      var home = { opacity: 1, transform: "translate(" + (b.left - midX - (a.left - midX) * k) + "px," + (b.top + b.height / 2 - midY - (a.top + a.height / 2 - midY) * k) + "px) scale(" + k + ")" };
-      track(name, [[18.78, small, OUT], [19.7, stands], [20.55, stands, SWING], [21.4, home], [21.5, home], [21.6, { opacity: 0, transform: home.transform }]]);
-      Array.prototype.forEach.call(logo.children, function (e) { track(e, [[17.9, there, "ease-in"], [18.3, gone], [21.4, gone], [21.5, there]]); });
-    } else track(name, [[18.78, small, OUT], [19.7, stands], [20.9, stands, "ease-in"], [21.25, { opacity: 0, transform: "none" }]]);
-    Array.prototype.forEach.call(hero.querySelectorAll(".hero__title, .hero__lead"), function (e) { track(e, [[0, there, "ease-in"], [.4, gone], [21.3, gone, "ease-out"], [22.15, there]]); });
+    during(29, 34.5, function (place) {
+      var who = make("p", "film__who", place); make("span", "", who, "Spencer Alexander, Principal"); make("small", "", who, "More than ten years of legal experience");
+      track(who, [[29.95, gone, "ease-out"], [30.6, there], [33.9, there, "ease-in"], [34.15, gone]]);
+    });
+    // The smallest print there is. Every line on the stage leads to it, and it comes up to fill the screen
+    during(41, 45.6, function (place) {
+      place.classList.add("film__act--print");
+      var fans = place.appendChild(lead.querySelector(".lead__fans").cloneNode(true)), text = make("p", "film__small", place), run = "cubic-bezier(.3, .55, .25, 1)", keys = [[41.65, { transform: "scale(.035)", opacity: 0 }], [41.95, { transform: "scale(.036)", opacity: 1 }]];
+      ["To us, there is", "no small print."].forEach(function (t, i) { if (i) text.appendChild(document.createTextNode(" ")); make("span", "", text, t); });
+      list(fans.querySelectorAll("i")).forEach(function (l, i) {
+        var t = 41.3 + Math.abs(i % 11 - 5) * .035;
+        track(l.firstChild, [[t, { transform: "scaleX(0)" }, run], [t + .75, still], [42.5, still, "cubic-bezier(.6, 0, .8, .4)"], [43, { transform: "scaleX(0)" }]]);
+        track(l.lastChild, [[t, { transform: "translateX(100%)", opacity: 1 }, run], [t + .65, { transform: "translateX(6%)", opacity: 1 }], [t + .75, { transform: "none", opacity: 0 }]]);
+      });
+      for (var i = 0; i <= 18; i++) { var p = i / 18, e = p * p * (3 - 2 * p); keys.push([42.35 + p * 1.1, { transform: "scale(" + Math.pow(.037, 1 - (.3 * p + .7 * e)).toFixed(4) + ")", opacity: 1 }]); }
+      keys.push([45, { transform: "scale(1.035)", opacity: 1 }, "ease-in"], [45.3, { transform: "scale(1.045)", opacity: 0 }]); track(text, keys);
+    });
+    // Page after page runs by to be read. Then they slow, as each word is weighed
+    during(44.6, 51, function (place) {
+      var all = make("div", "film__pages", place);
+      PAGES.forEach(function (_, i) {
+        var way = i % 2 ? 1 : -1, off = way < 0 ? 0 : -.62;
+        track(make("p", "", all, [0, 1, 2, 3, 4, 5].map(function (n) { return PAGES[(i + n) % 3]; }).join("")), [[44.8, move(0, off), "cubic-bezier(.3, 0, .5, 1)"], [48.3, move(0, off + way * .38)], [51, move(0, off + way * .42)]]);
+      });
+      make("i", "", all); track(all, [[44.85, gone], [45.5, there], [50, there, "ease-in"], [50.5, gone]]);
+    });
+    say("read", ["Every", "page", "read."], 45.5, 47.5);
+    // One word is left, and the canvas takes it from exactly where it stands
+    during(47.2, THROUGH[1] + .2, function (place) {
+      var three = line("weighed", ["Every", "word", "weighed."], place); three.forEach(function (b, i) { rise(b, 47.85 + i * .22, i === 1 ? LEFT : LEFT - .4, i === 1 ? .001 : 0); });
+      word = make("canvas", "film__word", place); word.from = three[1]; on(word, LEFT, THROUGH[1] + .03);
+      rise(line("single", ["A single"], place)[0], LEFT + 1.15, LEFT + 3.45); rise(line("single", ["Your whole"], place)[0], LEFT + 3.9, THROUGH[0] - .3);
+    });
+    // The lines lead to the firm's name once more, exactly as the page opened, and it rises to its place at the head of the page
+    during(CLOSE - .7, LONG + 1, function (place) {
+      var again = lead.cloneNode(true); again.className = "film film--lead film--close"; again.removeChild(again.firstChild); place.appendChild(again);
+      again.getAnimations({ subtree: true }).forEach(function (a) {
+        var is = a.effect.getComputedTiming(), delay = is.delay + CLOSE * 1000;
+        a.effect.updateTiming({ delay: delay, endDelay: Math.max(LONG * 1000 - delay - is.activeDuration, 0) }); keep(a);
+      });
+      logo.forEach(function (e) { track(e, [[CLOSE - .5, there], [CLOSE, gone], [CLOSE + 4.3, gone], [CLOSE + 4.42, there]]); });
+    });
+    hero.insertBefore(stage, lead);            // the name of the opening leaves above it
   };
+  var clear = function (p) { if (!p.tracks) return; p.tracks.forEach(function (a) { a.cancel(); }); p.tracks = null; p.place.remove(); };
   var strike = function () {                   // the stage comes down and the page is as it was
-    tracks.forEach(function (a) { a.cancel(); }); tracks = []; light(-1); if (pic.lights) pic.lights(1);
+    parts.forEach(clear); tracks.forEach(function (a) { a.cancel(); }); tracks = []; parts = []; light(-1); if (pic.lights) pic.lights(1);
     if (stage) stage.remove();
     stage = null; hero.classList.remove("is-covered");
   };
+  var stands = function (t) {                  // each passage has its own things on the stage, only while it lasts
+    parts.forEach(function (p) {
+      if (t <= p.from || t >= p.to) return clear(p);
+      if (p.tracks) return;
+      mine = p.tracks = []; p.place = make("div", "film__act", stage.querySelector(".film__acts")); p.build(p.place); mine = null;
+      p.tracks.forEach(function (a) { a.currentTime = t * 1000; if (playing && !waiting) a.play(); });
+    });
+  };
+  var each = function (f) { tracks.forEach(f); parts.forEach(function (p) { if (p.tracks) p.tracks.forEach(f); }); };
 
   /* 2. THE WORD ------------------------------------------------------------- */
   // Its letters are the outlines of the page's own typeface, in thousandths of its size, so that they stay sharp as the view passes through the o
-  var Y = "M-23 -450L197 -450L197 -434L117 -409L117 -405L250 -93L253 -93L369 -401L369 -406L292 -434L292 -450L480 -450L480 -434L410 -407L194 124Q168 189 140 214Q111 240 70 240Q47 240 40 234Q33 227 33 203L33 169L127 169Q143 148 158 119Q173 90 199 31L217 -9L42 -408L-23 -434Z";
-  var O = "M676 10Q612 10 564 -21Q516 -52 489 -105Q462 -158 462 -225Q462 -292 489 -345Q516 -398 564 -429Q612 -460 676 -460Q740 -460 788 -429Q836 -398 863 -345Q890 -292 890 -225Q890 -158 863 -105Q836 -52 788 -21Q740 10 676 10Z";
-  var URS = "M1125 10Q1066 10 1027 -22Q989 -53 989 -115L989 -409L923 -434L923 -450L1057 -450L1057 -154Q1057 -103 1086 -76Q1115 -50 1162 -50Q1189 -50 1222 -61Q1255 -72 1275 -94L1275 -409L1200 -434L1200 -450L1343 -450L1343 -40L1414 -16L1414 0L1275 0L1275 -62L1271 -62Q1234 -25 1200 -8Q1166 10 1125 10ZM1454 0L1454 -16L1517 -41L1517 -373L1452 -407L1452 -418L1569 -460L1577 -460L1585 -365L1587 -365Q1634 -419 1664 -438Q1695 -458 1722 -458Q1741 -458 1753 -450Q1765 -441 1765 -424Q1765 -421 1764 -416Q1764 -410 1762 -402L1757 -373L1661 -390Q1616 -369 1585 -326L1585 -41L1658 -16L1658 0ZM1935 10Q1893 10 1861 2Q1830 -5 1798 -22L1798 -131L1811 -131L1836 -80Q1849 -51 1873 -36Q1898 -21 1937 -21Q1980 -21 2004 -42Q2028 -63 2028 -100Q2028 -141 2001 -160Q1975 -180 1921 -204Q1866 -228 1838 -256Q1810 -283 1810 -334Q1810 -369 1829 -398Q1849 -426 1880 -443Q1911 -460 1945 -460Q1982 -460 2013 -451Q2043 -442 2070 -428L2070 -322L2057 -322L2032 -371Q2018 -401 1995 -414Q1972 -428 1947 -428Q1911 -428 1891 -408Q1870 -389 1870 -356Q1870 -321 1893 -302Q1917 -283 1965 -262Q1999 -247 2027 -232Q2055 -216 2071 -191Q2088 -166 2088 -122Q2088 -82 2066 -52Q2044 -23 2009 -6Q1974 10 1935 10Z";
-  var HOLE = "M690 -25Q733 -25 761 -51Q789 -77 802 -118Q816 -159 816 -205Q816 -263 800 -314Q783 -364 750 -395Q716 -426 664 -426Q621 -426 592 -401Q564 -376 550 -335Q536 -294 536 -246Q536 -188 553 -138Q570 -87 604 -56Q638 -25 690 -25Z";
+  var W = "M192 2L42 -408L-23 -434V-450H197V-434L117 -410V-405L222 -99H225L367 -450H385L527 -102H530L633 -401V-406L557 -434V-450H745V-434L675 -406L517 2H500L357 -340L209 2Z";
+  var O = "M264 10Q200 10 152 -21Q104 -52 77 -105Q50 -158 50 -225Q50 -292 77 -345Q104 -398 152 -429Q200 -460 264 -460Q328 -460 376 -429Q424 -398 451 -345Q478 -292 478 -225Q478 -158 451 -105Q424 -52 376 -21Q328 10 264 10Z";
+  var HOLE = "M278 -25Q321 -25 349 -51Q377 -77 390 -118Q404 -159 404 -205Q404 -263 388 -314Q371 -364 338 -395Q304 -426 252 -426Q209 -426 180 -401Q152 -376 138 -335Q124 -294 124 -246Q124 -188 141 -138Q158 -87 192 -56Q226 -25 278 -25Z";
+  var R = "M56 0V-16L119 -41V-373L54 -407V-418L171 -460H179L187 -365H189Q236 -419 266 -438Q297 -458 324 -458Q343 -458 355 -450Q367 -441 367 -424Q367 -421 366 -416Q366 -410 364 -402L359 -373L263 -390Q218 -369 187 -326V-41L260 -16V0Z";
+  var L = "M48 0V-16L111 -41V-663L46 -702V-712L171 -750H179V-41L245 -16V0Z";
+  var D = "M219 10Q169 10 130 -15Q91 -40 68 -86Q46 -133 46 -198Q46 -281 78 -340Q111 -399 165 -430Q219 -460 284 -460Q310 -460 332 -456Q354 -452 373 -445V-663L305 -702V-712L433 -750H441V-40L512 -16V0H383L375 -51H369Q332 -20 296 -5Q261 10 219 10ZM112 -218Q112 -158 133 -120Q154 -81 188 -63Q223 -45 263 -45Q291 -45 320 -54Q348 -63 373 -83V-381Q346 -400 320 -410Q294 -420 262 -420Q222 -420 188 -400Q153 -380 132 -336Q112 -291 112 -218Z";
   var share = function (a, b, t) { return Math.min(Math.max((t - a) / (b - a), 0), 1); }, ease = function (a, b, t) { var p = share(a, b, t); return p * p * (3 - 2 * p); };
+  var glide = function (a, b, t) { var p = share(a, b, t); return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; };
   var paint = function (t) {
-    if (pic.lights) pic.lights(t < 10 ? 1 - ease(.05, 1.05, t) : share(THROUGH[0], 21, t));
-    if (t < CUT - .1 || t > THROUGH[1] + .1) return;
-    var g = word.getContext("2d"), d = Math.min(window.devicePixelRatio || 1, 2), w = word.clientWidth, h = word.clientHeight;
+    if (pic.lights) pic.lights(t < 10 ? 1 - ease(.05, 1.05, t) : share(THROUGH[0], THROUGH[0] + 3.6, t));
+    if (!word || !word.isConnected || t < LEFT - .1 || t > THROUGH[1] + .1) return;
+    var g = word.getContext("2d"), d = Math.min(window.devicePixelRatio || 1, 2), w = word.clientWidth, h = word.clientHeight, s = t - LEFT;
+    // It is taken from the line it stood in, comes to the middle of the stage and grows. Then r and d part to let one more letter in
+    var grown = glide(.05, 1.3, s), opens = glide(3.35, 4.15, s) * 267, falls = glide(3.1, 3.6, s), stem = ease(3.62, 4, s), feet = ease(3.95, 4.35, s), up = glide(3.65, 4.2, s), p = share(THROUGH[0], THROUGH[1], t);
+    var now = [w, h, grown, falls, opens, stem, feet, up, share(THROUGH[0] - .4, THROUGH[1] + .1, t)].join();
+    if (word.now === now) return;
+    word.now = now;
     if (word.width !== Math.round(w * d) || word.height !== Math.round(h * d)) { word.width = Math.round(w * d); word.height = Math.round(h * d); }
-    if (typeof Y === "string") { Y = new Path2D(Y); O = new Path2D(O + HOLE); URS = new Path2D(URS); HOLE = new Path2D(HOLE); }
-    // Ours stands in the middle by itself, then moves aside for one more letter
-    var em = Math.min(w * (tall ? .39 : .34), h * .62) / 1000, aside = Math.pow(1 - share(16.1, 16.85, t), 4), x = w / 2 - (1032 + 243 * aside) * em, y = h * .44 + 230 * em;
+    if (typeof W === "string") { W = new Path2D(W); O = new Path2D(O + HOLE); R = new Path2D(R); L = new Path2D(L); D = new Path2D(D); HOLE = new Path2D(HOLE); }
+    var box = word.from.getBoundingClientRect(), own = word.getBoundingClientRect(), size = parseFloat(getComputedStyle(word.from).fontSize);
+    var big = Math.min(w * (tall ? .345 : .27), h * .5) / 1000, em = size / 1000 * Math.pow(big * 1000 / size, grown);
+    var x = box.left - own.left, y = box.top - own.top + size * .878; x += (w / 2 - (1027 + opens / 2) * big - x) * grown; y += (h * (tall ? .56 : .685) - y) * grown;
     // The view moves towards one point beside the o, so that by the time the letter is wider than the screen it is in the middle of it
-    var toX = w / 2, toY = h * .47, inX = x + 676 * em, inY = y - 226 * em, p = share(THROUGH[0], THROUGH[1], t);
+    var toX = w / 2, toY = h * .47, inX = x + 964 * em, inY = y - 226 * em;
     var far = 1.1 * Math.sqrt(Math.pow(w / 2 / (140 * em), 2) + Math.pow((h - toY) / (200 * em), 2)), near = Math.pow(far, p * p), open = ease(THROUGH[0] - .2, THROUGH[0] + .15, t);
-    var atX = inX + (inX - toX) / (far - 1), atY = inY + (inY - toY) / (far - 1), k = d * em * near;
-    // Each letter is ivory or gold, and goes through copper into wine where it passes the menu above and the buttons below, so that both can be read throughout
-    var ink = function (colour, alpha, path, by, how, plain) {
-      if (!alpha) return;
-      var down = d * (atY + (y - atY) * near), dye = g.createLinearGradient(0, -down / k, 0, (h * d - down) / k);
-      [[0, "#5E1F2E"], [54 / h, "#64232F"], [82 / h, "#B4694F"], [122 / h, colour], [.62, colour], [.82, "#DDAE84"], [1, "#8A4240"]].forEach(function (c) { dye.addColorStop(c[0], c[1]); });
-      g.setTransform(k, 0, 0, k, d * (atX + (x + by * em - atX) * near), down);
-      g.globalAlpha = alpha; g.fillStyle = plain ? colour : dye; g.globalCompositeOperation = how || "source-over"; g.fill(path, "evenodd");
+    var atX = inX + (inX - toX) / (far - 1), atY = inY + (inY - toY) / (far - 1), k = d * em * near, down = d * (atY + (y - atY) * near);
+    var dyed = function (colour) {             // a letter goes through copper into wine where it passes the menu above and the buttons below, so that both can be read throughout
+      var dye = g.createLinearGradient(0, -down / k, 0, (h * d - down) / k);
+      [[0, "#5E1F2E"], [54 / h, "#64232F"], [82 / h, "#B4694F"], [122 / h, colour], [.68, colour], [.84, "#DDAE84"], [1, "#8A4240"]].forEach(function (c) { dye.addColorStop(c[0], c[1]); });
+      return dye;
     };
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#551629"; g.fillRect(0, 0, word.width, word.height);
-    if (open) ink("#000", open, HOLE, 0, "destination-out");
-    var up = ease(15.1, 15.65, t);
-    ink("#FBF6EE", up, URS, 0); ink("#E9CF9F", share(16.1, 16.5, t), Y, -200 * aside);
+    var ink = function (colour, alpha, path, by, how) {
+      g.setTransform(k, 0, 0, k, d * (atX + (x + by * em - atX) * near), down); g.globalAlpha = alpha; g.fillStyle = colour; g.globalCompositeOperation = how || "source-over";
+      if (alpha && path) g.fill(path, "evenodd");
+    };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, word.width, word.height);
+    if (t > THROUGH[0] - .4) { g.fillStyle = "#551629"; g.fillRect(0, 0, word.width, word.height); }
+    if (open) ink("#000", open, HOLE, 700, "destination-out");
+    var ivory = dyed("#FBF6EE"), others = [[W, 0], [R, 1206], [D, 1566 + opens]];
+    others.forEach(function (l) { ink(ivory, 1, l[0], l[1]); });
+    if (falls) {                               // one gold line comes down from the top of the page into the gap, widens into the stem of a letter, and is the letter
+      var half = Math.max(.6 * d / k, 34 * stem), top = -down / k + (down / k - 700) * up;
+      ink(dyed("#E9CF9F"), 1, null, 1566); g.fillRect(145 - half, top, 2 * half, -top * falls);
+      if (stem === 1) { g.save(); g.beginPath(); g.rect(145 - 34 - 70 * feet, -800, 68 + 140 * feet, 900); g.clip(); g.fill(L); g.restore(); }
+      others.push([L, 1566]);
+    }
     // As the view moves in, every letter but the o cools like an ember and goes out. Bright strokes sweeping past one after another would flash
-    [["#C98A5E", 17.35, 17.62], ["#803A3A", 17.55, 17.95]].forEach(function (c) { [[URS, 0], [Y, -200 * aside]].forEach(function (l) { ink(c[0], ease(c[1], c[2], t), l[0], l[1], "", true); }); });
-    ink("#FBF6EE", up, O, 0);
+    [["#C98A5E", -.15, .12], ["#803A3A", .05, .45]].forEach(function (c) { var cool = ease(THROUGH[0] + c[1], THROUGH[0] + c[2], t); others.forEach(function (l) { ink(c[0], cool, l[0], l[1]); }); });
+    ink(ivory, 1, O, 700);
   };
 
   /* 3. THE FILM ------------------------------------------------------------- */
   var clock = function () { return tracks.length ? (tracks[0].currentTime || 0) / 1000 : 0; };
-  var set = function (t) { tracks.forEach(function (a) { a.currentTime = t * 1000; }); paint(t); };
+  var set = function (t) { stands(t); each(function (a) { a.currentTime = t * 1000; }); paint(t); };
   var light = function (n) {                   // the practice area on the screen is underlined in the menu above it
     if (n === lit) return;
-    lit = n; Array.prototype.forEach.call(document.querySelectorAll(".site-nav__group > a"), function (e, i) { e.classList.toggle("is-lit", i === n); });
+    lit = n; list(document.querySelectorAll(".site-nav__group > a")).forEach(function (e, i) { e.classList.toggle("is-lit", i === n); });
   };
   var roll = function () { var p = video.play(); if (p) p.catch(function () {}); };
   var hindered = function () { return !stage || !wanted || !seen || document.hidden || document.body.classList.contains("menu-open"); };
@@ -172,13 +267,13 @@
     var t = clock(), n = -1; drawn++; spent += now - last; last = now;
     if (video.currentTime !== at) { at = video.currentTime; moved = now; }
     // The page keeps the footage's time. It waits in the dark for the first frame and wherever the line runs dry, and if nothing comes it gives the city back
-    if (waiting) { if (moved > waiting) { waiting = 0; tracks.forEach(function (a) { a.play(); }); } else if (now - waiting > 3000) return fail(); }
+    if (waiting) { if (moved > waiting) { waiting = 0; each(function (a) { a.play(); }); } else if (now - waiting > 3000) return fail(); }
     else if (t >= ROLL - .03 && t < CUT - .1) {
-      if (video.paused || t > ROLL + .4 && now - moved > 300) { waiting = now; tracks.forEach(function (a) { a.pause(); }); set(Math.max(ROLL - .03, at + ROLL)); roll(); }
+      if (video.paused || t > ROLL + .4 && now - moved > 300) { waiting = now; each(function (a) { a.pause(); }); set(Math.max(ROLL - .03, at + ROLL)); roll(); }
       else if (now - mended > 400 && Math.abs(at + ROLL - t) > .08) { mended = now; set(at + ROLL); }
     }
     if (t >= CUT && !video.paused) video.pause();
-    SCENES.forEach(function (s, i) { if (t > s[0] && t < s[1]) n = i; }); light(n); paint(t);
+    SCENES.forEach(function (s, i) { if (t > s[0] && t < s[1]) n = i; }); light(n); stands(t); paint(t);
     hero.classList.toggle("is-covered", t > ROLL && t < THROUGH[0] - .3);
     if (t >= LONG - .02) return end();
     frame = requestAnimationFrame(tick);
@@ -188,13 +283,13 @@
     if (!ready || playing || hindered()) return;
     var t = clock();
     if (t >= LONG - .02) { t = 0; set(0); }
-    if (!t) { drawn = spent = 0; if (video.currentTime) video.currentTime = 0; stage.classList.toggle("has-lights", !!pic.lights && pic.classList.contains("is-live")); }
+    if (t <= JOIN) { drawn = spent = 0; if (video.currentTime) video.currentTime = 0; stage.classList.toggle("has-lights", !!pic.lights && pic.classList.contains("is-live")); }
     playing = true; waiting = mended = 0; moved = last = performance.now();
-    tracks.forEach(function (a) { a.play(); });
+    each(function (a) { a.play(); });
     if (t >= ROLL && t < CUT) roll();
     frame = requestAnimationFrame(tick);
   };
-  var hold = function () { playing = false; waiting = 0; cancelAnimationFrame(frame); tracks.forEach(function (a) { a.pause(); }); if (video) video.pause(); };
+  var hold = function () { playing = false; waiting = 0; cancelAnimationFrame(frame); each(function (a) { a.pause(); }); if (video) video.pause(); };
   var fail = function () { hold(); strike(); wanted = once = ready = false; label(); };
   var end = function () {
     var smooth = drawn / spent > .024;                     // twenty four pictures a second or better
@@ -208,20 +303,40 @@
   };
 
   /* 4. WHEN IT PLAYS -------------------------------------------------------- */
+  // The opening is the page's own and needs no script. The film joins it as the name leaves for the head of the page. Where the footage is
+  // not here by then the name waits a moment, and after that the city lights up, the headline stands, and the film begins once it can
+  var opening = [], since = 0, held = 0, shown = 0;
+  var leaves = function () { return opening.filter(function (a) { return a.effect.getTiming().delay >= TURN * 1000; }); };
+  var run = function () { opening.forEach(function (a) { a.play(); }); };
+  var join = function () {
+    held = 0; leaves().forEach(function (a) { if (a.playState === "paused") a.play(); });
+    if (hindered()) return;
+    lead.classList.add("is-joined"); set(JOIN); go();
+  };
+  var turn = function () {                     // the name is ready to leave
+    timer = 0; if (ready || !wanted) return ready && join();
+    leaves().forEach(function (a) { a.pause(); });
+    held = setTimeout(function () { held = 0; shown = performance.now() + 2100; leaves().forEach(function (a) { a.play(); }); }, WAIT * 1000);
+  };
+  var begin = function () {                    // the footage is here
+    if (held) { clearTimeout(held); return join(); }
+    if (performance.now() - since < TURN * 1000) return;       // the turn will find it ready
+    clearTimeout(timer); timer = setTimeout(go, Math.max(shown + 4000 - performance.now(), 800));
+  };
   var label = function () { stop.firstChild.nodeValue = wanted ? "Pause" : "Play"; };
   var KINDS = [["av1", 'video/mp4; codecs="av01.0.08M.10"'], ["hevc", 'video/mp4; codecs="hvc1.2.4.L120.90"'], ["h264", 'video/mp4; codecs="avc1.640028"']];
   var kind = KINDS.filter(function (k) { return make("video").canPlayType(k[1]); })[0];
   var bring = function (then) {                // the footage in the form this browser plays best, in the shape of this screen
-    var from = "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + kind[0] + ".mp4?v=1";
+    var from = "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + kind[0] + ".mp4?v=2";
     if (video.getAttribute("src") !== from) { video.src = from; video.load(); }
     // It is played unseen for a moment first. Some phones fetch nothing until then, and some let nothing play until they are asked, which is better learned before the city is covered
     var enough = function () {
-      if (video.readyState < 4 && !(video.buffered.length && video.buffered.end(0) > 7)) return void setTimeout(enough, 300);
+      if (video.readyState < 4 && !(video.buffered.length && video.buffered.end(0) > 7)) return void setTimeout(enough, 150);
       video.currentTime = 0; ready = true; then();
     };
     video.play().then(function () { video.pause(); enough(); }, function () { wanted = once = false; label(); });
   };
-  var control = function () {
+  var control = function () {                  // no button is seen. This one is for a keyboard or a screen reader, and shows itself only when a keyboard reaches it
     stop = make("button", "film-stop", null, wanted ? "Pause" : "Play"); stop.type = "button"; make("span", "", stop, " the film");
     stop.addEventListener("click", function () {
       wanted = !wanted; label();
@@ -230,7 +345,7 @@
       else { once = true; if (!stage) build(); bring(go); }
     });
     hero.querySelector(".acts").insertAdjacentElement("afterend", stop);
-    stop.insertAdjacentElement("afterend", make("p", "unseen", null, "A short silent film plays here. A match is struck, and we see a business at work, a home being built, a man at his window and a family beside a lake. The word ours becomes the word yours, and the firm's name stands over Melbourne at night."));
+    stop.insertAdjacentElement("afterend", make("p", "unseen", null, "A silent film of about a minute plays here. We see the business you built, the home you made and the family you raised. The law is old, and the way we work is new, fast where it helps and careful where it counts. The firm is led by its principal, Spencer Alexander, and our name is on the line. You tell us what happened, and we find what matters. To us, there is no small print. Every page is read and every word is weighed, because a single word can be your whole world. It ends on the firm's name above Melbourne at night."));
   };
   var able = function () {                     // where there is no graphics card the film would come in jerks
     try {
@@ -240,16 +355,26 @@
       return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card);
     } catch (e) { return false; }
   };
-  var soon = function () {                     // on a first visit the city lights up before the film begins
-    var first = root.classList.contains("first") && !pic.hasAttribute("data-lit");
-    var on = function () { pic.removeEventListener("lit", on); clearTimeout(timer); if (pic.getAttribute("data-lit") === "late") { wanted = false; label(); } timer = setTimeout(go, first ? 1300 : 1800); };
-    if (first) { pic.addEventListener("lit", on); timer = setTimeout(on, 6000); } else on();
-  };
   var start = function () {
-    if (low.matches || !kind || !able()) return;
-    var line = navigator.connection || {}, spare = line.saveData || /2g|3g/.test(line.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches;
-    wanted = !spare; control();
-    if (!spare) { build(); bring(soon); }      // where less motion or less data is asked for, the film is there to be asked for, and nothing of it is fetched until then
+    if (!able()) return root.classList.add("still");       // the finished page stands at once
+    if (!kind) return;
+    var net = navigator.connection || {}, asked = false, photo = pic.querySelector("img");
+    wanted = !(net.saveData || /2g|3g/.test(net.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches); control();
+    if (!wanted) return;                       // where less motion or less data is asked for nothing of the film is fetched, unless a keyboard asks for it
+    [lead].concat(logo, words).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: e === lead })); });
+    opening = opening.filter(function (a) { return /^lead-/.test(a.animationName); });
+    build(); set(0);
+    var opened = function () {
+      var done = opening.length ? Math.max.apply(null, opening.map(function (a) { return a.currentTime || 0; })) : 9000;
+      since = performance.now() - done; shown = since + 5400; clearTimeout(timer); timer = 0;
+      if (done < TURN * 1000) timer = setTimeout(turn, TURN * 1000 - done);
+    };
+    if (document.hidden) {                     // a page opened behind another waits to be looked at
+      opening.forEach(function (a) { a.pause(); }); since = Infinity;
+      document.addEventListener("visibilitychange", function () { run(); opened(); }, { once: true });
+    } else opened();
+    var footage = function () { if (!asked) { asked = true; bring(begin); } };
+    if (photo.complete) footage(); else { photo.addEventListener("load", footage); setTimeout(footage, 1200); }      // the photograph comes first
   };
   new IntersectionObserver(function (e) { seen = e[e.length - 1].intersectionRatio > .45; if (seen) again(); else if (playing) hold(); }, { threshold: [0, .45, .5] }).observe(hero);
   new MutationObserver(function () { if (!document.body.classList.contains("menu-open")) again(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -261,6 +386,5 @@
     build(); if (was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
   });
   window.addEventListener("beforeprint", function () { if (playing) { hold(); set(LONG); again(); } });
-  var after = function () { (document.fonts && document.fonts.ready || Promise.resolve()).then(function () { setTimeout(start, 200); }); };
-  if (document.readyState === "complete") after(); else window.addEventListener("load", after);
+  start();
 }());

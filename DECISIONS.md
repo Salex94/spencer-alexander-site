@@ -10,6 +10,66 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-01, morning: A longer film, moving from the first instant, whose lines lead to the firm's name
+
+Spencer watched the first film on the live site early on 1 January. He called it "quite decent", though not yet as impressive as the one
+he had admired, and asked for a good deal more. The button on it was to go, so that "the film just replays". The page was to move "the
+second the site loads up". There were to be lines like those in the film he admired, which point the eye to the firm's name. The film was
+to run "maybe three times as long". It was to be about being "modern, tech forward, principal lead, focusing on those three practice
+areas, having a wealth of experience and that we take personal pride, care and focus in every matter we deal with", about paying "close
+attention to what is really important", and about being "precise". It was to show him for a moment, without his voice, from the earlier
+film of him. He liked the footage and "some of the copy", and both were kept. He did not love ours becoming yours, because "it makes it
+sound too much like we're taking over their business", and asked for a punch line that was "something more powerful and a different
+saying".
+
+**It moves from the first instant.** Gold lines run in from every side of the screen to one place, where the firm's name lights up letter
+by letter. On a computer the name then rises until it rests exactly upon the wordmark at the head of the page. The page's own styles draw
+it, so it is moving before any script, photograph or footage has arrived. At the end of the film the same lines lead back to the name,
+above Melbourne as its lights come on. The opening used to be shown once a visit. Now it is shown whenever the front page is opened, so
+the note that remembered it is gone from the visitor's device and from the privacy page.
+
+**The story runs for a little over a minute.** The match, the sparks and the three practice areas open it as before. Then the dome of the
+State Library says that the law is old, and the view passes through its bright eye to a road at night, because the way we work is new.
+Quick pictures run past for fast where it helps, and one finger comes down on a piano for careful where it counts. The principal stands
+behind it, because our name is on the line. The client tells us what happened, and we find what matters. A line too small to read then
+comes up until it fills the screen, and says that to us there is no small print. Page after page runs by, as every page is read and every
+word is weighed.
+
+**The punch line is A single word, and then Your whole world.** One word is left on the screen. A single gold line comes down into it,
+becomes one more letter, and the word is a world. It says what the headline says in a way that needs no explaining, and everything in it
+belongs to the client. The other one considered was Lawyers call it a matter, becoming It matters. A search of the web found no law firm
+using the line chosen, which is not proof that none does.
+
+**The principal is in it for five seconds,** without a word, between the two gold lines, with his name, his role and more than ten years
+of legal experience beneath him. The moment comes from the firm's own film of him, made earlier in 2026. His face, his colour and his
+movement are his own. The room behind him gave way to a plain wall in the firm's wine, and the moment was slowed so that it lasts. The
+rule that the firm comes before the man stands everywhere else.
+
+**No button is seen.** The film begins again by itself once the headline has stood alone for eight and a half seconds, and it waits
+whenever the visitor is elsewhere on the page. One control is left for a visitor who works with a keyboard or a screen reader, straight
+after the two buttons. It shows itself only when a keyboard reaches it. The Web Content Accessibility Guidelines ask for a way to stop
+anything that moves by itself for more than five seconds, and some people cannot read a page while something on it moves.
+
+**It was made safe to watch.** The steel first ran at twice the pace it was filmed, and each point of it went from light to dark more than
+three times in a second, though the screen as a whole hardly changed, because its stripes cancel one another out. On a phone the white
+keys of the piano did the same. Both were slowed. The film was then measured as a computer and a phone show it, over whole areas and point
+by point, and no part of it flashes more than the three times in a second that the guidelines allow.
+
+**Nobody else's words are in it.** Seen at its full size, the notebook in You tell us what happened held lines of a published poem, and
+the licence of the footage cannot give the rights in a poem. Each word was turned the other way up in its own place, so a real hand is
+still writing on a written page and nothing on it can be read. The privacy page says so.
+
+**How it was tried.** The film was looked at, moment by moment, in windows from 320 pixels wide to 2560, and its words and lines in
+Safari's own drawing engine as well. Every line of it was measured on the finished page against what stands behind it and reads at seven
+to one or better. Thirty ways a visitor can meet it were played through, from a slow line and a refused film to a phone turned on its
+side. They found three faults, all mended before it was published. The firm's name shrank to a speck in Safari's engine as it rose, a tab
+opened behind another began its film before anyone could see it, and on short phones a caption stood behind the bar that carries Call and
+Send an enquiry. The photograph beneath the film also came to fill the whole of a phone's screen, which Chrome takes for a background, and
+it would have timed the page by the film instead. It is cut one pixel short at the top and counts again. How it looks on a real iPhone and
+in Safari on a real Mac has not been proved, because the engine tried here plays none of the film's footage.
+
+---
+
 ## 2027-01-01: A short film at the top of the front page, and the whole site a little lighter
 
 Late on 31 December Spencer said of the site as it then stood that "I do really like the aesthetic of the design/most recent site you just

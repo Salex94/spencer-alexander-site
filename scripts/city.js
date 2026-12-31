@@ -1,17 +1,15 @@
-/* Spencer Alexander Lawyers: the front page's photograph, brought to life. The picture is one real photograph of Melbourne by night,
-   and everything that moves is the photograph itself. As the page opens the lights of the city come on window by window while the
-   clouds pass over and the view settles, in about four seconds. Then the film begins, in film.js. It puts the lights out, and at its
-   end they come on again beneath the firm's name. Whenever the city is on the screen it leans a little towards the pointer.
+/* Spencer Alexander Lawyers: the front page's photograph, brought to life on a computer. The picture is one real photograph of Melbourne by
+   night, and everything that moves is the photograph itself. Whenever the city is on the screen the view leans a little towards the
+   pointer. The film, in film.js, puts the lights of the city out as it begins, and as it ends they come on again window by window while
+   the clouds run over and the view settles beneath the firm's name.
    It is drawn by the visitor's own graphics card, with no library, and stops altogether when nothing is moving. Where there is no
    graphics card or it cannot keep up, or the visitor asks for less motion or less data, the plain photograph stays, complete. */
 (function () {
   "use strict";
-  var pic = document.querySelector(".hero__pic"), img = pic && pic.querySelector("img"), root = document.documentElement;
-  if (!img || window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) return;
-  var opening = root.classList.contains("first"), pointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (!opening && !pointer) return;
+  var pic = document.querySelector(".hero__pic"), img = pic && pic.querySelector("img"), asks = window.matchMedia.bind(window);
+  if (!img || !asks("(hover: hover) and (pointer: fine)").matches || asks("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) return;
 
-  var LONG = 5.2, PACE = 1.24;          // the opening's own seconds, and how fast they pass
+  var LONG = 5.2;                       // the seconds that the lights take to come on, as the drawing counts them
   var canvas = document.createElement("canvas"), gl, prog, at = {}, chart, ready = false, began = 0, last = 0, asked = 0;
   var lean = [0, 0], want = [0, 0], drift = 0, life = 0, level = 1, from = 0;
 
@@ -21,7 +19,7 @@
     "varying vec2 v;",
     "uniform sampler2D photo, chart;",
     "uniform vec2 lean;",               // where the pointer is, from the middle
-    "uniform float t, drift, life, wide, line;",   // seconds since the opening began, how far the clouds have gone, how lively the water is, the shape of the picture, the height of the horizon
+    "uniform float t, drift, life, wide, line;",   // how many of those seconds have passed, how far the clouds have gone, how lively the water is, the shape of the picture, the height of the horizon
     "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
     "vec3 shot(vec2 u){return texture2D(photo,vec2(clamp(u.x,.001,.999),clamp(abs(u.y),.001,.999))).rgb;}",
     "vec3 cloud(vec2 p,vec3 c){return mix(shot(p),c,smoothstep(.04,.42,texture2D(chart,clamp(vec2(p.x,abs(p.y)),.002,.998)).b));}",      // a tower is never carried off with the clouds
@@ -84,35 +82,28 @@
   };
   var draw = function (now) {
     asked = 0;
-    var took = now - last, gap = Math.min(took / 1000 || .016, .05), t = opening ? (now - began) / 1000 * PACE : level * LONG; last = now;
+    var took = now - last, gap = Math.min(took / 1000 || .016, .05), t = level * LONG; last = now;
     late = took > 30 && took < 400 ? late + 1 : Math.max(late - 1, 0);
     if (late > 5 && dense > 1) { dense = dense > 1.5 ? 1.5 : 1; late = 0; }
     slow = now - began > 400 && took > 120 ? slow + 1 : 0;
-    if (slow > 3) { tell("late"); return rest(0); }       // hopelessly behind, so the finished photograph comes up at once
+    if (slow > 3) return rest();       // hopelessly behind, so the plain photograph takes over and the graphics card is let go
     lean[0] += (want[0] - lean[0]) * Math.min(gap * 3.2, 1); lean[1] += (want[1] - lean[1]) * Math.min(gap * 3.2, 1);
-    if (opening || level < 1) {
-      var left = Math.max(1 - t / LONG, 0);
+    if (level < 1) {
+      var left = 1 - level;
       drift = from - left * left * (.55 + .45 * left);        // the clouds run at first, then slow, and end exactly where the photograph has them
       life = Math.min(1, left * 3);
-      if (opening && t >= LONG) { opening = false; tell("yes"); }
     } else { life *= Math.pow(.25, gap); drift += gap * life * .012; }
     fit();
     gl.uniform1f(at.t, t); gl.uniform1f(at.drift, drift); gl.uniform1f(at.life, life); gl.uniform2f(at.lean, lean[0], lean[1]);
     gl.uniform1f(at.wide, pic.clientWidth / pic.clientHeight); gl.uniform1f(at.line, parseFloat(chart.getAttribute("data-line")));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    var moving = opening || level === 1 && life > .02 || !covered.contains("is-covered") && Math.abs(want[0] - lean[0]) + Math.abs(want[1] - lean[1]) > .002;
+    var moving = level === 1 && life > .02 || !covered.contains("is-covered") && Math.abs(want[0] - lean[0]) + Math.abs(want[1] - lean[1]) > .002;
     if (moving && inView && !document.hidden) return ask();
     idle = true;
-    if (!moving && !pointer) rest(1200);
   };
-  // On a phone or a tablet nothing moves after the opening, so the sharper photograph beneath takes over and the graphics card is let go
-  var tell = function (how) { pic.setAttribute("data-lit", how); pic.dispatchEvent(new Event("lit")); };      // the film waits for this
-  var rest = function (wait) {
-    ready = opening = false;
-    setTimeout(function () {
-      pic.classList.remove("is-live");
-      setTimeout(function () { var end = gl.getExtension("WEBGL_lose_context"); canvas.remove(); if (end) end.loseContext(); }, 900);
-    }, wait);
+  var rest = function () {
+    ready = false; pic.classList.remove("is-live");
+    setTimeout(function () { var end = gl.getExtension("WEBGL_lose_context"); canvas.remove(); if (end) end.loseContext(); }, 900);
   };
   var ask = function () {
     if (asked || !ready) return;
@@ -121,9 +112,9 @@
   };
   var inView = true, covered = pic.parentNode.classList;
   // How far the lights have come on, from none to one, which is all of them. The film turns them down and up again
-  if (pointer) pic.lights = function (n) {
+  pic.lights = function (n) {
     n = Math.min(Math.max(n, 0), 1);
-    if (opening || n === level) return;
+    if (n === level) return;
     if (level === 1) from = drift;
     level = n; ask();
   };
@@ -165,10 +156,10 @@
   };
   gather();
 
-  if (pointer) window.addEventListener("pointermove", function (e) {
+  window.addEventListener("pointermove", function (e) {
     if (window.pageYOffset > window.innerHeight || covered.contains("is-covered")) return;      // nothing is drawn beneath the film
     want = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1];
-    if (!opening) life = Math.min(1, life + .06);
+    life = Math.min(1, life + .06);
     ask();
   }, { passive: true });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (inView) ask(); }).observe(pic);

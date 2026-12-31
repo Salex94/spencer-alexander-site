@@ -1318,25 +1318,41 @@ def main():
              if f not in ("scripts/site.js", "scripts/city.js", "scripts/film.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
 
-    # The opening plays on the front page alone. The city's lights come on in one real photograph, by scripts/city.js, while the
-    # headline, the number and both buttons stand in the page from the first moment and need no script. A visitor who asks for less
-    # motion, whose machine cannot draw it or whose browser runs no script has the finished photograph (31 Dec 2026).
+    # The top of the front page (Spencer, 1 Jan 2027). The page opens on the firm's name, which the styles alone draw and move, so that it
+    # moves before any script has arrived. The headline, the number and both buttons are in the page throughout, and the headline is back
+    # within six seconds wherever the film does not follow. The opening is left out where less motion is asked for, in a high contrast
+    # theme, on paper and on a phone held sideways, and it gives way at once on a machine with no graphics card.
     first = re.search(r'<section class="hero".*?</section>', idx, re.S)
     first = first.group(0) if first else ""
-    lit = [f for f in sorted(glob.glob("*.html")) if "scripts/city.js" in read(f) or 'class="hero"' in read(f)]
-    css, city = read("styles/site.css"), read("scripts/city.js")
-    whole = all(p in first for p in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ", 'alt="Melbourne')) and "<script" not in idx[idx.find("<body"):idx.find("</main>")]
-    quiet = css.split("@media screen and (prefers-reduced-motion: no-preference)", 1)
-    calm = len(quiet) == 2 and ".first .hero__pic img" in quiet[1] and ".first .hero__pic" not in quiet[0] and '(prefers-reduced-motion: reduce)").matches' in city.split("requestAnimationFrame", 1)[0]
+    css, city, film, top_bad = read("styles/site.css"), read("scripts/city.js"), read("scripts/film.js"), []
+    if [f for f in sorted(glob.glob("*.html")) if any(w in read(f) for w in ("scripts/city.js", 'class="hero"', "film--lead"))] != ["index.html"]:
+        top_bad.append("the opening belongs to the front page alone")
+    if not all(w in first for w in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ", 'alt="Melbourne')) or "<script" in idx[idx.find("<body"):idx.find("</main>")]:
+        top_bad.append("the first screen does not hold its headline, its picture, the number and both buttons without a script")
+    if '<div class="film film--lead" aria-hidden="true">' not in first:
+        top_bad.append("the opening is not hidden from a screen reader, which has the headline")
+    waits = re.findall(r"([^{}]*)\{ animation: lead-letter ([.\d]+)s ([.\d]+)s[^;}]*; \}", css)
+    back = {who: float(b) + float(a) for sel, a, b in waits for who in ("hero__words", "sa-logo") if who in sel}
+    if len(back) != 2 or max(back.values()) > 6 or any(":not(.still)" not in sel for sel, _, _ in waits if "hero__words" in sel or "sa-logo" in sel):
+        top_bad.append("the headline and the wordmark must come back within six seconds, and at once on a machine with no graphics card")
+    moves = css.find("@media screen and (prefers-reduced-motion: no-preference) and (min-height: 30.0625em)")
+    if not 0 < moves < css.find(".js .film--lead { display: block;") < css.find("@media screen and (min-width: 68.75em) and (min-height: 30.0625em) and (prefers-reduced-motion: no-preference)") or ".film--lead { display: none; }" not in css:
+        top_bad.append("the opening is drawn where less motion is asked for or where no script runs")
+    if "(forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }" not in css:
+        top_bad.append("the opening or the film stands on paper, in a high contrast theme or on a phone held sideways")
     maps = re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', city)
-    check("the opening is the front page's alone and never holds back its words", lit == ["index.html"] and whole and calm and len(maps) == 2 and all(os.path.exists(m) for m in maps)
-          and not re.search(r"\.first \.hero__(?:words|title|a|b|lead|small)[^{]*\{[^}]*(?:opacity:\s*0|visibility|display:\s*none)", css), ", ".join(lit[:4]))
+    if '(prefers-reduced-motion: reduce)").matches' not in city.split("requestAnimationFrame", 1)[0] or len(maps) != 2 or not all(os.path.exists(m) for m in maps):
+        top_bad.append("the city moves where less motion is asked for, or one of its two maps is missing")
+    if "'seen'" in idx:
+        top_bad.append("the page keeps a note on the visitor's device that nothing needs")
+    if "@media (max-aspect-ratio: 1/1), (max-height: 40.375em) { .hero__pic { clip-path: inset(" not in css:
+        top_bad.append("where the photograph fills the window it must be cut a pixel short, or Chrome takes it for a background and times the page by the film")
+    check("the opening is the front page's alone, needs no script and never keeps back its words for long", not top_bad, "; ".join(top_bad[:3]))
 
-
-    # The film at the top of the front page (Spencer, 31 Dec 2026). scripts/film.js lays it over the finished page, so every word,
-    # the number and both buttons are in the page without it. The footage is the site's own and silent, in three forms for a wide
-    # screen and an upright one, small enough for a phone, and it can always be stopped.
-    film, film_bad = read("scripts/film.js"), []
+    # The film (Spencer, 31 Dec 2026 and 1 Jan 2027). scripts/film.js lays it over the finished page, so every word, the number and both
+    # buttons are in the page without it. The footage is the site's own and silent, in three forms for a wide screen and an upright one,
+    # small enough for a phone. It shows no button, because he asked for none, and a keyboard or a screen reader can always stop it.
+    film_bad = []
     if [f for f in sorted(glob.glob("*.html")) if "scripts/film.js" in read(f)] != ["index.html"] or any("<video" in read(f) for f in glob.glob("*.html")):
         film_bad.append("the film is laid over the front page alone, by its script, and no page holds a video of its own")
     footage = {"assets/film/film-%s-%s.mp4" % (shape, kind) for shape in ("wide", "tall") for kind in ("av1", "hevc", "h264")}
@@ -1345,7 +1361,7 @@ def main():
     for f in sorted(footage & set(glob.glob("assets/film/*"))):
         with open(f, "rb") as h:
             data = h.read()
-        if len(data) > (6000000 if "wide" in f else 3000000):
+        if len(data) > (11000000 if "wide" in f else 6000000):
             film_bad.append("%s is %.1f MB, which is too much to send" % (f, len(data) / 1e6))
         if b"soun" in data[:4000]:
             film_bad.append(f + " has a sound track, and the film is silent")
@@ -1353,13 +1369,15 @@ def main():
             film_bad.append(f + " cannot start until all of it has arrived")
     if '["Commercial Law", "Wills and Estates", "Family Law"]' not in film:
         film_bad.append("the practice areas are not named in their order")
-    for need, why in (('"Pause" : "Play"', "it cannot be stopped"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
-                      ("forced-colors: active", "it plays over a high contrast theme"), ("v.muted = true", "it is not silent"), ('"load", after', "it does not wait for the page")):
+    for need, why in (('"Pause" : "Play"', "a keyboard cannot stop it"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
+                      ("forced-colors: active", "it plays over a high contrast theme"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
         if need not in film:
             film_bad.append(why)
+    if ".film-stop:not(:focus-visible) { min-width: 0; min-height: 0; width: 1px; height: 1px;" not in css:
+        film_bad.append("a button is seen on it, which Spencer asked to have taken away")
     if "media-src 'self';" not in idx:
         film_bad.append("the security policy does not keep the footage to this site")
-    check("the film is the front page's alone, silent, small, stoppable and never needed", not film_bad, "; ".join(film_bad[:3]))
+    check("the film is the front page's alone, silent, small, free of buttons and never needed", not film_bad, "; ".join(film_bad[:3]))
 
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))
