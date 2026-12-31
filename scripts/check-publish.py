@@ -172,7 +172,8 @@ def main():
 
     teaser = re.search(r'<section class="[^"]*" id="home-insights".*?</section>', idx, re.S)
     teaser = teaser.group(0) if teaser else ""
-    cards = re.findall(r'<article><span class="label">([^<]+)</span><h3 class="reads__t"><a href="(/insight-[^"#?]+)">([^<]+)</a></h3><p class="reads__m">([^<]+)</p></article>', teaser)
+    cards = re.findall(r'<article>(<div class="reads__pic"><picture>(?:(?!</div>).)*</picture></div>)<span class="label">([^<]+)</span><h3 class="reads__t"><a href="(/insight-[^"#?]+)">([^<]+)</a></h3><p class="reads__m">([^<]+)</p></article>', teaser, re.S)
+    beneath, cards = [c[0] for c in cards], [c[1:] for c in cards]
     check("the front page names exactly three articles", len(cards) == 3 == teaser.count("<article>"), str(len(cards)))
     check("article is the first the front page names", bool(cards) and cards[0][1] == purl, str([x[1] for x in cards]))
     # and they are the three newest, each with its own area, headline and day (31 Dec 2026)
@@ -184,6 +185,14 @@ def main():
     newest.sort(reverse=True)
     told = [(sec, to, html_mod.unescape(t), day) for sec, to, t, day in cards]
     check("the front page names the three newest articles as they name themselves", told == [x[1:] for x in newest[:3]], str(told[:1]))
+    # each stands beneath its own article's photograph, with the same words for a visitor who cannot see it (31 Dec 2026)
+    own = []
+    for (sec, to, t, day), pic in zip(cards, beneath):
+        body = read(to[1:] + ".html").split('<figure class="article-figure">')[-1]
+        want = re.search(r'<img src="(assets/photos/[\w-]+\.jpg)" alt="([^"]*)"', body)
+        if not want or '<img src="%s" alt="%s"' % want.groups() not in pic:
+            own.append(to)
+    check("each article the front page names stands beneath its own photograph", len(cards) == 3 and not own, ", ".join(own))
 
     order = re.findall(r'"datePublished": "(\d{4}-\d{2}-\d{2})"', ins)
     check("insights blogPost newest-first", order == sorted(order, reverse=True), str(order[:3]))
@@ -696,7 +705,7 @@ def main():
             close_bad.append("%s keeps %s from an older design" % (f, kept[0]))
         if f in ("404.html", "contact.html", "privacy.html", "thank-you.html"):
             continue
-        end = re.search(r'<section class="close night" aria-labelledby="close-h">(?:(?!</section>).)*</section>\s*</main>', h, re.S)
+        end = re.search(r'<section class="close (?:close--river )?night" aria-labelledby="close-h">(?:(?!</section>).)*</section>\s*</main>', h, re.S)
         end = end.group(0) if end else ""
         asks = re.findall(r'<a class="btn(?: btn--primary)?" href="([^"]+)">([^<]+)</a>', end)
         want = [("/contact#enquiry", "Send an enquiry"), ("/contact#appointment", "Request an appointment")]
@@ -1134,7 +1143,7 @@ def main():
             built |= set(named)
             if named and (not {"avif", "webp", "jpg"} <= {n.rsplit(".", 1)[1] for n in named} or not re.search(r'<img [^>]*\salt="(?:[^"]{12,})?"[^>]*\swidth="\d+"[^>]*\sheight="\d+"', pic)):
                 view_bad.append("%s %s needs AVIF, WebP and JPEG, its size and words for it" % (f, named[-1]))
-    lost, spare = sorted(p for p in built if not os.path.exists(p)), sorted(set(glob.glob("assets/melbourne/*")) - built)
+    lost, spare = sorted(p for p in built if not os.path.exists(p)), sorted(set(glob.glob("assets/melbourne/*")) - built - set(re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', read("scripts/city.js"))))
     check("each practice and service page has its own photograph, and every picture is on hand", not view_bad and len(built) > 60 and not lost and not spare,
           "; ".join(view_bad[:3] + ["missing " + x for x in lost[:3]] + ["no page shows " + x for x in spare[:3]]))
     mark = re.search(r"<script>\(function \(d, w\) \{ try \{ var s = w\.sessionStorage.*?</script>", read("index.html").split("</head>")[0])
@@ -1301,19 +1310,22 @@ def main():
     # published with the pages (added 24 Dec 2026, after a script was found without its line).
     kept = [l.strip()[2:].strip().rstrip("/") for l in read("_config.yml").splitlines() if l.strip().startswith("- ")]
     shown = [f for f in sorted(glob.glob("scripts/*") + glob.glob("*.md") + glob.glob("playbooks") + glob.glob("assets/video"))
-             if f not in ("scripts/site.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
+             if f not in ("scripts/site.js", "scripts/city.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
 
-    # The opening plays on the front page alone and is a stylesheet's work: a light that crosses a photograph. The headline, the
-    # number and both buttons stand in the page from the first moment, and no script is needed for any of it (31 Dec 2026).
+    # The opening plays on the front page alone. The city's lights come on in one real photograph, by scripts/city.js, while the
+    # headline, the number and both buttons stand in the page from the first moment and need no script. A visitor who asks for less
+    # motion, whose machine cannot draw it or whose browser runs no script has the finished photograph (31 Dec 2026).
     first = re.search(r'<section class="hero".*?</section>', idx, re.S)
     first = first.group(0) if first else ""
-    lit = [f for f in sorted(glob.glob("*.html")) if "hero__light" in read(f)]
-    css = read("styles/site.css")
-    whole = all(p in first for p in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ")) and "<script" not in idx[idx.find("<body"):idx.find("</main>")]
-    calm = re.search(r"@media \(prefers-reduced-motion: no-preference\)[^@]*?\.first \.hero__light|\.first \.hero__light", css)
-    check("the opening is the front page's alone and never holds back its words", lit == ["index.html"] and whole and bool(calm)
-          and not re.search(r"\.first \.hero__(?:title|lead|small)[^{]*\{[^}]*opacity:\s*0", css), ", ".join(lit[:4]))
+    lit = [f for f in sorted(glob.glob("*.html")) if "scripts/city.js" in read(f) or 'class="hero"' in read(f)]
+    css, city = read("styles/site.css"), read("scripts/city.js")
+    whole = all(p in first for p in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ", 'alt="Melbourne')) and "<script" not in idx[idx.find("<body"):idx.find("</main>")]
+    quiet = css.split("@media screen and (prefers-reduced-motion: no-preference)", 1)
+    calm = len(quiet) == 2 and ".first .hero__pic img" in quiet[1] and ".first .hero__pic" not in quiet[0] and '(prefers-reduced-motion: reduce)").matches' in city.split("requestAnimationFrame", 1)[0]
+    maps = re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', city)
+    check("the opening is the front page's alone and never holds back its words", lit == ["index.html"] and whole and calm and len(maps) == 2 and all(os.path.exists(m) for m in maps)
+          and not re.search(r"\.first \.hero__(?:words|title|a|b|lead|small)[^{]*\{[^}]*(?:opacity:\s*0|visibility|display:\s*none)", css), ", ".join(lit[:4]))
 
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))

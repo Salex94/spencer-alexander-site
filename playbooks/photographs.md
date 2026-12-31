@@ -1,8 +1,16 @@
 # Photographs
 
 Every photograph on the site is a real one that the firm has the right to use, and most show Melbourne's own buildings. Each
-is brought to the colours of the site, its blacks to the night and its whites to the ivory of the page, by the one treatment
-in `scripts/make-webp.py`. This file says which are ready for a new article, which are in use and where each came from.
+has the colours of the city at night at the top of the front page, given to it by the one treatment in `scripts/make-webp.py`:
+the darks go to the night, stone and lamplight to gold and ivory, and a blue sky to the firm's wine. A photograph taken by day
+therefore reads as evening, and all of them read as one city on one night. This file says which are ready for a new article,
+which are in use and where each came from.
+
+**What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night on
+the front page, the signs of other companies and two cranes were taken off, the lamps along the river were dimmed so that they
+do not draw the eye from the words, and the sky was carried higher with its own clouds, so that the headline has room. The tower
+that stands on the commercial leases and commercial law pages was photographed against a blank white sky, and the clouds of that
+same night stand behind it. Nothing else was added to or taken from any picture, and nothing is drawn.
 
 ## Ready to use
 
@@ -13,14 +21,12 @@ report and add more in the way set out below.
 
 | Photograph | Suits | Alt text |
 |---|---|---|
-| melbourne-reports | Any dispute, a claim on an estate, the law itself | Shelves of law reports on either side of a tall window in the Supreme Court Library in Melbourne |
 | melbourne-window | Courts, orders, procedure | The stained glass window set into the dome of the Supreme Court Library in Melbourne |
-| melbourne-fitzroy | Family law, the home, property | The iron lace balcony of a Victorian terrace house in North Fitzroy, Melbourne |
+| melbourne-entrance | Any dispute, a claim on an estate, the law itself | The carved front of the Supreme Court of Victoria above its entrance |
 | melbourne-block | Leases, buying a business, companies | The carved upper floors of the Block Arcade on Collins Street in Melbourne |
 | melbourne-skylight | Contracts, business, wills | The glass roof of the Block Arcade in Melbourne, with one lamp hanging beneath it |
-| melbourne-river | Companies, disputes between owners | Melbourne and the Yarra River at night, seen from above the south bank |
-| melbourne-yarra | Any area | The towers of Melbourne reflected in the Yarra River at night |
-| melbourne-night | Any area | Melbourne at night, from its towers to the lights of the suburbs |
+| melbourne-edge | Companies, debts, insolvency | The edge of a Melbourne building against an evening sky |
+| melbourne-shot-tower | Business succession, property, any area | The brick shot tower beneath the glass cone of Melbourne Central |
 | melbourne-tower | Commercial law, companies, leases | A Melbourne tower seen from the foot of its steps |
 
 ## How to add one
@@ -34,13 +40,16 @@ report and add more in the way set out below.
    reading, so never try it, and nor do the other stock libraries. A photograph with no licence shown is never used.
 3. **Look at it before it is used**, first as it came and then in the site's colours.
 4. **Write its files** with `python3 scripts/make-webp.py --photo DOWNLOAD.jpg melbourne-NAME`, which cuts it to the shape,
-   gives it the site's colours and writes the six sizes. It must be at least 2176 pixels wide. A part of a picture is chosen
+   gives it the site's colours and writes the six sizes. It must be at least 2176 pixels wide. A picture that comes out too dark
+   or too light is written again with `--light`, which is .33 unless told otherwise. A sky that is blank white by day turns to a
+   blank gold and spoils the picture, so choose one with a blue sky, a clouded one or none. A part of a picture is chosen
    with `--from LEFT,TOP,RIGHT`, each as a part of the whole, such as `.1,.2,.9`.
 5. **Record it here**, with a row in Ready to use and a row in Where each came from. A CC BY or CC BY-SA photograph also
    needs its credit on `privacy.html` under Picture credits, in the form the others take, in the same commit. That page is
    linked from the foot of every page, so the credit and the link both stay.
 
-Two articles never share a photograph, and two crops of one photograph count as the same one.
+Two articles never share a photograph, and two crops of one photograph count as the same one. An article never takes one that is on
+the front page, because its picture may stand there too.
 
 ## Used
 
@@ -98,30 +107,30 @@ melbourne, in `assets/photos`.
 
 | Used for | Photograph | By | Licence | Its page |
 |---|---|---|---|---|
-| The front page, `tower-face`, `tower-floors`, `melbourne-tower` | A Melbourne tower from below | Sebastian Spindler | CC0 1.0 | Unsplash DiMNZvrKy7c, published there in the years when Unsplash used CC0, on Wikimedia Commons |
-| The front page, `facade`, `melbourne-bank` | University of Melbourne autumn, the front of the old Bank of New South Wales by Joseph Reed | Fabian Mardi | CC0 1.0 | Unsplash, on Wikimedia Commons |
-| The front page, `library`, `galleries`, `shelves`, `reading-room`, `melbourne-shelves` | State Library of Victoria, Melbourne | Geraldine Lewa | CC0 1.0 | Unsplash, on Wikimedia Commons |
-| `edge` | The edge of a Melbourne building | Arnaud Mesureur | CC0 1.0 | Unsplash SQRY9FjmPKw, on Wikimedia Commons |
-| `shot-tower` | The shot tower beneath the cone of Melbourne Central | Alex Knight | CC0 1.0 | Unsplash 4NJoYCuWDok, on Wikimedia Commons |
-| The front page, `glass`, `melbourne-glass` | The corner of a glass building | Josh Calabrese | CC0 1.0 | Unsplash Ca8r0PSWg9Q, on Wikimedia Commons |
+| `tower-face`, `tower-floors`, `melbourne-tower` | A Melbourne tower from below | Sebastian Spindler | CC0 1.0 | Unsplash DiMNZvrKy7c, published there in the years when Unsplash used CC0, on Wikimedia Commons |
+| `facade`, `melbourne-bank` | University of Melbourne autumn, the front of the old Bank of New South Wales by Joseph Reed | Fabian Mardi | CC0 1.0 | Unsplash, on Wikimedia Commons |
+| `library`, `galleries`, `shelves`, `reading-room`, `melbourne-shelves` | State Library of Victoria, Melbourne | Geraldine Lewa | CC0 1.0 | Unsplash, on Wikimedia Commons |
+| `edge`, `melbourne-edge` | The edge of a Melbourne building | Arnaud Mesureur | CC0 1.0 | Unsplash SQRY9FjmPKw, on Wikimedia Commons |
+| `shot-tower`, `melbourne-shot-tower` | The shot tower beneath the cone of Melbourne Central | Alex Knight | CC0 1.0 | Unsplash 4NJoYCuWDok, on Wikimedia Commons |
+| `front-tower` on the front page, `glass`, `melbourne-glass` | The corner of a glass building | Josh Calabrese | CC0 1.0 | Unsplash Ca8r0PSWg9Q, on Wikimedia Commons |
 | `stair`, `melbourne-stair` | A stair seen from above | Ran Gu | CC0 1.0 | Unsplash -BNqQ3m1XI, on Wikimedia Commons |
 | `melbourne-cone` | The cone of Melbourne Central | Geraldine Lewa | CC0 1.0 | Unsplash ud_dIspqeeA, on Wikimedia Commons |
 | `melbourne-station` | Flinders Street Station | Kieren Andrews | CC0 1.0 | Unsplash oQmLvPaQg2U, on Wikimedia Commons |
-| `melbourne-river` | Urban river banks | Tim McCartney | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Urban_river_banks_(Unsplash).jpg |
-| `melbourne-yarra` | The Yarra at night | Linda Xu | CC0 1.0 | Unsplash 09eoscPYdHU, on Wikimedia Commons |
-| `melbourne-night` | Melbourne, Australia | Graham Holtshausen | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Melbourne,_Australia_(Unsplash_HN5Vf-aCD34).jpg |
-| The front page, `house`, `windows`, `cornice`, `melbourne-windows` | Townhouse 179 Gipps Street, East Melbourne | Canley | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Townhouse_179_Gipps_Street.jpg |
-| `octagon` | Interior of the State Library of Victoria on 19 July 2025 | Yu Chu Chin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Interior_of_the_State_Library_of_Victoria_on_19_July_2025_-_02.jpg |
+| `city` and `city-tall`, the night at the top of the front page, and `og-card`, the picture of a shared link | Urban river banks | Tim McCartney | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Urban_river_banks_(Unsplash).jpg |
+| `front-yarra` on the front page | The Yarra at night | Linda Xu | CC0 1.0 | Unsplash 09eoscPYdHU, on Wikimedia Commons |
+| `front-night` on the front page | Melbourne, Australia | Graham Holtshausen | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Melbourne,_Australia_(Unsplash_HN5Vf-aCD34).jpg |
+| `house`, `windows`, `cornice`, `melbourne-windows` | Townhouse 179 Gipps Street, East Melbourne | Canley | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Townhouse_179_Gipps_Street.jpg |
+| `front-dome` on the front page, `octagon` | Interior of the State Library of Victoria on 19 July 2025 | Yu Chu Chin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Interior_of_the_State_Library_of_Victoria_on_19_July_2025_-_02.jpg |
 | `dome`, `arches`, `melbourne-dome` | State Library Victoria, La Trobe Reading Room Dome | BindiS | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:State_Library_Victoria,_La_Trobe_Reading_Room_Dome.jpg |
-| `court` | Supreme Court of Victoria Front Entrance | Nickbenanh | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Front_Entrance.jpg |
+| `court`, `melbourne-entrance` | Supreme Court of Victoria Front Entrance | Nickbenanh | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Front_Entrance.jpg |
 | `melbourne-court` | Front facade of the Supreme Court of Victoria | Nickbenanh | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Front_facade_of_the_Supreme_Court_of_Victoria.jpg |
 | `spokes`, `melbourne-roof` | Melbourne Block Arcade Interior 03 | Ymblanter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Melbourne_Block_Arcade_Interior_03.jpg |
 | `melbourne-skylight` | Melbourne Block Arcade Interior 02 | Ymblanter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Melbourne_Block_Arcade_Interior_02.jpg |
 | `terraces`, `verandah`, `melbourne-terraces` | Victorian terrace on Canterbury Road, Middle Park | Donaldytong | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Victorian_terrace_on_canterbury_road,_Middle_Park.jpg |
 | `terraces-high`, `melbourne-porch` | Old Terraces in Melbourne | Alex Proimos | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Old_Terraces_in_Melbourne_(6760448705).jpg |
-| `melbourne-reports` | Supreme Court of Victoria Library shelves | Stephen Bain | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_shelves.jpg |
+| `front-reports` on the front page | Supreme Court of Victoria Library shelves | Stephen Bain | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_shelves.jpg |
 | `melbourne-window` | Supreme Court of Victoria Library dome window | Stephen Bain | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_dome_window.jpg |
-| `melbourne-fitzroy` | Victoria Terrace House, North Fitzroy, Melbourne | Rohanstorey | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Victoria_Terrace_House,_North_Fitzroy,_Melbourne.jpg |
+| `front-terrace` on the front page | Victoria Terrace House, North Fitzroy, Melbourne | Rohanstorey | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Victoria_Terrace_House,_North_Fitzroy,_Melbourne.jpg |
 | `melbourne-block` | The Block Arcade facade, Melbourne | jwbenwell | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:The_Block_Arcade_facade,_Melbourne.jpg |
 
 The photographs beside the older articles whose names are numbers are under the Unsplash licence, and each one's address is

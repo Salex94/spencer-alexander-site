@@ -70,7 +70,7 @@ def article(name):
 def photograph(photo, alt, place):
     head = place == "head"
     offered = ", ".join("assets/photos/%s%s %dw" % (photo, end, wide) for end, wide in (("-520.webp", 520), (".webp", 800), ("-1280.webp", 1280)) + ((("-2176.webp", 2176),) if head else ()))
-    sizes = "(min-width: 56.25em) 56vw, 92vw" if head else "(min-width: 62.5em) 30vw, (min-width: 40em) 45vw, 104px"
+    sizes = {"head": "(min-width: 56.25em) 56vw, 92vw", "grid": "(min-width: 62.5em) 30vw, (min-width: 40em) 45vw, 104px", "front": "(min-width: 80em) 384px, (min-width: 56.25em) 30vw, 90vw"}[place]
     return ('<picture><source type="image/webp" srcset="%s" sizes="%s"><img src="assets/photos/%s.jpg" alt="%s" %s width="800" height="500"></picture>'
             % (offered, sizes, photo, alt, 'fetchpriority="high"' if head else 'loading="lazy"'))
 
@@ -168,7 +168,8 @@ def main():
     # the front page
     three = re.search(r'(?s)(<div class="bays reads">\n)((?:          <article>.*?</article>\n){3})', front)
     kept = three.group(2).splitlines(True)[:2]
-    mine = '          <article><span class="label">%s</span><h3 class="reads__t"><a href="/%s">%s</a></h3><p class="reads__m">%s</p></article>\n' % (a["area"], a["slug"], html.escape(a["title"], quote=False), shown(a["day"]))
+    mine = '          <article><div class="reads__pic">%s</div><span class="label">%s</span><h3 class="reads__t"><a href="/%s">%s</a></h3><p class="reads__m">%s</p></article>\n' % (
+        photograph(a["photo"], a["alt"], "front"), a["area"], a["slug"], html.escape(a["title"], quote=False), shown(a["day"]))
     out["index.html"] = once(front, three.group(2), mine + "".join(kept), "index.html")
     # the feed, the sitemap and the list for search and answer engines
     stamp = (a["day"] - datetime.timedelta(1)).strftime("%a, %d %b %Y 23:00:00 +0000")      # nine in the morning at +1000

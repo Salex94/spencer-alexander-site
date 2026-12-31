@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Make the picture files the pages ask for.
 
-    python3 scripts/make-webp.py --photo DOWNLOAD.jpg melbourne-NAME [--from LEFT,TOP,RIGHT] [--keep .16]
-        prepares the photograph of a new article. It cuts the download to the site's shape, eight wide by five high, brings
-        its blacks to the night of the site and its whites to the ivory of the page, and writes six files in assets/photos:
-        NAME.jpg and NAME.webp at 800 pixels, NAME-1280.webp for the dense screens most laptops and phones now have,
-        NAME-2176.webp for the newest article, whose photograph is the width of a page at the head of the articles page,
-        NAME-520.webp for the small photographs on the listing pages, and NAME-1200.jpg at 1200 by 630, the picture the
-        article names for a shared link and in its markup. --from says which part of the download to use, as parts of the
-        whole, and without it the middle is taken. --keep says how much of its own colour the photograph keeps, .16 for a
-        building and .26 for a room. The rules for choosing a photograph and recording its licence are in
-        playbooks/photographs.md.
+    python3 scripts/make-webp.py --photo DOWNLOAD.jpg melbourne-NAME [--from LEFT,TOP,RIGHT] [--light .33]
+        prepares the photograph of a new article. It cuts the download to the site's shape, eight wide by five high, gives it
+        the colours of the city at night on the front page, and writes six files in assets/photos: NAME.jpg and NAME.webp at
+        800 pixels, NAME-1280.webp for the dense screens most laptops and phones now have, NAME-2176.webp for the newest
+        article, whose photograph is the width of a page at the head of the articles page, NAME-520.webp for the small
+        photographs on the listing pages, and NAME-1200.jpg at 1200 by 630, the picture the article names for a shared link and
+        in its markup. --from says which part of the download to use, as parts of the whole, and without it the middle is
+        taken. --light says how light the whole picture is, and .33 suits nearly all of them. The rules for choosing a
+        photograph and recording its licence are in playbooks/photographs.md.
 
     python3 scripts/make-webp.py
         writes the WebP copy of any other picture a page shows that has none. Every picture in a page sits in a <picture>
@@ -18,27 +17,59 @@
 """
 import glob, os, re, sys
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter
 
-STOPS = [(0, (27, 10, 16)), (46, (51, 25, 31)), (107, (110, 86, 80)), (178, (185, 168, 152)), (230, (237, 229, 217)), (255, (246, 241, 232))]
+# One treatment for every photograph on the site, so that they read as one city on one night (31 Dec 2026). Each scale runs from the
+# picture's darkest part to its lightest: stone and paper go from the night to ivory, whatever is warm to copper and gold, and
+# whatever is blue, such as a clear sky, to wine.
+STONE = [(0, (13, 5, 9)), (.12, (33, 12, 18)), (.30, (80, 37, 38)), (.50, (156, 100, 74)), (.70, (224, 184, 130)), (.88, (248, 228, 188)), (1, (255, 249, 236))]
+WARM = [(0, (13, 5, 9)), (.12, (38, 13, 17)), (.30, (100, 40, 30)), (.50, (184, 98, 50)), (.70, (236, 168, 92)), (.88, (250, 216, 154)), (1, (255, 245, 218))]
+SKY = [(0, (15, 6, 11)), (.18, (34, 10, 18)), (.40, (70, 18, 31)), (.62, (107, 26, 43)), (.82, (150, 58, 56)), (1, (205, 128, 96))]
 
 
-def tone(img, keep):
-    """The site's one treatment: the picture in greys, its range opened a little, run from the night to the ivory of the page."""
-    lut = [[next(round(p[c] + (q[c] - p[c]) * (v - a) / (b - a)) for (a, p), (b, q) in zip(STOPS, STOPS[1:]) if v <= b) for v in range(256)]
-           for c in range(3)]
-    grey = ImageOps.grayscale(img)
-    grey = Image.blend(grey, ImageOps.autocontrast(grey, cutoff=(.6, .6)), .7)
-    return Image.blend(Image.merge("RGB", [grey.point(t) for t in lut]), img, keep)
+def within(x):
+    return min(max(x, 0.0), 1.0)
+
+
+def colour(v, scale):
+    (a, p), (b, q) = next(pair for pair in zip(scale, scale[1:]) if v <= pair[1][0])
+    return [x + (y - x) * (v - a) / (b - a) for x, y in zip(p, q)]
+
+
+def levels(img, light):
+    """Where the picture's darkest and lightest parts lie, and the curve and the ceiling that give each picture the same evening light."""
+    shades = sorted(.40 * r + .46 * g + .14 * b for r, g, b in img.resize((240, 150)).getdata())
+    low, high = min(shades[int(len(shades) * .006)] / 255, .12), max(shades[int(len(shades) * .994)] / 255, .70)
+    parts = [within((s / 255 - low) / (high - low)) for s in shades]
+    least, most = .70, 3.0
+    for _ in range(22):
+        curve = (least + most) / 2
+        if sum(p ** curve for p in parts) / len(parts) > light:
+            least = curve
+        else:
+            most = curve
+    mean = sum(p ** curve for p in parts) / len(parts)
+    return low, high, curve, max(.80, min(1.0, (light * 1.12 / mean) ** .55))      # a room of white walls is lit by lamps and not by day
+
+
+def tone(img, light=.33):
+    low, high, curve, ceiling = levels(img, light)
+
+    def one(r, g, b):
+        shade, total = within((.40 * r + .46 * g + .14 * b - low) / (high - low)) ** curve * ceiling, r + g + b + .08
+        warm, blue = within((r - b) / total * 3.0), within((b - r) / total * 3.2)
+        return tuple(((s * (1 - warm) + w * warm) * (1 - blue) + k * blue) / 255
+                     for s, w, k in zip(colour(shade, STONE), colour(shade, WARM), colour(shade * .92, SKY)))
+    return img.filter(ImageFilter.Color3DLUT.generate(33, one))
 
 
 def photo(args):
-    part, keep = None, .16
+    part, light = None, .33
     while len(args) > 2:
         if args[2] == "--from":
             part = [float(x) for x in args[3].split(",")]
-        elif args[2] == "--keep":
-            keep = float(args[3])
+        elif args[2] == "--light":
+            light = float(args[3])
         else:
             raise SystemExit(__doc__)
         del args[2:4]
@@ -59,7 +90,7 @@ def photo(args):
     y = min(top * H, H - h)
     if w < 2176:
         raise SystemExit("that part of the photograph is %d pixels wide, and the site needs 2176; take a larger copy or a wider part" % w)
-    img = tone(img.crop((round(left * W), round(y), round(left * W + w), round(y + h))), keep)
+    img = tone(img.crop((round(left * W), round(y), round(left * W + w), round(y + h))), light)
     stem = "assets/photos/" + name
     img.resize((2176, 1360), Image.LANCZOS).save(stem + "-2176.webp", "WEBP", quality=54, method=6)
     img = img.resize((1280, 800), Image.LANCZOS)

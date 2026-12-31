@@ -95,6 +95,7 @@
       tab.addEventListener("click", function () {
         var open = tab.getAttribute("aria-expanded") === "true";
         if (wide.matches) tabs.forEach(function (t) { set(t, t === tab); }); else set(tab, !open);
+        box.setAttribute("data-view", tabs.indexOf(tab) + 1);      // the room behind the windows moves a little, as it does for someone who takes a step
       });
     });
     wide.addEventListener("change", function () {      // turned to a wide window, exactly one of them stands open
@@ -146,6 +147,12 @@
     });
   }
 
+  // On the front page the header stands on the photograph, and takes a ground of its own as soon as the page moves
+  if (head && document.body.classList.contains("home")) {
+    var moved = function () { head.classList.toggle("is-moved", window.pageYOffset > 30); };
+    moved(); window.addEventListener("scroll", moved, { passive: true });
+  }
+
   // On a phone the header slides away as the page is read down and is back at the first movement up
   if (head) {
     var small = window.matchMedia("(max-width: 68.6875em)"), last = window.pageYOffset, turn = last;
@@ -175,7 +182,7 @@
   // Blocks below the first screen settle into place once as they arrive, and those side by side arrive together. The class that hides
   // a block is put on here and nowhere else, so nothing is ever hidden without the means to show it
   if (seen && !still) {
-    var blocks = all(".section .h2, .section .lead, .section .bays:not(.sides__p) > *, .happened, .sides__pics, .post-card, .featured, .bio > *, .close__in > *").filter(function (el) {
+    var blocks = all(".section .h2, .section .lead, .section .bays:not(.sides__p) > *, .how__in .h2, .how__say, .how dl > *, .happened, .sides__pics, .post-card, .featured, .bio > *, .close__in > *").filter(function (el) {
       return el.getBoundingClientRect().top > window.innerHeight * 0.94;
     });
     var show = function (el) { io.unobserve(el); el.classList.add("is-in"); setTimeout(function () { el.classList.remove("reveal", "is-in"); }, 900); };

@@ -10,6 +10,43 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2026-12-31, evening: The top of the front page made again as Melbourne at night, and every photograph brought to that night
+
+The same evening Spencer turned down the top of the new front page, which was a pale tower and the headline If a letter will do, we
+send a letter. He found it worse than what it had replaced, and the headline without impact. The change was to be "Just the front page, top
+part". From the three practice areas down, "the words are good, the copy is good and is less wordy than before", but that part "needs a
+bit more design flare, a bit more imagery". He asked for "A MASSIVE WOW FACTOR, it needs to be the best you can possibly make a law firm
+website".
+
+**The headline** is A life's work can turn on a word, and beneath it, Choose your lawyers accordingly. A contract, a will, a trust deed and a
+parenting order can each turn on a word, so it holds for all three areas. It gives a reason to choose with care and makes no claim about the
+firm, and its can keeps it true. Ten were tried in the finished page in two separate readings, one with an owner's eye and one as five different
+clients. This one came out of the first and was put first in the second. Two searches of the web found no other firm using it, which is not proof that none does. The two that came
+closest were A lifetime's work can turn on a single afternoon, and Some things take a lifetime to build.
+
+**The picture** is one real photograph of Melbourne at night from above the Yarra, by Tim McCartney, in the firm's wine and gold. The signs of
+other companies and two cranes were taken off it and its sky was carried higher, which the privacy page says. On a first visit the city is
+dark and its windows light one by one in about five seconds, while the headline, the number and both buttons are there from the first
+paint. The visitor's own graphics card draws it from the photograph with `scripts/city.js`, which is 4 KB squeezed and uses no library.
+Without a graphics card, without scripts or where less motion is asked for, the finished photograph stands there.
+
+**Beneath it the words did not change.** Each practice area now stands beneath its own photograph, one city runs behind three windows above
+the five decisions, the dome of the State Library stands over How we run a matter, the three newest articles have their photographs, and the
+Yarra at night closes the page. `scripts/add-article.py` puts a new article's photograph on the front page by itself.
+
+**Every photograph on the site has the colours of that night**, the 22 across the inner pages, the pictures of their shared links and those
+of all the articles, by one treatment in `scripts/make-webp.py`. A white room now looks lit by lamps, and a blue sky is wine. The clouds of the
+night stand behind the one tower that had been photographed against a blank sky. `playbooks/photographs.md` records each change.
+
+**How it was tried.** All 78 pages were opened at four widths, with no fault and no dead link. The front page was looked at in twelve windows from
+320 pixels wide to 2560, in Safari's engine as well as Chrome's, with scripts off, with less motion, in high contrast, in forced colours, on
+paper, by keyboard and with text at one and a half times and twice its size. Every word on the photograph reads at seven to one or better. On a
+middling phone with a slow connection the first words show in about one second and the photograph in 1.1. The gate has 140 checks, and of 152
+faults planted in a copy it caught every one. A stand-in article was published on a copy for each practice area. No real visitor was
+asked, so the enquiries that follow are the test that counts.
+
+---
+
 ## 2026-12-31: The site made new again, with real Melbourne buildings, shorter pages and the firm before the man
 
 Spencer rated the site of 26 December at about seven and a half out of ten and asked for it to come "as close as realistically

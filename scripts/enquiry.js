@@ -85,7 +85,7 @@
     form.querySelectorAll("input:not([type='radio']), select").forEach(function (f) {
       var value = f.value.trim(), label = form.querySelector('label[for="' + f.id + '"]');
       if (f.disabled || !value || !label) return;
-      var asked = label.firstChild.nodeValue.trim();
+      var asked = label.firstChild.textContent.trim();      // a browser that translates the page wraps these words in a tag of its own
       out.push(asked + (asked.slice(-1) === "?" ? " " : ": ") + (f.tagName === "SELECT" ? f.options[f.selectedIndex].text : value));
     });
     var message = form.querySelector("#message").value.trim();

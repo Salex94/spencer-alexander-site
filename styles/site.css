@@ -184,51 +184,87 @@ html:not(.js) .nav-toggle { display: none; }
 @media (max-width: 68.6875em) { .site-footer { padding-bottom: calc(58px + 30px + env(safe-area-inset-bottom)); } }
 
 /* 3. THE FRONT PAGE ======================================================== */
-/* A Melbourne tower seen from the pavement. The sky of the photograph is the ivory of the page and its foot is the night, so the
-   building stands in the page itself, whatever the shape of the window, and its crown always comes to rest just beneath the
-   header. The words lie across the three bays at its foot, and the three practice areas stand directly under them */
-.hero { position: relative; isolation: isolate; display: grid; align-content: end; min-height: min(calc(100svh - 93px), 62vw); padding: calc(15.2vw + 62px) var(--m) clamp(44px, 6.4vh, 84px); color: var(--light); text-align: center; background: linear-gradient(transparent calc(15.2vw + 40px), var(--night) calc(15.2vw + 41px)); }
-.hero__pic { position: absolute; z-index: -1; left: 0; right: 0; top: calc(17px - 5.85vw); aspect-ratio: 16 / 9; overflow: hidden; }
-.hero__pic img { width: 100%; height: 100%; object-fit: cover; }
-/* The shade falls down the foot of the building and is full before the first line of words, however short the window: the words
-   take about 22rem, so in a laptop's window it falls faster */
-.hero__pic::after { content: ""; position: absolute; inset: 37.3% 0 0; background: linear-gradient(rgba(27, 10, 16, 0), rgba(27, 10, 16, .66) min(34%, max(40px, min(100svh - 93px, 62vw) - 15.1vw - 17px - 22rem)), rgba(27, 10, 16, .9) 74%, var(--night) 98%); }
-.hero__title { font: 300 min(clamp(2.5rem, 1.15rem + 3.5vw, 4.75rem), 12.4vw)/1.06 var(--serif); letter-spacing: -.022em; }
-.hero__small { display: block; margin-bottom: clamp(12px, 1.3vw, 20px); font: 500 var(--text-base)/1.5 var(--sans); letter-spacing: 0; color: var(--gold); }
-.hero__lead { max-width: 33em; margin: clamp(14px, 1.4vw, 22px) auto 0; font: 300 var(--text-lead)/1.48 var(--serif); text-wrap: balance; }
-.hero .acts { margin-top: clamp(22px, 2.2vw, 34px); }
-@media (min-aspect-ratio: 9/5) { .hero__small { margin-bottom: 8px; } .hero__lead { margin-top: 12px; } .hero .acts { margin-top: 20px; } }     /* a laptop's window is short */
-@media (max-aspect-ratio: 1/1) {     /* held upright, the middle of the tower stands across the whole width */
-  .hero { min-height: calc(88.6vw + 12px); padding-top: calc(38vw + 44px); padding-bottom: clamp(36px, 7vw, 64px); background: linear-gradient(transparent 36vw, var(--night) calc(36vw + 1px)); }
-  .hero__pic { top: calc(12px - 10.2vw); aspect-ratio: 2188 / 2160; }
-  .hero__pic::after { background: linear-gradient(rgba(27, 10, 16, 0) 2%, rgba(27, 10, 16, .62) 26%, rgba(27, 10, 16, .9) 58%, var(--night) 84%); }
+/* Melbourne by night, from above the Yarra. The words stand in the sky and the towers rise straight beneath them in every window. The
+   photograph is never narrower than its words need: --roofs is where the first roof stands in it, --sky is where that roof stands on
+   the screen, and in a low window the photograph is lifted by the difference, so that the city is always seen */
+.hero { --wide: max(100vw, 94em); --roofs: calc(var(--wide) * .343); --sky: min(var(--roofs), max(62svh, 27.6em)); position: relative; isolation: isolate; overflow: clip; margin-top: -93px; height: max(min(100svh - 3em, 64vw), 38em); color: var(--light); text-align: center; background: var(--night); }
+.hero__pic { position: absolute; z-index: -1; top: calc(var(--sky) - var(--roofs)); left: 50%; width: var(--wide); aspect-ratio: 3480 / 2490; transform: translateX(-50%); }
+.hero__pic img, .hero__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero__pic canvas { opacity: 0; transition: opacity .5s; }
+.hero__pic.is-live canvas { opacity: 1; }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 8.5em; background: linear-gradient(rgba(27, 10, 16, 0), var(--night)); }
+.hero__words { display: grid; align-content: center; min-height: var(--sky); padding: 104px max(20px, 3vw) 12px; }
+.hero__title { font: 300 min(11.6vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.026em; }
+.hero__a, .hero__b { display: block; }
+.hero__title em { font-style: normal; color: var(--gold); }
+.hero__small { display: block; margin-bottom: clamp(10px, 1.1vw, 24px); font: 500 var(--text-base)/1.5 var(--sans); letter-spacing: 0; color: var(--gold); }
+.hero__lead { margin: clamp(12px, 1.2vw, 26px) auto 0; font: 300 clamp(1.25rem, 1rem + 1vw, 2.25rem)/1.4 var(--serif); text-wrap: balance; }
+.hero__lead { text-shadow: 0 0 .22em rgba(27, 10, 16, .7), 0 0 .8em rgba(27, 10, 16, .7); }     /* where larger text or a low window carries the line down to the towers, it is still read */
+.hero .acts { margin-top: clamp(18px, 1.9vw, 38px); }
+@media (max-aspect-ratio: 1/1) {
+  .hero { --wide: max(100vw, 26em); --roofs: calc(var(--wide) * .892); --sky: min(var(--roofs), max(62svh, 23em)); height: max(100svh, 38em); }
+  .hero__pic { aspect-ratio: 1440 / 3020; }
+  .hero__words { padding-top: 82px; }
 }
-@media (max-width: 47.99em) and (orientation: portrait) { .hero .acts { display: none; } .hero__small { max-width: 21em; margin-inline: auto; } }     /* the bar at the foot of the screen carries both */
-@media (max-width: 68.6875em) and (max-height: 30em) and (orientation: landscape) {     /* held sideways, the words and both buttons stand on the first screen with the building behind them */
-  .hero { min-height: 0; padding-top: 58px; background: linear-gradient(transparent 40px, var(--night) 41px); }
-  .hero__pic { top: calc(17px - 21vw); }
-  .hero__pic::after { background: linear-gradient(rgba(27, 10, 16, 0), rgba(27, 10, 16, .8) 12%, rgba(27, 10, 16, .92) 60%, var(--night) 90%); }
+@media (max-width: 47.99em) and (orientation: portrait) { .hero .acts { display: none; } }     /* the bar at the foot of the screen carries both */
+@media (max-width: 68.6875em) { .hero { margin-top: -73px; } }     /* the height of the header, which stands on the photograph */
+@media (max-width: 43.6875em) { .hero { margin-top: -65px; } }
+@media (max-height: 30em) and (orientation: landscape) {     /* a phone held sideways: the headline, and the city beneath it */
+  .hero { --wide: max(100vw, 40em); --sky: 14.4em; height: max(100svh, 20em); }
+  .hero__words { padding-top: 66px; padding-bottom: 6px; }
+  .hero__title { font-size: min(7.4vw, 3.75rem); } .hero__small { margin-bottom: 4px; font-size: var(--text-sm); } .hero__lead { margin-top: 6px; font-size: 1.1875rem; }
+  .hero .acts { display: none; }
 }
+/* From a small tablet up the headline is one line across the sky */
+@media (min-width: 48em) { .hero__title { font-size: min(7vw, 13rem); white-space: nowrap; } .hero__a, .hero__b { display: inline; } .hero__small { white-space: normal; } }
 
-/* The three practice areas, one beneath each bay: advice and disputes in each */
-.areas { padding-block: clamp(20px, 2.4vw, 36px) var(--air); }
-.area__name { font: 300 min(var(--text-mid), 11vw)/1.15 var(--serif); letter-spacing: -.012em; }
-.area__name a { text-decoration: none; background: linear-gradient(var(--brass), var(--brass)) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease); }
-.area__name a:hover { background-size: 100% 1px; }
-.area__say { margin-top: 12px; color: var(--light-soft); }
-.area h4 { margin-top: 24px; padding-bottom: 7px; border-bottom: 1px solid var(--hair); font: 500 var(--text-sm)/1.4 var(--sans); color: var(--gold); }
-.area ul { list-style: none; margin-top: 6px; }
-.area li a { display: flex; align-items: center; min-height: 40px; padding: 4px 0; font: 400 var(--text-row)/1.3 var(--serif); text-decoration-color: transparent; text-underline-offset: .32em; transition: text-decoration-color .2s; }
+/* Over the photograph the header has no ground of its own. Once the page moves it takes the night's */
+.home .site-header { --wine-deep: var(--light); --brass-ink: var(--gold); background: none; color: var(--light); border-bottom-color: transparent; animation: none; transition: background-color .35s, transform .3s var(--ease); }
+.home .site-header.is-moved, .home .site-header:has(.site-nav__group:is(:hover, :focus-within)) { background: var(--night); border-bottom-color: var(--hair-light); }
+.home .site-nav__menu { --wine-deep: #4A0F1D; --brass-ink: #7A5C27; }
+html:not(.js) .home .site-header { position: absolute; left: 0; right: 0; }
+.home.menu-open .site-header, .home .mobile-menu { --wine-deep: #4A0F1D; --brass-ink: #7A5C27; color: var(--wine-deep); }
+.home .h2 { font-size: min(clamp(2.375rem, 1.35rem + 2.7vw, 4.25rem), 11.5vw); line-height: 1.08; letter-spacing: -.022em; }
+
+/* The three practice areas, each beneath its own photograph. The name stands at the picture's dark foot */
+.areas { padding-bottom: var(--air); }
+.areas__row { display: grid; gap: 3px; }
+.area { position: relative; text-align: center; }
+.area__pic { height: clamp(280px, 84vw, 560px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 58%, transparent 99%); mask-image: linear-gradient(#000 58%, transparent 99%); }
+.area__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.area__in { position: relative; z-index: 1; padding-inline: var(--m); }
+.area__name { margin-top: -1.25em; font: 300 min(clamp(2.25rem, 1.2rem + 2vw, 3.5rem), 11vw)/1.1 var(--serif); letter-spacing: -.02em; }
+.area__name a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 50% 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
+.area__name a::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(280px, 84vw, 560px); }     /* the photograph is part of the link */
+.area:has(.area__name a:hover) .area__name a { background-size: 100% 1px; }
+.area__say { max-width: 25em; margin: 16px auto 0; color: var(--light-soft); text-wrap: balance; }
+.area h4 { margin-top: 26px; font: 500 var(--text-sm)/1.4 var(--sans); color: var(--gold); }
+.area ul { list-style: none; margin-top: 4px; }
+.area li a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 0; font: 400 var(--text-row)/1.3 var(--serif); text-decoration-color: transparent; text-underline-offset: .32em; transition: text-decoration-color .2s; }
 .area li a:hover { text-decoration-color: var(--gold); }
+@media (min-width: 56.25em) {
+  .areas__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .area__pic, .area__name a::before { height: min(42vw, 86svh); }
+  .area__in { padding-inline: clamp(16px, 2.4vw, 60px); }
+  .area h4 { margin-top: 30px; }
+}
+@media (max-width: 56.1875em) { .area + .area { margin-top: 44px; } .area h4 { margin-top: 14px; border-bottom: 1px solid var(--hair); padding-bottom: 7px; } .area ul, .area h4 { text-align: left; } .area li a { display: flex; } }
+@media (min-width: 48em) and (max-width: 56.1875em) { .area__pic, .area__name a::before { height: 62vw; } .area ul, .area h4 { max-width: 34em; margin-inline: auto; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .area__pic img { transition: transform 1.4s var(--ease), filter .9s var(--ease); }
+  .areas__row:has(.area__name a:hover) .area__pic img { filter: brightness(.62); }
+  .areas__row .area:has(.area__name a:hover) .area__pic img { filter: brightness(1.18); transform: scale(1.045); }
+}
 .fold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.area .fold { margin-block: -10px -7px; }
 .fold::after, .sides__tab::after, .faq-q::after, .scope summary::after, .article-toc > summary::after { content: ""; flex: none; width: 15px; height: 15px; margin-left: 18px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1.25px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 1.25px 100% no-repeat; transition: background-size .3s var(--ease); }
 [aria-expanded="true"]:is(.fold, .sides__tab)::after, [open] > :is(.faq-q, .scope summary, summary)::after { background-size: 100% 1.25px, 1.25px 0; }
-@media (max-width: 56.1875em) { .area h4 { margin-top: 14px; } }
 
 /* What has happened, in a client's own words, beside the page that answers it and any time limit that is running */
 .happened { max-width: 62rem; margin-inline: auto; list-style: none; border-top: 1px solid var(--hair); }
 .happened li { border-bottom: 1px solid var(--hair); }
+.happened li { position: relative; }
+.happened li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }     /* the line above a situation is gilded as it is chosen */
+.happened li:is(:hover, :focus-within)::before { transform: none; }
 .happened a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: baseline; gap: 4px var(--g); padding: 15px 0 16px; text-decoration: none; transition: padding .35s var(--ease); }
 .happened__t { font: 300 var(--text-name)/1.25 var(--serif); color: var(--wine-deep); text-wrap: balance; }
 .happened__to { font-size: var(--text-sm); line-height: 1.5; color: var(--stone); text-wrap: balance; }
@@ -243,10 +279,14 @@ html:not(.js) .nav-toggle { display: none; }
 }
 @media (max-width: 47.99em) { .happened a { grid-template-columns: minmax(0, 1fr); padding: 13px 0 14px; } .happened__t { font-size: 1.3125rem; } }
 
-/* One decision, seen from three sides. Five situations, each read by all three practice areas beneath their own buildings */
+/* One decision, seen from three sides. Five situations, each read by all three practice areas, beneath one city seen through three windows.
+   The three windows show one photograph, so the city runs on behind the wall between them, and it moves a little with each decision */
 .sides__pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--g); }
-.sides__pics picture { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-.sides__pics img, .band img { width: 100%; height: 100%; object-fit: cover; }
+.pane { position: relative; aspect-ratio: 1 / 1.08; overflow: hidden; background: var(--night); }
+.pane img { position: absolute; top: 0; left: calc(var(--n, 0) * (-100% - var(--g)) - 3%); width: calc(300% + 2 * var(--g) + 6%); height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+.pane:nth-child(2) { --n: 1; } .pane:nth-child(3) { --n: 2; }
+[data-view="1"] .pane img { translate: .8%; } [data-view="2"] .pane img { translate: .4%; } [data-view="4"] .pane img { translate: -.4%; } [data-view="5"] .pane img { translate: -.8%; }
+.band img { width: 100%; height: 100%; object-fit: cover; }
 .sides__h { font: 400 clamp(1.0625rem, .35rem + 1.25vw, 1.4375rem)/1.3 var(--serif); }
 .sides__tab { display: block; padding: 0; border: 0 solid transparent; background: none; color: var(--ink-soft); font: inherit; cursor: pointer; }
 .sides__p > div > .label { margin-bottom: 8px; }
@@ -268,7 +308,7 @@ html:not(.js) .nav-toggle { display: none; }
 }
 @media (max-width: 56.1875em) {
   .sides__pics { gap: 0 8px; margin-bottom: 14px; }
-  .sides__pics picture { aspect-ratio: 3 / 4; }
+  .pane { aspect-ratio: 3 / 5; }
   .sides__one { border-bottom: 1px solid var(--hair); }
   .sides__h { font-size: 1.3125rem; }
   .sides__tab { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 60px; color: var(--wine-deep); text-align: left; }
@@ -276,12 +316,15 @@ html:not(.js) .nav-toggle { display: none; }
   .js .sides__p:not(.is-shown) { display: none; }
 }
 
-/* How a matter is run: the firm's standard on one side, and what follows from it on the other */
-.credo { max-width: 72rem; margin-inline: auto; align-items: center; }
-.credo__say { font: 300 clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem)/1.3 var(--serif); letter-spacing: -.012em; color: var(--wine-deep); text-wrap: balance; }
-.credo dl { display: grid; gap: 22px; }
-.credo dt { font: 400 var(--text-row)/1.35 var(--serif); color: var(--wine-deep); }
-.credo dd { margin-top: 4px; }
+/* How a matter is run: the firm's standard, beneath the light at the top of the State Library's dome, and what follows from it */
+.how { overflow: clip; text-align: center; }
+.how__pic { height: clamp(260px, 42vw, 820px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent 98%); mask-image: linear-gradient(#000 55%, transparent 98%); }
+.how__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.how__in { position: relative; margin-top: clamp(-46px, -2.2vw, -12px); padding-bottom: var(--air); }
+.how__say { max-width: 23em; margin: clamp(18px, 1.8vw, 30px) auto 0; font: 300 clamp(1.5rem, 1.05rem + 1.65vw, 2.75rem)/1.3 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.how dl { margin-top: clamp(36px, 4.2vw, 72px); }
+.how dt { font: 400 clamp(1.25rem, 1.05rem + .6vw, 1.625rem)/1.3 var(--serif); color: var(--gold); }
+.how dd { max-width: 25em; margin: 10px auto 0; color: var(--light-soft); text-wrap: pretty; }
 
 /* What clients say */
 .said { max-width: 72rem; margin-inline: auto; }
@@ -292,6 +335,9 @@ html:not(.js) .nav-toggle { display: none; }
 .said + p { margin-top: clamp(30px, 3.4vw, 52px); text-align: center; }
 
 .reads article { position: relative; }
+.reads__pic { margin-bottom: 18px; aspect-ratio: 3 / 2; overflow: hidden; background: var(--night); }
+.reads__pic picture { display: block; height: 100%; }
+.reads__pic img { width: 100%; height: 100%; object-fit: cover; }
 .reads__t { margin-top: 8px; font: 400 var(--text-lead)/1.34 var(--serif); color: var(--wine-deep); }
 .reads__t a { text-decoration: none; }
 .reads__t a::after { content: ""; position: absolute; inset: 0; }
@@ -310,6 +356,12 @@ html:not(.js) .nav-toggle { display: none; }
 .close .acts { margin-top: 24px; }
 @media (min-width: 56.25em) { .close .btn { min-width: 244px; } }     /* the two are equal, so the space between them stands on the middle line */
 .close__mail { margin-top: 18px; overflow-wrap: anywhere; color: var(--light-soft); }
+/* On the front page the last words stand in the night sky, with the river and its lights beneath them */
+.close--river { overflow: clip; }
+.close--river .close__in { position: relative; padding-block: var(--air) 0; }
+.close--river .close__pic { height: auto; aspect-ratio: 2.3; margin-top: clamp(-18px, -1vw, -6px); }
+.close--river .close__pic img { object-position: 50% 34%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); }
+@media (max-width: 47.99em) { .close--river .close__pic { aspect-ratio: 1.1; } }
 .close__safe { max-width: 40rem; margin: 20px auto 0; font-size: var(--text-sm); line-height: 1.6; color: var(--light-soft); }
 
 /* 4. PAGE HEADINGS AND PICTURES ============================================ */
@@ -666,16 +718,21 @@ html:not(.js) .finder, html:not(.js) .load-more { display: none; }     /* a sear
 @media screen and (prefers-reduced-motion: no-preference) {
   .reveal { opacity: 0; transform: translateY(14px); }
   .reveal.is-in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  /* On a first visit the morning comes down the tower, crown first, while every word is already there to read */
-  .first .hero__light { position: absolute; inset: 0; clip-path: polygon(40% 12.4%, 48.4% 12.4%, 48.4% 11.4%, 51.8% 11.4%, 51.8% 12.4%, 60.3% 12.4%, 69.4% 37%, 77.7% 37%, 78.4% 38.4%, 100% 38.4%, 100% 100%, 0 100%, 0 38.2%, 21.8% 38.2%, 22.6% 37%, 30.5% 37%); overflow: hidden; }
-  .first .hero__light::before { content: ""; position: absolute; inset: -60% 0 0; background: linear-gradient(transparent, rgba(58, 16, 28, .86) 38%); animation: morning 4.6s cubic-bezier(.45, .05, .3, 1) both; }
-  .first .hero__pic img, .first .hero__light { animation: settle 4.8s cubic-bezier(.2, .6, .2, 1) both; transform-origin: 50% 37%; }     /* the two move as one */
-  @media (max-aspect-ratio: 1/1) { .first .hero__light { clip-path: polygon(32.5% 12.4%, 47.2% 12.4%, 47.2% 11.4%, 53.2% 11.4%, 53.2% 12.4%, 68.1% 12.4%, 84% 37%, 98.6% 37%, 99.8% 38.4%, 100% 38.4%, 100% 100%, 0 100%, 0 38.2%, .5% 38.2%, 1.9% 37%, 15.8% 37%); } }
-  @keyframes morning { from { transform: none; } to { transform: translateY(100%); } }
-  @keyframes settle { from { transform: scale(1.035); } }
-  @supports (animation-timeline: view()) {     /* a picture draws back a little as it passes */
-    .band img, .sides__pics img { animation: draw linear both; animation-timeline: view(); }
-    @keyframes draw { from { transform: scale(1.08); } }
+  /* On a first visit the city is dark when the page opens and its lights come on, while every word is already there to read. The script
+     in city.js lights it window by window. Where that cannot run, the whole photograph brightens instead */
+  .first .hero__pic img { animation: dusk 4.6s 1.8s cubic-bezier(.4, .1, .3, 1) both; transform-origin: 50% 60%; }
+  @keyframes dusk { from { filter: brightness(.32) saturate(.9); transform: translateY(9%) scale(1.12); } }
+  .pane img { transition: translate 1.1s var(--ease); }
+  @supports (animation-timeline: view()) {     /* a picture draws back a little as it passes, and the city sinks behind the page as it is left */
+    .band img, .area__pic picture, .reads__pic img, .close--river .close__pic img { animation: draw linear both; animation-timeline: view(); }
+    @keyframes draw { from { transform: scale(1.09); } }
+    .area__pic picture { display: block; height: 100%; }
+    .how__pic img { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 48%; }
+    @keyframes lit { from { filter: brightness(.35); transform: scale(1.12); } }
+    .hero__pic { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    @keyframes sink { to { transform: translate(-50%, 13%) scale(1.05); } }
+    .hero__words { animation: lift linear both; animation-timeline: scroll(root); animation-range: 8svh 62svh; }
+    @keyframes lift { to { opacity: 0; transform: translateY(-3em); } }
   }
   @view-transition { navigation: auto; }
   ::view-transition { pointer-events: none; }
@@ -696,11 +753,11 @@ html:not(.js) .finder, html:not(.js) .load-more { display: none; }     /* a sear
 
 /* On paper every page is its words, every answer open, and the firm's address and number at the end */
 @media print {
-  .site-header, .mobile-bar, .skip-link, .exit, .site-footer, .hero__pic, .band, .sides__pics, .close, .find, .jump, .faq-back, .filters, .load-more, .article-foot, .article-toc, .article-print, .acts, .crumbs, .resource-subscribe, .tick-note, .form, .btn, .more { display: none !important; }
-  *, *::before, *::after { background: none !important; color: #111 !important; box-shadow: none !important; }
+  .site-header, .mobile-bar, .skip-link, .exit, .site-footer, .hero__pic, .band, .sides__pics, .area__pic, .how__pic, .reads__pic, .close, .find, .jump, .faq-back, .filters, .load-more, .article-foot, .article-toc, .article-print, .acts, .crumbs, .resource-subscribe, .tick-note, .form, .btn, .more { display: none !important; }
+  *, *::before, *::after { background: none !important; color: #111 !important; box-shadow: none !important; text-shadow: none !important; }
   html { font-size: 11pt; } body { padding: 0 !important; }
-  .hero, .top { min-height: 0; padding: 0 0 12pt !important; }
-  .section, .areas { padding-block: 9pt !important; }
+  .hero, .top { height: auto !important; min-height: 0; margin: 0 !important; padding: 0 0 12pt !important; } .hero__words { min-height: 0; padding: 0; }
+  .section, .areas { padding-block: 9pt !important; } .area__in { padding: 9pt 0 0 !important; } .area__name { margin-top: 0 !important; }
   .hero__title, .top__h { font-size: 24pt !important; line-height: 1.15; } .h2 { font-size: 17pt !important; } .h3 { font-size: 14pt !important; }
   .article__body :is(p, li, dd) { font-size: 11pt; } .article__body p.article__lead { font-size: 13pt; }
   .read, .faq, .faq-a { max-width: none !important; }

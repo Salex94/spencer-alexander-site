@@ -19,7 +19,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 AREAS = [("commercial-law", "Commercial Law"), ("wills-and-estates", "Wills and Estates"), ("family-law", "Family Law")]
 
 # The photograph across the head of each page, and what it shows. Each is a real Melbourne building, cut in December 2026 to one
-# shape and brought to the site's own wine and ivory; the source and licence of each are in playbooks/photographs.md. A page that a
+# shape and given the colours of the city at night on the front page; the source and licence of each are in playbooks/photographs.md. A page that a
 # person may read in danger has none, because the next step matters more than a view.
 BANDS = {
     "commercial-law": ("tower-face", "The stone and dark glass at the foot of a Melbourne tower"),
