@@ -10,6 +10,55 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-01, afternoon: A gold window round the firm's name, the portrait in the film, and a film that fills the screen
+
+Spencer watched the longer film on the live site and wrote: "It's good, there are three things I think need fixing with the video." The gold
+lines that ran in to the firm's name were "a bit too "flashy" for a law firm", and "need to be more elegant and in line with the site". They
+need not be lines at all: "it can be squares or a shape/shapes that bring attention to the name". The photograph of him was to be "my
+portrait", "the proper portrait I have", which is the one on the About page, and no "snippet from the video" was to be used. On a desktop
+the three practice areas showed beneath the film, so it was to reach further down "so that it always fits the screen", and the sections were
+to come "when someone scrolls down". Everything else stayed as it was: the words, the story, no button, and a film that begins again by
+itself.
+
+**A gold window took the place of the lines.** A square is drawn in one fine line on plain wine and clears, as a window does, onto Melbourne
+by night. It slides open until it is three squares wide, one for each practice area, and the letters of the firm's name light from the
+middle outwards as its sides pass them. The name rests there above the towers. Then the visitor goes through the window to the whole city,
+which stands lit for a moment before its lights go out, and the film begins. On an upright screen the window opens upwards and downwards
+instead, until it is taller than it is wide. The same window frames the smallest print in the middle of the film and opens as its words come
+up. At the end it is drawn once more round the name, and has no line at its foot there, because the roofs are its sill. Nothing in it runs,
+sparks or glows. Six other shapes were drawn and looked at, which were outlines turned one upon another, three squares that slide apart,
+three panes that open like a triptych, a double line, frames standing one behind another, and a box in depth. The window was kept because it
+is the only one of them that gives a visitor something to look at, which is the city the firm works in.
+
+**The portrait is the one on the About page,** in its own colours, between the two gold lines, with his name, his role and more than ten
+years of legal experience on its darkened foot. It fills its frame to clean edges, as it does on that page. On a computer the frame begins
+where the gold lines do, beneath the header, so that the menu stands on one colour and no edge of the picture runs through its words. It was
+made again twice before it was right. First it faded into the wall at its sides, and then the wine of the shade beneath his name tinted his
+hair, his shirt and his coat, and each was close to the look of a memorial card. The shade is now a plain dark. Nothing in the photograph is
+changed, and the plain wall behind him is carried on where the frame is larger than the picture. Every second of the earlier film of him is
+gone from the footage, and so is the tool that cut him out of it. The gate knows the six files that held him and refuses them, and the tool
+with them. It cannot see into a new cut, so the footage is looked at between the 28th and the 35th second of the film whenever it is made
+again.
+
+**The top of the front page fills the window,** on every computer, tablet and phone. Two things had kept it short. Its height was limited by
+the width of the window, and on a computer the first lines of the page beneath were left showing on purpose, to say that there was more.
+Both are gone. The photograph of the city is now sized by the height of the window as well as by its width, so that it always covers the
+top, and the gate holds the measures and refuses a limit laid over them.
+
+**How it was tried.** The film was played in all forty three ways a visitor can meet it. Four of them were written for faults that the last
+reader found, which are a page printed while the headline stands, a visitor who scrolls on during the opening, a window whose edge is drawn
+in by hand, and a page opened behind another and given another size there. In every one of the forty three the headline and the firm's name
+stand where they should, and nobody meets a header with no name in it. The opening is shown once. A film left in its last seconds is over.
+Forty two windows of a computer, a tablet and a phone showed nothing of the page beneath, and so did some 190 more that a reader tried.
+Every word was measured in pictures of the page, over the city, the footage and the portrait, and the least of them stands at 7.4 to one.
+Flashing was measured on every picture of both forms of the film and is never more than two and a half in a second, against a limit of
+three. The page is timed by the photograph of the city on every screen tried. Spaced and larger text, the keyboard's ring, paper, a page
+without scripts, browsers from before 2022 and the engine that Safari is built on were each looked at and put right. The gate was
+strengthened for every fault that a machine can see, and a fault was planted for each rule, which are two hundred and sixteen in all, and
+every one was caught. It has not been seen on a real iPhone, in Safari on a real Mac or in Firefox.
+
+---
+
 ## 2027-01-01, morning: A longer film, moving from the first instant, whose lines lead to the firm's name
 
 Spencer watched the first film on the live site early on 1 January. He called it "quite decent", though not yet as impressive as the one

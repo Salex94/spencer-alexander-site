@@ -15,10 +15,12 @@ Judgement calls this CANNOT check, which still need a human or a careful read:
 """
 
 import glob
+import hashlib
 import html as html_mod
 import json
 import os
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
@@ -1318,9 +1320,9 @@ def main():
              if f not in ("scripts/site.js", "scripts/city.js", "scripts/film.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
 
-    # The top of the front page (Spencer, 1 Jan 2027). The page opens on the firm's name, which the styles alone draw and move, so that it
+    # The top of the front page (Spencer, 1 Jan 2027). The page opens on a gold window with the firm's name across it, which the styles alone draw and move, so that it
     # moves before any script has arrived. The headline, the number and both buttons are in the page throughout, and the headline is back
-    # within six seconds wherever the film does not follow. The opening is left out where less motion is asked for, in a high contrast
+    # within six seconds wherever no film is to follow. The opening is left out where less motion is asked for, in a high contrast
     # theme, on paper and on a phone held sideways, and it gives way at once on a machine with no graphics card.
     first = re.search(r'<section class="hero".*?</section>', idx, re.S)
     first = first.group(0) if first else ""
@@ -1333,20 +1335,38 @@ def main():
         top_bad.append("the opening is not hidden from a screen reader, which has the headline")
     waits = re.findall(r"([^{}]*)\{ animation: lead-letter ([.\d]+)s ([.\d]+)s[^;}]*; \}", css)
     back = {who: float(b) + float(a) for sel, a, b in waits for who in ("hero__words", "sa-logo") if who in sel}
-    if len(back) != 2 or max(back.values()) > 6 or any(":not(.still)" not in sel for sel, _, _ in waits if "hero__words" in sel or "sa-logo" in sel):
+    if len(back) != 2 or sum("sa-logo" in sel for sel, _, _ in waits) != 2 or max(float(b) + float(a) for sel, a, b in waits) > 6 or any(":not(.still, .opened)" not in sel for sel, _, _ in waits if "hero__words" in sel or "sa-logo" in sel):
         top_bad.append("the headline and the wordmark must come back within six seconds, and at once on a machine with no graphics card")
     moves = css.find("@media screen and (prefers-reduced-motion: no-preference) and (min-height: 30.0625em)")
-    if not 0 < moves < css.find(".js .film--lead { display: block;") < css.find("@media screen and (min-width: 68.75em) and (min-height: 30.0625em) and (prefers-reduced-motion: no-preference)") or ".film--lead { display: none; }" not in css:
+    if not 0 < moves < css.find(".js .film--lead { display: block;") < css.find("@media screen and (min-width: 68.75em) and (min-height: 30.0625em) and (min-aspect-ratio: 1001/1000) and (prefers-reduced-motion: no-preference)") or "\n.film--lead { display: none; }" not in css:
         top_bad.append("the opening is drawn where less motion is asked for or where no script runs")
-    if "(forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }" not in css:
+    turn, leaves = re.search(r"\bTURN = ([\d.]+)", film), re.findall(r"lead-(?:past-[a-z]+|far|nearer) [\d.]+s ([\d.]+)s", css)
+    if not turn or len(leaves) < 8 or set(leaves) != {turn.group(1)} or "animation: lead-over .1s 5.4s forwards;" not in css:
+        top_bad.append("the visitor must go through the window at the second the script expects, and the plain wine must be gone within six seconds")
+    if "(forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }" not in css or not re.search(r"@media \(forced-colors: active\) \{ [^{}]*hero__words > \*[^{}]*sa-logo > \* \{ animation: none; \} \}", css):
         top_bad.append("the opening or the film stands on paper, in a high contrast theme or on a phone held sideways")
+    if "  .opened .hero > .film--lead { display: none; }" not in css or not re.search(r'var past = function \(\) \{ root\.classList\.add\("opened"\);', film) or "first.finished.then(past, past)" not in film or "past(); hold();" not in film:
+        top_bad.append("the opening is shown once, and a phone that is turned or a window of another shape must not bring it back over the headline")
+    if "if (clock() > CLOSE - .5) over();" not in film or 'if (!root.classList.contains("opened")) { clearTimeout(timer); timer = 0; past(); }' not in film:
+        top_bad.append("a visitor who scrolls away during the opening or in the film's last seconds would take a header with no name in it down the page")
+    if "during(CLOSE - .7, LONG, function (place) {" not in film:
+        top_bad.append("the last passage of the film must leave the stage as the film ends, or printing the page brings the firm's name back over the headline")
     maps = re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', city)
     if '(prefers-reduced-motion: reduce)").matches' not in city.split("requestAnimationFrame", 1)[0] or len(maps) != 2 or not all(os.path.exists(m) for m in maps):
         top_bad.append("the city moves where less motion is asked for, or one of its two maps is missing")
     if "'seen'" in idx:
         top_bad.append("the page keeps a note on the visitor's device that nothing needs")
-    if "@media (max-aspect-ratio: 1/1), (max-height: 40.375em) { .hero__pic { clip-path: inset(" not in css:
-        top_bad.append("where the photograph fills the window it must be cut a pixel short, or Chrome takes it for a background and times the page by the film")
+    tall_enough = re.findall(r"--high: max\(100svh( \+ 1px)?, [\d.]+em\)", css[css.find("\n.hero {"):css.find("\n/* From a small tablet up")])
+    older = re.search(r"\n@supports not \(height: 1svh\) \{(.*?)\n\}", css, re.S)
+    measures = [m.replace("svh", "vh") for m in re.findall(r"--(?:wide|sky|high): [^;]*svh[^;]*;", css.replace(older.group(0), "") if older else css)]
+    if not older or len(measures) != 8 or not all(m in older.group(1) for m in measures) or "overflow: hidden; overflow: clip; margin-top: -93px;" not in css:
+        top_bad.append("a browser that does not know the unit svh would lose the photograph and the height of the top, and one that does not know clip would slide sideways")
+    if len(tall_enough) != 4 or css.replace(older.group(0) if older else "", "").count("--high:") != 4 or tall_enough.count(" + 1px") < 3 or "html:not(.js) .hero { margin-top: 0; }" not in css or not re.search(r"\n\.hero \{[^}]*--wide: max\(100vw, [\d.]+em, 1[45]\dsvh\)[^}]* height: var\(--high\);", css) or len(re.findall(r"(?<![-\w])(?:max-|min-)?height:", " ".join(re.findall(r"\.hero \{([^}]*)\}", css)))) != 1:
+        top_bad.append("the top of the page must fill the whole window on every screen, so that nothing beneath it shows until the page is scrolled")
+    if not re.search(r"\n\.hero__pic \{[^}]*clip-path: inset\(calc\(var\(--roofs\) - var\(--sky\) \+ 1px\) 0 0\);", css) or "@keyframes lead-cut { from, to { clip-path: inset(0 0 calc(100% - var(--roofs) + var(--sky) + var(--drop) - 100svh + 17px)); } }" not in css or "lead-cut 3.5s; }" not in css:
+        top_bad.append("the photograph fills the window and must be cut a pixel short, or Chrome takes it for a background and times the page by the film")
+    if ".lead__wall { opacity: .999; }" not in css:
+        top_bad.append("a wall of the opening is wholly solid, and behind it Chrome leaves out part of the photograph, which shows as a dark strip along the top of the window")
     check("the opening is the front page's alone, needs no script and never keeps back its words for long", not top_bad, "; ".join(top_bad[:3]))
 
     # The film (Spencer, 31 Dec 2026 and 1 Jan 2027). scripts/film.js lays it over the finished page, so every word, the number and both
@@ -1370,9 +1390,31 @@ def main():
     if '["Commercial Law", "Wills and Estates", "Family Law"]' not in film:
         film_bad.append("the practice areas are not named in their order")
     for need, why in (('"Pause" : "Play"', "a keyboard cannot stop it"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
-                      ("forced-colors: active", "it plays over a high contrast theme"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
+                      ("forced-colors: active", "it plays over a high contrast theme"), ("t < 1 ? HALF", "Chrome on a phone times the page by its first picture"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
         if need not in film:
             film_bad.append(why)
+    makes, him = read("scripts/make-film.py"), re.search(r'\[([\d, ]+)\]\.map\(function \(w\) \{ return "/assets/principal-portrait-" \+ w \+ "\.webp "', film)
+    shown_for = re.search(r"\bon\(him, ([\d.]+), ([\d.]+)\)", film)
+    if not shown_for or float(shown_for.group(2)) - float(shown_for.group(1)) < 5:
+        film_bad.append("the principal is seen for at least five seconds")
+    if "timer = setTimeout(go, REST * 1000);" not in film:
+        film_bad.append("it does not begin again by itself")
+    held = subprocess.run(["git", "ls-files", "assets"], capture_output=True, text=True).stdout.split("\n")
+    sent = ["assets/principal-portrait-%s.webp" % w.strip() for w in him.group(1).split(",")] if him else []
+    if len(held) > 1 and [f for f in sent if f not in held]:
+        film_bad.append("git does not hold " + ", ".join(f for f in sent if f not in held) + ", so it would be missing from the live site: git add it")
+    # The footage that was live on the morning of 1 January 2027 held five seconds of the earlier film of him. These are its six files, and nothing of them returns
+    retired = {"b8396b84c62f5495", "a209caad769d1880", "50532e5c9dd41be0", "e77b70be846bc457", "0f67492edafe5822", "7c26077eb377901b"}
+    old = [f for f in sorted(footage & set(glob.glob("assets/film/*"))) if hashlib.sha256(open(f, "rb").read()).hexdigest()[:16] in retired]
+    if old:
+        film_bad.append(", ".join(old) + " holds the footage of the principal that Spencer asked to have taken out")
+    if not him or not all(os.path.exists(f) for f in sent) or os.path.exists("scripts/cut-principal.py") or any(w in makes for w in ("assets/video", "principal.npz")) or "assets/video" in film:
+        film_bad.append("the principal is shown in the film by his portrait from the About page, and by nothing from the earlier film of him")
+    band, lines = re.search(r"\n\.film__him::before \{[^}]*inset: 0 0 auto; height: ([\d.]+)em; background: var\(--door\); \}", css), re.search(r"\.film__rule \{ top: ([\d.]+)em;", css)
+    if not band or not lines or band.group(1) != lines.group(1) or not 0 < film.find('"film__shade", stage') < film.find('"film__him", stage'):
+        film_bad.append("on a computer the portrait begins where the gold lines do, or its edges run through the words of the menu")
+    if re.search(r"\.film__(?:him|who)\b[^{}]*\{[^{}]*rgba\((?:38, 16, 26|85, 22, 41)", css):
+        film_bad.append("a shade of wine lies on the portrait, which keeps its own colours")
     if ".film-stop:not(:focus-visible) { min-width: 0; min-height: 0; width: 1px; height: 1px;" not in css:
         film_bad.append("a button is seen on it, which Spencer asked to have taken away")
     if "media-src 'self';" not in idx:

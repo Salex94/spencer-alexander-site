@@ -5,13 +5,14 @@
     python3 scripts/make-film.py CLIPS 3.6 9.2    writes those seconds of the film as pictures in CLIPS instead, to look at first
 
 CLIPS is a folder outside this repository for the clips themselves. One that is not there yet is fetched from Coverr, whose licence is
-recorded with every clip in playbooks/photographs.md. Two things in it do not come from Coverr. dome.jpg is the photograph of the State
-Library's dome in its full size, whose page is recorded there too, and principal.npz is written by scripts/cut-principal.py. It needs
-ffmpeg with SVT-AV1, x265 and x264, and Python with OpenCV and NumPy.
+recorded with every clip in playbooks/photographs.md. One thing in it does not come from Coverr. dome.jpg is the photograph of the State
+Library's dome in its full size, whose page is recorded there too. It needs ffmpeg with SVT-AV1, x265 and x264, and Python with OpenCV
+and NumPy.
 
-scripts/film.js draws the words, the gold lines and the plain wine itself, and says when each thing happens. This makes only what is
-filmed: the real footage in the colours of the city at night, at thirty frames a second, with nothing added and nothing made by a
-computer. The seconds below are the film's own and are the same as those in film.js. When one changes there, it changes here.
+scripts/film.js draws the words, the gold lines and the plain wine itself, shows the principal's portrait, and says when each thing
+happens. This makes only what is filmed: the real footage in the colours of the city at night, at thirty frames a second, with nothing
+added and nothing made by a computer. The seconds below are the film's own and are the same as those in film.js. When one changes there,
+it changes here.
 """
 import os, subprocess, sys, urllib.request
 from multiprocessing import Pool
@@ -51,7 +52,7 @@ IVORY = [(0, (30, 11, 19)), (.12, (58, 18, 30)), (.30, (112, 45, 53)), (.50, (18
 GOLD = [(0, (30, 11, 19)), (.12, (62, 18, 30)), (.30, (124, 41, 46)), (.50, (194, 100, 66)), (.70, (240, 176, 108)), (.88, (252, 222, 167)), (1, (255, 247, 226))]
 WINE = [(0, (30, 11, 19)), (.18, (58, 16, 30)), (.40, (98, 25, 44)), (.62, (138, 38, 58)), (.82, (178, 76, 74)), (1, (220, 146, 114))]
 SIZES = {"wide": (1920, 1080), "tall": (1080, 1920)}
-DOOR, NIGHT = np.array([85, 22, 41], np.float32) / 255, np.array([38, 16, 26], np.float32) / 255
+DOOR = np.array([85, 22, 41], np.float32) / 255
 
 
 def scale(stops):
@@ -306,13 +307,7 @@ def frame(shape, f):
         out[:] = reel(shape, f)
     elif f < at(28.95):
         out[:] = whole("piano", shape, f)
-    elif f < at(34.6):                          # the principal, in the middle third, or in the upper two of an upright screen
-        p = (t - 28.95) / 5.65
-        if shape == "wide":
-            out[:, 640:1280] = principal(p, 640, 1080, 320, 462 - 8 * p, 1.06 + .08 * p)
-        else:
-            out[:1280] = principal(p, 1080, 1280, 540, 640 - 10 * p, 1.56 + .11 * p)
-    else:                                       # one who tells and one who listens, each in a half
+    elif f >= at(34.6):                         # one who tells and one who listens, each in a half. Before them, from 28.95, the portrait stands over plain wine
         for name, second in (("letter", 0), ("hands", 1)):
             if not at(CLIPS[name][4]) <= f < at(CLIPS[name][5]):
                 continue
@@ -323,25 +318,6 @@ def frame(shape, f):
                 out[960 * second:960 * second + 960] = coloured(name, shape, taken(a, *{"letter": (860, 560, 1.0 + .06 * p), "hands": (930, 640, 1.12 + .08 * p)}[name], 1080, 960))
     grain = np.random.default_rng(f).random((h, w, 1), np.float32)      # a dither, so that no smooth shadow shows in steps
     return (np.clip(out, 0, 1) * 255 + grain * .98 + .01).astype(np.uint8)
-
-
-def principal(p, w, h, cx, cy, size):
-    """The principal, from the firm's own film of him. scripts/cut-principal.py made one clean picture of ten frames of it, and holds how he
-    moves from the first of them to the last, so that a third of a second can be looked at for five."""
-    him, light, flow, (fx, fy) = HIM["col"], HIM["a"], HIM["flow"], (455, 265)
-    i = min(max(p, 0), 1) * (len(flow) - 1)
-    k = min(int(i), len(flow) - 2)
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    move = cv2.resize(flow[k] * (1 - i + k) + flow[k + 1] * (i - k), (him.shape[1], him.shape[0]), interpolation=cv2.INTER_CUBIC)
-    sx, sy = (x - cx) / size + fx, (y - cy) / size + fy
-    move = cv2.remap(move, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    a = np.clip(cv2.remap(light, sx - move[..., 0], sy - move[..., 1], cv2.INTER_LINEAR, borderValue=0), 0, 1)[..., None]
-    c = np.clip(cv2.remap(him, sx - move[..., 0], sy - move[..., 1], cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE), 0, 1)
-    d = np.hypot((x - cx) / (.56 * max(w, h)), (y - cy + .02 * h) / (.60 * max(w, h)))
-    wall = np.array([64, 17, 32], np.float32) / 255 + np.array([62, 27, 30], np.float32) / 255 * (1 - smooth(0, 1, d))[..., None]
-    c = 1 - (1 - c) * (1 - cv2.GaussianBlur(wall * (1 - a), (0, 0), 9 * size) * .55)      # the light of the wall behind him reaches round his edges
-    foot = smooth(.58, 1, np.arange(h, dtype=np.float32) / h)[:, None, None] * .94
-    return (wall * (1 - a) + c * a) * (1 - foot) + NIGHT * foot
 
 
 def clip(folder, name):
@@ -425,11 +401,10 @@ SMALLER = {("tall", "av1"): "810:1440", ("tall", "hevc"): "810:1440", ("tall", "
 
 def main(folder, seconds):
     os.makedirs(folder, exist_ok=True)
-    global FILM, DOME, HIM
+    global FILM, DOME
     wanted = [n for n, c in CLIPS.items() if not seconds or any(c[4] - .1 <= float(s) < c[5] + .1 for s in seconds)]
     FILM = {name: clip(folder, name) for name in wanted}
     DOME = cv2.imread(os.path.join(folder, "dome.jpg"))
-    HIM = dict(np.load(os.path.join(folder, "principal.npz")))
     if seconds:
         jobs = [(shape, min(at(float(s)), at(END) - 1)) for shape in SIZES for s in seconds]
         with Pool() as pool:

@@ -1,10 +1,11 @@
 /* Spencer Alexander Lawyers: the film at the top of the front page, a little over a minute long. The page opens by itself, in its styles
-   alone: gold lines run in from every side to the firm's name. This script takes over as the name rises to the head of the page. A match
-   is struck, and the screen divides into the page's own three columns: the business you built, the home you made, the family you raised.
-   The law is old, and the way we work is new, fast where it helps and careful where it counts. The principal stands behind it. You tell us
-   what happened, and we find what matters. Then the smallest print of all comes up to fill the screen, every page is read, every word is
-   weighed, and one word is left. A single gold line comes down into it, and the word becomes a world. The view passes through its letter o
-   and out over Melbourne, where the lights come on and the same gold lines lead back to the firm's name.
+   alone: a gold window slides open on Melbourne by night, with the firm's name across it. This script takes over as the visitor goes through
+   the window and the name rises to the head of the page. The lights of the city go out, a match is struck, and the screen divides into the
+   page's own three columns: the business you built, the home you made, the family you raised. The law is old, and the way we work is new,
+   fast where it helps and careful where it counts. The principal stands behind it. You tell us what happened, and we find what matters.
+   Then the smallest print of all comes up to fill the screen, every page is read, every word is weighed, and one word is left. A single gold
+   line comes down into it, and the word becomes a world. The view passes through its letter o and out over Melbourne, where the lights come
+   on and the same gold window opens once more round the firm's name.
    The footage is real, in the page's own wine and gold, and is one silent file. The words, the lines and the plain wine are drawn by the
    page itself, so they are sharp on every screen and exactly the page's colour. The two buttons and the number never leave the screen.
    The film begins again by itself. It never holds up the page, and wherever it cannot play well the city and the headline stand instead. */
@@ -13,18 +14,18 @@
   var hero = document.querySelector(".hero"), root = document.documentElement, asks = window.matchMedia.bind(window);
   if (!hero || !hero.animate || !hero.getAnimations || !("IntersectionObserver" in window) || !window.CSS || !CSS.supports("width", "hypot(1cqw, 1px)")) return;
   var low = asks("(max-height: 30em) and (orientation: landscape)"), upright = asks("(max-aspect-ratio: 1/1)");
-  if (low.matches || asks("(forced-colors: active)").matches) return;
+  if (low.matches || asks("(forced-colors: active)").matches) return root.classList.add("opened");
 
-  var LONG = 64.7, REST = 8.5;                 // seconds the film lasts, and seconds the headline then has to itself before the film comes round again
+  var LONG = 65, REST = 8.5;                   // seconds the film lasts, and seconds the headline then has to itself before the film comes round again
   var ROLL = 1.1, CUT = 41.55;                 // when the footage begins, in the dark, and when the last of it has been covered
   var SCENES = [[4.05, 6.5], [7.85, 9.8], [11.95, 14.15]];      // when each practice area has its name on the screen
-  var LEFT = 50.5, THROUGH = [58.2, 59.5], CLOSE = 59.1;        // when one word is left, when the view passes through its letter, and when the lines set out for the firm's name
-  var JOIN = .45, TURN = 3.3, WAIT = 2.5;      // the second of the film that meets the opening, the second of the opening at which the name leaves, and how long the name will wait for the footage
+  var LEFT = 50.5, THROUGH = [58.2, 59.5], CLOSE = 59.4;        // when one word is left, when the view passes through its letter, and when the window is drawn again for the firm's name
+  var JOIN = .05, TURN = 3.5, LAG = .7, WAIT = 2.5;      // the second of the film that meets the opening, the second of the opening at which the visitor goes through the window and the name leaves, how soon after that the film begins, and how long the name will wait for the footage
   var OUT = "cubic-bezier(.16, .84, .24, 1)", SWING = "cubic-bezier(.7, 0, .2, 1)";
   var list = function (nodes) { return Array.prototype.slice.call(nodes); };
   var pic = hero.querySelector(".hero__pic"), lead = hero.querySelector(".film--lead"), logo = list(document.querySelectorAll(".site-header .sa-logo > *")), words = list(hero.querySelectorAll(".hero__words > *"));
-  var stage, video, stop, word, tracks = [], parts = [], mine = null, tall, wide, lit = -1, frame = 0, timer = 0;
-  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, spent = 0, last = 0, drawn = 0, waiting = 0, mended = 0, moved = 0, at = 0;
+  var stage, video, stop, word, face, tracks = [], parts = [], mine = null, tall, wide, lit = -1, frame = 0, timer = 0;
+  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, joined = false, spent = 0, last = 0, drawn = 0, waiting = 0, mended = 0, moved = 0, at = 0;
 
   /* 1. THE STAGE ----------------------------------------------------------- */
   var make = function (tag, name, parent, text) {
@@ -49,7 +50,7 @@
     var x = (along * 100).toFixed(2) + "%", y = ((across || 0) * 101).toFixed(2) + "%";
     return { transform: "translate3d(" + (tall ? y + "," + x : x + "," + y) + ",0)" + (s === undefined ? "" : tall ? " scale(" + s + ",1)" : " scale(1," + s + ")") };
   };
-  var gone = { opacity: 0 }, there = { opacity: 1 }, still = { transform: "none" };
+  var gone = { opacity: 0 }, there = { opacity: 1 }, still = { transform: "none" }, HALF = "inset(0 0 50%)";
   var two = function (f) { f("a", -1); f("b", 1); };
   var on = function (el, from, to) { track(el, [[from, gone], [from, there], [to, there], [to, gone]]); };
   // A line of words rises out of nothing, stands, and fades
@@ -71,21 +72,28 @@
     "By consent, the Court orders that the parents have joint decision making responsibility for the major long term issues of the children. The children live with their parents in alternate weeks, and change homes at the end of school each Friday. Each parent must keep the other informed of an address, a telephone number and an email address, and must tell the other as soon as practicable of any illness or injury that needs treatment. The parents share the long summer holidays equally. Neither parent may take a child outside Australia without the written consent of the other or an order of the Court. Each party has leave to apply on seven days’ notice. "
   ];
 
+  // His portrait is asked for with the footage and never before it, so that on a slow line neither stands beside the photograph of the city
+  var show = function () { if (!face.srcset) face.srcset = [768, 1200, 1536].map(function (w) { return "/assets/principal-portrait-" + w + ".webp " + w + "w"; }).join(); };
   var build = function () {
     tall = upright.matches; wide = window.innerWidth; parts = [];
     stage = make("div", "film"); stage.setAttribute("aria-hidden", "true");
+    // Until it is seen the footage is kept to half its height, or Chrome on a phone takes its first picture for the largest thing on the page and times the page by it
     video = video || (function () {
       var v = make("video", "film__shot");
-      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.style.clipPath = HALF;
       ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(function (n) { v.setAttribute(n, ""); });
       return v;
     }());
     // The lights go down. On a computer the city's own windows go out, one by one, and elsewhere the whole picture sinks into the dark
     track(make("i", "film__dim", stage), [[.1, gone], [.7, { opacity: .9 }], [THROUGH[0], { opacity: .9 }], [THROUGH[0] + 3.2, gone]]);
-    track(make("i", "film__dark", stage), [[JOIN, gone, "ease-in"], [1.05, there], [THROUGH[0] - .2, there], [THROUGH[0] - .2, gone]]);
+    track(make("i", "film__dark", stage), [[.45, gone, "ease-in"], [1.05, there], [THROUGH[0] - .2, there], [THROUGH[0] - .2, gone]]);
     stage.appendChild(video);
     [video, make("i", "film__shade", stage)].forEach(function (e) { on(e, 1.06, CUT); });
-    track(make("i", "film__foot", stage), [[7.25, gone], [7.25, there], [9.95, there, "ease-out"], [10.45, gone], [29, gone], [29, there], [34.7, there], [34.7, gone]]);
+    // The principal, by his portrait from the About page, above the footage and its shade, so that no colour of theirs falls on him. The view comes a little nearer while the words stand either side of him
+    var him = make("div", "film__him", stage); face = make("img", "", him);
+    face.alt = ""; face.decoding = "async"; face.sizes = tall ? "102vw" : "46vw"; if (video.getAttribute("src")) show();
+    on(him, 28.95, 34.72); track(face, [[28.95, { transform: "scale(1)" }], [34.72, { transform: "scale(1.04)" }]]);
+    track(make("i", "film__foot", stage), [[7.25, gone], [7.25, there], [9.95, there, "ease-out"], [10.45, gone]]);
     // A little depth behind the words that stand on a picture: in the clouds above the lake, in the night above the road and over the piano, and at the foot of the dome
     track(make("i", "film__deep", stage), [[11, gone, "ease-in"], [11.5, there], [15.1, there], [15.1, gone], [18.9, gone], [19.4, there], [21.7, there], [22, gone], [24.4, gone], [25, there], [28.95, there], [28.95, gone]]);
     track(make("i", "film__base", stage), (tall ? [[1.06, gone], [1.06, there]] : [[11, gone, "ease-in"], [11.4, there]]).concat(tall ? [[15.1, there], [15.1, gone]] : [[17.9, there], [18.5, gone]]));
@@ -113,16 +121,17 @@
     var acts = make("div", "film__acts", stage);
     track(make("i", "film__ground", stage), [[1.06, gone], [1.06, there], [THROUGH[0] + .1, there], [THROUGH[0] + 1.2, gone]]);      // whatever moves above it, the foot of the stage melts into the page
     // The two gold lines. They divide the sparks in three, open the curtains and the dome, frame the principal, and pass over between the one who
-    // tells and the ones who listen. On a wide screen both begin beneath the head of the page, so that neither ever runs through a word there
+    // tells and the ones who listen. Neither is ever drawn at the head of the page, so neither runs through a word there
+    var rules = make("i", "film__rules", stage);
     two(function (side, way) {
       var edge = way * 1.018, meet = way * -.5, frames = tall && side === "a" ? edge : 0;
-      track(make("i", "film__rule film__rule--" + side, stage), [[2.7, move(0, 0, 0), SWING], [3.5, move(0, 0, 1)], [9.95, move(0, 0, 1), SWING], [10.95, move(edge, 0, 1)], [14.35, move(edge, 0, 1), SWING], [15.02, move(meet, 0, 1)], [15.2, move(meet, 0, 1), SWING], [15.9, move(edge, 0, 1)],
-        [28.35, move(edge, 0, 1), SWING], [29, move(frames, 0, 1)], [34.1, move(frames, 0, 1), SWING], [34.7, move(meet, 0, 1)]]
+      track(make("i", "film__rule film__rule--" + side, rules), [[2.7, move(0, 0, 0), SWING], [3.5, move(0, 0, 1)], [9.95, move(0, 0, 1), SWING], [10.95, move(edge, 0, 1)], [14.35, move(edge, 0, 1), SWING], [15.02, move(meet, 0, 1)], [15.2, move(meet, 0, 1), SWING], [15.9, move(edge, 0, 1)],
+        [28.35, move(edge, 0, 1), SWING], [29, move(frames, 0, 1)], [34.34, move(frames, 0, 1), SWING], [34.86, move(meet, 0, 1)]]
         .concat(side === "a" ? [[37.65, move(meet, 0, 1), SWING], [38.45, move(edge, 0, 1)]] : [[37.65, move(meet, 0, 1)], [37.65, move(edge, 0, 1), SWING], [38.45, move(meet, 0, 1)], [40.9, move(meet, 0, 1), SWING], [41.5, move(meet, 0, 0)]]));
     });
     stage.appendChild(acts);
 
-    during(0, LONG + 1, function () { words.forEach(function (e) { track(e, [[0, there, "ease-in"], [.4, gone], [CLOSE + 4.5, gone, "ease-out"], [CLOSE + 5.4, there]]); }); });
+    during(0, LONG + 1, function () { words.forEach(function (e) { track(e, [[0, joined ? gone : there, "ease-in"], [.4, gone], [CLOSE + 4.6, gone, "ease-out"], [CLOSE + 5.5, there]]); }); });      // straight after the opening there is no headline to take away
     say("one", ["The business", "you built."], 3.6, 6.35);
     say("two", ["The home", "you made."], 7.4, 9.65);
     say("three", ["The family", "you raised."], 11.4, 14.15);
@@ -142,18 +151,19 @@
       var who = make("p", "film__who", place); make("span", "", who, "Spencer Alexander, Principal"); make("small", "", who, "More than ten years of legal experience");
       track(who, [[29.95, gone, "ease-out"], [30.6, there], [33.9, there, "ease-in"], [34.15, gone]]);
     });
-    // The smallest print there is. Every line on the stage leads to it, and it comes up to fill the screen
+    // The smallest print there is, in a small gold window of its own. It comes up to fill the screen, and the window opens past the edges with it
     during(41, 45.6, function (place) {
       place.classList.add("film__act--print");
-      var fans = place.appendChild(lead.querySelector(".lead__fans").cloneNode(true)), text = make("p", "film__small", place), run = "cubic-bezier(.3, .55, .25, 1)", keys = [[41.65, { transform: "scale(.035)", opacity: 0 }], [41.95, { transform: "scale(.036)", opacity: 1 }]];
+      var text = make("p", "film__small", place), keys = [[41.65, { transform: "scale(.035)", opacity: 0 }], [41.95, { transform: "scale(.036)", opacity: 1 }]], sizes = [];
       ["To us, there is", "no small print."].forEach(function (t, i) { if (i) text.appendChild(document.createTextNode(" ")); make("span", "", text, t); });
-      list(fans.querySelectorAll("i")).forEach(function (l, i) {
-        var t = 41.3 + Math.abs(i % 11 - 5) * .035;
-        track(l.firstChild, [[t, { transform: "scaleX(0)" }, run], [t + .75, still], [42.5, still, "cubic-bezier(.6, 0, .8, .4)"], [43, { transform: "scaleX(0)" }]]);
-        track(l.lastChild, [[t, { transform: "translateX(100%)", opacity: 1 }, run], [t + .65, { transform: "translateX(6%)", opacity: 1 }], [t + .75, { transform: "none", opacity: 0 }]]);
-      });
-      for (var i = 0; i <= 18; i++) { var p = i / 18, e = p * p * (3 - 2 * p); keys.push([42.35 + p * 1.1, { transform: "scale(" + Math.pow(.037, 1 - (.3 * p + .7 * e)).toFixed(4) + ")", opacity: 1 }]); }
+      for (var i = 0; i <= 18; i++) { var p = i / 18, e = p * p * (3 - 2 * p); sizes.push([42.35 + p * 1.1, Math.pow(.037, 1 - (.3 * p + .7 * e))]); }
+      sizes.forEach(function (s) { keys.push([s[0], { transform: "scale(" + s[1].toFixed(4) + ")", opacity: 1 }]); });
       keys.push([45, { transform: "scale(1.035)", opacity: 1 }, "ease-in"], [45.3, { transform: "scale(1.045)", opacity: 0 }]); track(text, keys);
+      ["line--t", "line--b", "side--l", "side--r"].forEach(function (name, i) {
+        var up = i > 1, out = (i % 2 ? 1 : -1) * (up ? tall ? 43.24 : 36.49 : tall ? 59.46 : 16.89);      // half the window's width or height once the words are at half their size, as the styles give them, so that its corners meet at every size
+        var side = function (n, long, on) { return { transform: "translate" + (up ? "X(" : "Y(") + (out * (n - 1)).toFixed(2) + "cqw) scale" + (up ? "Y(" : "X(") + (n * long).toFixed(3) + ")", opacity: on }; };
+        track(make("i", "lead__" + name.slice(0, 4) + " lead__" + name, place), [[41.25, side(.074, 0, 1), OUT], [41.8, side(.074, 1, 1)]].concat(sizes.map(function (s) { return [s[0], side(s[1] * 2, 1, 1 - share(.3, .8, s[1]))]; })));
+      });
     });
     // Page after page runs by to be read. Then they slow, as each word is weighed
     during(44.6, 51, function (place) {
@@ -169,24 +179,24 @@
     during(47.2, THROUGH[1] + .2, function (place) {
       var three = line("weighed", ["Every", "word", "weighed."], place); three.forEach(function (b, i) { rise(b, 47.85 + i * .22, i === 1 ? LEFT : LEFT - .4, i === 1 ? .001 : 0); });
       word = make("canvas", "film__word", place); word.from = three[1]; on(word, LEFT, THROUGH[1] + .03);
-      rise(line("single", ["A single"], place)[0], LEFT + 1.15, LEFT + 3.45); rise(line("single", ["Your whole"], place)[0], LEFT + 3.9, THROUGH[0] - .3);
+      rise(line("single", ["A single"], place)[0], LEFT + 1.15, LEFT + 3.05); rise(line("single", ["Your whole"], place)[0], LEFT + 4.2, THROUGH[0] - .3);      // neither is there while the gold line passes
     });
-    // The lines lead to the firm's name once more, exactly as the page opened, and it rises to its place at the head of the page
-    during(CLOSE - .7, LONG + 1, function (place) {
-      var again = lead.cloneNode(true); again.className = "film film--lead film--close"; again.removeChild(again.firstChild); place.appendChild(again);
-      again.getAnimations({ subtree: true }).forEach(function (a) {
+    // The gold window opens round the firm's name once more, as it did when the page opened, with the city on every side of it now. Then the name rises to its place at the head of the page
+    during(CLOSE - .7, LONG, function (place) {          // it leaves the stage with the film's last moment, or a page printed while the headline stands would bring it back
+      var again = lead.cloneNode(true); again.className = "film film--lead film--close"; list(again.querySelectorAll(".lead__wall, .lead__shut, .lead__line--b")).forEach(function (e) { e.remove(); }); place.appendChild(again);
+      var closes = again.getAnimations({ subtree: true }); closes.forEach(function (a) {
         var is = a.effect.getComputedTiming(), delay = is.delay + CLOSE * 1000;
         a.effect.updateTiming({ delay: delay, endDelay: Math.max(LONG * 1000 - delay - is.activeDuration, 0) }); keep(a);
       });
-      logo.forEach(function (e) { track(e, [[CLOSE - .5, there], [CLOSE, gone], [CLOSE + 4.3, gone], [CLOSE + 4.42, there]]); });
+      if (closes.length) logo.forEach(function (e) { track(e, [[CLOSE - .5, there], [CLOSE, gone]].concat(!tall && asks("(min-width: 68.75em)").matches ? [[CLOSE + 4.45, gone], [CLOSE + 4.57, there]] : [[CLOSE + 3.9, gone, "ease-in-out"], [CLOSE + 4.5, there]])); });
     });
     hero.insertBefore(stage, lead);            // the name of the opening leaves above it
   };
-  var clear = function (p) { if (!p.tracks) return; p.tracks.forEach(function (a) { a.cancel(); }); p.tracks = null; p.place.remove(); };
+  var clear = function (p) { if (!p.tracks) return; p.tracks.forEach(function (a) { a.cancel(); }); p.tracks = null; p.place.remove(); p.place = null; if (word && !word.isConnected) word = null; };      // the word's canvas is as large as the screen, and is let go
   var strike = function () {                   // the stage comes down and the page is as it was
     parts.forEach(clear); tracks.forEach(function (a) { a.cancel(); }); tracks = []; parts = []; light(-1); if (pic.lights) pic.lights(1);
     if (stage) stage.remove();
-    stage = null; hero.classList.remove("is-covered");
+    stage = null; joined = false; hero.classList.remove("is-covered");
   };
   var stands = function (t) {                  // each passage has its own things on the stage, only while it lasts
     parts.forEach(function (p) {
@@ -209,11 +219,12 @@
   var share = function (a, b, t) { return Math.min(Math.max((t - a) / (b - a), 0), 1); }, ease = function (a, b, t) { var p = share(a, b, t); return p * p * (3 - 2 * p); };
   var glide = function (a, b, t) { var p = share(a, b, t); return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; };
   var paint = function (t) {
+    video.style.clipPath = t < 1 ? HALF : "";
     if (pic.lights) pic.lights(t < 10 ? 1 - ease(.05, 1.05, t) : share(THROUGH[0], THROUGH[0] + 3.6, t));
     if (!word || !word.isConnected || t < LEFT - .1 || t > THROUGH[1] + .1) return;
     var g = word.getContext("2d"), d = Math.min(window.devicePixelRatio || 1, 2), w = word.clientWidth, h = word.clientHeight, s = t - LEFT;
     // It is taken from the line it stood in, comes to the middle of the stage and grows. Then r and d part to let one more letter in
-    var grown = glide(.05, 1.3, s), opens = glide(3.35, 4.15, s) * 267, falls = glide(3.1, 3.6, s), stem = ease(3.62, 4, s), feet = ease(3.95, 4.35, s), up = glide(3.65, 4.2, s), p = share(THROUGH[0], THROUGH[1], t);
+    var grown = glide(.05, 1.3, s), opens = glide(3, 3.8, s) * 267, falls = glide(3.1, 3.6, s), stem = ease(3.62, 4, s), feet = ease(3.95, 4.35, s), up = glide(3.65, 4.2, s), p = share(THROUGH[0], THROUGH[1], t);
     var now = [w, h, grown, falls, opens, stem, feet, up, share(THROUGH[0] - .4, THROUGH[1] + .1, t)].join();
     if (word.now === now) return;
     word.now = now;
@@ -289,13 +300,19 @@
     if (t >= ROLL && t < CUT) roll();
     frame = requestAnimationFrame(tick);
   };
-  var hold = function () { playing = false; waiting = 0; cancelAnimationFrame(frame); each(function (a) { a.pause(); }); if (video) video.pause(); };
+  var hold = function () {                     // where it stands. Left in its last seconds it is over, because by then the firm's name is on the stage and no longer in the header
+    playing = false; waiting = 0; cancelAnimationFrame(frame); each(function (a) { a.pause(); }); if (video) video.pause(); light(-1);
+    if (clock() > CLOSE - .5) over();
+  };
+  var over = function () {                     // the city, the wordmark and the headline. It is shown once to a visitor who asked for it
+    set(LONG); joined = false; hero.classList.remove("is-covered"); video.currentTime = 0;
+    if (once) { once = wanted = false; label(); }
+  };
   var fail = function () { hold(); strike(); wanted = once = ready = false; label(); };
   var end = function () {
     var smooth = drawn / spent > .024;                     // twenty four pictures a second or better
-    hold(); set(LONG); light(-1); hero.classList.remove("is-covered"); video.currentTime = 0;
-    if (once || !smooth) { once = wanted = false; return label(); }      // shown once to a visitor who asked for it, and not shown again unasked where the machine cannot keep up
-    timer = setTimeout(go, REST * 1000);
+    hold(); if (!smooth) { wanted = false; label(); }      // and not shown again unasked where the machine cannot keep up
+    if (wanted) timer = setTimeout(go, REST * 1000);
   };
   var again = function () {                    // whatever held it has passed: the page is back in view, or the menu is shut
     if (!ready || playing || timer || hindered()) return;
@@ -303,15 +320,16 @@
   };
 
   /* 4. WHEN IT PLAYS -------------------------------------------------------- */
-  // The opening is the page's own and needs no script. The film joins it as the name leaves for the head of the page. Where the footage is
-  // not here by then the name waits a moment, and after that the city lights up, the headline stands, and the film begins once it can
-  var opening = [], since = 0, held = 0, shown = 0;
+  // The opening is the page's own and needs no script. The film joins it as the visitor goes through the window. Where the footage is not here
+  // by then the window and the name wait a moment, and after that they leave, the headline stands above the city, and the film begins once it can
+  var opening = [], since = 0, held = 0, shown = 0, broken = 0;
   var leaves = function () { return opening.filter(function (a) { return a.effect.getTiming().delay >= TURN * 1000; }); };
-  var run = function () { opening.forEach(function (a) { a.play(); }); };
+  var run = function () { opening.forEach(function (a) { if (a.currentTime < a.effect.getComputedTiming().endTime) a.play(); }); };      // one that has run to its end would start again
+  // The opening is shown once. When it is over, or the window changes its shape and breaks it off, its rules leave the page, and nothing can bring it back
+  var past = function () { root.classList.add("opened"); opening = []; clearTimeout(held); held = 0; since = -Infinity; shown = Math.min(shown, performance.now()); };
   var join = function () {
     held = 0; leaves().forEach(function (a) { if (a.playState === "paused") a.play(); });
-    if (hindered()) return;
-    lead.classList.add("is-joined"); set(JOIN); go();
+    timer = setTimeout(function () { timer = 0; if (hindered()) return; joined = true; set(JOIN); go(); }, LAG * 1000);
   };
   var turn = function () {                     // the name is ready to leave
     timer = 0; if (ready || !wanted) return ready && join();
@@ -327,14 +345,19 @@
   var KINDS = [["av1", 'video/mp4; codecs="av01.0.08M.10"'], ["hevc", 'video/mp4; codecs="hvc1.2.4.L120.90"'], ["h264", 'video/mp4; codecs="avc1.640028"']];
   var kind = KINDS.filter(function (k) { return make("video").canPlayType(k[1]); })[0];
   var bring = function (then) {                // the footage in the form this browser plays best, in the shape of this screen
-    var from = "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + kind[0] + ".mp4?v=2";
+    var from = "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + kind[0] + ".mp4?v=3";
     if (video.getAttribute("src") !== from) { video.src = from; video.load(); }
+    show();
     // It is played unseen for a moment first. Some phones fetch nothing until then, and some let nothing play until they are asked, which is better learned before the city is covered
     var enough = function () {
       if (video.readyState < 4 && !(video.buffered.length && video.buffered.end(0) > 7)) return void setTimeout(enough, 150);
       video.currentTime = 0; ready = true; then();
     };
-    video.play().then(function () { video.pause(); enough(); }, function () { wanted = once = false; label(); });
+    video.play().then(function () { video.pause(); enough(); }, function (e) {
+      if (e.name !== "AbortError" || ++broken > 5) { wanted = once = false; return label(); }      // it may not play here at all. Otherwise it was only broken off, by another window or another page, and is asked again
+      if (!document.hidden) return bring(then);
+      document.addEventListener("visibilitychange", function () { bring(then); }, { once: true });
+    });
   };
   var control = function () {                  // no button is seen. This one is for a keyboard or a screen reader, and shows itself only when a keyboard reaches it
     stop = make("button", "film-stop", null, wanted ? "Pause" : "Play"); stop.type = "button"; make("span", "", stop, " the film");
@@ -356,35 +379,41 @@
     } catch (e) { return false; }
   };
   var start = function () {
-    if (!able()) return root.classList.add("still");       // the finished page stands at once
+    var first = lead.getAnimations()[0];
+    if (!able()) { root.classList.add("still"); return setTimeout(past, 600); }      // the finished page stands at once
+    if (first) first.finished.then(past, past); else past();
     if (!kind) return;
     var net = navigator.connection || {}, asked = false, photo = pic.querySelector("img");
     wanted = !(net.saveData || /2g|3g/.test(net.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches); control();
     if (!wanted) return;                       // where less motion or less data is asked for nothing of the film is fetched, unless a keyboard asks for it
-    [lead].concat(logo, words).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: e === lead })); });
+    [lead, pic].concat(logo, words).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: e === lead })); });
     opening = opening.filter(function (a) { return /^lead-/.test(a.animationName); });
     build(); set(0);
     var opened = function () {
       var done = opening.length ? Math.max.apply(null, opening.map(function (a) { return a.currentTime || 0; })) : 9000;
-      since = performance.now() - done; shown = since + 5400; clearTimeout(timer); timer = 0;
+      since = performance.now() - done; shown = since + 5500; clearTimeout(timer); timer = 0;
       if (done < TURN * 1000) timer = setTimeout(turn, TURN * 1000 - done);
     };
     if (document.hidden) {                     // a page opened behind another waits to be looked at
       opening.forEach(function (a) { a.pause(); }); since = Infinity;
-      document.addEventListener("visibilitychange", function () { run(); opened(); }, { once: true });
+      document.addEventListener("visibilitychange", function () { if (since === Infinity) { run(); opened(); } }, { once: true });      // unless its window has been changed in the meantime
     } else opened();
     var footage = function () { if (!asked) { asked = true; bring(begin); } };
     if (photo.complete) footage(); else { photo.addEventListener("load", footage); setTimeout(footage, 1200); }      // the photograph comes first
   };
-  new IntersectionObserver(function (e) { seen = e[e.length - 1].intersectionRatio > .45; if (seen) again(); else if (playing) hold(); }, { threshold: [0, .45, .5] }).observe(hero);
+  new IntersectionObserver(function (e) {
+    seen = e[e.length - 1].intersectionRatio > .45; if (seen) return again();
+    if (playing) hold();
+    if (!root.classList.contains("opened")) { clearTimeout(timer); timer = 0; past(); }      // whoever scrolls on during the opening has the firm's name in the header at once
+  }, { threshold: [0, .45, .5] }).observe(hero);
   new MutationObserver(function () { if (!document.body.classList.contains("menu-open")) again(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("visibilitychange", again);
-  window.addEventListener("resize", function () {        // a window of another width is another stage, and a phone turned on its side has no room for one
-    if (!stage && !away || window.innerWidth === wide) return;
-    var was = tall; hold(); clearTimeout(timer); timer = 0; if (stage) strike();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); else if (playing) hold(); });
+  window.addEventListener("resize", function () {        // a window of another width or shape is another stage, and a phone turned on its side has no room for one
+    if (!stage && !away || window.innerWidth === wide && upright.matches === tall && low.matches === away) return;
+    var was = tall; broken = 0; past(); hold(); clearTimeout(timer); timer = 0; if (stage) strike();
     wide = window.innerWidth; away = low.matches; if (away) return;
     build(); if (was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
   });
-  window.addEventListener("beforeprint", function () { if (playing) { hold(); set(LONG); again(); } });
+  window.addEventListener("beforeprint", function () { past(); if (playing) { hold(); set(LONG); again(); } });
   start();
 }());

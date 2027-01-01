@@ -15,7 +15,6 @@ exclude:
 - scripts/indexnow.py
 - scripts/make-webp.py
 - scripts/make-film.py
-- scripts/cut-principal.py
 - scripts/build-service-page.py
 - scripts/add-article.py
 - scripts/parts.py
@@ -23,5 +22,5 @@ exclude:
 - scripts/fees.py
 - scripts/set-apostrophe.py
 - scripts/core-fonts.py
-# The introduction film, off the site since Dec 2026 and kept here in case it returns
+# The introduction film of 2026, kept here and off the site. No moment of it returns (Spencer, 1 Jan 2027)
 - assets/video

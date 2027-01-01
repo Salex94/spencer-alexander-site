@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare the home page film assets from the owner's edited office master.
+"""RETIRED. This made the introduction film of 2026, which is off the site, and no moment of that film returns (Spencer, 1 January 2027).
+The film at the top of the front page is made by scripts/film.js and scripts/make-film.py.
+
+Prepare the home page film assets from the owner's edited office master.
 
 Usage:  python3 scripts/prepare-home-video.py <master.mp4> [poster_seconds]
 

@@ -51,9 +51,9 @@
     "    float far=length((u-vec2(.52,line-.03))*vec2(wide,1.));",
     "    float lum=dot(c,vec3(.38,.48,.14));",
     "    float lamp=smoothstep(.30,.56,lum)*smoothstep(.4,.6,k.r);",
-    "    vec2 cell=floor(u*vec2(330.,330./wide*1.5));",
-    "    float r=hash(cell),when=.35+far*1.9+r*r*1.9;",
-    "    float on=smoothstep(when,when+.12,t)*(1.-.55*step(.86,r)*step(when+.12,t)*step(t,when+.30));",
+    "    vec2 cell=u*vec2(330.,330./wide*1.5),i=floor(cell),f=smoothstep(0.,1.,fract(cell));",
+    "    float r=mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y),when=.35+far*1.9+r*r*1.9;",
+    "    float on=smoothstep(when,when+1.,t);",
     "    float street=smoothstep(.2+far*1.4,2.3+far*2.0,t);",
     "    vec3 dusk=c*c*vec3(.40,.30,.36)+vec3(.010,.003,.006);",
     "    vec3 city=mix(dusk,c,mix(street*.92+.08*street*street,on,lamp));",
@@ -124,7 +124,10 @@
     var name = String(gl.getParameter(gl.RENDERER)), told = /^webkit webgl$/i.test(name) && gl.getExtension("WEBGL_debug_renderer_info");
     return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(told ? gl.getParameter(told.UNMASKED_RENDERER_WEBGL) : name);
   };
+  var turned = false, shape = asks("(max-aspect-ratio: 1/1)");       // a window that goes from wide to upright, or back, shows the other photograph, and it stands plain from then on
+  if (shape.addEventListener) shape.addEventListener("change", function () { turned = true; if (ready) rest(); });
   var start = function (photo) {
+    if (turned) return;
     try {
       gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
       if (!gl || pretends()) return;
@@ -144,7 +147,7 @@
     ask();
   };
   var gather = function () {
-    var upright = window.matchMedia("(max-aspect-ratio: 1/1)").matches;
+    var upright = shape.matches;
     chart = new Image();
     chart.setAttribute("data-line", upright ? ".583" : ".635");
     chart.src = upright ? "/assets/melbourne/city-tall-map.webp" : "/assets/melbourne/city-map.webp";
