@@ -1369,6 +1369,17 @@ def main():
         top_bad.append("a wall of the opening is wholly solid, and behind it Chrome leaves out part of the photograph, which shows as a dark strip along the top of the window")
     check("the opening is the front page's alone, needs no script and never keeps back its words for long", not top_bad, "; ".join(top_bad[:3]))
 
+    # The links beneath the three practice areas (1 Jan 2027). A cover that nobody sees makes each photograph part of the link above it. For a
+    # day it was measured from the words and not from the whole area, because the words had been given a position of their own, and it took
+    # every press meant for a link beneath them and opened the practice page instead. So nothing between the cover and the area may have one.
+    plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    rules = [(x.strip(), body) for sels, body in re.findall(r"([^{}]+)\{([^{}]*)\}", plain) for x in sels.split(",")]
+    between = [body for x, body in rules if re.search(r"\.area__(?:in|name(?: a)?)$", x)]
+    held = [body for body in between if re.search(r"(?:^|;)\s*(?:position|transform|translate|scale|rotate|filter|backdrop-filter|perspective|contain|container(?:-type)?|will-change|isolation)\s*:", body)]
+    areas_ok = (len(between) >= 4 and not held and ("\n.area { position: relative; isolation: isolate;" in css) and ("\n.area__pic { position: relative; z-index: -1;" in css)
+                and re.search(r'\n\.area__name a::before \{ content: ""; position: absolute; inset: 0 0 auto; height:', css))
+    check("every link beneath the three practice areas opens its own page", bool(areas_ok), held[0].strip()[:80] if held else "the cover of the photographs is no longer measured from the area itself")
+
     # The film (Spencer, 31 Dec 2026 and 1 Jan 2027). scripts/film.js lays it over the finished page, so every word, the number and both
     # buttons are in the page without it. The footage is the site's own and silent, in three forms for a wide screen and an upright one,
     # small enough for a phone. It shows no button, because he asked for none, and a keyboard or a screen reader can always stop it.

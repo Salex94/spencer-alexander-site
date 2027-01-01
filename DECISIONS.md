@@ -10,6 +10,26 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-01, night: The links beneath the three practice areas open their own pages again
+
+From the evening of 31 December, when the top of the front page was made again, until tonight, a press on any service named beneath
+Commercial Law, Wills and Estates or Family Law opened the area's own page in place of the service. On a phone the two headings in each
+area, which fold and open their lists, did not open. A reader of this evening's work found it by asking every link what answers a press
+where it stands. No test of ours had asked that. The one for dead links reads each address without pressing it, and a keyboard opened every
+one of them rightly.
+
+**The cause** is a cover that nobody sees, which makes each photograph part of the link above it. It was measured from the words when it
+should have been measured from the whole area, because the words had been given a position of their own, so it lay over the links beneath
+them and not over the picture. The words no longer have one, and the photograph answers too. The lower half of the email address beneath
+Speak with the firm was covered in the same way by the faded head of its photograph, and it answers now.
+
+**How it was tried.** All 24 links, the three photographs and the six folds were pressed with a real pointer and a real finger on a
+computer, a tablet and a phone, and each opened what it names. Then every link, button and field on all 78 pages was asked the same on the
+three, some fourteen thousand in all, and every one answers. Nothing on the page has moved. The gate refuses the fault, and six ways of
+bringing it back were planted and caught.
+
+---
+
 ## 2027-01-01, afternoon: A gold window round the firm's name, the portrait in the film, and a film that fills the screen
 
 Spencer watched the longer film on the live site and wrote: "It's good, there are three things I think need fixing with the video." The gold

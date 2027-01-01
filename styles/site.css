@@ -426,10 +426,10 @@ html:not(.js) .home .site-header { position: absolute; left: 0; right: 0; } html
 /* The three practice areas, each beneath its own photograph. The name stands at the picture's dark foot */
 .areas { padding-bottom: var(--air); }
 .areas__row { display: grid; gap: 3px; }
-.area { position: relative; text-align: center; }
-.area__pic { height: clamp(280px, 84vw, 560px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 58%, transparent 99%); mask-image: linear-gradient(#000 58%, transparent 99%); }
+.area { position: relative; isolation: isolate; text-align: center; }
+.area__pic { position: relative; z-index: -1; height: clamp(280px, 84vw, 560px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 58%, transparent 99%); mask-image: linear-gradient(#000 58%, transparent 99%); }
 .area__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.area__in { position: relative; z-index: 1; padding-inline: var(--m); }
+.area__in { padding-inline: var(--m); }     /* never given a position of its own, or the cover below is measured from it, lies over the words instead of the photograph and takes every press meant for a link */
 .area__name { margin-top: -1.25em; font: 300 min(clamp(2.25rem, 1.2rem + 2vw, 3.5rem), 11vw)/1.1 var(--serif); letter-spacing: -.02em; }
 .area__name a { text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 50% 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
 .area__name a::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(280px, 84vw, 560px); }     /* the photograph is part of the link */
@@ -555,7 +555,7 @@ html:not(.js) .home .site-header { position: absolute; left: 0; right: 0; } html
 .close__mail { margin-top: 18px; overflow-wrap: anywhere; color: var(--light-soft); }
 /* On the front page the last words stand in the night sky, with the river and its lights beneath them */
 .close--river { overflow: clip; }
-.close--river .close__in { position: relative; padding-block: var(--air) 0; }
+.close--river .close__in { position: relative; z-index: 1; padding-block: var(--air) 0; }
 .close--river .close__pic { height: auto; aspect-ratio: 2.3; margin-top: clamp(-18px, -1vw, -6px); }
 .close--river .close__pic img { object-position: 50% 34%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); }
 @media (max-width: 47.99em) { .close--river .close__pic { aspect-ratio: 1.1; } }
