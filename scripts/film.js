@@ -8,13 +8,17 @@
    and out over Melbourne, where the lights come on and the same gold window opens once more round the firm's name.
    The footage is real, in the page's own wine and gold, and is one silent file. The words, the lines and the plain wine are drawn by the
    page itself, so they are sharp on every screen and exactly the page's colour. The two buttons and the number never leave the screen.
+   Where a phone refuses to play a film because it is saving its battery, the same footage is painted picture by picture instead.
    The film begins again by itself. It never holds up the page, and wherever it cannot play well the city and the headline stand instead. */
 (function () {
   "use strict";
   var hero = document.querySelector(".hero"), root = document.documentElement, asks = window.matchMedia.bind(window);
   if (!hero || !hero.animate || !hero.getAnimations || !("IntersectionObserver" in window) || !window.CSS || !CSS.supports("width", "hypot(1cqw, 1px)")) return;
-  var low = asks("(max-height: 30em) and (orientation: landscape)"), upright = asks("(max-aspect-ratio: 1/1)");
-  if (low.matches || asks("(forced-colors: active)").matches) return root.classList.add("opened");
+  // Each question about the window is asked afresh, because Safari answers one it was asked before with the shape the window had until that moment
+  var SIDE = "(max-height: 30em) and (orientation: landscape)", UP = "(max-aspect-ratio: 1/1)";
+  var low = function () { return asks(SIDE).matches; }, upright = function () { return asks(UP).matches; };
+  if (low() || asks("(forced-colors: active)").matches) root.classList.add("opened");
+  if (asks("(forced-colors: active)").matches) return;
 
   var LONG = 58.9, REST = 8.5;                   // seconds the film lasts, and seconds the headline then has to itself before the film comes round again
   var ROLL = .9, CUT = 37.2;                 // when the footage begins, in the dark, and when the last of it has been covered
@@ -22,10 +26,10 @@
   var LEFT = 46.2, THROUGH = [53.2, 54.5], CLOSE = 54.4;        // when one word is left, when the view passes through its letter, and when the window is drawn again for the firm's name
   var JOIN = .05, TURN = parseFloat(getComputedStyle(hero).getPropertyValue("--turn")), LAG = .55, WAIT = 1.4;      // the second of the film that meets the opening, the second of the opening at which the view goes through the window and the name leaves, how soon after that the film begins, and how long the headline is held back for the footage
   var OUT = "cubic-bezier(.16, .84, .24, 1)", SWING = "cubic-bezier(.7, 0, .2, 1)";
-  var list = function (nodes) { return Array.prototype.slice.call(nodes); };
+  var apple = /^Apple/.test(navigator.vendor), list = function (nodes) { return Array.prototype.slice.call(nodes); };
   var pic = hero.querySelector(".hero__pic"), lead = hero.querySelector(".film--lead"), logo = list(document.querySelectorAll(".site-header .sa-logo > *")), words = list(hero.querySelectorAll(".hero__words > *"));
   var stage, video, stop, word, face, tracks = [], parts = [], mine = null, tall, wide, lit = -1, frame = 0, timer = 0;
-  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, joined = false, spent = 0, last = 0, drawn = 0, waiting = 0, mended = 0, moved = 0, at = 0;
+  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, joined = false, spent = 0, last = 0, drawn = 0, waiting = 0, spare = 0, mended = 0, moved = 0, at = 0;
 
   /* 1. THE STAGE ----------------------------------------------------------- */
   var make = function (tag, name, parent, text) {
@@ -33,6 +37,8 @@
     if (parent) parent.appendChild(e);
     return e;
   };
+  // In Safari from version 26.2 an animation that has been held may start from a moment long past when it is let go, and the film would leap ahead by as long as it was held. So there each one is told when it began
+  var play = function (a) { if (apple) a.startTime = performance.now() - a.currentTime; else a.play(); };
   // A track is one element and what it looks like at each second. It keeps that look until the next. Every track is as long as the film
   var keep = function (a) { a.pause(); (mine || tracks).push(a); };
   var track = function (el, keys) {
@@ -75,7 +81,7 @@
   // His portrait is asked for with the footage and never before it, so that on a slow line neither stands beside the photograph of the city
   var show = function () { if (!face.srcset) face.srcset = [768, 1200, 1536].map(function (w) { return "/assets/principal-portrait-" + w + ".webp " + w + "w"; }).join(); };
   var build = function () {
-    tall = upright.matches; wide = window.innerWidth; parts = [];
+    tall = upright(); wide = root.clientWidth; parts = [];
     stage = make("div", "film"); stage.setAttribute("aria-hidden", "true");
     // Until it is seen the footage is kept to half its height, or Chrome on a phone takes its first picture for the largest thing on the page and times the page by it
     video = video || (function () {
@@ -88,7 +94,7 @@
     track(make("i", "film__dim", stage), [[.08, gone], [.9, { opacity: .9 }], [THROUGH[0], { opacity: .9 }], [THROUGH[0] + 3.2, gone]]);
     track(make("i", "film__dark", stage), [[.45, gone, "ease-in"], [1.1, there], [THROUGH[0] - .2, there], [THROUGH[0] - .2, gone]]);
     stage.appendChild(video);
-    [video, make("i", "film__shade", stage)].forEach(function (e) { track(e, [[ROLL, gone], [ROLL + .25, there], [CUT, there], [CUT, gone]]); });
+    [video, make("i", "film__shade", stage)].forEach(function (e) { track(e, [[ROLL, gone], [ROLL + .25, there], [CUT, there], [CUT, gone]]); tracks[tracks.length - 1].late = true; });      // these two stand still until the footage moves, or a busy phone shows the first picture, takes it away and shows it again
     // The principal, by his portrait from the About page, above the footage and its shade, so that no colour of theirs falls on him. The view comes a little nearer while the words stand either side of him
     var him = make("div", "film__him", stage); face = make("img", "", him);
     face.alt = ""; face.decoding = "async"; face.sizes = tall ? "102vw" : "46vw"; if (video.getAttribute("src")) show();
@@ -205,7 +211,7 @@
       if (t <= p.from || t >= p.to) return clear(p);
       if (p.tracks) return;
       mine = p.tracks = []; p.place = make("div", "film__act", stage.querySelector(".film__acts")); p.build(p.place); mine = null;
-      p.tracks.forEach(function (a) { a.currentTime = t * 1000; if (playing && !waiting) a.play(); });
+      p.tracks.forEach(function (a) { a.currentTime = t * 1000; if (playing && !waiting) play(a); });
     });
   };
   var each = function (f) { tracks.forEach(f); parts.forEach(function (p) { if (p.tracks) p.tracks.forEach(f); }); };
@@ -221,7 +227,7 @@
   var share = function (a, b, t) { return Math.min(Math.max((t - a) / (b - a), 0), 1); }, ease = function (a, b, t) { var p = share(a, b, t); return p * p * (3 - 2 * p); };
   var glide = function (a, b, t) { var p = share(a, b, t); return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; };
   var paint = function (t) {
-    video.style.clipPath = t < .8 ? HALF : "";
+    video.style.clipPath = t < .8 ? HALF : ""; if (video.draw) video.draw();
     if (pic.lights) pic.lights(t < 10 ? 1 - ease(.05, 1.15, t) : share(THROUGH[0], THROUGH[0] + 3.6, t));
     if (!word || !word.isConnected || t < LEFT - .1 || t > THROUGH[1] + .1) return;
     var g = word.getContext("2d"), d = Math.min(window.devicePixelRatio || 1, 2), w = word.clientWidth, h = word.clientHeight, s = t - LEFT;
@@ -264,7 +270,98 @@
     ink(ivory, 1, O, 700);
   };
 
-  /* 3. THE FILM ------------------------------------------------------------- */
+  /* 3. THE FOOTAGE, PAINTED ------------------------------------------------- */
+  // While an iPhone saves its battery Safari lets no film start by itself, not even a silent one. So there the same footage is taken out of its own file, picture by picture, and
+  // painted on a canvas. The canvas answers to the few names the film asks of its footage, and its clock runs only as far as there are pictures to show
+  var reel = function () {
+    var e = make("canvas", "film__shot"), g = e.getContext("2d"), from, data, have = 0, all = [], next = 0, inside = 0, shots = [], painted, maker, setup, faults, silent, nudge, base = 0, since = 0, last = 0, then, never;
+    var u = function (p) { return new DataView(data.buffer).getUint32(p); }, half = function (p) { return data[p] * 256 + data[p + 1]; };
+    var read = function () {                   // the table at the head of the file: where each picture lies, when it is shown, and which ones stand without the one before
+      var at = function (name, p) { while (p < have && [0, 1, 2, 3].some(function (i) { return data[p + i] !== name.charCodeAt(i); })) p++; return p + 4; };
+      var top = u(0) + 8, sizes = at("stsz", top), late = at("ctts", top), keys = at("stss", top), card = at("avcC", top), shape = at("avc1", at("stsd", top)), after = [], i, n;
+      var scale = u(at("mdhd", top) + 12), step = u(at("stts", top) + 12), lead = u(at("elst", top) + 12), place = u(at("stco", top) + 8);
+      for (i = 0; i < u(late + 4); i++) for (n = u(late + 8 + i * 8); n--;) after.push(u(late + 12 + i * 8));
+      for (i = 0; i < u(sizes + 8); i++) { n = u(sizes + 12 + i * 4); all.push({ from: place, to: place += n, when: (i * step + after[i] - lead) / scale }); }
+      for (i = 0; i < u(keys + 4); i++) all[u(keys + 8 + i * 4) - 1].key = true;
+      e.width = half(shape + 24); e.height = half(shape + 26);
+      setup = { codec: "avc1." + [1, 2, 3].map(function (i) { return ("0" + data[card + i].toString(16)).slice(-2); }).join(""), codedWidth: e.width, codedHeight: e.height, description: data.slice(card, card + u(card - 8) - 8) };
+    };
+    var wind = function (to) {                 // to the last picture before that second which stands by itself, and with a new decoder, which has no other picture in its hands. Those before that second are not shown again
+      shots.forEach(function (f) { f.close(); }); shots = []; painted = to * 1e6 - 34e3; base = last = to; since = performance.now();
+      if (maker && maker.state !== "closed") maker.close();
+      maker = null; inside = silent = 0; if (!all.length) return;
+      for (next = all.length - 1; next && !(all[next].key && all[next].when <= to);) next--;
+      // Until version 26.4 Safari could hand the pictures over out of their order. They are put back into it while they wait, and one that comes too late is let go
+      var own = maker = new VideoDecoder({
+        output: function (f) { if (own === maker) { silent = 0; if (inside) inside--; } if (own !== maker || f.timestamp <= painted) f.close(); else { shots.push(f); shots.sort(function (a, b) { return a.timestamp - b.timestamp; }); } feed(); },
+        error: function () { if (own === maker) lost(); }
+      });
+      try { maker.configure(setup); } catch (x) { return give(); }
+      feed();
+    };
+    var give = function () { if (then) { then = null; never(); } };      // it cannot be painted here
+    var lost = function () {                   // a phone takes the decoder away from a page that is out of sight. It is made again once the page is seen
+      if (document.hidden) return;
+      if (++faults < 5) setTimeout(function () { if (maker && maker.state === "closed") wind(e.currentTime); }, 60); else give();
+    };
+    var feed = function () {                   // Safari before version 18.4 takes in every picture it is given and says that none is waiting, and all of them at once would fill a phone's memory. So those in its hands are counted here
+      if (!maker || maker.state !== "configured") return;
+      while (next < all.length && shots.length + inside < 16 && all[next].to <= have) {
+        var s = all[next++]; inside++;
+        maker.decode(new EncodedVideoChunk({ type: s.key ? "key" : "delta", timestamp: Math.round(s.when * 1e6), data: data.subarray(s.from, s.to) }));
+        if (next === all.length) maker.flush().catch(function () {});
+      }
+      // One that keeps more than that to itself, or has lost some of them, is given more. One that has had six times as many and never answers is given up
+      if (!inside || shots.length) nudge = clearTimeout(nudge); else nudge = nudge || setTimeout(function () { nudge = 0; if (!document.hidden) { if (inside > 15) silent++; inside = 0; } if (silent < 6) feed(); else give(); }, 600);
+      if (then && shots.length && !dry(have / all[all.length - 1].to * (CUT - ROLL), true)) { var f = then; then = null; f(); }
+    };
+    e.open = function (src, ready, no) {       // the footage is painted as soon as enough of it is here, and the rest of it follows. A line that breaks is taken up where it broke
+      var tries = 0, into, ask = function () {
+        if (data !== into) return;
+        fetch(src, have ? { headers: { Range: "bytes=" + have + "-" } } : {}).then(function (r) {
+          if (data !== into) return r.body.cancel();      // a phone turned away and back has asked for the same footage again
+          if (!r.ok) throw r;
+          if (r.status !== 206) have = 0;
+          var pipe = r.body.getReader(), more = function () {
+            return pipe.read().then(function (x) {
+              if (data !== into) return pipe.cancel();
+              if (x.done) { if (!all.length || have < all[all.length - 1].to) throw x; return; }
+              data.set(x.value, have); have += x.value.length;
+              if (!all.length && have > 64 && have > u(0) + u(u(0))) { read(); wind(0); }
+              feed(); return more();
+            });
+          };
+          return more();
+        }).catch(function () { if (data !== into) return; if (++tries < 9) return setTimeout(ask, 600 * Math.pow(1.5, tries)); from = null; give(); });
+      };
+      e.pause(); then = ready; never = no; faults = 0;
+      if (from === src) return wind(0);
+      all = []; wind(0); fresh();
+      e.setAttribute("src", src); from = src; into = data = new Uint8Array(9e6); have = 0; ask();
+    };
+    e.paused = true;
+    e.play = function () {
+      if (e.paused) { e.paused = false; since = performance.now(); }
+      e.wake();
+    };
+    e.wake = function () { if (maker && maker.state === "closed") { faults = 0; wind(base); } };
+    e.pause = function () { base = e.currentTime; e.paused = true; };
+    e.draw = function () {
+      var t = e.currentTime * 1e6 + 1, f;
+      while (shots.length && shots[0].timestamp <= t) { if (f) f.close(); f = shots.shift(); }
+      if (f) { painted = f.timestamp; last = painted / 1e6; g.clearRect(0, 0, e.width, e.height); g.drawImage(f, 0, 0, e.width, e.height); f.close(); }      // Safari 16 showed a new picture only where something else had been painted too
+      feed();
+    };
+    Object.defineProperty(e, "currentTime", { set: wind, get: function () {
+      if (e.paused) return base;
+      var now = performance.now(), t = base + (now - since) / 1000, end = (shots.length ? shots[shots.length - 1].timestamp / 1e6 : last) + .04;
+      if (t > end) { base = t = Math.max(base, end); since = now; }
+      return t;
+    } });
+    return e;
+  };
+
+  /* 4. THE FILM ------------------------------------------------------------- */
   var clock = function () { return tracks.length ? (tracks[0].currentTime || 0) / 1000 : 0; };
   var set = function (t) { stands(t); each(function (a) { a.currentTime = t * 1000; }); paint(t); };
   var light = function (n) {                   // the practice area on the screen is underlined in the menu above it
@@ -272,6 +369,15 @@
     lit = n; list(document.querySelectorAll(".site-nav__group > a")).forEach(function (e, i) { e.classList.toggle("is-lit", i === n); });
   };
   var roll = function () { var p = video.play(); if (p) p.catch(function () {}); };
+  // How many seconds of the footage have arrived, and whether the film would run dry. It may begin with seven of them, or as soon as the browser is sure of the rest. On a slow line it
+  // waits until what is still to come will be in time. The beginning of the footage weighs more than the rest of it, so a line must bring a third more than the film shows, or the film
+  // waits for more: for 14 seconds of it where the line is only as quick as the film, and for 24 where it is half as quick. After a stop it waits for ten more than it had
+  var asked = 0, got = 0, grew = 0, need = 7, fails = 0, WHOLE = CUT - ROLL - .2;
+  var fresh = function () { asked = grew = performance.now(); got = 0; need = 7; };
+  var dry = function (seconds, coming, sure) {
+    var now = performance.now(); if (seconds > got) { got = seconds; grew = now; }
+    return got < WHOLE && (got < need && !sure || coming && now - grew < 2000 && got < 34 - 20 * got * 1000 / (now - asked));
+  };
   var hindered = function () { return !stage || !wanted || !seen || document.hidden || document.body.classList.contains("menu-open"); };
   var tick = function (now) {
     frame = 0;
@@ -279,11 +385,12 @@
     if (hindered()) return hold();
     var t = clock(), n = -1; drawn++; spent += now - last; last = now;
     if (video.currentTime !== at) { at = video.currentTime; moved = now; }
+    if (video.error && t < CUT - .1) return fail();      // the line broke, and it will not go on by itself. Before the first picture the city has not gone dark yet
     // The page keeps the footage's time. It waits in the dark for the first frame and wherever the line runs dry, and if nothing comes it gives the city back
-    if (waiting) { if (moved > waiting) { waiting = 0; each(function (a) { a.play(); }); } else if (now - waiting > 3000) return fail(); }
+    if (waiting) { if (moved > waiting) { if (t > ROLL + 1) spare -= now - waiting; waiting = 0; each(play); } else if (now - waiting > Math.max(spare, 400)) return fail(); }
     else if (t >= ROLL - .03 && t < CUT - .1) {
       if (video.paused || t > ROLL + .4 && now - moved > 300) { waiting = now; each(function (a) { a.pause(); }); set(Math.max(ROLL - .03, at + ROLL)); roll(); }
-      else if (now - mended > 400 && Math.abs(at + ROLL - t) > .08) { mended = now; set(at + ROLL); }
+      else if (at > .3 && now - mended > 400 && Math.abs(at + ROLL - t) > .08) { mended = now; set(at + ROLL); }      // and never while the first picture is still coming up
     }
     if (t >= CUT && !video.paused) video.pause();
     SCENES.forEach(function (s, i) { if (t > s[0] && t < s[1]) n = i; }); light(n); stands(t); paint(t);
@@ -297,22 +404,31 @@
     var t = clock();
     if (t >= LONG - .02) { t = 0; set(0); }
     if (t <= JOIN) { drawn = spent = 0; if (video.currentTime) video.currentTime = 0; stage.classList.toggle("has-lights", !!pic.lights && pic.classList.contains("is-live")); }
-    playing = true; waiting = mended = 0; moved = last = performance.now();
-    each(function (a) { a.play(); });
+    playing = true; waiting = mended = 0; spare = 3000; moved = last = performance.now();
+    each(function (a) { if (t >= ROLL || !a.late) play(a); });
     if (t >= ROLL && t < CUT) roll();
     frame = requestAnimationFrame(tick);
   };
   var hold = function () {                     // where it stands. Left in its last seconds it is over, because by then the firm's name is on the stage and no longer in the header
-    playing = false; waiting = 0; cancelAnimationFrame(frame); each(function (a) { a.pause(); }); if (video) video.pause(); light(-1);
-    if (clock() > CLOSE - .5) over();
+    var t = clock(); playing = false; waiting = 0; cancelAnimationFrame(frame); if (video) video.pause(); light(-1);
+    each(function (a) { a.pause(); a.currentTime = t * 1000; });      // Safari lets a pause asked for as the page is hidden wait until it is seen again, and the film would have run on
+    if (t > CLOSE - .5) over();
   };
   var over = function () {                     // the city, the wordmark and the headline. It is shown once to a visitor who asked for it
     set(LONG); joined = false; hero.classList.remove("is-covered"); video.currentTime = 0;
     if (once) { once = wanted = false; label(); }
   };
-  var fail = function () { hold(); strike(); wanted = once = ready = false; label(); };
+  var never = function () { wanted = once = false; label(); };
+  var fail = function () {                     // the footage has stopped for three seconds in all. An iPhone has a second way to show it, and elsewhere it is begun again once ten seconds more of it are here
+    hold(); strike(); ready = false; need = Math.min(got + 10, WHOLE);
+    if (touch && codecs && !video.open) return instead(again);
+    if (video.error && video.error.code > 2 && kinds.length > 1) kinds.shift();      // a picture in that form could not be read, and the next form is asked for
+    if (++fails > 3) { never(); return touched(again); }
+    if (aside()) return;
+    build(); set(0); bring(again);
+  };
   var end = function () {
-    var smooth = drawn / spent > .024;                     // twenty four pictures a second or better
+    var smooth = drawn / spent > (video.draw ? .018 : .024);      // twenty four pictures a second or better, or eighteen where Safari saves power and draws thirty at the most
     hold(); if (!smooth) { wanted = false; label(); }      // and not shown again unasked where the machine cannot keep up
     if (wanted) timer = setTimeout(go, REST * 1000);
   };
@@ -321,45 +437,85 @@
     var t = clock(); if (t > 0 && t < LONG - .02) go(); else timer = setTimeout(go, 1800);
   };
 
-  /* 4. WHEN IT PLAYS -------------------------------------------------------- */
+  /* 5. WHEN IT PLAYS -------------------------------------------------------- */
   // The opening is the page's own and needs no script. The film joins it as the view goes through the window. The name leaves when it is ready to, whatever has
   // arrived. Where the footage has not, the whole city stands lit and the headline is held back a moment. After that it stands there, and the film begins once it can
   var opening = [], since = 0, held = 0, shown = 0, broken = 0;
   var next = function () { return opening.filter(function (a) { return a.effect.target === lead || words.indexOf(a.effect.target) > -1; }); };      // the headline, and the end of the opening with it
-  var run = function () { opening.forEach(function (a) { if (a.currentTime < a.effect.getComputedTiming().endTime) a.play(); }); };      // one that has run to its end would start again
+  var run = function () { opening.forEach(function (a) { if (a.currentTime < a.effect.getComputedTiming().endTime) play(a); }); };      // one that has run to its end would start again
   // The opening is shown once. When it is over, or the window changes its shape and breaks it off, its rules leave the page, and nothing can bring it back
   var past = function () { root.classList.add("opened"); opening = []; clearTimeout(held); held = 0; since = -Infinity; shown = Math.min(shown, performance.now()); };
   var join = function () {
-    held = 0; next().forEach(function (a) { if (a.playState === "paused") a.play(); });
+    held = 0; next().forEach(function (a) { if (a.playState === "paused") play(a); });
     timer = setTimeout(function () { timer = 0; if (hindered()) return; joined = true; set(JOIN); go(); }, Math.max((TURN + LAG) * 1000 - (performance.now() - since), 0));
   };
   var turn = function () {                     // the name leaves
     timer = 0; if (ready || !wanted) return ready && join();
     next().forEach(function (a) { a.pause(); });
-    held = setTimeout(function () { held = 0; shown = performance.now() + 2100; next().forEach(function (a) { a.play(); }); }, WAIT * 1000);
+    held = setTimeout(function () { held = 0; shown = performance.now() + 1100; next().forEach(function (a) { a.currentTime = (TURN + 1) * 1000; play(a); }); }, WAIT * 1000);      // the name has left by now, so the headline rises at once
   };
   var begin = function () {                    // the footage is here
     if (held) { clearTimeout(held); return join(); }
     if (performance.now() - since < TURN * 1000) return;       // the turn will find it ready
-    clearTimeout(timer); timer = setTimeout(go, Math.max(shown + 4000 - performance.now(), 800));
+    clearTimeout(timer); timer = setTimeout(go, Math.max(shown + 3000 - performance.now(), 800));
   };
   var label = function () { stop.firstChild.nodeValue = wanted ? "Pause" : "Play"; };
   var KINDS = [["av1", 'video/mp4; codecs="av01.0.08M.10"'], ["hevc", 'video/mp4; codecs="hvc1.2.4.L120.90"'], ["h264", 'video/mp4; codecs="avc1.640028"']];
-  var kind = KINDS.filter(function (k) { return make("video").canPlayType(k[1]); })[0];
+  var kinds = KINDS.filter(function (k) { return make("video").canPlayType(k[1]); });
+  var touch = apple && navigator.maxTouchPoints > 1, codecs = window.VideoDecoder && window.EncodedVideoChunk;
+  var bound = asks("not all and (-webkit-video-playable-inline)").matches;      // an application that shows pages on an iPhone and would open a film over the whole of its screen
+  var drop = function (film) { film.removeAttribute("src"); film.load(); };      // nothing more of it is fetched
+  var aside = function () { if (away) tall = undefined; return away; };      // a phone on its side has no room for a stage, and whatever was about to be put there is begun afresh once it is turned back
+  var instead = function (then) { drop(video); strike(); video = reel(); if (aside()) return; build(); set(0); bring(then); };      // painted, and not played
+  // Safari refuses a film that nobody has touched while it saves power, and then it also draws half as many pictures a second, so the page takes the time between its first pictures. A refusal
+  // at full speed is the visitor's own setting, there and in every other browser, and the city stands. Inside an application it is that application's rule, and the film is painted all the same
+  var pace = [], before = 0;
+  requestAnimationFrame(function next(t) { if (before) pace.push(t - before); before = t; if (pace.length < 24) requestAnimationFrame(next); });
+  var touched = function (then) {              // an iPhone plays a film at the first touch, whatever it refused before. That is left where it cannot paint, being older, or where the painting fails
+    if (touch && !bound) document.addEventListener("touchend", function () {
+      if (wanted) return;
+      wanted = true; label(); if (video.open) { strike(); video = null; }
+      if (aside()) return;
+      if (!stage) { build(); set(0); }
+      bring(then);
+    }, { once: true, passive: true });
+  };
+  var refused = function (then) {
+    var film = video;
+    if (!apple || !codecs) { never(); return touch ? touched(then) : drop(film); }
+    (function judge() {
+      if (film !== video) return;
+      if (pace.length < 14) return requestAnimationFrame(judge);
+      var full = pace.filter(function (ms) { return ms < 25; }).length > pace.length * .6, browser = /(Version|CriOS|FxiOS|EdgiOS)\//.test(navigator.userAgent);
+      if (full && (browser || !touch)) { never(); drop(film); } else instead(then);
+    }());
+  };
   var bring = function (then) {                // the footage in the form this browser plays best, in the shape of this screen
-    var from = "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + kind[0] + ".mp4?v=4";
-    if (video.getAttribute("src") !== from) { video.src = from; video.load(); }
+    var film = video, file = function (k) { return "/assets/film/film-" + (tall ? "tall" : "wide") + "-" + k + ".mp4?v=4"; }, src = file(kinds[0][0]);
     show();
+    if (film.open) return film.open(file("h264"), function () { ready = true; then(); }, function () { never(); touched(then); });
+    if (bound) return codecs ? instead(then) : never();
+    if (film.getAttribute("src") !== src || film.error) { fresh(); film.src = src; film.load(); }
     // It is played unseen for a moment first. Some phones fetch nothing until then, and some let nothing play until they are asked, which is better learned before the city is covered
     var enough = function () {
-      if (video.readyState < 4 && !(video.buffered.length && video.buffered.end(0) > 7)) return void setTimeout(enough, 150);
-      video.currentTime = 0; ready = true; then();
+      if (film !== video) return;
+      if (film.error) return fail();
+      var n = film.buffered.length;
+      if (dry(n ? film.buffered.end(n - 1) : 0, film.networkState === 2, film.readyState > 3 && !fails)) return void setTimeout(enough, 150);
+      film.currentTime = 0; ready = true; then();
     };
-    video.play().then(function () { video.pause(); enough(); }, function (e) {
-      if (e.name !== "AbortError" || ++broken > 5) { wanted = once = false; return label(); }      // it may not play here at all. Otherwise it was only broken off, by another window or another page, and is asked again
+    film.play().then(function () { film.pause(); enough(); }, function (e) {
+      if (film !== video) return;
+      if (e.name === "NotAllowedError") return refused(then);
+      if ((e.name === "NotSupportedError" || film.error) && ++broken < 7) {      // it cannot play that form after all, or the line broke. The next form is asked for, or the same one where only the line broke, at once and then more and more patiently
+        if (!film.error || film.error.code !== 2) kinds.push(kinds.shift());
+        return void setTimeout(function () { if (film === video) bring(then); }, 300 * (broken * broken - 1));
+      }
+      if (e.name !== "AbortError" || ++broken > 5) return never();      // it may not play here at all. Otherwise it was only broken off, by another window or another page, and is asked again
       if (!document.hidden) return bring(then);
       document.addEventListener("visibilitychange", function () { bring(then); }, { once: true });
     });
+    if (touch && codecs) setTimeout(function () { if (film === video && wanted && !ready && !film.buffered.length && !document.hidden) instead(then); }, 6000);      // nothing at all has come, and the visitor has not turned such films off
   };
   var control = function () {                  // no button is seen. This one is for a keyboard or a screen reader, and shows itself only when a keyboard reaches it
     stop = make("button", "film-stop", null, wanted ? "Pause" : "Play"); stop.type = "button"; make("span", "", stop, " the film");
@@ -384,9 +540,11 @@
     var first = lead.getAnimations()[0];
     if (!able()) { root.classList.add("still"); return setTimeout(past, 600); }      // the finished page stands at once
     if (first) first.finished.then(past, past); else past();
-    if (!kind) return;
-    var net = navigator.connection || {}, asked = false, photo = pic.querySelector("img");
-    wanted = !(net.saveData || /2g|3g/.test(net.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches); control();
+    if (!kinds.length) return;
+    var net = navigator.connection || {}, sent = false, photo = pic.querySelector("img");
+    wanted = !(net.saveData || /2g/.test(net.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches);
+    if (low()) { away = true; wide = root.clientWidth; return past(); }      // a phone held on its side has no room for the film until it is turned
+    control();
     if (!wanted) return;                       // where less motion or less data is asked for nothing of the film is fetched, unless a keyboard asks for it
     [lead, hero.querySelector(".hero__view")].concat(logo, words).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: true })); });
     opening = opening.filter(function (a) { return /^lead-/.test(a.animationName); });
@@ -400,7 +558,7 @@
       opening.forEach(function (a) { a.pause(); }); since = Infinity;
       document.addEventListener("visibilitychange", function () { if (since === Infinity) { run(); opened(); } }, { once: true });      // unless its window has been changed in the meantime
     } else opened();
-    var footage = function () { if (!asked) { asked = true; bring(begin); } };
+    var footage = function () { if (!sent) { sent = true; bring(begin); } };
     if (photo.complete) footage(); else { photo.addEventListener("load", footage); setTimeout(footage, 1200); }      // the photograph comes first
   };
   new IntersectionObserver(function (e) {
@@ -409,13 +567,20 @@
     if (!root.classList.contains("opened")) { clearTimeout(timer); timer = 0; past(); }      // whoever scrolls on during the opening has the firm's name in the header at once
   }, { threshold: [0, .45, .5] }).observe(hero);
   new MutationObserver(function () { if (!document.body.classList.contains("menu-open")) again(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) again(); else if (playing) hold(); });
-  window.addEventListener("resize", function () {        // a window of another width or shape is another stage, and a phone turned on its side has no room for one
-    if (!stage && !away || window.innerWidth === wide && upright.matches === tall && low.matches === away) return;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (playing) hold(); } else { if (video && video.open) video.wake(); again(); } });
+  // Safari, up to version 26 at least, asks which styles a turned window takes only when it lays the whole page out. A stage is a box that others are measured by, and such a box
+  // makes it lay the page out without asking, so a phone turned back kept the styles of its other shape. The page is therefore laid out once more here, while no stage stands on it
+  var settle = function () { var was = hero.offsetHeight; hero.style.paddingBottom = "1px"; was = hero.offsetHeight; hero.style.paddingBottom = ""; return was; };
+  var turned = function () {                   // a window of another width or shape is another stage, and a phone turned on its side has no room for one. A page drawn larger with two fingers keeps its width here
+    if (!stage && !away || root.clientWidth === wide && upright() === tall && low() === away) return;
     var was = tall; broken = 0; past(); hold(); clearTimeout(timer); timer = 0; if (stage) strike();
-    wide = window.innerWidth; away = low.matches; if (away) return;
-    build(); if (was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
-  });
+    wide = root.clientWidth; away = low(); if (away) return;
+    if (apple) settle();
+    if (!stop) { control(); if (!wanted) return; }
+    build(); if (was === undefined || was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
+  };
+  window.addEventListener("resize", turned);
+  [UP, SIDE].forEach(function (shape) { asks(shape).addEventListener("change", turned); });      // an iPhone tells a page nothing else of a turn while the page is still loading
   window.addEventListener("beforeprint", function () { past(); if (playing) { hold(); set(LONG); again(); } });
   start();
 }());

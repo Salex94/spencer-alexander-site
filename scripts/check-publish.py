@@ -839,8 +839,13 @@ def main():
         pol = re.search(r'Content-Security-Policy" content="([^"]+)"', h)
         if pol and ("http" in pol.group(1) or "form-action 'self' mailto:;" not in pol.group(1)):
             out_bad.append(f + ": the policy lets a page reach another site")
+    # The footage of the film is the one thing a script asks for. It comes from this site, and nothing goes out with the asking but the place to go on from
+    asking = 'fetch(src, have ? { headers: { Range: "bytes=" + have + "-" } } : {})'
     for f in glob.glob("scripts/*.js"):
-        if re.search(r"formsubmit|XMLHttpRequest|sendBeacon|fetch\(", read(f)):
+        text = read(f)
+        if f == "scripts/film.js" and text.count("film.open(") == text.count('film.open(file("h264"), ') == text.count('file = function (k) { return "/assets/film/film-" + ') == 1:
+            text = text.replace(asking, "", 1)
+        if re.search(r"formsubmit|XMLHttpRequest|sendBeacon|\bfetch\s*\(|[.'\x22]fetch\b|WebSocket|EventSource|importScripts", text):
             out_bad.append(f + " sends something from the page")
     check("nothing a visitor types goes to any outside company", not out_bad, "; ".join(out_bad[:3]))
 
@@ -1388,7 +1393,7 @@ def main():
         top_bad.append("the opening or the film stands on paper, in a high contrast theme or on a phone held sideways")
     if "  .opened .hero > .film--lead { display: none; }" not in css or not re.search(r'var past = function \(\) \{ root\.classList\.add\("opened"\);', film) or "first.finished.then(past, past)" not in film or "past(); hold();" not in film:
         top_bad.append("the opening is shown once, and a phone that is turned or a window of another shape must not bring it back over the headline")
-    if "if (clock() > CLOSE - .5) over();" not in film or 'if (!root.classList.contains("opened")) { clearTimeout(timer); timer = 0; past(); }' not in film:
+    if "if (t > CLOSE - .5) over();" not in film or 'if (!root.classList.contains("opened")) { clearTimeout(timer); timer = 0; past(); }' not in film:
         top_bad.append("a visitor who scrolls away during the opening or in the film's last seconds would take a header with no name in it down the page")
     if "during(CLOSE - .7, LONG, function (place) {" not in film:
         top_bad.append("the last passage of the film must leave the stage as the film ends, or printing the page brings the firm's name back over the headline")
@@ -1494,7 +1499,7 @@ def main():
     if '["Commercial Law", "Wills and Estates", "Family Law"]' not in film:
         film_bad.append("the practice areas are not named in their order")
     for need, why in (('"Pause" : "Play"', "a keyboard cannot stop it"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
-                      ("forced-colors: active", "it plays over a high contrast theme"), ("t < .8 ? HALF", "Chrome on a phone times the page by its first picture"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
+                      ('if (asks("(forced-colors: active)").matches) return;', "it plays over a high contrast theme"), ("t < .8 ? HALF", "Chrome on a phone times the page by its first picture"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
         if need not in film:
             film_bad.append(why)
     makes, him = read("scripts/make-film.py"), re.search(r'\[([\d, ]+)\]\.map\(function \(w\) \{ return "/assets/principal-portrait-" \+ w \+ "\.webp "', film)
@@ -1526,6 +1531,89 @@ def main():
     if "media-src 'self';" not in idx:
         film_bad.append("the security policy does not keep the footage to this site")
     check("the film is the front page's alone, silent, small, free of buttons and never needed", not film_bad, "; ".join(film_bad[:3]))
+
+    # The film on a phone (Spencer, 1 Jan 2027: "for some reason it is not playing when I open it on my phone"). An iPhone that is saving its battery refuses every film that nobody has
+    # touched, and so does an application that will not show one inside a page. There the script takes the footage out of its file and paints it, and everything that needs is held here.
+    phone_bad = []
+    for need, why in (('if (e.name === "NotAllowedError") return refused(then);', "an iPhone that is saving its battery is left without the film"),
+                      ("if (full && (browser || !touch)) { never(); drop(film); } else instead(then);", "a phone that is saving its battery is not told from a visitor who wants no film"),
+                      ("if (bound) return codecs ? instead(then) : never();", "an application on an iPhone would open the film over the whole of its screen"),
+                      ('if ((e.name === "NotSupportedError" || film.error) && ++broken < 7) {', "a phone that cannot play the first form is not given the next, or a server that refuses for a moment while the film plays ends it for the visit"),
+                      ("if (!film.error || film.error.code !== 2) kinds.push(kinds.shift());", "a phone that cannot play the first form is not given the next, or a line that breaks is sent on to a larger file"),
+                      ("return void setTimeout(function () { if (film === video) bring(then); }, 300 * (broken * broken - 1));", "a request for the footage that fails is not made again"),
+                      ('if (film.open) return film.open(file("h264"), ', "the painted film has no footage"),
+                      ("if (film === video && wanted && !ready && !film.buffered.length && !document.hidden) instead(then); }, 6000);", "an iPhone to which nothing of the footage comes waits for it for good, or one whose owner has turned such films off is sent four megabytes it never shows"),
+                      ("v.playsInline = true;", "an iPhone would open the film over the whole of its screen"),
+                      ("if (own !== maker || f.timestamp <= painted) f.close();", "an older Safari would show its pictures out of their order"),
+                      ("while (next < all.length && shots.length + inside < 16 && all[next].to <= have) {\n        var s = all[next++]; inside++;", "an older Safari would take in every picture of the film at once, and fill the phone's memory"),
+                      ("output: function (f) { if (own === maker) { silent = 0; if (inside) inside--; } ", "the pictures in the decoder's hands are not counted, and the painted film stops after sixteen"),
+                      ("if (!inside || shots.length) nudge = clearTimeout(nudge); else nudge = nudge || setTimeout(function () { nudge = 0; if (!document.hidden) { if (inside > 15) silent++; inside = 0; } if (silent < 6) feed(); else give(); }, 600);", "a phone whose decoder keeps more than sixteen pictures to itself, or loses some, has no film, and one whose decoder never answers does not play it at a touch"),
+                      ("var give = function () { if (then) { then = null; never(); } };", "where the painting fails on an iPhone, the first touch no longer brings the film"),
+                      ("}, function () { never(); touched(then); });", "where the painting fails on an iPhone, the first touch no longer brings the film"),
+                      ("if (!apple || !codecs) { never(); return touch ? touched(then) : drop(film); }", "an iPhone on a version of iOS before 16.4 does not play it at a touch"),
+                      ("g.clearRect(0, 0, e.width, e.height); g.drawImage(f, 0, 0, e.width, e.height);", "Safari 16 would paint nothing that can be seen"),
+                      ("if (document.hidden) { if (playing) hold(); } else { if (video && video.open) video.wake(); again(); }", "a phone that is locked while the footage is still on its way never has the film"),
+                      ("painted = to * 1e6 - 34e3;", "a film taken up again in the middle of a shot runs through pictures already seen"),
+                      ("if (data !== into) return r.body.cancel();", "the late answer to an earlier request stops the painted film for good"),
+                      ("if (x.done) { if (!all.length || have < all[all.length - 1].to) throw x; return; }", "a file that ends before its last picture is never asked for again"),
+                      ("if (video.error && t < CUT - .1) return fail();", "a line that breaks before the first picture leaves the screen dark for three seconds"),
+                      ("var aside = function () { if (away) tall = undefined; return away; };", "a phone on its side loses its headline to a film that cannot be seen there"),
+                      ("if (apple) settle();\n    if (!stop) { control(); if (!wanted) return; }\n    build();", "a phone turned back keeps the styles of its other shape in Safari"),
+                      ('asks(shape).addEventListener("change", turned);', "an iPhone turned while the page is still loading keeps the footage of its other shape"),
+                      ("if (low()) { away = true; wide = root.clientWidth; return past(); }", "a phone opened on its side never has the film"),
+                      ("if (++fails > 3) { never(); return touched(again); }", "a line that goes quiet for a moment ends the film for good, or an iPhone it has failed on four times does not play it at a touch"),
+                      ("got < 34 - 20 * got * 1000 / (now - asked))", "on a line slower than the footage the film stops again and again"),
+                      ("a.currentTime = (TURN + 1) * 1000; play(a); }); }, WAIT * 1000);", "where the footage is late the city stands for a second more with no words on it"),
+                      ("Math.max(shown + 3000 - performance.now(), 800)", "a film whose footage is late follows the headline too late, or before it can be read"),
+                      ("var play = function (a) { if (apple) a.startTime = performance.now() - a.currentTime; else a.play(); };", "in Safari from version 26.2 the film may leap ahead by as long as it has been held, and a band of plain wine stands across the phone as it begins"),
+                      ("each(function (a) { if (t >= ROLL || !a.late) play(a); });", "a busy phone shows the first picture of the film, takes it away and shows it again"),
+                      ("[CUT, there], [CUT, gone]]); tracks[tracks.length - 1].late = true; });", "a busy phone shows the first picture of the film, takes it away and shows it again"),
+                      ("else if (at > .3 && now - mended > 400 && ", "the first picture of the film is put back into the dark while it is still coming up")):
+        if need not in film:
+            phone_bad.append(why)
+    if "var low = function () { return asks(SIDE).matches; }, upright = function () { return asks(UP).matches; };" not in film or film.count("asks(SIDE)") != 1 or film.count("asks(UP)") != 1 or len(re.findall(r'"\((?:max-aspect-ratio|max-height|orientation)', film)) != 2:
+        phone_bad.append("a question about the window's shape is kept, and Safari answers a kept one with the shape the window had before")
+    if film.count("if (aside()) return;") != 3 or film.count("build(); set(0);") != 4:
+        phone_bad.append("a stage is built on a phone that lies on its side, and takes the headline away for a film that cannot be seen there")
+    if film.count("a.play()") != 1:
+        phone_bad.append("something held is let go without being told when it began, and in Safari from version 26.2 it may leap ahead by as long as it was held")
+    if "connect-src 'self';" not in idx:
+        phone_bad.append("the page's policy does not let the script fetch the footage it paints")
+    if "innerWidth" in film:
+        phone_bad.append("a page drawn larger with two fingers begins the film again, because Safari gives the width that can be seen")
+    if re.search(r"""3\]?g[/|"']""", film) or 'wanted = !(net.saveData || /2g/.test(net.effectiveType || "") || asks("(prefers-reduced-motion: reduce)").matches);' not in film:
+        phone_bad.append("an ordinary phone with a slow answer from afar, which Chrome calls 3g, is refused the film")
+    # The script reads the table at the head of the file itself, so the two files it paints from must be laid out as it expects: one run of pictures, one even step, no second track
+    shown = re.search(r"var ROLL = ([.\d]+), CUT = ([.\d]+);", film)
+    for f in ("assets/film/film-tall-h264.mp4", "assets/film/film-wide-h264.mp4"):
+        try:
+            with open(f, "rb") as h:
+                data = h.read()
+            n4 = lambda p: int.from_bytes(data[p:p + 4], "big")
+            top = n4(0) + 8
+            head = data[:top - 8 + n4(top - 8)]
+            at = {name: head.index(name.encode(), top) + 4 for name in ("stsz", "ctts", "stss", "avcC", "avc1", "mdhd", "stts", "elst", "stco")}
+            sizes = [n4(at["stsz"] + 12 + 4 * i) for i in range(n4(at["stsz"] + 8))]
+            late = [n4(at["ctts"] + 12 + 8 * i) for i in range(n4(at["ctts"] + 4)) for _ in range(n4(at["ctts"] + 8 + 8 * i))]
+            scale, step, lead_in, first = n4(at["mdhd"] + 12), n4(at["stts"] + 12), n4(at["elst"] + 12), n4(at["stco"] + 8)
+            when = sorted(i * step + l - lead_in for i, l in enumerate(late))
+            starts, place = set(), first
+            for size in sizes:
+                starts.add(place)
+                place += size
+            runs = [n4(at["stco"] + 8 + 4 * i) for i in range(n4(at["stco"] + 4))]
+            good = (data[top - 4:top] == b"moov" and head.count(b"trak") == 1 and b"moof" not in data and not any(data[at[k]] for k in ("ctts", "mdhd", "stts", "elst", "stco")) and n4(at["stsz"] + 4) == 0
+                    and n4(at["stts"] + 4) == n4(at["elst"] + 4) == 1 and first == min(runs) and set(runs) <= starts and len(sizes) == len(late) == n4(at["stts"] + 8) >= (float(shown.group(2)) - float(shown.group(1))) * scale / step - .5 and when == [i * step for i in range(len(late))]
+                    and n4(at["stss"] + 8) == 1 and data[first - 4:first] == b"mdat" and place == len(data) < 9000000 and 29 < scale / step < 31)
+        except (OSError, ValueError, IndexError, ZeroDivisionError, AttributeError):
+            good = False
+        if not good:
+            phone_bad.append(f + " is not laid out as scripts/film.js reads it, so an iPhone that is saving its battery would see nothing")
+    check("the film plays on a phone that is saving its battery, and survives being turned", not phone_bad, "; ".join(phone_bad[:3]))
+
+    # Two pictures that follow one another never show the same scene (Spencer, 1 Jan 2027, of the red sky above the city and the red sky behind a tower straight beneath it).
+    first_area = re.search(r'class="area__pic".*?</picture>', idx, re.S)
+    check("the picture for Commercial Law is not a second city sky", bool(first_area) and "front-tower" not in idx and "/city" not in first_area.group(0), "it stands straight beneath the city on a phone")
 
     # ---- service pages (added 28 Sep 2026, playbooks/service-pages.md "Gate") ----
     svc_pages = sorted(glob.glob("service-*.html"))

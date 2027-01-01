@@ -10,6 +10,64 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-02, after midnight: The film on phones, and a banking hall for Commercial Law
+
+Near midnight on 1 January 2027 Spencer wrote: "The video is very good, pretty much perfect. It works on desktop, but for some reason it is not
+playing when I open it on my phone." He had seen a second thing there as well. The picture for Commercial Law, which comes straight beneath the
+film on a phone, "has the cloudy red sky background", which "doubles up with the cloudy red sky section of the top of the homepage". He added
+"leave the video itself, it's perfect, and everything else with the site looks good so far". So the words, the story, the look, the pace and the
+footage of the film are what they were, and nothing on the site has changed but these two things.
+
+**Why the film did not play.** Two causes were found. Each was made to happen here, and the script then live failed in both. Which of them it was
+on his phone is not known, and no real phone was at hand to try. Safari on an iPhone that is saving its battery refuses every film that nobody
+has touched, a silent one as well, and the script took the first refusal for the end of the matter. Chrome on an Android phone names a line by
+how long an answer takes. GitHub keeps our files near the visitor for only ten minutes after somebody has asked for them, so the first visitor in
+a quiet hour waits about three tenths of a second for each one. Chrome may then call a good line 3g, and the script did not fetch the footage on
+such a line.
+
+**What was done.** Where Safari refuses the film because it is saving power, the same footage is now taken out of its own file and painted on the
+page, picture by picture, in step with the same words, so it is the same film. On a real iPhone its colours may differ a little, which nobody has
+yet seen. Should the painting ever fail on a particular iPhone, the city stands there and the visitor's first touch starts the ordinary film.
+Only a line that Chrome calls 2g holds the film back. On any other slow line the film waits until the rest of its footage will come in time,
+which was measured on each of the six files, so that it does not begin only to stop again and again. Someone who has chosen that films shall not
+start by themselves, or who asks for less motion or less data, still sees the city and the headline, because that is their own choice.
+
+**What else the readers of this work found on phones, nearly all of it mended.** In Safari a phone turned on its side and back kept the styles of
+its other shape, so the film did not return and the city stood too short. The cause lies in Safari itself, which weighs the styles again only
+when it lays the whole page out, so the page is now laid out once more before the film's stage is put up again. A phone that was opened on its
+side never had the film, and now has it once it is turned. A phone turned while the page was still loading kept the footage of the other shape. A
+line that fell silent for more than three seconds, as in a lift or a tunnel, ended the film for good, and now the city comes back and the film
+returns by itself. A phone that says it can play one form of the footage and then cannot is given the next, and a request that fails is made
+again. An app that would open a film over the whole of its screen is given the painted one. And where the footage was late, the city stood for
+six seconds before the film began, which to a visitor looks just like a film that does not play. There the headline now rises a second sooner,
+and the film follows once it has stood for three seconds. Where a phone shows two apps at once and its text is twice the size, too little of the
+top of the page is ever in view, so the film waits and the city stands. That is so rare that it was left alone.
+
+**A flicker as the film began.** One reader recorded the first seconds again and again in the engine Safari uses, and in a good many openings a
+band of plain burgundy stood across the phone for a moment, or the match came twice. The live site did the same. Two faults lay behind it. In
+Safari from version 26.2 an animation that has been held may start from a moment long past when it is let go, so the film leapt ahead by three
+seconds and was put back, and the lights of the city never went down. Every movement of the film is now told when it began. And a busy phone
+showed the first picture of the footage before the footage moved, took it away and showed it again, so the footage now stands still until it is
+seen to move. With both mended, twenty four openings out of twenty four were clean, half of them painted, and nine out of twelve recorded beside
+them with the script then live were not.
+
+**The picture for Commercial Law.** It is now the gilded ceiling of the old banking hall on Collins Street, in the same wine and gold, with one
+column in the middle where the heading stands. The three practice areas show a banking hall, a library and the front of a house, and no two
+pictures that follow one another show the same scene. It was found on 31 December among photographs of Collins Street that the firm has the right
+to use, and was chosen over what four further searches brought. The heading over it reads at better than six to one against the brightest single
+point behind it, and at more than seven to one on nearly every screen. Its photographer, Caroline Jones, is credited on the privacy page, as the
+licence asks.
+
+**How it was tried.** No real phone was at hand. In the engine Safari uses, under the rules of an iPhone and in a few cases of an iPad or a Mac,
+the front page was opened in thirty nine different ways, most of them with the battery being saved. The film was watched there from its first
+match to its end and into its second showing, and it was never more than about a tenth of a second from its words. The phone was turned, locked,
+scrolled away from, covered by the menu, and left and come back to. Its line was cut, slowed, silenced and refused, and its decoder was taken
+away, made to fail, and made to behave as those of older iPhones do. In Chrome the film was held still at sixty three moments on a computer and
+at the same ones on a phone, and it was the film then live, picture for picture. A weak line was broken there in six ways while the film played,
+and the film came back every time. Four independent readers went over the finished copy, and each of their lists was tested by another. What they
+found was mended, and every one of these trials was run again on the version that was published. The tests stand in the firm's private
+repository, in `audits/2026-12-31/phone`.
+
 ## 2027-01-01, late at night: An opening that fills the screen, a slightly quicker film, and nothing near black
 
 Spencer watched the site as it stood that afternoon and wrote: "The site is very very good, good job. It's almost there, jsut a couple of

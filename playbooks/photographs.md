@@ -19,10 +19,20 @@ any whose colours are no longer the picture's own. In the two other night pictur
 `front-yarra`, the signs of other companies were taken off and a few bright lamps were dimmed, so that they do not draw the
 eye. The tower that stands on the commercial leases and commercial law pages
 was photographed against a blank white sky, and the clouds of that same night at the top of the front page stand behind it.
-The clouds beside the glass tower, in `front-tower` and `glass`, had broken into flat patches when they were coloured, so they
+The clouds beside the glass tower, in `glass`, had broken into flat patches when they were coloured, so they
 were smoothed and given a fine grain. Look for such patches in a smooth sky, at its true size, before a picture is used.
 In the film on the front page the plain studio wall behind the principal is carried on past the edges of his portrait.
 Nothing else was added to or taken from any picture, and nothing is drawn.
+
+**Two pictures that a visitor meets one after the other never show the same scene.** On a phone the three practice areas
+stand one beneath another, so the picture for Commercial Law comes straight after the city at the top of the front page.
+Until 2 January 2027 it was a glass tower in the same red clouds, and Spencer said that the two looked "very doubled up". It
+is now `front-hall`, the gilded ceiling of the old banking hall on Collins Street, and the three areas show a banking hall, a
+library and the front of a house. It was cut from .27 across and .16 down, .70 of the width of its original, in the shape of
+the other two and with `--light` at .36. Its foot was given less light before it was coloured, falling from .52 of its height
+until .55 of the light is gone at .80, so that the heading that stands over it reads at better than six to one against the
+brightest single point behind it, and at more than seven to one on nearly every screen. Boards hang on the wall at its foot,
+one of them a roll of honour, and the loss of light there leaves them too dark to read.
 
 ## Ready to use
 
@@ -171,7 +181,7 @@ melbourne, in `assets/photos`.
 | `library`, `galleries`, `shelves`, `reading-room`, `melbourne-shelves` | State Library of Victoria, Melbourne | Geraldine Lewa | CC0 1.0 | Unsplash, on Wikimedia Commons |
 | `edge`, `melbourne-edge` | The edge of a Melbourne building | Arnaud Mesureur | CC0 1.0 | Unsplash SQRY9FjmPKw, on Wikimedia Commons |
 | `shot-tower`, `melbourne-shot-tower` | The shot tower beneath the cone of Melbourne Central | Alex Knight | CC0 1.0 | Unsplash 4NJoYCuWDok, on Wikimedia Commons |
-| `front-tower` on the front page, `glass`, `melbourne-glass` | The corner of a glass building | Josh Calabrese | CC0 1.0 | Unsplash Ca8r0PSWg9Q, on Wikimedia Commons |
+| `glass`, `melbourne-glass` | The corner of a glass building | Josh Calabrese | CC0 1.0 | Unsplash Ca8r0PSWg9Q, on Wikimedia Commons |
 | `stair`, `melbourne-stair` | A stair seen from above | Ran Gu | CC0 1.0 | Unsplash -BNqQ3m1XI, on Wikimedia Commons |
 | `melbourne-cone` | The cone of Melbourne Central | Geraldine Lewa | CC0 1.0 | Unsplash ud_dIspqeeA, on Wikimedia Commons |
 | `melbourne-station` | Flinders Street Station | Kieren Andrews | CC0 1.0 | Unsplash oQmLvPaQg2U, on Wikimedia Commons |
@@ -187,6 +197,7 @@ melbourne, in `assets/photos`.
 | `melbourne-skylight` | Melbourne Block Arcade Interior 02 | Ymblanter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Melbourne_Block_Arcade_Interior_02.jpg |
 | `terraces`, `verandah`, `melbourne-terraces` | Victorian terrace on Canterbury Road, Middle Park | Donaldytong | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Victorian_terrace_on_canterbury_road,_Middle_Park.jpg |
 | `terraces-high`, `melbourne-porch` | Old Terraces in Melbourne | Alex Proimos | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Old_Terraces_in_Melbourne_(6760448705).jpg |
+| `front-hall` on the front page | ANZ Bank, Collins Street | Caroline Jones | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:ANZ_Bank,_Collins_Street_(52782742734).jpg |
 | `front-reports` on the front page | Supreme Court of Victoria Library shelves | Stephen Bain | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_shelves.jpg |
 | `melbourne-window` | Supreme Court of Victoria Library dome window | Stephen Bain | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_dome_window.jpg |
 | `front-terrace` on the front page | Victoria Terrace House, North Fitzroy, Melbourne | Rohanstorey | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Victoria_Terrace_House,_North_Fitzroy,_Melbourne.jpg |
