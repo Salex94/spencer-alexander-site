@@ -3,16 +3,26 @@
 Every photograph on the site is a real one that the firm has the right to use, and most show Melbourne's own buildings. Each
 has the colours of the city at night at the top of the front page, given to it by the one treatment in `scripts/make-webp.py`:
 the darks go to the night, stone and lamplight to gold and ivory, and a blue sky to the firm's wine. A photograph taken by day
-therefore reads as evening, and all of them read as one city on one night. This file says which are ready for a new article,
-which are in use and where each came from. It ends with the footage of the film at the top of the front page.
+therefore reads as evening, and all of them read as one city on one night. The night it gives is a burgundy and never black.
+Spencer asked on 1 January 2027 for the photographs that were too dark to be made lighter. Sixty four of the eighty were made
+again from their originals with more light, thirteen had the right light and only their blacks were changed, and three were
+left as they were. `scripts/check-article-images.py` refuses one with more than a quarter of it near black. This file says
+which are ready for a new article, which are in use and where each came from. It ends with the footage of the film at the top
+of the front page.
 
-**What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night at
-the top of the front page, the signs of other companies and two cranes were taken off, and the sky was carried higher with its
-own clouds, so that the headline has room. In the two other night pictures on that page, `front-night` and `front-yarra`, the
-signs of other companies were taken off and a few bright lamps were dimmed, so that they do not draw the eye. The tower that
-stands on the commercial leases and commercial law pages was photographed against a blank white sky, and the clouds of that
-same night at the top of the front page stand behind it. In the film on the front page the plain studio wall behind the principal
-is carried on past the edges of his portrait. Nothing else was added to or taken from any picture, and nothing is drawn.
+**What was changed in a photograph beyond its colours is recorded here and said on the privacy page.** In the city at night
+at the top of the front page, the signs of other companies and two cranes were taken off, and the sky was carried higher with
+its own clouds, so that the headline has room. `city-soft` and `city-tall-soft` are that same picture out of focus, shown
+only until the picture itself has arrived, and so are the two small copies written into `styles/site.css`. Whenever that
+picture changes, `python3 scripts/make-webp.py --soft` makes all of them again, and `scripts/check-article-images.py` refuses
+any whose colours are no longer the picture's own. In the two other night pictures on that page, `front-night` and
+`front-yarra`, the signs of other companies were taken off and a few bright lamps were dimmed, so that they do not draw the
+eye. The tower that stands on the commercial leases and commercial law pages
+was photographed against a blank white sky, and the clouds of that same night at the top of the front page stand behind it.
+The clouds beside the glass tower, in `front-tower` and `glass`, had broken into flat patches when they were coloured, so they
+were smoothed and given a fine grain. Look for such patches in a smooth sky, at its true size, before a picture is used.
+In the film on the front page the plain studio wall behind the principal is carried on past the edges of his portrait.
+Nothing else was added to or taken from any picture, and nothing is drawn.
 
 ## Ready to use
 
@@ -145,7 +155,7 @@ the city that follows them is the photograph at the top of the front page. Nothi
 lines of a published poem, whose rights are not the footage's to give, so each word was turned the other way up in its own place and the
 page cannot be read. Look for writing at the full size of a new clip before it is used. The portrait keeps its own colours. Nothing in it is
 changed, except that its studio wall goes on above it, and a little to either side in the few windows too low for it to fill its frame,
-and that its foot goes into the dark behind his name. On a phone or an upright tablet its head goes into the dark behind the firm's name as
+and that its foot goes into the dark behind his name and then into the burgundy of the stage, where the two buttons stand. On a phone or an upright tablet its head goes into the dark behind the firm's name as
 well. The wall is plain colour in `styles/site.css`, taken from the photograph's own edges, and the dark is a plain one, because wine would
 tint his shirt and his coat.
 

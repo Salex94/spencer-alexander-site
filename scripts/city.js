@@ -110,7 +110,7 @@
     if (idle) { idle = false; last = performance.now(); }       // time spent at rest is not time the graphics card has fallen behind
     asked = requestAnimationFrame(draw);
   };
-  var inView = true, covered = pic.parentNode.classList;
+  var inView = true, covered = pic.closest(".hero").classList;
   // How far the lights have come on, from none to one, which is all of them. The film turns them down and up again
   pic.lights = function (n) {
     n = Math.min(Math.max(n, 0), 1);

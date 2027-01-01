@@ -414,6 +414,15 @@ def main():
     check("Sources lines name an Act alone past eight provisions", not walls, "; ".join(walls[:3]))
     check("local assets exist (site-wide)", not wide_missing, "; ".join(wide_missing[:4]))
 
+    # A page, a picture or a script that git has not been given is missing from the live site, however well the page looks here (1 Jan 2027: two new pictures of the first screen had not been given
+    # to it). Where git does not answer, as in a plain copy of the folder, nothing is said.
+    held = set(subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split("\n"))
+    asked = set(glob.glob("*.html")) | set(glob.glob("assets/film/*"))
+    for f in sorted(glob.glob("*.html")) + sorted(glob.glob("styles/*.css") + glob.glob("scripts/*.js")):
+        asked |= {a for a in re.findall(r"(?<![\w-])(?:assets|styles|scripts)/[\w./-]+\.\w+", read(f)) if os.path.exists(a)}
+    lacking = sorted(asked - held) if len(held) > 1 else []
+    check("git holds every file the pages ask for", not lacking, ", ".join(lacking[:4]) + " would be missing from the live site. Run git add first")
+
     # Site chrome and house style on the core pages (added 5 Sep 2026 with the
     # v3 redesign): every page shares one footer and mobile call bar, carries a
     # skip link and a main landmark, no page describes the firm as a
@@ -694,6 +703,28 @@ def main():
     key_bad = [f for f in sorted(glob.glob("*.html")) if keys_of(read(f)) != home_keys]
     check("every page carries the home page's stylesheet and script keys", len(home_keys) == 3 and not key_bad,
           ", ".join(key_bad[:4]))
+
+    # A browser keeps a file for ten minutes under the number it was asked for by, so a file that has changed never goes out under the number it has on the live site, or a visitor who was here a moment ago
+    # meets the new page with the old styles (1 Jan 2027: a copy made before another change of that evening carried the very number the live site had just given to a different file). It is measured against
+    # origin/main, so fetch that first. Where there is no such branch, as in a plain copy of the folder, nothing is said.
+    def live(f):
+        r = subprocess.run(["git", "show", "origin/main:" + f], capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+    number_bad = []
+    for f, page in (("styles/styles.css", "index.html"), ("styles/site.css", "index.html"), ("scripts/site.js", "index.html"), ("scripts/city.js", "index.html"), ("scripts/film.js", "index.html"),
+                    ("scripts/enquiry.js", "contact.html"), ("scripts/insights.js", "insights.html")):
+        was, key = live(f), re.compile(re.escape(f) + r"\?v=(\d+)")
+        now, then = key.search(read(page)), key.search((live(page) or b"").decode("utf-8", "replace"))
+        if not now:
+            number_bad.append("%s is linked from %s without a number" % (f, page))
+        elif was is not None and then and was != open(f, "rb").read() and int(now.group(1)) <= int(then.group(1)):
+            number_bad.append("%s has changed and is still number %s" % (f, now.group(1)))
+    reel, then = re.search(r'"\.mp4\?v=(\d+)"', read("scripts/film.js")), re.search(r'"\.mp4\?v=(\d+)"', (live("scripts/film.js") or b"").decode("utf-8", "replace"))
+    if not reel:
+        number_bad.append("the footage has no number in scripts/film.js")
+    elif then and int(reel.group(1)) <= int(then.group(1)) and any((live(f) or b"") != open(f, "rb").read() for f in sorted(glob.glob("assets/film/*.mp4"))):
+        number_bad.append("the footage has changed and is still number %s" % reel.group(1))
+    check("a file that has changed has a new number", not number_bad, "; ".join(number_bad[:3]))
 
     # Every page that asks for an enquiry ends in the same few lines: a heading, one calm sentence, the number, the enquiry
     # button beside a request for an appointment, and the address (31 Dec 2026). The contact page is itself the form, and the
@@ -1148,6 +1179,8 @@ def main():
         for pic in re.findall(r"<picture>.*?</picture>", read(f), re.S):
             named = re.findall(r"assets/melbourne/[a-z0-9-]+\.(?:avif|webp|jpg)", pic)
             built |= set(named)
+            if f == "index.html" and 'class="hero__soft"' in pic and ' alt=""' in pic:
+                continue                        # the city out of focus, for the first instants of the opening. The photograph itself comes over it
             if named and (not {"avif", "webp", "jpg"} <= {n.rsplit(".", 1)[1] for n in named} or not re.search(r'<img [^>]*\salt="(?:[^"]{12,})?"[^>]*\swidth="\d+"[^>]*\sheight="\d+"', pic)):
                 view_bad.append("%s %s needs AVIF, WebP and JPEG, its size and words for it" % (f, named[-1]))
     lost, spare = sorted(p for p in built if not os.path.exists(p)), sorted(set(glob.glob("assets/melbourne/*")) - built - set(re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', read("scripts/city.js"))))
@@ -1320,30 +1353,38 @@ def main():
              if f not in ("scripts/site.js", "scripts/city.js", "scripts/film.js", "scripts/enquiry.js", "scripts/insights.js", "scripts/404.js") and f not in kept]
     check("working files kept off the public site", not shown, ", ".join(shown[:4]))
 
-    # The top of the front page (Spencer, 1 Jan 2027). The page opens on a gold window with the firm's name across it, which the styles alone draw and move, so that it
-    # moves before any script has arrived. The headline, the number and both buttons are in the page throughout, and the headline is back
-    # within six seconds wherever no film is to follow. The opening is left out where less motion is asked for, in a high contrast
-    # theme, on paper and on a phone held sideways, and it gives way at once on a machine with no graphics card.
+    # The top of the front page (Spencer, 1 Jan 2027). The view comes down onto Melbourne and a gold window opens round the firm's name, and the styles alone draw and move
+    # it, so that it moves before any script has arrived. The city fills the screen from the first instant, and no plain colour stands beside the window. The headline, the
+    # number and both buttons are in the page throughout, and the headline is back within five seconds wherever no film is to follow. The opening is left out where less
+    # motion is asked for, in a high contrast theme, on paper and on a phone held sideways, and it gives way at once on a machine with no graphics card.
     first = re.search(r'<section class="hero".*?</section>', idx, re.S)
     first = first.group(0) if first else ""
     css, city, film, top_bad = read("styles/site.css"), read("scripts/city.js"), read("scripts/film.js"), []
     if [f for f in sorted(glob.glob("*.html")) if any(w in read(f) for w in ("scripts/city.js", 'class="hero"', "film--lead"))] != ["index.html"]:
         top_bad.append("the opening belongs to the front page alone")
-    if not all(w in first for w in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ", 'alt="Melbourne')) or "<script" in idx[idx.find("<body"):idx.find("</main>")]:
+    if not all(w in first for w in ("<h1", 'href="tel:+61391258355"', "/contact#enquiry", "<img ", 'alt="Melbourne')) or "<script" in re.sub(r"<script>\(function \(p\) \{ if \(!p\.complete\)[^<]*</script>", "", idx[idx.find("<body"):idx.find("</main>")], count=1):
         top_bad.append("the first screen does not hold its headline, its picture, the number and both buttons without a script")
+    words = lambda t: {w for c in re.findall(r'class="([^"]*)"', t) for w in c.split()}
+    lent = (words(first) & set().union(*(words(read(f)) for f in glob.glob("*.html") if f != "index.html"))) - {"acts", "btn", "btn--primary", "unseen"}
+    if lent:
+        top_bad.append("the top of the front page and an inner page use the same name for a part, so a rule written for one would change the other: " + ", ".join(sorted(lent)))
     if '<div class="film film--lead" aria-hidden="true">' not in first:
         top_bad.append("the opening is not hidden from a screen reader, which has the headline")
-    waits = re.findall(r"([^{}]*)\{ animation: lead-letter ([.\d]+)s ([.\d]+)s[^;}]*; \}", css)
-    back = {who: float(b) + float(a) for sel, a, b in waits for who in ("hero__words", "sa-logo") if who in sel}
-    if len(back) != 2 or sum("sa-logo" in sel for sel, _, _ in waits) != 2 or max(float(b) + float(a) for sel, a, b in waits) > 6 or any(":not(.still, .opened)" not in sel for sel, _, _ in waits if "hero__words" in sel or "sa-logo" in sel):
-        top_bad.append("the headline and the wordmark must come back within six seconds, and at once on a machine with no graphics card")
+    turns = re.findall(r"--turn: ([\d.]+)s;", css)             # the second at which the view goes through the window and the name leaves
+    turn = float(turns[0]) if len(turns) == 1 else 99
+    waits = [(sel, float(a), turn + float(b or 0)) for sel, a, b in re.findall(r"([^{}]*)\{ animation: lead-letter ([.\d]+)s (?:calc\()?var\(--turn\)(?: \+ ([.\d]+)s\))?[^;}]*; \}", css)]
+    back = {who: a + b for sel, a, b in waits for who in ("hero__words", "sa-logo") if who in sel}
+    if len(back) != 2 or sum("sa-logo" in sel for sel, _, _ in waits) != 2 or max(back.values()) > 5 or any(":not(.still, .opened)" not in sel for sel, _, _ in waits):
+        top_bad.append("the headline and the wordmark must come back within five seconds, and at once on a machine with no graphics card")
     moves = css.find("@media screen and (prefers-reduced-motion: no-preference) and (min-height: 30.0625em)")
     if not 0 < moves < css.find(".js .film--lead { display: block;") < css.find("@media screen and (min-width: 68.75em) and (min-height: 30.0625em) and (min-aspect-ratio: 1001/1000) and (prefers-reduced-motion: no-preference)") or "\n.film--lead { display: none; }" not in css:
         top_bad.append("the opening is drawn where less motion is asked for or where no script runs")
-    turn, leaves = re.search(r"\bTURN = ([\d.]+)", film), re.findall(r"lead-(?:past-[a-z]+|far|nearer) [\d.]+s ([\d.]+)s", css)
-    if not turn or len(leaves) < 8 or set(leaves) != {turn.group(1)} or "animation: lead-over .1s 5.4s forwards;" not in css:
-        top_bad.append("the visitor must go through the window at the second the script expects, and the plain wine must be gone within six seconds")
-    if "(forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }" not in css or not re.search(r"@media \(forced-colors: active\) \{ [^{}]*hero__words > \*[^{}]*sa-logo > \* \{ animation: none; \} \}", css):
+    passes = re.findall(r"lead-past-[a-z]+ [\d.]+s ([^ ]+) ", css)
+    if len(turns) != 1 or len(passes) != 3 or set(passes) != {"var(--turn)"} or 'getPropertyValue("--turn")' not in film or "animation: lead-over .1s calc(var(--turn) + 1.9s) forwards;" not in css:
+        top_bad.append("the view must go through the window at the second the script expects, and the opening must be gone within two seconds of it")
+    if any(w in css + first + film for w in ("lead__wall", "lead__shut")) or not re.search(r'<section class="hero">\s*<div class="hero__view"><div class="hero__far">\s*<picture><source [^>]*city-tall-soft\.avif"><source [^>]*city-tall-soft\.webp"><source [^>]*city-soft\.avif"><img class="hero__soft" src="assets/melbourne/city-soft\.webp"', first) or len(re.findall(r"\.hero__soft \{ background(?:-image)?: url\(\"data:image/webp;base64,", css)) != 2:
+        top_bad.append("the city fills the screen from the first instant of the opening, in its own colours, and nothing plain stands beside the window")
+    if "(forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }" not in css or not re.search(r"@media \(forced-colors: active\) \{ [^{}]*hero__words > \*[^{}]*sa-logo > \*\)? \{ animation: none; \} \}", css):
         top_bad.append("the opening or the film stands on paper, in a high contrast theme or on a phone held sideways")
     if "  .opened .hero > .film--lead { display: none; }" not in css or not re.search(r'var past = function \(\) \{ root\.classList\.add\("opened"\);', film) or "first.finished.then(past, past)" not in film or "past(); hold();" not in film:
         top_bad.append("the opening is shown once, and a phone that is turned or a window of another shape must not bring it back over the headline")
@@ -1354,6 +1395,8 @@ def main():
     maps = re.findall(r'"/(assets/melbourne/[a-z-]+\.webp)"', city)
     if '(prefers-reduced-motion: reduce)").matches' not in city.split("requestAnimationFrame", 1)[0] or len(maps) != 2 or not all(os.path.exists(m) for m in maps):
         top_bad.append("the city moves where less motion is asked for, or one of its two maps is missing")
+    if 'covered = pic.closest(".hero").classList;' not in city or city.count('covered.contains("is-covered")') != 2 or 'hero.classList.toggle("is-covered", ' not in film:
+        top_bad.append("the city must rest while the film covers it, or it is drawn again at every movement of the mouse where nobody can see it")
     if "'seen'" in idx:
         top_bad.append("the page keeps a note on the visitor's device that nothing needs")
     tall_enough = re.findall(r"--high: max\(100svh( \+ 1px)?, [\d.]+em\)", css[css.find("\n.hero {"):css.find("\n/* From a small tablet up")])
@@ -1363,10 +1406,13 @@ def main():
         top_bad.append("a browser that does not know the unit svh would lose the photograph and the height of the top, and one that does not know clip would slide sideways")
     if len(tall_enough) != 4 or css.replace(older.group(0) if older else "", "").count("--high:") != 4 or tall_enough.count(" + 1px") < 3 or "html:not(.js) .hero { margin-top: 0; }" not in css or not re.search(r"\n\.hero \{[^}]*--wide: max\(100vw, [\d.]+em, 1[45]\dsvh\)[^}]* height: var\(--high\);", css) or len(re.findall(r"(?<![-\w])(?:max-|min-)?height:", " ".join(re.findall(r"\.hero \{([^}]*)\}", css)))) != 1:
         top_bad.append("the top of the page must fill the whole window on every screen, so that nothing beneath it shows until the page is scrolled")
-    if not re.search(r"\n\.hero__pic \{[^}]*clip-path: inset\(calc\(var\(--roofs\) - var\(--sky\) \+ 1px\) 0 0\);", css) or "@keyframes lead-cut { from, to { clip-path: inset(0 0 calc(100% - var(--roofs) + var(--sky) + var(--drop) - 100svh + 17px)); } }" not in css or "lead-cut 3.5s; }" not in css:
+    if "\n.hero__view { position: absolute; z-index: -1; inset: 0; clip-path: inset(1px 0 0); }" not in css:
         top_bad.append("the photograph fills the window and must be cut a pixel short, or Chrome takes it for a background and times the page by the film")
-    if ".lead__wall { opacity: .999; }" not in css:
-        top_bad.append("a wall of the opening is wholly solid, and behind it Chrome leaves out part of the photograph, which shows as a dark strip along the top of the window")
+    # Melbourne is sharp from the first picture. Only a photograph that is still on its way when the page is first seen comes up out of its soft copy, and it is never quite nothing, or Chrome would not count it as seen
+    late = re.search(r'</div></div>\s*<script>\(function \(p\) \{ if \(!p\.complete\) \{ p\.className = \'is-late\'; p\.addEventListener\(\'load\', function \(\) \{ p\.className = \'\'; \}\); \} \}\(document\.querySelector\(\'\.hero__pic img\'\)\)\);</script>\s*<div class="film film--lead"', first)
+    hides = [sel for sel, rule in re.findall(r"([^{}]*\.hero__pic[^{}]*)\{([^}]*)\}", css) if "canvas" not in sel.split("hero__pic")[-1] and re.search(r"animation(?:-name)?: (?!none)|opacity: (?!1\b)|visibility|filter", rule)]
+    if not late or 'fetchpriority="high" decoding="sync"></picture></div>' not in first or ".hero__pic .is-late { opacity: .02; }" not in css or len(hides) != 1 or "is-late" not in hides[0]:
+        top_bad.append("the photograph must be seen sharp from the first picture of the page, and only one that arrives late may come up out of its soft copy")
     check("the opening is the front page's alone, needs no script and never keeps back its words for long", not top_bad, "; ".join(top_bad[:3]))
 
     # The links beneath the three practice areas (1 Jan 2027). A cover that nobody sees makes each photograph part of the link above it. For a
@@ -1379,6 +1425,53 @@ def main():
     areas_ok = (len(between) >= 4 and not held and ("\n.area { position: relative; isolation: isolate;" in css) and ("\n.area__pic { position: relative; z-index: -1;" in css)
                 and re.search(r'\n\.area__name a::before \{ content: ""; position: absolute; inset: 0 0 auto; height:', css))
     check("every link beneath the three practice areas opens its own page", bool(areas_ok), held[0].strip()[:80] if held else "the cover of the photographs is no longer measured from the area itself")
+
+    # A later line overrules an earlier one, so it is not enough that the right lines are there. What moves, colours or hides these parts is counted, and a rule too many or too few fails until the
+    # count is changed here, which is done on Spencer's word. The grounds and the second at which the view goes through the window are each given once.
+    bare, known = re.sub(r"/\*.*?\*/", "", css, flags=re.S), {}
+    for sel, body in re.findall(r"([^{};]+)\{([^{}]*)\}", bare):
+        for s in re.split(r",(?![^()]*\))", sel):
+            s = " ".join(s.split())
+            last = re.split(r"\s*[>+~]\s*|\s+(?![^()]*\))", s[:-4] if re.search(r"\.(?:hero__words|sa-logo) > \*$", s) else s)[-1]
+            part = re.search(r"\.(film--lead|hero__view|hero__far|hero__pic|hero__words|sa-logo|site-footer|night|wine|quick-exit)(?![\w-])|(?<![\w-])(h1)(?![\w-])", last)
+            for p in re.findall(r"(?:^|;)\s*([\w-]+)\s*:", body) if part and "::" not in last else []:
+                if re.match(r"animation|background(?:-color|-image)?$|opacity$|display$|visibility$|filter$|trans(?:form|late)$", p):
+                    k = (part.group(1) or part.group(2)) + " " + p
+                    known[k] = known.get(k, 0) + 1
+    told = {"film--lead animation": 2, "film--lead display": 4, "hero__far animation": 1, "hero__view display": 1, "hero__words animation": 2, "hero__words animation-range": 1, "hero__words animation-timeline": 1, "hero__words display": 1, "hero__words opacity": 1,
+            "sa-logo animation": 2, "sa-logo animation-delay": 2, "sa-logo display": 2, "night background": 1, "wine background": 1, "site-footer background": 1, "site-footer display": 1,
+            "site-footer visibility": 1, "quick-exit background": 1, "quick-exit display": 2, "quick-exit transform": 2}
+    other = ["%s in %d places and not %d" % (k, known.get(k, 0), told.get(k, 0)) for k in sorted(set(known) | set(told)) if known.get(k, 0) != told.get(k, 0)]
+    if re.search(r"--(?:night|burgundy|ivory|paper|linen|gold|light)\s*:", bare):
+        other.append("a ground or its light is given again in styles/site.css")
+    if len(re.findall(r"--turn\s*:", bare)) != 1 or len(re.findall(r"--(?:night|burgundy)\s*:", re.sub(r"/\*.*?\*/", "", read("styles/styles.css"), flags=re.S))) != 2:
+        other.append("the turn of the opening, the night and the burgundy are each given once")
+    other += ["the burgundy is laid by " + s.strip()[-60:] for s, b in re.findall(r"([^{};]+)\{([^{}]*)\}", bare) if re.search(r"(?<![\w-])background[\w-]*\s*:[^;]*var\(--burgundy\)", b) and s.strip() != ".wine"]
+    check("nothing overrules the opening, the grounds or the titles", not other, "; ".join(other[:3]))
+
+    # The grounds (Spencer, 1 Jan 2027). He found the footer "a very very dark red" and parts of the site "very very dark", and the cream backgrounds "the perfect colour". So the
+    # night is a burgundy that is seen as one and the sections near it are a shade lighter still, each dark enough for every light word on it, and the creams do not change.
+    base, dark = read("styles/styles.css"), []
+    lin = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    seen = lambda c: sum(w * lin(int(c[i:i + 2], 16) / 255) for w, i in ((.2126, 0), (.7152, 2), (.0722, 4)))
+    tones = {n: re.findall(r"  --%s: #([0-9A-F]{6});" % n, base) for n in ("night", "burgundy", "gold", "light", "ivory", "paper", "linen")}
+    if any(len(v) != 1 for v in tones.values()):
+        dark.append("a ground is missing from styles/styles.css or stands there twice")
+    else:
+        t = {n: v[0] for n, v in tones.items()}
+        if seen(t["night"]) < .0195 or seen(t["burgundy"]) < .033:
+            dark.append("the night or the burgundy is darker than Spencer asked for")
+        if (seen(t["gold"]) + .05) / (seen(t["burgundy"]) + .05) < 7 or (seen(t["gold"]) + .05) / (seen(t["night"]) + .05) < 7:
+            dark.append("gold words on the night or the burgundy read at less than seven to one")
+        if (t["ivory"], t["paper"], t["linen"]) != ("F6F1E8", "FBF8F3", "EEE7DB"):
+            dark.append("the creams have changed, and Spencer called them the perfect colour")
+    for rule, what in (("\n.night { background: var(--night);", "the night"), ("\n.wine { background: var(--burgundy);", "what clients say"), ("\n.site-footer {", "the footer"), (".quick-exit {", "the Quick exit")):
+        at = css.find(rule)
+        if at < 0 or ("background" in css[at:at + 420] and not re.search(r"background: var\(--(?:night|burgundy)\)", css[at:at + 420])):
+            dark.append(what + " has a ground of its own")
+    if [b for b in re.findall(r"(?<![-\w])background(?:-color)?: #([0-9A-Fa-f]{6})", css) if seen(b) < .018]:
+        dark.append("something has a ground that is near black")
+    check("no ground on the site is near black, and the creams are as Spencer likes them", not dark, "; ".join(dark[:3]))
 
     # The film (Spencer, 31 Dec 2026 and 1 Jan 2027). scripts/film.js lays it over the finished page, so every word, the number and both
     # buttons are in the page without it. The footage is the site's own and silent, in three forms for a wide screen and an upright one,
@@ -1401,7 +1494,7 @@ def main():
     if '["Commercial Law", "Wills and Estates", "Family Law"]' not in film:
         film_bad.append("the practice areas are not named in their order")
     for need, why in (('"Pause" : "Play"', "a keyboard cannot stop it"), ("prefers-reduced-motion: reduce", "it plays where less motion is asked for"), ("saveData", "it is fetched where less data is asked for"),
-                      ("forced-colors: active", "it plays over a high contrast theme"), ("t < 1 ? HALF", "Chrome on a phone times the page by its first picture"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
+                      ("forced-colors: active", "it plays over a high contrast theme"), ("t < .8 ? HALF", "Chrome on a phone times the page by its first picture"), ("v.muted = true", "it is not silent"), ('photo.addEventListener("load", footage)', "it does not wait for the photograph")):
         if need not in film:
             film_bad.append(why)
     makes, him = read("scripts/make-film.py"), re.search(r'\[([\d, ]+)\]\.map\(function \(w\) \{ return "/assets/principal-portrait-" \+ w \+ "\.webp "', film)
@@ -1424,7 +1517,9 @@ def main():
     band, lines = re.search(r"\n\.film__him::before \{[^}]*inset: 0 0 auto; height: ([\d.]+)em; background: var\(--door\); \}", css), re.search(r"\.film__rule \{ top: ([\d.]+)em;", css)
     if not band or not lines or band.group(1) != lines.group(1) or not 0 < film.find('"film__shade", stage') < film.find('"film__him", stage'):
         film_bad.append("on a computer the portrait begins where the gold lines do, or its edges run through the words of the menu")
-    if re.search(r"\.film__(?:him|who)\b[^{}]*\{[^{}]*rgba\((?:38, 16, 26|85, 22, 41)", css):
+    feet = re.sub(r"(\.film__him::after \{[^{}]*linear-gradient\(0deg, )var\(--night\) 1[25]%", r"\1foot", css)      # the stage's own burgundy begins below him, behind the buttons
+    if (re.search(r"\.film__(?:him|who)\b[^{}]*\{[^{}]*(?:rgba?\((?:38, 16, 26|85, 22, 41|74, 18, 34|98, 26, 43|51, 10, 22)|var\(--(?:night|burgundy|wine|wine-deep)\))", feet)
+            or "rgba(0, 0, 0, var(--him, 1)) 33.333% 66.667%" not in css or not re.search(r'if \(!tall\) track\(ground, \[\[25\.68, \{ "--him": 1 \}\], \[25\.95, \{ "--him": 0 \}\], \[30\.6, \{ "--him": 0 \}\], \[30\.9, \{ "--him": 1 \}\]\]\)', film)):
         film_bad.append("a shade of wine lies on the portrait, which keeps its own colours")
     if ".film-stop:not(:focus-visible) { min-width: 0; min-height: 0; width: 1px; height: 1px;" not in css:
         film_bad.append("a button is seen on it, which Spencer asked to have taken away")

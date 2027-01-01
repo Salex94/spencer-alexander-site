@@ -10,6 +10,72 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-01, late at night: An opening that fills the screen, a slightly quicker film, and nothing near black
+
+Spencer watched the site as it stood that afternoon and wrote: "The site is very very good, good job. It's almost there, jsut a couple of
+things." He liked all of the film and found that "it feels maybe just slightly slow". He asked for it to be measured against the film he admires,
+and then for a decision on whether "the speed needs to be adjusted or it's best as currently is". The one part he did not love was the very
+start, where "the name is in a box with the city", which "does look cool", "but the outside looks plain red and looks a bit underwhelming for the
+intro, it is also a little slow so you don't know if it's going to transition straight into the film". It "just needs to not have the empty plain
+red on the sides at the start and look more elegant as an opening, with the focus on the name of the firm though, like it is". And parts of the
+site were too dark: "the burgundy and some of the photos need to be a bit lighter", "the footer is a very very dark red", and it needed to be "a
+bit brighter, not overly bright". He then made that narrower. It was to be "just the very overly dark sections and the overly dark images",
+because "the cream backgrounds for instance" are "the perfect colour".
+
+**The opening fills the screen.** More than half of the old one was plain colour while the name was being read, hardly anything moved, it stood
+still for a second and a half, and its best picture, the whole city, came last and for a moment. Three new ones were built and tried over the
+real page. In the first the gold window brought a softened city into focus, which looked like a picture that had not finished loading. In the
+second the view drew back out of the letters of the name, which is the other film's own idea and means little to a visitor who does not know the
+firm yet. The third was kept. The first thing seen is Melbourne at night, sharp from edge to edge, with the tops of its towers standing in the
+clouds. The view comes down and draws back, and the whole lit city rises into it. The gold window and the firm's name are as he liked them, and
+open in the middle of that. The name is whole after about a second, the view goes through the window at 2.4 seconds in place of 3.5, the lights
+of the city go out as the name settles at the head of the page, and the match is struck in the same breath. The sides of the window run down to
+the roofs and the city closes it, so the firm's name still stands in a box with the city, and nothing beside the box is plain. This opening also
+began out of focus until a second reader tried it on slower lines and with a fresh eye, and found that it too looked unfinished for its first
+half second. So a softened copy of the photograph is now seen only by a visitor whose photograph is still on its way, and the photograph comes up
+out of it as it arrives.
+
+**The film is about a tenth shorter, and its words are not hurried.** Measured beside the other film, ours was slow because of what stood between
+its lines and not because of the lines. The other gives something new to read every 1.7 seconds, with about a third of a second between one line
+and the next. Ours gave something new about every three seconds with 1.3 between, stood for 3.3 seconds in all with nothing on the screen but
+plain wine, held three lines longer than anyone needs and let six go too soon. Playing everything a tenth quicker would have left nine of its
+sixteen lines too short for a slow reader, and the plain wine would still have been there. So the time came out of the pauses, the plain wine and
+the lines that overstayed, and a little of it was given back to the lines that left too soon. The film is 58.9 seconds long in place of 65, the
+usual pause is about three quarters of a second in place of 1.3, and the first line of the story comes two seconds sooner after the page opens.
+The words and the story are what they were, and his portrait still stands for more than five seconds.
+
+**Nothing on the site is near black.** The night, which is the ground of the footer, the three practice areas, the closing lines and the dark
+passages of the inner pages, went from #26101A to #4A1222. The wine behind what clients say, and the plain ground of the film, went to #621A2B.
+Both now read as burgundy. Gold words on the lighter of them stand at 8.2 to one, and a burgundy much lighter than that would take them below
+seven. The ivory, the linen and the paper are the same to the last figure. Every photograph on the site was measured, and 77 of the 80 were
+changed. Of those, 64 had gone murky or nearly so, the city at the head of the front page among them, and were made again from their originals
+with more light and with burgundy where they had black. The other 13 had the right light already, and only their blacks were changed. The gate
+refuses a ground that is near black, a cream that has changed and a photograph with more than a quarter of it near black.
+
+**What the readers of this work found, and what now guards it.** Four readers who had no part in making it were asked to look for what was wrong,
+and each list was then tested by another. In the copy they read, the new opening shared the name of one of its parts with the heads of twelve inner
+pages, so those pages had lost their titles and nothing of ours had noticed. That never reached the site. The names used at the top of the
+front page now belong to it alone, every page is set beside the live one before anything is published, and the gate refuses a shared name. They
+also showed that a later line in the style sheet can overrule a right one while the gate reads only the right one, so the gate now counts every
+rule that moves, colours or hides the opening, the grounds and the titles. It refuses a file that has changed under the number the live site has
+for it, and one that git has not been given. The last of them found four smaller things, and all were mended: the sky dimming for a moment as the
+name rises, the city being drawn again beneath the film at every movement of the mouse, the shade behind the headline showing as an oval on a
+tablet held upright, and the call bar coming two seconds late on a phone held sideways. Three more then read the finished copy, and each said that it may be
+published as it stood. The smaller things they saw were mended first. The dark glass of the tower at the head of the commercial law page was
+still deeper than the new footer, and so were the dark parts of three more photographs. The burgundy at the foot of his portrait began in a band,
+and it now comes up slowly behind the two buttons. The shade that rises with the firm's name could be made out as an oval. And in an upright
+window as wide as a computer's, the head of the gold window passed through the words of the menu.
+
+**How it was tried.** Every page was set beside the live one at two widths and on paper, and only the privacy page, whose words about one photograph
+changed, differs in length. Nearly ten thousand links, buttons and fields were tried where they stand, on a computer and on a phone, and every one
+answers. The film was met in forty three ways, among them no script, no footage, a slow line, less motion, a phone turned on its side, printing
+and a window dragged to another shape, and the page was whole in all of them. Every word of the opening and the film was measured in pictures of
+the page, and while it stands to be read it measures seven to one or better. No second of the film comes near the limit on flashing. The gate was
+given 261 faults on purpose and caught every one. The opening and the film's drawing were looked at in Chrome and in the engine that Safari uses.
+Neither has been seen on a real iPhone or iPad, in Safari on a Mac or in Firefox.
+
+---
+
 ## 2027-01-01, night: The links beneath the three practice areas open their own pages again
 
 From the evening of 31 December, when the top of the front page was made again, until tonight, a press on any service named beneath

@@ -138,8 +138,8 @@ to it once in the body.
 
 1. Save the article's visible words to a file and run `python3 scripts/check_style.py` on it. Mend every failure apart from
    Vic, Cth and the telephone number, and weigh every note.
-2. Run `python3 scripts/check-publish.py` and `python3 scripts/check-article-images.py`. Both must pass. Mend the article and
-   never the script. If the fee check prints a sentence as new, read it against `playbooks/fees.json`, then run
+2. Give git the new files with `git add`, then run `python3 scripts/check-publish.py` and
+   `python3 scripts/check-article-images.py`. Both must pass. Mend the article and never the script. If the fee check prints a sentence as new, read it against `playbooks/fees.json`, then run
    `python3 scripts/fees.py snapshot`.
 3. Look at the article, the articles page and the front page at 1440 and at 390 pixels wide.
 4. Commit with a claims register in the message, giving each statement of law, its Act, section and version, and what was made

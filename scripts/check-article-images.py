@@ -14,7 +14,11 @@ uniqueness must be judged on the filename stem (the source photograph),
 never on a checksum. Getting that wrong once shipped two articles with
 visibly the same photo.
 
-Exit status: 0 if every article has its own photograph, 1 otherwise.
+It also looks at every photograph on the site and refuses one that is murky, with more than a quarter of it near black. Spencer asked on
+1 January 2027 for "the overly dark images" to be lighter. scripts/make-webp.py gives a photograph burgundy where it was black, so one
+made by it passes.
+
+Exit status: 0 if every article has its own photograph and none is murky, 1 otherwise.
 """
 
 import glob
@@ -24,6 +28,7 @@ import sys
 from collections import defaultdict
 
 LISTING_PAGES = ("insights.html", "index.html")
+MURKY = 25      # the most of a photograph, in every hundred parts of it, that may be near black
 
 
 def stem(filename):
@@ -46,6 +51,34 @@ def article_photos():
             if photo and link:
                 used[stem(photo.group(1))].add(link.group(1) + ".html")
     return used
+
+
+def near_black(path):
+    """How much of a photograph is so dark that it is seen as black, in every hundred parts of it."""
+    from PIL import Image
+    dots = Image.open(path).convert("RGB").resize((160, 100)).tobytes()
+    light = [v / 255 / 12.92 if v <= 10 else ((v / 255 + .055) / 1.055) ** 2.4 for v in range(256)]
+    return sum(.2126 * light[r] + .7152 * light[g] + .0722 * light[b] < .01406 for r, g, b in zip(dots[0::3], dots[1::3], dots[2::3])) / 160
+
+
+def strangers():
+    """The soft copies of the city whose colours are not those of its photograph, looked at in a grid of eight by eight."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    def grid(source):
+        return Image.open(source).convert("RGB").resize((8, 8), Image.BOX).tobytes()
+
+    tiny = [io.BytesIO(base64.b64decode(t)) for t in re.findall(r'url\("data:image/webp;base64,([^"]+)"\)', open("styles/site.css", encoding="utf-8").read())]
+    far = []
+    for n, (photo, name) in enumerate((("city-2400.avif", "city-soft"), ("city-tall-1440.avif", "city-tall-soft"))):
+        true = grid("assets/melbourne/" + photo)
+        for what, source in ((name + ".avif", "assets/melbourne/%s.avif" % name), (name + ".webp", "assets/melbourne/%s.webp" % name), ("the tiny copy in styles/site.css", tiny[n] if len(tiny) == 2 else None)):
+            if source is None or max(abs(a - b) for a, b in zip(true, grid(source))) > 12:
+                far.append((what, photo))
+    return far
 
 
 def main():
@@ -78,6 +111,25 @@ def main():
     if set(spare) != named:
         failures.append("playbooks/photographs.md lists %s as ready and the folder holds %s" % (sorted(named), spare))
 
+    # 3. No photograph may be murky.
+    looked = sorted(glob.glob("assets/photos/*-1200.jpg") + glob.glob("assets/melbourne/*.jpg") + glob.glob("assets/cards/*.jpg") + glob.glob("assets/*/*.webp"))
+    lights = open("scripts/city.js", encoding="utf-8").read()
+    looked = [p for p in looked if '"/%s"' % p not in lights]      # the maps by which the front page lights its city are not photographs
+    try:
+        murky = [(near_black(p), p) for p in looked]
+    except ImportError:
+        murky, looked = [], []
+        print("NOTE: Pillow is not installed here, so how dark each photograph is was not checked.")
+    failures += ["%s is murky, with %d per cent of it near black" % (p, n) for n, p in murky if n > MURKY]
+
+    # 4. The soft copies of the city at the top of the front page, which are seen while its photograph is on its way, have its colours.
+    if looked:
+        from PIL import features
+        if features.check("avif"):
+            failures += ["%s no longer has the colours of %s: run python3 scripts/make-webp.py --soft" % pair for pair in strangers()]
+        else:
+            print("NOTE: the Pillow installed here cannot open AVIF, so the soft copies of the city were not set beside their photograph.")
+
     print("photographs in assets/photos : %d" % len(all_photos))
     print("insight articles with a card : %d" % len(articles))
     print("photographs ready to use     : %d %s" % (len(spare), spare if spare else ""))
@@ -90,11 +142,12 @@ def main():
             print("  - %s" % f)
         print(
             "\nFix: give the newer article its own photograph from the ready list in\n"
-            "playbooks/photographs.md, and move the row of one that is taken to Used."
+            "playbooks/photographs.md, and move the row of one that is taken to Used.\n"
+            "A murky one is made again with scripts/make-webp.py, or another is chosen."
         )
         return 1
 
-    print("\nPASS - every article has its own photograph.")
+    print("\nPASS - every article has its own photograph%s." % (", and none of %d is murky" % len(looked) if looked else ""))
     if not spare:
         print(
             "WARNING: no spare photographs remain. The next new article needs a new\n"

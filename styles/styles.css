@@ -4,7 +4,8 @@
 
    One city, one night. The front page opens on Melbourne after dark, and every photograph on the site has the colours of that
    night. The page beneath is divided in three: commercial law, wills and estates and family law stand side by side.
-   Two grounds, ivory and the night, one metal, brass, and two typefaces. No cards, shadows, rounded corners or icons.
+   Two grounds, ivory and the night. The night is a burgundy that is seen as one and never near black, and what clients say
+   stands on a burgundy a shade lighter. One metal, brass, and two typefaces. No cards, shadows, rounded corners or icons.
    ========================================================================== */
 
 /* Fonts are served from this site, so no visitor's address goes to a font service. Spectral and Libre Franklin are both under
@@ -39,7 +40,8 @@
 
 :root {
   /* Grounds */
-  --night: #26101A;
+  --night: #4A1222;
+  --burgundy: #621A2B;
   --ivory: #F6F1E8;
   --paper: #FBF8F3;
   --linen: #EEE7DB;

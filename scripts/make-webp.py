@@ -11,20 +11,26 @@
         taken. --light says how light the whole picture is, and .33 suits nearly all of them. The rules for choosing a
         photograph and recording its licence are in playbooks/photographs.md.
 
+    python3 scripts/make-webp.py --soft
+        makes the soft copies of the city at the top of the front page from its photographs, which is done whenever those
+        photographs change. They are what a visitor sees while the photograph is still on its way, so they have its colours
+        exactly. It writes city-soft and city-tall-soft in assets/melbourne, and the two tiny ones inside styles/site.css.
+
     python3 scripts/make-webp.py
         writes the WebP copy of any other picture a page shows that has none. Every picture in a page sits in a <picture>
         whose first source is a WebP or an AVIF, and check-publish.py fails a page without it.
 """
-import glob, os, re, sys
+import base64, glob, io, os, re, sys
 
 from PIL import Image, ImageFilter
 
 # One treatment for every photograph on the site, so that they read as one city on one night (31 Dec 2026). Each scale runs from the
-# picture's darkest part to its lightest: stone and paper go from the night to ivory, whatever is warm to copper and gold, and
-# whatever is blue, such as a clear sky, to wine.
-STONE = [(0, (27, 11, 19)), (.12, (51, 20, 31)), (.30, (105, 51, 55)), (.50, (184, 124, 97)), (.70, (239, 207, 157)), (.88, (253, 241, 212)), (1, (255, 253, 247))]
-WARM = [(0, (27, 11, 19)), (.12, (57, 21, 29)), (.30, (127, 54, 45)), (.50, (209, 122, 69)), (.70, (247, 193, 117)), (.88, (254, 233, 181)), (1, (255, 251, 235))]
-SKY = [(0, (29, 12, 22)), (.18, (52, 17, 31)), (.40, (94, 27, 46)), (.62, (135, 37, 61)), (.82, (178, 76, 76)), (1, (226, 154, 121))]
+# picture's darkest part to its lightest: stone and paper go from burgundy to ivory, whatever is warm to copper and gold, and
+# whatever is blue, such as a clear sky, to wine. Nothing goes to black, because Spencer asked on 1 January 2027 for the darkest photographs to
+# be lighter, and scripts/check-article-images.py refuses one that is murky.
+STONE = [(0, (56, 18, 30)), (.12, (80, 27, 42)), (.30, (124, 59, 62)), (.50, (190, 129, 100)), (.70, (240, 208, 158)), (.88, (253, 241, 212)), (1, (255, 253, 247))]
+WARM = [(0, (56, 18, 30)), (.12, (84, 28, 40)), (.30, (142, 61, 52)), (.50, (212, 125, 72)), (.70, (247, 194, 118)), (.88, (254, 233, 181)), (1, (255, 251, 235))]
+SKY = [(0, (56, 18, 31)), (.18, (78, 24, 42)), (.40, (108, 31, 52)), (.62, (141, 39, 63)), (.82, (179, 77, 77)), (1, (226, 154, 121))]
 
 
 def within(x):
@@ -105,6 +111,24 @@ def photo(args):
     print("look at %s.jpg before it is used, then record it in playbooks/photographs.md" % stem)
 
 
+def soft():
+    """The same city out of focus, once for a wide window and once for an upright one, and its colours alone in the stylesheet beneath that."""
+    css, tiny = open("styles/site.css", encoding="utf-8").read(), []
+    for photo, name, width, dots in (("city-2400.avif", "city-soft", 960, (64, 46)), ("city-tall-1440.avif", "city-tall-soft", 640, (40, 84))):
+        img = Image.open("assets/melbourne/" + photo).convert("RGB")
+        img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(8))
+        img.save("assets/melbourne/%s.avif" % name, quality=50, speed=4)
+        img.save("assets/melbourne/%s.webp" % name, "WEBP", quality=70, method=6)
+        small = io.BytesIO()
+        img.resize(dots, Image.LANCZOS).save(small, "WEBP", quality=50, method=6)
+        tiny.append(base64.b64encode(small.getvalue()).decode())
+    parts = re.split(r'(?<=url\("data:image/webp;base64,)[^"]+(?="\))', css)
+    if len(parts) != 3:
+        raise SystemExit("styles/site.css holds %d tiny pictures of the city and not two, so it was left as it is" % (len(parts) - 1))
+    open("styles/site.css", "w", encoding="utf-8").write(parts[0] + tiny[0] + parts[1] + tiny[1] + parts[2])
+    print("wrote city-soft and city-tall-soft, and the two tiny ones in styles/site.css")
+
+
 def missing():
     refs, made = set(), 0
     for f in glob.glob("*.html"):
@@ -127,6 +151,8 @@ if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if sys.argv[1:2] == ["--photo"] and len(given) >= 2:
         photo(given)
+    elif sys.argv[1:] == ["--soft"]:
+        soft()
     elif len(sys.argv) == 1:
         missing()
     else:

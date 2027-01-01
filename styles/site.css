@@ -26,7 +26,7 @@ main:focus { outline: 0; }
 .section:not(.linen, .night, .wine) + .section:not(.linen, .night, .wine) { padding-top: 0; }     /* two sections on one ground share the space between them */
 .linen { background: var(--linen); }
 .night { background: var(--night); color: var(--light); --hair: var(--hair-light); --ink-soft: var(--light-soft); --stone: var(--light-soft); --wine: var(--gold); --wine-deep: var(--light); --brass-ink: var(--gold); }
-.wine { background: #45101E; color: var(--light); --hair: var(--hair-light); --ink-soft: var(--light-soft); --stone: var(--light-soft); --wine: var(--gold); --wine-deep: var(--light); --brass-ink: var(--gold); }
+.wine { background: var(--burgundy); color: var(--light); --hair: var(--hair-light); --ink-soft: var(--light-soft); --stone: var(--light-soft); --wine: var(--gold); --wine-deep: var(--light); --brass-ink: var(--gold); }
 .night ::selection, .wine ::selection { background: var(--gold); color: var(--night); }
 .h2 { max-width: 20em; margin-inline: auto; font: 300 var(--text-big)/1.12 var(--serif); letter-spacing: -.018em; color: var(--wine-deep); text-align: center; }
 .h3 { font: 300 var(--text-mid)/1.18 var(--serif); letter-spacing: -.012em; color: var(--wine-deep); }
@@ -148,7 +148,7 @@ html:not(.js) .nav-toggle { display: none; }
 /* Call and enquire, in two equal halves, stay at the foot of a phone */
 .mobile-bar { display: none; }
 @media (max-width: 68.6875em) {
-  .mobile-bar { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; background: var(--ivory); border-top: 1px solid var(--wine); padding-bottom: env(safe-area-inset-bottom); transition: transform .3s var(--ease); }
+  .mobile-bar { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; background: var(--ivory); border-top: 1px solid var(--brass); padding-bottom: env(safe-area-inset-bottom); transition: transform .3s var(--ease); }
   .mobile-bar a { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 8px; font: 500 min(1rem, 4.1vw)/1.2 var(--sans); color: var(--wine); text-decoration: none; white-space: nowrap; }
   .mobile-bar .mobile-call { background: var(--wine); color: var(--light); }
   .mobile-bar a:focus-visible { outline-offset: -6px; }
@@ -187,32 +187,36 @@ html:not(.js) .nav-toggle { display: none; }
 /* Melbourne by night, from above the Yarra. The words stand in the sky and the towers rise straight beneath them in every window. The
    photograph is never narrower than its words need: --roofs is where the first roof stands in it, --sky is where that roof stands on
    the screen, and in a low window the photograph is lifted by the difference, so that the city is always seen */
-.hero { --wide: max(100vw, 94em, 158svh); --roofs: calc(var(--wide) * .343); --sky: min(var(--roofs), max(50svh, 24em)); --high: max(100svh + 1px, 30em); --foot: 2.3em; --seen: calc(47svh + .07 * min(29vw, 54svh) + 2.32vw); position: relative; isolation: isolate; overflow: hidden; overflow: clip; margin-top: -93px; height: var(--high); color: var(--light); text-align: center; background: var(--night); }
+.hero { --wide: max(100vw, 94em, 158svh); --roofs: calc(var(--wide) * .343); --from: 74svh; --near: 1.5; --sky: min(var(--roofs), max(50svh, 24em)); --high: max(100svh + 1px, 30em); --foot: 2.3em; position: relative; isolation: isolate; overflow: hidden; overflow: clip; margin-top: -93px; height: var(--high); color: var(--light); text-align: center; background: var(--night); }
 /* The top fills the whole window on every screen, and what is beneath it waits until the page is scrolled (Spencer, 1 Jan 2027). The photograph then
    fills the window too, so it is cut one pixel below the top, because Chrome takes a picture that fills the window for a background and would time
    the page by something that comes later */
-.hero__pic { position: absolute; z-index: -1; top: calc(var(--sky) - var(--roofs)); left: 50%; width: var(--wide); aspect-ratio: 3480 / 2490; transform: translateX(-50%); clip-path: inset(calc(var(--roofs) - var(--sky) + 1px) 0 0); }
-.hero__pic img, .hero__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero__view { position: absolute; z-index: -1; inset: 0; clip-path: inset(1px 0 0); }
+.hero__far { position: absolute; top: calc(var(--sky) - var(--roofs)); left: calc(50% - var(--wide) / 2); width: var(--wide); aspect-ratio: 3480 / 2490; transform-origin: 50% var(--roofs); }     /* the opening moves this, about the line of the roofs */
+.hero__soft, .hero__pic, .hero__pic img, .hero__pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero__soft { background: url("data:image/webp;base64,UklGRowBAABXRUJQVlA4IIABAACwCwCdASpAAC4APrlMn0unJKMht/jtUOAXCUAXk4AY/PRUmr7oVaUrTsrDcX5oFqJnf+uTfwEC351JfGCpsJOkD8/GaU/OMMqkQjXR07/2mijkDMgdwuzAOM2FLpmM+seLn0yCOzAA/vaIYRg0TXoCDeB7uzY+cYOwJPPLBsBXJn+8FxTUXKJhi2ojuSSZl/N9SXZjLSDwjOJNOXsujB62EPT9QkwnY0uFiu99KtCmHZqxmAXgyjsdQED8h20QnSUOe29nLwqyhGs1Z2Xvxpv8m/GwUgbilnwh6SM3Cfu/mM/45Done5sQxRZJONc0pzcKuTIVqk+mnh2rVKiE3EBZPBDICpYpwLXSr4PyE4acWknk03/8jpCtfa99Ks/kCUpTrSUwTnwh2RKuyvgLGQpX2HRGr6zllMo0Lqt9oF6EKTFtTwRyJpzIOb5a8L6CvhNVqgKD61K5Usweiv3KCMcCeTpl84xv0yczpx2IvWFTuh3dAqfSmxIRhPGUGNY3AAA=") 0 0 / 100% 100% no-repeat; }     /* the same city out of focus, which weighs six kilobytes, and beneath that its colours alone, sixty four pixels wide. Only a visitor whose photograph is still on its way sees them, so that the first thing on the screen is Melbourne on any line */
+.hero__pic img { transition: opacity .35s ease-out; } .hero__pic .is-late { opacity: .02; }     /* a photograph that arrives after the page is first seen comes up out of its soft copy. It is never quite nothing, or Chrome would not count it as seen */
 .hero__pic canvas { opacity: 0; transition: opacity .5s; }
 .hero__pic.is-live canvas { opacity: 1; }
-.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(38, 16, 26, .56), rgba(38, 16, 26, .4) 4.6em, rgba(38, 16, 26, 0) 10em), linear-gradient(0deg, var(--night), rgba(38, 16, 26, 0) 7em); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(51, 10, 22, .62), rgba(51, 10, 22, .5) 4.6em, rgba(51, 10, 22, 0) 10.5em), linear-gradient(0deg, var(--night), rgba(74, 18, 34, 0) 7em); }
 .hero__words { display: grid; align-content: center; min-height: var(--sky); padding: 104px max(20px, 3vw) 12px; }
 .hero__title { font: 300 min(11.6vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.026em; }
 .hero__title, .hero__lead { position: relative; } .hero__title { isolation: isolate; }
-.hero__title::before { content: ""; position: absolute; z-index: -1; inset: -3rem -1rem -5.6rem; background: radial-gradient(closest-side, rgba(38, 16, 26, .52), rgba(38, 16, 26, .44) 58%, rgba(38, 16, 26, 0)); }     /* the clouds are a little deeper behind the words, only while the words are there, and never over the line beneath the headline */
+.hero__title::before { content: ""; position: absolute; z-index: -1; inset: -3.6rem -1rem -5.6rem; background: radial-gradient(closest-side, rgba(51, 10, 22, .72), rgba(51, 10, 22, .66) 66%, rgba(51, 10, 22, 0)); }     /* the clouds are a little deeper behind the words, only while the words are there, and never over the line beneath the headline */
 .hero__a, .hero__b { display: block; }
 .hero__title em { font-style: normal; color: var(--gold); }
 .hero__small { display: block; margin-bottom: clamp(10px, 1.1vw, 24px); font: 500 var(--text-base)/1.5 var(--sans); letter-spacing: 0; color: var(--gold); }
 .hero__lead { margin: clamp(12px, 1.2vw, 26px) auto 0; font: 300 clamp(1.25rem, 1rem + 1vw, 2.25rem)/1.4 var(--serif); text-wrap: balance; }
-.hero__lead { text-shadow: 0 0 .22em rgba(38, 16, 26, .7), 0 0 .8em rgba(38, 16, 26, .7); }     /* where larger text or a low window carries the line down to the towers, it is still read */
+.hero__lead { text-shadow: 0 0 .22em rgba(51, 10, 22, .7), 0 0 .8em rgba(51, 10, 22, .7); }     /* where larger text or a low window carries the line down to the towers, it is still read */
 .hero > .acts { position: absolute; z-index: 1; inset: auto 0 var(--foot); justify-content: center; margin: 0; }
 .hero > .acts .btn:not(.btn--primary, :hover) { background: var(--night); }     /* the two buttons stand at the foot of the picture and never leave it, whatever is above them */
 @media (max-aspect-ratio: 1/1) {
-  .hero { --wide: max(100vw, 26em, 48svh); --roofs: calc(var(--wide) * .892); --sky: min(var(--roofs), max(62svh, 23em)); --high: max(100svh + 1px, 38em); --seen: calc(49.5svh + .09 * min(84vw, 50svh)); }
-  .hero__pic { aspect-ratio: 1440 / 3020; }
+  .hero { --wide: max(100vw, 26em, 48svh); --roofs: calc(var(--wide) * .892); --from: 64svh; --near: 1.65; --sky: min(var(--roofs), max(62svh, 23em)); --high: max(100svh + 1px, 38em); }
+  .hero__far { aspect-ratio: 1440 / 3020; }
+  .hero__soft { background-image: url("data:image/webp;base64,UklGRswBAABXRUJQVlA4IMABAABwDACdASooAFQAPtFUok2oJCKiMdM8AQAaCWMAxJQTxH9doJU3u2SYRUGgyPboN47IteupgfCdlpsM9zqZYoGQdLOuo8gpSgDUKssRAloV7sZEG0dJSzfH79Y3fM8w1MuZTXuXxEac1gutOAAA/vQszG0oO8mRLfdKOcsvs8FUI5nZeGxOo1Tshw9kxScec6zVYmSyFjXNeGZh5gQnzbzUpnkZdr7WprTB3UbztO25a7Vg390vMmTGn43f4uqcp+4yLJc8Sds1rcEEz0fZYF2YXgmZXu91r/bQYwWJZ4/nmLShre39XfNkkFjUH5jTQL5BpN0WG7QXT6mure3MJ+Uf3FLhZgHi8f/5980Ey76OuyYqxhMPXhdrWppAx2lqH3TLemA9ms+IoYHvUAivYBIQDtQgULJd3NyaVeGZ7yVgMzFalHs23gfdOOK6C4Mlwti2DsalAiEcAfTw8XJ3LudGWQafdIH2NDaNQVvT41Oio7TYGU+AMUayD2f0t0DmtfoZzjDEja8tQB26hc5brtDqB+oXzmIVzbNDOSnzIE4w6o3L/VPoZoZVcN3X59IzF8NAhWWRVejO5vlkJmArisAA"); }
   .hero__words { padding-top: 82px; }
 }
-@media (max-width: 47.99em) and (orientation: portrait) { .hero { --high: max(100svh + 1px, 32em); --seen: calc(.52 * (100svh - 58px) + .07 * min(84vw, 50svh - 29px)); } .hero .acts { display: none; } }     /* the bar at the foot of the screen carries both, and the foot of the film stands just above it */
+@media (max-width: 47.99em) and (orientation: portrait) { .hero { --high: max(100svh + 1px, 32em); } .hero .acts { display: none; } }     /* the bar at the foot of the screen carries both, and the foot of the film stands just above it */
 @media (max-width: 68.6875em) { .hero { margin-top: -73px; } }     /* the height of the header, which stands on the photograph */
 @media (max-width: 43.6875em) { .hero { margin-top: -65px; } }
 @media (max-height: 30em) and (orientation: landscape) {     /* a phone held sideways: the headline, and the city beneath it */
@@ -228,22 +232,24 @@ html:not(.js) .nav-toggle { display: none; }
   @media (max-height: 30em) and (orientation: landscape) { .hero { --wide: max(100vw, 42em); --sky: 14.4em; --high: max(100vh, 20em); } }
 }
 /* From a small tablet up the headline is one line across the sky. Where a reader has spaced the letters further apart it breaks between its two parts */
-@media (min-width: 48em) { .hero__title { font-size: min(7vw, 13rem, 28vh); } .hero__a, .hero__b { display: inline; white-space: nowrap; } }
+@media (min-width: 48em) { .hero__title { font-size: min(7vw, 13rem, 28vh); } .hero__title::before { inset-inline: -7rem; } .hero__a, .hero__b { display: inline; white-space: nowrap; } }
+@media (min-width: 48em) and (max-aspect-ratio: 1/1) { .hero__title::before { inset: -9.5rem -34vw -10rem; background: radial-gradient(closest-side, rgba(51, 10, 22, .68), rgba(51, 10, 22, .62) 36%, rgba(51, 10, 22, .36) 64%, rgba(51, 10, 22, .12) 86%, rgba(51, 10, 22, 0)); } }     /* on an upright tablet the words are nearly as wide as the window, and a shade of their own width is seen as an oval */
 @media (min-width: 68.75em) and (max-height: 30em) { .hero__words { padding-top: 88px; } .hero__title { font-size: min(7vw, 5rem); } }     /* in a very low window the words still begin beneath the firm's name */
 
 /* THE FILM. It plays over the city and gives the city back. The stage is divided along its longer side, in thirds as the page beneath it is
    and in halves: side by side on a computer, one above another on a phone. Its measures are the stage's own, cqw and cqh, so it is the same
    film in every window. scripts/film.js draws it, moves it and says when each thing happens */
-.film { --door: #551629; --name: calc(4.3rem + 54px); position: absolute; inset: 0; container-type: size; overflow: clip; pointer-events: none; }
+.film { --door: var(--burgundy); --name: calc(4.3rem + 54px); position: absolute; inset: 0; container-type: size; overflow: clip; pointer-events: none; }
 .film > *, .film__acts > *, .film__act > *, .film__area > *, .film__rules > * { position: absolute; margin: 0; }
 .film__shot, .film__word { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film__acts, .film__act, .film__pages, .film__plain { inset: 0; }
-.film__dim, .film__dark { inset: 0; background: var(--night); } .has-lights .film__dim { display: none; }     /* the lights of the city go down before the film, and where the city can put out its own there is less to darken */
-.film__shade { inset: 0; background: linear-gradient(rgba(38, 16, 26, .84), rgba(48, 15, 27, .68) 4.6em, rgba(66, 16, 32, .26) 7.6em, rgba(85, 22, 41, 0) 11em); }
-.film__ground { inset: auto 0 0; height: 20em; background: linear-gradient(0deg, var(--night) 1%, rgba(44, 15, 27, .62) 5.5em, rgba(60, 16, 30, .26) 11.5em, rgba(85, 22, 41, 0)); }
-.film__base { inset: auto 0 0; height: calc(var(--name) + 8em); background: linear-gradient(0deg, var(--night), rgba(38, 16, 26, .78) calc(var(--name) + 1.6em), rgba(38, 16, 26, .3) calc(var(--name) + 4em), rgba(38, 16, 26, 0)); }     /* beneath words that stand on the foot of a picture */
-.film__deep { inset: 0; background: radial-gradient(58% 35% at 50% 27%, rgba(38, 16, 26, .44), rgba(38, 16, 26, .34) 52%, rgba(38, 16, 26, 0)); }     /* a little depth where words stand in its upper part */
-.film__foot { left: 33.333cqw; width: 33.333cqw; bottom: 0; height: 22em; background: linear-gradient(0deg, var(--night) 34%, rgba(38, 16, 26, .8) 62%, rgba(38, 16, 26, 0)); }
+.film__dim, .film__dark { inset: 0; background: rgb(51, 10, 22); } .has-lights .film__dim { display: none; }     /* the lights of the city go down before the film, and where the city can put out its own there is less to darken */
+.film__shade { inset: 0; background: linear-gradient(rgba(51, 10, 22, .9), rgba(51, 10, 22, .81) 4.6em, rgba(60, 14, 27, .36) 7.6em, rgba(98, 26, 43, 0) 11em); }
+.film__ground { inset: auto 0 0; height: 20em; background: linear-gradient(0deg, var(--night) 1%, rgba(52, 13, 26, .62) 5.5em, rgba(72, 17, 33, .26) 11.5em, rgba(98, 26, 43, 0)); mask: linear-gradient(90deg, #000 33.333%, rgba(0, 0, 0, var(--him, 1)) 33.333% 66.667%, #000 66.667%); }     /* kept off the principal's third while he stands in it, or it would colour his coat */
+@property --him { syntax: "<number>"; inherits: false; initial-value: 1; }
+.film__base { inset: auto 0 0; height: calc(var(--name) + 8em); background: linear-gradient(0deg, var(--night), rgba(74, 18, 34, .78) calc(var(--name) + 1.6em), rgba(74, 18, 34, .3) calc(var(--name) + 4em), rgba(74, 18, 34, 0)); }     /* beneath words that stand on the foot of a picture */
+.film__deep { inset: 0; background: radial-gradient(58% 35% at 50% 27%, rgba(51, 10, 22, .48), rgba(51, 10, 22, .38) 52%, rgba(51, 10, 22, 0)); }     /* a little depth where words stand in its upper part */
+.film__foot { left: 33.333cqw; width: 33.333cqw; bottom: 0; height: 22em; background: linear-gradient(0deg, var(--night) 34%, rgba(74, 18, 34, .8) 62%, rgba(74, 18, 34, 0)); }
 /* The principal's portrait, from the About page, in its own colours. It fills its third of the stage from side to side, and is only as large as leaves his
    head clear of the menu above it and of the caption beneath. --w is its width, --left and --top are where it begins, and --eyes is where his eyes stand.
    The studio wall behind him goes on above the picture in the colours of its first row and, in the few windows too low for it to reach both sides, in
@@ -255,10 +261,10 @@ html:not(.js) .nav-toggle { display: none; }
   linear-gradient(#423C35 var(--top), #4D4540 calc(var(--top) + .1 * var(--w)), #585048 calc(var(--top) + .25 * var(--w)), #605852 calc(var(--top) + .375 * var(--w)), #686059 calc(var(--top) + .5 * var(--w)), #6F6560 calc(var(--top) + .625 * var(--w)), #726864 calc(var(--top) + .75 * var(--w))); }
 .film__him img { position: absolute; left: var(--left); top: var(--top); width: var(--w); height: auto; max-width: none; transform-origin: 50.5% 34%; mask: linear-gradient(transparent, #000 1.6%), linear-gradient(90deg, transparent, #000 var(--soft) calc(100% - var(--soft)), transparent); mask-composite: intersect; }
 .film__him::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 6em; background: var(--door); }     /* his frame begins where the gold lines do, so the menu stands on one colour and no edge of the picture runs through its words */
-.film__him::after { content: ""; position: absolute; inset: auto 0 0; height: 17em; background: linear-gradient(0deg, var(--night) 34%, rgba(30, 16, 20, .84) 58%, rgba(23, 16, 15, .5) 78%, rgba(22, 16, 14, 0)); }     /* a plain dark where it lies on him, because wine would tint his shirt and his coat */
-@container (max-height: 41em) { .film__him::after { height: 13.5em; background: linear-gradient(0deg, var(--night) 40%, rgba(30, 16, 20, .88) 66%, rgba(23, 16, 15, .42) 86%, rgba(22, 16, 14, 0)); } }     /* in a low window the shade is shorter, and his face stays clear of it */
+.film__him::after { content: ""; position: absolute; inset: auto 0 0; height: 17em; background: linear-gradient(0deg, var(--night) 12%, rgba(60, 17, 30, .99) 30%, rgba(43, 16, 24, .95) 46%, rgba(31, 16, 19, .81) 61%, rgba(23, 16, 15, .48) 79%, rgba(22, 16, 14, 0)); }     /* a plain dark where it lies on him, because wine would tint his shirt and his coat, and the burgundy of the stage below him, behind the buttons */
+@container (max-height: 41em) { .film__him::after { height: 13.5em; background: linear-gradient(0deg, var(--night) 15%, rgba(60, 17, 30, .99) 37%, rgba(43, 16, 24, .96) 54%, rgba(31, 16, 19, .86) 69%, rgba(23, 16, 15, .42) 87%, rgba(22, 16, 14, 0)); } }     /* in a low window the shade is shorter, and his face stays clear of it */
 .film__plain, .film__door, .film__band { background: var(--door); }
-.film__glow { inset: -24%; background: radial-gradient(48% 54% at 50% 46%, rgba(158, 52, 70, .46), rgba(107, 26, 43, .2) 55%, rgba(38, 16, 26, .34)); }
+.film__glow { inset: -24%; background: radial-gradient(48% 54% at 50% 46%, rgba(158, 52, 70, .46), rgba(107, 26, 43, .2) 55%, rgba(74, 18, 34, .34)); }
 .film__door { top: 0; bottom: 0; width: 33.4cqw; }
 .film__door--a, .film__door--half-a { left: 0; } .film__door--m { left: 33.3cqw; } .film__door--b, .film__door--half-b { right: 0; }
 .film__door--half-a, .film__door--half-b { width: 50.1cqw; }
@@ -279,97 +285,89 @@ html:not(.js) .nav-toggle { display: none; }
 .film__line--tell { inset: 43cqh 0 auto 50cqw; translate: 0 -50%; } .film__line--find { inset: 43cqh 50cqw auto 0; translate: 0 -50%; }
 .film__small { inset: 43cqh 0 auto; font: 300 min(6.5cqw, 17cqh)/1.1 var(--serif); letter-spacing: -.022em; color: var(--light); translate: 0 -50%; }
 .film__pages p { position: absolute; top: 0; left: 3cqw; width: 27.333cqw; margin: 0; font: 400 clamp(.9375rem, 1.25cqw, 1.5rem)/1.75 var(--serif); text-align: left; color: rgba(251, 246, 238, .34); } .film__pages p:nth-child(2) { left: 36.333cqw; } .film__pages p:nth-child(3) { left: 69.667cqw; }
-.film__pages i { position: absolute; inset: 0; background: linear-gradient(var(--door) 5em, rgba(85, 22, 41, 0) 9em 24cqh, var(--door) 34cqh 52cqh, rgba(85, 22, 41, 0) 62cqh calc(100cqh - var(--name) - 5em), var(--door) calc(100cqh - var(--name))); }     /* the pages fade away around the words and beneath the menu */
+.film__pages i { position: absolute; inset: 0; background: linear-gradient(var(--door) 5em, rgba(98, 26, 43, 0) 9em 24cqh, var(--door) 34cqh 52cqh, rgba(98, 26, 43, 0) 62cqh calc(100cqh - var(--name) - 5em), var(--door) calc(100cqh - var(--name))); }     /* the pages fade away around the words and beneath the menu */
 .film__area { inset: auto 0 var(--name); height: 1.5em; font: 400 clamp(1.25rem, 1rem + .9vw, 1.875rem)/1.5 var(--serif); color: var(--gold); }
 .film__area > * { inset: 0; }
 .film__who { inset: auto 33.333cqw var(--name); font: 400 clamp(1.125rem, .9rem + .75vw, 1.625rem)/1.4 var(--serif); color: var(--light); } .film__who > * { display: block; } .film__who small { margin-top: .35em; font: 400 clamp(.8125rem, .7rem + .3vw, 1rem)/1.5 var(--sans); color: var(--gold); }
 /* The firm's name. It is the wordmark itself, in its own proportions, so that it settles exactly upon the one in the header */
-.film__name { --size: min(5.2cqw, 9.683cqh); --home: 1.3125rem; --home-y: 56px; left: 50%; top: var(--cy); translate: -50% -50%; color: var(--light); font: 500 var(--size)/1 var(--serif); letter-spacing: .19em; white-space: nowrap; text-align: center; text-shadow: 0 0 .5em rgba(38, 16, 26, .5); }
+.film__name { --size: min(5.2cqw, 9.683cqh); --home: 1.3125rem; --home-y: 56px; left: 50%; top: var(--cy); translate: -50% -50%; color: var(--light); font: 500 var(--size)/1 var(--serif); letter-spacing: .19em; white-space: nowrap; text-align: center; text-shadow: 0 0 .5em rgba(51, 10, 22, .5); }
 .film__name span:nth-of-type(2) { margin-right: -.19em; } .film__name b { font-weight: inherit; }
 .film__name small { display: flex; align-items: center; gap: 1.143em; margin-top: .762em; font: 500 .5em/1 var(--sans); letter-spacing: .4em; color: var(--gold); } .film__name small span { margin-right: -.4em; }
 @media (min-width: 68.75em) and (max-width: 83.9375em) { .film__name { --home: 1.125rem; letter-spacing: .17em; } .film__name span:nth-of-type(2) { margin-right: -.17em; } .film__name small { font-size: .5833em; } }     /* as the header's is there */
 .film__name small::before, .film__name small::after { content: ""; flex: 1; height: max(1px, .048em); background: var(--brass); }
 
 /* THE OPENING. It is written here, in the page's own styles, so that it moves from the first instant, before any script, photograph or footage
-   has arrived. A gold square is drawn on plain wine and clears, as a window does, onto Melbourne by night. It slides open until it is three squares
-   wide, one for each practice area, and the letters of the firm's name light one after another as its sides pass them. Then the visitor goes through
-   the window, and the name rises to its place at the head of the page. On an upright screen the window opens upwards and downwards instead. The film
-   closes on the same window and the same name, from the same rules, with the script holding the clock.
-   --s is the side of the square, --w and --h are half the width and half the height of the open window, and --x and --y say how much of each the
-   square has at first. --d is -1 for what stands to the left or above, and 1 for what stands to the right or beneath. --k is how far it opens at the end */
-.film--lead { display: none; } .film--lead > * { --mid: 47cqh; --cy: var(--mid); --s: min(29cqw, 54cqh); --w: calc(var(--s) * 1.5); --h: calc(var(--s) * .5); --x: .33333; --y: 1; --d: -1; --k: 1.35; --slide: cubic-bezier(.45, 0, .25, 1); --go: cubic-bezier(.6, 0, .4, 1); --off: 3.7s; }
+   has arrived. The first thing seen is Melbourne at night, from edge to edge, with the tops of its towers standing in the clouds. The view comes down and
+   draws back, and the whole lit city rises into it. One gold line stands in the middle of the sky. It parts, as a window opens, until the window is three
+   squares wide, one for each practice area, and the letters of the firm's name light one after another from the middle as its sides pass them. The city is
+   the sill of the window. The view is still coming gently to rest while the name is read. Then it goes through the window, and the name rises to its place
+   at the head of the page. The film closes on the same window, the same name and the same city, from the same rules, with the script holding the clock.
+   --s is the side of a square, --w and --h are half the width and half the height of the open window, and --cy is where the middle of it stands. --d is -1
+   for what stands to the left or above, and 1 for what stands to the right or beneath. --g is how much the window grows once it is open, and --k how far it
+   opens at the end. --turn is the second at which the view goes through it, and scripts/film.js reads it here */
+.film--lead { display: none; } .home { --turn: 2.4s; }
+.film--lead > * { --mid: 43cqh; --cy: var(--mid); --s: min(29cqw, 54cqh); --w: calc(var(--s) * 1.5); --h: calc(var(--s) * .5); --d: -1; --g: .1; --k: 1.35; --slide: cubic-bezier(.34, .04, .2, 1); --go: cubic-bezier(.6, 0, .35, 1); --out: .28s calc(var(--turn) + .2s); --glass: .34s calc(var(--turn) + .1s); }
 .film--lead > .film__name { --cy: calc(var(--mid) - .115 * var(--s)); }
-@container (max-aspect-ratio: 8/5) { .film--lead > * { --k: 2.75; } }     /* in a squarer window its level sides have further to go */
-.lead__pane, .lead__shut { left: calc(50% - var(--w)); top: calc(var(--cy) - var(--h)); width: calc(var(--w) * 2); height: calc(var(--h) * 2); }
-.lead__pane { background: linear-gradient(rgba(38, 16, 26, .42), rgba(38, 16, 26, .58) 28% 54%, rgba(38, 16, 26, .1) 78%); }     /* the sky is a little deeper behind the name, and the city beneath it is clear */
-.lead__shut, .lead__wall { background: var(--door); } .lead__wall { opacity: .999; }     /* behind a wall that is wholly solid Chrome leaves out parts of the photograph that can be seen beside it, and a dark strip stands along the top of the window */
-.lead__shut { box-shadow: 0 0 0 2px var(--door); opacity: 0; }     /* it overlaps the wine round it by two pixels, so that no light of the city shows through the seam */
-.lead__line, .lead__side { left: calc(50% - var(--w)); top: calc(var(--cy) - var(--h)); background: var(--gold); } .lead__line, .lead__side, .film--lead > .film__name { z-index: 1; }     /* above the wine beside them, which could cover a line where both are rounded to the same pixel */
-.lead__line { width: calc(var(--w) * 2); height: 1px; } .lead__line--b { --d: 1; top: calc(var(--cy) + var(--h) - 1px); }
+@container (max-aspect-ratio: 8/5) { .film--lead > * { --k: 2.75; } }     /* in a squarer window its level side has further to go */
+@container (min-aspect-ratio: 9/4) { .film--lead > * { --mid: max(40.5cqh, 1.06 * var(--h) + 4.75rem); } }     /* on a very wide screen the tallest tower stands higher, and in a low one the window keeps clear of the menu */
+.lead__line, .lead__side { left: calc(50% - var(--w)); top: calc(var(--cy) - var(--h)); background: var(--gold); } .lead__line, .lead__side, .film--lead > .film__name { z-index: 1; }
+.lead__line { width: calc(var(--w) * 2); height: 1px; --out: .18s calc(var(--turn) + .11s); } .lead__line--b { --d: 1; top: calc(var(--cy) + var(--h) - 1px); }
 .lead__side { width: 1px; height: calc(var(--h) * 2); } .lead__side--r { --d: 1; left: calc(50% + var(--w) - 1px); }
-.lead__wall--t { inset: auto -1px calc(100cqh - var(--cy) + var(--h)); height: 80cqh; } .lead__wall--b { --d: 1; inset: calc(var(--cy) + var(--h)) -1px auto; height: 80cqh; }
-.lead__wall--l { inset: -1px calc(50% + var(--w)) -1px auto; width: 60cqw; } .lead__wall--r { --d: 1; inset: -1px auto -1px calc(50% + var(--w)); width: 60cqw; }
-.film__name b { --at: .78s; }     /* when the side of the window passes each letter */
-.film__name :nth-child(1) > :nth-child(1), .film__name :nth-child(2) > :nth-child(9) { --at: 1.44s; } .film__name :nth-child(1) > :nth-child(2), .film__name :nth-child(2) > :nth-child(8) { --at: 1.33s; }
-.film__name :nth-child(1) > :nth-child(3), .film__name :nth-child(2) > :nth-child(7) { --at: 1.23s; } .film__name :nth-child(1) > :nth-child(4), .film__name :nth-child(2) > :nth-child(6) { --at: 1.13s; }
-.film__name :nth-child(1) > :nth-child(5), .film__name :nth-child(2) > :nth-child(5) { --at: 1.03s; } .film__name :nth-child(1) > :nth-child(6), .film__name :nth-child(2) > :nth-child(4) { --at: .93s; }
-.film__name :nth-child(1) > :nth-child(7), .film__name :nth-child(2) > :nth-child(3) { --at: .84s; }
+.film--lead > .lead__side { background: linear-gradient(var(--gold) 72%, rgba(233, 207, 159, 0) 99%); }     /* its sides run down to the roofs, and the city is its sill, so no line crosses the lit buildings */
+.lead__pane { left: calc(50% - var(--w)); top: calc(var(--cy) - var(--h)); width: calc(var(--w) * 2); height: calc(var(--h) * 2); background: linear-gradient(rgba(51, 10, 22, 0), rgba(51, 10, 22, .6) 28% 54%, rgba(51, 10, 22, 0) 82%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent); }     /* a darker glass behind the name, so that it is read over the lit clouds. It begins from nothing at its head and its sides, or it would be seen as a box when the lines have gone */
+.film__name b { --at: .26s; }     /* each letter lights as the side of the window passes it. The A and the L beside it stand in the middle */
+.film__name :nth-child(1) > :nth-child(7), .film__name :nth-child(2) > :nth-child(3) { --at: .35s; } .film__name :nth-child(1) > :nth-child(6), .film__name :nth-child(2) > :nth-child(4) { --at: .4s; }
+.film__name :nth-child(1) > :nth-child(5), .film__name :nth-child(2) > :nth-child(5) { --at: .45s; } .film__name :nth-child(1) > :nth-child(4), .film__name :nth-child(2) > :nth-child(6) { --at: .5s; }
+.film__name :nth-child(1) > :nth-child(3), .film__name :nth-child(2) > :nth-child(7) { --at: .57s; } .film__name :nth-child(1) > :nth-child(2), .film__name :nth-child(2) > :nth-child(8) { --at: .64s; }
+.film__name :nth-child(1) > :nth-child(1), .film__name :nth-child(2) > :nth-child(9) { --at: .72s; }
 @supports (width: hypot(1cqw, 1px)) {     /* the measures the film asks a browser for, so that the two always go together */
 @media screen and (prefers-reduced-motion: no-preference) and (min-height: 30.0625em), screen and (prefers-reduced-motion: no-preference) and (orientation: portrait) {
-  .js .film--lead { display: block; animation: lead-over .1s 5.4s forwards; }
+  .js .film--lead { display: block; animation: lead-over .1s calc(var(--turn) + 1.9s) forwards; }
   .still .film--lead { animation: lead-out .4s both; }     /* a machine with no graphics card is given the finished page at once */
   .opened .hero > .film--lead { display: none; }     /* it is shown once. film.js says when it is over, or a window of another shape would bring it back over the headline */
-  .lead__line { animation: lead-draw-line .8s -.1s cubic-bezier(.4, 0, .15, 1) both, lead-long-line 1.4s .7s var(--slide) forwards, lead-part-line 1.4s .7s var(--slide) both, lead-past-line 1.1s 3.5s var(--go) forwards, lead-gone .28s var(--off) ease-in forwards; }
-  .lead__side { animation: lead-draw-side .8s -.1s cubic-bezier(.4, 0, .15, 1) both, lead-long-side 1.4s .7s var(--slide) forwards, lead-part-side 1.4s .7s var(--slide) both, lead-past-side 1.1s 3.5s var(--go) forwards, lead-gone .28s var(--off) ease-in forwards; }     /* the lines are gone before one could pass through a word at the head of the page */
-  .lead__wall--t, .lead__wall--b { animation: lead-part-line 1.4s .7s var(--slide) both, lead-past-wall 1.1s 3.5s var(--go) forwards; }
-  .lead__wall--l, .lead__wall--r { animation: lead-part-side 1.4s .7s var(--slide) both, lead-past-end 1.1s 3.5s var(--go) forwards; }
-  .lead__shut { animation: lead-clear .7s .28s ease-in-out both; }
-  .lead__pane { animation: lead-pane 1.4s .7s var(--slide) both, lead-past-pane 1.1s 3.5s var(--go) forwards, lead-gone .9s 3.6s ease-in-out forwards; }
-  .film--close .lead__pane { animation: lead-pane 1.4s .7s var(--slide) both, lead-letter .7s .2s ease-in-out both, lead-past-pane 1.1s 3.5s var(--go) forwards, lead-gone var(--fade) ease-in-out forwards; }     /* there is no wine round the window then to hide the edge of its darker glass, so on an upright screen, where that edge would be seen, the glass goes with the lines */
-  .js:not(.still, .opened) .hero__pic { --drop: min(var(--seen) - var(--sky), var(--roofs) - var(--sky)); transform-origin: 50% var(--roofs); clip-path: none;
-    animation: lead-near 3.5s linear both, lead-far 1.25s 3.5s cubic-bezier(.45, 0, .2, 1) forwards, lead-nearer 1.25s 3.5s cubic-bezier(.45, 0, .2, 1) backwards, lead-cut 3.5s; }     /* the skyline stands in the foot of the window and rises a little all the while, and the photograph stands back until it is no wider than the screen, so that a small window holds the whole skyline too. It comes forward to its own place as the visitor goes through. --seen is where the skyline stands until then. Until then the photograph is also cut a few pixels short of the foot of the window, behind the wine, for the reason given above */
-  .film__name { animation: lead-gone .5s 3.65s ease-in both; }
-  .film__name b { animation: lead-letter .6s var(--at) ease-out both; }
-  .film__name small span { animation: lead-letter .7s 1.15s ease-out both; }
-  .film__name small::before, .film__name small::after { transform-origin: 100% 50%; animation: lead-grow 1s 1.4s cubic-bezier(.16, .84, .24, 1) both; } .film__name small::after { transform-origin: 0 50%; }
-  .js:not(.still, .opened) .home .site-header .sa-logo > * { animation: lead-letter .6s 3.9s ease-in-out both; }
-  .js:not(.still, .opened) .hero__words > * { animation: lead-letter .9s 4.6s ease-out both; }
+  .js:not(.still, .opened) .hero__far { animation: lead-down 4.6s cubic-bezier(.16, .62, .12, 1) both; }
+  .lead__line { animation: lead-long-line 1.15s .12s var(--slide) both, lead-grow-line 3.2s .8s linear forwards, lead-past-line 1s var(--turn) var(--go) forwards, lead-gone var(--out) ease-in forwards; }
+  .lead__side { animation: lead-draw-side .3s -.12s cubic-bezier(.4, 0, .15, 1) both, lead-part-side 1.15s .12s var(--slide) both, lead-grow-side 3.2s .8s linear forwards, lead-past-side 1s var(--turn) var(--go) forwards, lead-gone var(--out) ease-in forwards; }     /* the lines are gone before one could pass through a word at the head of the page */
+  .lead__pane { animation: lead-letter .6s .12s ease-out both, lead-long-line 1.15s .12s var(--slide) both, lead-grow-pane 3.2s .8s linear forwards, lead-past-pane 1s var(--turn) var(--go) forwards, lead-gone var(--glass) ease-in-out forwards; }
+  .film__name { animation: lead-gone .45s calc(var(--turn) + .15s) ease-in both; }
+  .film__name b { animation: lead-letter .45s var(--at) ease-out both; }
+  .film__name small span { animation: lead-letter .5s .56s ease-out both; }
+  .film__name small::before, .film__name small::after { transform-origin: 100% 50%; animation: lead-grow .8s .68s cubic-bezier(.16, .84, .24, 1) both; } .film__name small::after { transform-origin: 0 50%; }
+  .js:not(.still, .opened) .home .site-header .sa-logo > * { animation: lead-letter .45s var(--turn) ease-out both; }     /* one of the two names can always be read */
+  .js:not(.still, .opened) .home .site-header.is-moved .sa-logo > *, .js:not(.still, .opened) .home.menu-open .site-header .sa-logo > * { animation-delay: 0s; }     /* a visitor who scrolls or opens the menu has the name there at once */
+  .js:not(.still, .opened) .hero__words > * { animation: lead-letter .9s calc(var(--turn) + 1.1s) ease-out both; }
 }
 @media screen and (min-width: 68.75em) and (min-height: 30.0625em) and (min-aspect-ratio: 1001/1000) and (prefers-reduced-motion: no-preference) {     /* on a computer the name comes to rest exactly upon the wordmark in the header */
-  .film__name { animation: lead-home .95s 3.6s cubic-bezier(.7, 0, .2, 1) both, lead-gone .1s 4.51s both; }
-  .js:not(.still, .opened) .home .site-header .sa-logo > * { animation: lead-letter .12s 4.45s both; }
+  .film__name { animation: lead-home .9s calc(var(--turn) + .05s) cubic-bezier(.7, 0, .2, 1) both, lead-gone .1s calc(var(--turn) + .91s) both; }
+  .film__name::before { content: ""; position: absolute; z-index: -1; inset: -1.3em -1.4em -1.2em; background: radial-gradient(closest-side, rgba(51, 10, 22, .42), rgba(51, 10, 22, .38) 25%, rgba(51, 10, 22, .28) 46%, rgba(51, 10, 22, .15) 66%, rgba(51, 10, 22, .05) 84%, rgba(51, 10, 22, 0)); animation: lead-letter .34s calc(var(--turn) + .1s) ease-in-out both; }     /* the glass goes with its window, and the name takes a little of its dark along to the head of the page */
+  .js:not(.still, .opened) .home .site-header .sa-logo > * { animation: lead-letter .06s calc(var(--turn) + .91s) both; }
 }
 }
-.film--close > * { --mid: 43cqh; --fade: .9s 3.6s; }     /* above the roofs of the city, which is all round the window by then and is its sill, so no line crosses the lit buildings */
-@container (min-aspect-ratio: 9/4) { .film--close > * { --mid: 40.5cqh; } }     /* on a very wide screen the tallest tower stands higher */
-.film--close .lead__side { background: linear-gradient(var(--gold) 52%, rgba(233, 207, 159, 0) 84%); } .film--close .lead__pane { background: linear-gradient(rgba(38, 16, 26, .36), rgba(38, 16, 26, .56) 28% 54%, rgba(38, 16, 26, 0) 82%); }
 .film__act--print > i { --cy: 43cqh; --w: 36.49cqw; --h: 16.89cqw; animation: none; }     /* a small window, round the smallest print there is, as it stands once that has grown to half its size */
-@keyframes lead-draw-line { from { scale: 0 1; } to { scale: var(--x) 1; } } @keyframes lead-draw-side { from { scale: 1 0; } to { scale: 1 var(--y); } }
-@keyframes lead-long-line { from { scale: var(--x) 1; } to { scale: 1 1; } } @keyframes lead-long-side { from { scale: 1 var(--y); } to { scale: 1 1; } }
-@keyframes lead-part-line { from { translate: 0 calc(var(--d) * var(--h) * (var(--y) - 1)); } } @keyframes lead-part-side { from { translate: calc(var(--d) * var(--w) * (var(--x) - 1)) 0; } }
-@keyframes lead-pane { from { scale: var(--x) var(--y); } } @keyframes lead-clear { from { opacity: 1; } }
+@keyframes lead-down { from { transform: translateY(calc(var(--from) - var(--sky))) scale(var(--near)); } to { transform: translateY(0) scale(1); } }     /* both at one pace, or the head of the photograph would come into the screen on the way */
+@keyframes lead-draw-side { from { scale: 1 0; } } @keyframes lead-long-line { from { scale: 0 1; } } @keyframes lead-part-side { from { translate: calc(var(--d) * var(--w) * -1) 0; } }
+@keyframes lead-grow-line { from { transform: translateY(0) scaleX(1); } to { transform: translateY(calc(var(--d) * var(--h) * var(--g))) scaleX(calc(1 + var(--g))); } }
+@keyframes lead-grow-side { from { transform: translateX(0) scaleY(1); } to { transform: translateX(calc(var(--d) * var(--w) * var(--g))) scaleY(calc(1 + var(--g))); } }
+@keyframes lead-grow-pane { from { transform: scale(1); } to { transform: scale(calc(1 + var(--g))); } }
 @keyframes lead-past-line { to { transform: translateY(calc(var(--d) * var(--h) * var(--k))) scaleX(calc(1 + var(--k))); } }
 @keyframes lead-past-side { to { transform: translateX(calc(var(--d) * var(--w) * var(--k))) scaleY(calc(1 + var(--k))); } }
-@keyframes lead-past-wall { to { transform: translateY(calc(var(--d) * var(--h) * var(--k))); } } @keyframes lead-past-end { to { transform: translateX(calc(var(--d) * var(--w) * var(--k))); } }
 @keyframes lead-past-pane { to { transform: scale(calc(1 + var(--k))); } }
-@keyframes lead-near { from { translate: 0 calc(var(--drop) + 14px); } to { translate: 0 var(--drop); } } @keyframes lead-far { from { translate: 0 var(--drop); } to { translate: 0 0; } }
-@keyframes lead-cut { from, to { clip-path: inset(0 0 calc(100% - var(--roofs) + var(--sky) + var(--drop) - 100svh + 17px)); } }
-@keyframes lead-nearer { from { transform: translateX(-50%) perspective(100vw) translateZ(calc(100vw - var(--wide))); } to { transform: translateX(-50%) perspective(100vw) translateZ(0); } }
 @keyframes lead-grow { from { transform: scaleX(0); } }
 @keyframes lead-letter { from { opacity: 0; } }
 @keyframes lead-gone { to { opacity: 0; } }
+@media (min-width: 48em) and (min-height: 30.0625em) { .js .home .mobile-bar { animation: bar-wait 2s step-end; } .js .home .site-header.is-moved ~ .mobile-bar { animation: none; } } @keyframes bar-wait { from, to { transform: translateY(110%); } }     /* on a tablet the page has two buttons of its own at the foot of the picture, and the bar would stand over them until the script has seen them. A visitor who scrolls has left them behind, so the bar comes at once */
 @keyframes lead-over { to { visibility: hidden; } } @keyframes lead-out { to { opacity: 0; visibility: hidden; } }
 /* The name goes back into the distance until it is the size of the wordmark. Seen from as far away as its new size, a move back of the difference between the
    two sizes makes it exactly that much smaller. Safari cannot be asked for one length as a share of another in any plainer way */
 @keyframes lead-home { from { transform: translateY(0) perspective(var(--home)) translateZ(0); } to { transform: translateY(calc(var(--home-y) - var(--cy))) perspective(var(--home)) translateZ(calc(var(--home) - var(--size))); } }
 @media (max-aspect-ratio: 1/1) {     /* on an upright screen the thirds and the halves stand one above another */
-  .film__shade { background: linear-gradient(rgba(38, 16, 26, .84), rgba(48, 15, 27, .6) 3.6em, rgba(66, 16, 32, .22) 5.8em, rgba(85, 22, 41, 0) 8.6em); }
+  .film__shade { background: linear-gradient(rgba(51, 10, 22, .9), rgba(51, 10, 22, .81) 3.6em, rgba(60, 14, 27, .36) 5.8em, rgba(98, 26, 43, 0) 8.6em); }
   .film__door { right: 0; width: auto; height: 33.4cqh; } .film__door--a, .film__door--half-a { bottom: auto; } .film__door--m { top: 33.3cqh; left: 0; } .film__door--b, .film__door--half-b { top: auto; left: 0; bottom: 0; }
   .film__door--half-a, .film__door--half-b { width: auto; height: 50.1cqh; }
   .film__foot, .film__ground { display: none; }
   .film__him { --all: 100cqw; --w: min(102cqw, 82.3cqh - 6.1rem); --eyes: max(34cqh, 4rem + .4 * var(--w)); inset: 0 0 33.333cqh; } .film__him::after { display: none; } .film__him::before { height: 8.6em; background: linear-gradient(rgba(24, 16, 16, .86), rgba(24, 16, 16, .66) 3.6em, rgba(22, 16, 14, .26) 5.8em, rgba(22, 16, 14, 0)); }
-  .film__deep { background: radial-gradient(100% 27% at 50% 26%, rgba(38, 16, 26, .5), rgba(38, 16, 26, .4) 58%, rgba(38, 16, 26, 0)); }
-  .film__base { background: linear-gradient(0deg, var(--night), rgba(38, 16, 26, .8) calc(var(--name) + 1.7em), rgba(38, 16, 26, .3) calc(var(--name) + 4em), rgba(38, 16, 26, 0)); }
+  .film__deep { background: radial-gradient(100% 27% at 50% 26%, rgba(51, 10, 22, .5), rgba(51, 10, 22, .4) 58%, rgba(51, 10, 22, 0)); }
+  .film__base { background: linear-gradient(0deg, var(--night), rgba(74, 18, 34, .8) calc(var(--name) + 1.7em), rgba(74, 18, 34, .3) calc(var(--name) + 4em), rgba(74, 18, 34, 0)); }
   .film__rules { clip-path: inset(57px 0 0); }     /* a level line is not seen where it would pass through a word at the head of the page */
   .film__rule { top: 0; right: 0; bottom: auto; width: auto; height: calc(33.333cqh + .5px); background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; transform-origin: 0 50%; } .film__rule--b { top: auto; bottom: 0; left: 0; background-position: 0 0; }
   .film__band, .film__level { inset: 33.333cqh 0 auto; height: 33.333cqh; }
@@ -384,24 +382,23 @@ html:not(.js) .nav-toggle { display: none; }
   .film__small { font-size: min(13.8cqw, 9cqh); } .film__small span { display: block; }
   .film__who { inset: auto 0 calc(33.333cqh + .5px); padding: 2.1em 0 1.267cqh; font-size: min(1.25rem, 5.5cqw); background: linear-gradient(rgba(22, 16, 14, 0), rgba(22, 16, 14, .3) .9em, rgba(24, 16, 16, .76) 2em, rgba(28, 16, 18, .87)); } .film__who small { position: absolute; inset: auto 0 calc(var(--name) + .9rem - 33.333cqh); margin: 0; font-size: min(.9375rem, 4.1cqw); }     /* his name stands at the foot of the picture, in a shade that comes and goes with it, and his experience beneath the words in the plain wine */
   .film__pages p, .film__pages p:nth-child(n) { left: 0; width: 420cqw; height: 33cqh; overflow: clip; font-size: clamp(.9375rem, 2.6cqw, 1.5rem); } .film__pages p:nth-child(2) { display: none; } .film__pages p:nth-child(3) { top: 67.5cqh; }
-  .film__pages i { background: linear-gradient(var(--door) 4.2em, rgba(85, 22, 41, 0) 7em 26cqh, var(--door) 34cqh 66cqh, rgba(85, 22, 41, 0) 72cqh calc(100cqh - var(--name) - 4em), var(--door) calc(100cqh - var(--name))); }
+  .film__pages i { background: linear-gradient(var(--door) 4.2em, rgba(98, 26, 43, 0) 7em 26cqh, var(--door) 34cqh 66cqh, rgba(98, 26, 43, 0) 72cqh calc(100cqh - var(--name) - 4em), var(--door) calc(100cqh - var(--name))); }
   .film__name { --size: min(8.5cqw, 5.06cqh); } .film__name > span { display: block; margin: 0 -.19em .32em 0; } .film__name small { margin-top: 1.5em; font-size: .36em; }
-  .film--lead > * { --mid: 52cqh; --s: min(84cqw, 50cqh); --w: calc(var(--s) * .5); --h: calc(var(--s) * .71); --x: 1; --y: .70423; --k: 1.35; --off: 3.56s; } .film--lead > .film__name { --cy: calc(var(--mid) - .22 * var(--s)); }
-  /* at the close the window hangs just beneath the head of the page, and its sides and its glass are gone where the roofs begin, which is at --sky */
-  .film--lead.film--close > * { --mid: calc(var(--h) + 5.5rem); --roof: calc(var(--sky) - 5.5rem); --fade: .4s var(--off); }
-  .film--close .lead__side { background: linear-gradient(var(--gold) calc(var(--roof) - 5em), rgba(233, 207, 159, 0) var(--roof)); } .film--close .lead__pane { background: linear-gradient(rgba(38, 16, 26, .36), rgba(38, 16, 26, .56) 28% calc(var(--roof) - 6em), rgba(38, 16, 26, 0) var(--roof)); }
+  /* the window hangs just beneath the head of the page, and its sides and its glass are gone where the roofs begin, which is at --sky */
+  .film--lead > * { --s: min(84cqw, 50cqh); --w: calc(var(--s) * .5); --h: calc(var(--s) * .71); --mid: calc(var(--h) + 5.5rem); --roof: min(var(--sky) - 5.5rem, var(--h) * 2); --out: .2s var(--turn); --glass: .2s var(--turn); } .film--lead > .film__name { --cy: calc(var(--mid) - .28 * var(--s)); }
+  .film--lead > .lead__side { background: linear-gradient(var(--gold) calc(var(--roof) - 5em), rgba(233, 207, 159, 0) var(--roof)); } .lead__pane { background: linear-gradient(rgba(51, 10, 22, 0), rgba(51, 10, 22, .62) 28% calc(var(--roof) - 5em), rgba(51, 10, 22, 0) var(--roof)); -webkit-mask-image: none; mask-image: none; }     /* here the glass reaches its lines and goes with them */
   .film__act--print > i { --w: 43.24cqw; --h: 59.46cqw; }
-  .film__name :nth-child(1) > :nth-child(n) { --at: 1.2s; } .film__name :nth-child(1) > :is(:nth-child(2), :nth-child(6)) { --at: 1.1s; } .film__name :nth-child(1) > :is(:nth-child(3), :nth-child(5)) { --at: 1s; } .film__name :nth-child(1) > :nth-child(4) { --at: .9s; }
-  .film__name :nth-child(2) > :nth-child(n) { --at: 1.4s; } .film__name :nth-child(2) > :is(:nth-child(2), :nth-child(8)) { --at: 1.3s; } .film__name :nth-child(2) > :is(:nth-child(3), :nth-child(7)) { --at: 1.2s; } .film__name :nth-child(2) > :is(:nth-child(4), :nth-child(6)) { --at: 1.1s; } .film__name :nth-child(2) > :nth-child(5) { --at: 1s; }     /* each row lights from its middle */
+  .film__name :nth-child(1) > :nth-child(n) { --at: .52s; } .film__name :nth-child(1) > :is(:nth-child(2), :nth-child(6)) { --at: .44s; } .film__name :nth-child(1) > :is(:nth-child(3), :nth-child(5)) { --at: .36s; } .film__name :nth-child(1) > :nth-child(4) { --at: .25s; }
+  .film__name :nth-child(2) > :nth-child(n) { --at: .66s; } .film__name :nth-child(2) > :is(:nth-child(2), :nth-child(8)) { --at: .54s; } .film__name :nth-child(2) > :is(:nth-child(3), :nth-child(7)) { --at: .45s; } .film__name :nth-child(2) > :is(:nth-child(4), :nth-child(6)) { --at: .36s; } .film__name :nth-child(2) > :nth-child(5) { --at: .25s; }     /* each row lights from its middle */
 }
-@container (max-aspect-ratio: 8/15) { .film--lead > * { --mid: 49cqh; } .film--lead > .film__name { --cy: calc(var(--mid) - .28 * var(--s)); } }     /* on the tallest phones the city stands higher, so the name does too */
-@container (max-aspect-ratio: 1/1) and (max-height: 35em) { .film__deep { background: radial-gradient(100% 32% at 50% 27%, rgba(38, 16, 26, .62), rgba(38, 16, 26, .52) 60%, rgba(38, 16, 26, 0)); } }     /* on a short phone the words come further down the picture */
+@media (min-width: 68.75em) and (max-aspect-ratio: 1/1) { .film--lead > * { --g: .02; } }     /* here the header carries the whole menu, so the window hardly grows once it is open, or its level line would rise through the words */
+@container (max-aspect-ratio: 1/1) and (max-height: 35em) { .film__deep { background: radial-gradient(100% 32% at 50% 27%, rgba(51, 10, 22, .62), rgba(51, 10, 22, .52) 60%, rgba(51, 10, 22, 0)); } }     /* on a short phone the words come further down the picture */
 /* On a tablet held upright the words are larger and stand further down the pictures, so the shade behind them goes further too */
 @media (min-width: 48em) and (max-aspect-ratio: 1/1) {
-  .film--lead > * { --mid: 49.5cqh; } .film__who { font-size: 1.5rem; } .film__who small { font-size: 1.0625rem; }
-  .film__shade { background: linear-gradient(rgba(38, 16, 26, .86), rgba(48, 15, 27, .74) 4em, rgba(66, 16, 32, .28) 6.4em, rgba(85, 22, 41, 0) 9.2em); }
-  .film__deep { background: radial-gradient(100% 28% at 50% 28%, rgba(38, 16, 26, .56), rgba(38, 16, 26, .44) 55%, rgba(38, 16, 26, 0)); }
-  .film__base { height: calc(var(--name) + 15em); background: linear-gradient(0deg, var(--night), rgba(46, 14, 26, .86) calc(var(--name) + 2.6em), rgba(58, 16, 30, .5) calc(var(--name) + 6.5em), rgba(85, 22, 41, 0)); }
+  .film__who { font-size: 1.5rem; } .film__who small { font-size: 1.0625rem; } .film__line--two span:last-child { margin-bottom: .9em; }
+  .film__shade { background: linear-gradient(rgba(51, 10, 22, .9), rgba(51, 10, 22, .81) 4em, rgba(60, 14, 27, .36) 6.4em, rgba(98, 26, 43, 0) 9.2em); }
+  .film__deep { background: radial-gradient(100% 28% at 50% 28%, rgba(51, 10, 22, .56), rgba(51, 10, 22, .44) 55%, rgba(51, 10, 22, 0)); }
+  .film__base { height: calc(var(--name) + 15em); background: linear-gradient(0deg, var(--night), rgba(54, 13, 27, .86) calc(var(--name) + 2.6em), rgba(68, 17, 32, .5) calc(var(--name) + 6.5em), rgba(98, 26, 43, 0)); }
 }
 /* On a phone the film ends where the bar with the number begins, and the names of the practice areas stand at its foot */
 @media (max-width: 47.99em) and (orientation: portrait) { .film { --name: .7rem; bottom: calc(max(0px, 32em - 100svh) + 58px + env(safe-area-inset-bottom)); } .film .film--lead { bottom: 0; } }
@@ -410,7 +407,7 @@ html:not(.js) .nav-toggle { display: none; }
 .film-stop:not(:focus-visible) { min-width: 0; min-height: 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 47.99em) and (orientation: portrait) { .film-stop { right: 4px; bottom: calc(60px + env(safe-area-inset-bottom)); } }
 @media print, (max-height: 30em) and (orientation: landscape), (forced-colors: active) { .film, .js .film--lead, .film-stop { display: none; } }     /* paper cannot play it, and a phone held sideways has no room for it */
-@media (forced-colors: active) { .js:not(.still, .opened) .hero__pic, .js:not(.still, .opened) .hero__words > *, .js:not(.still, .opened) .home .site-header .sa-logo > * { animation: none; } }
+@media (forced-colors: active) { .js:not(.still, .opened) :is(.hero__far, .hero__pic, .hero__words > *, .home .site-header .sa-logo > *) { animation: none; } }
 .home .site-nav__group > .is-lit { background-size: 100% 1px; }
 
 /* Over the photograph the header has no ground of its own. Once the page moves it takes the night's */
@@ -449,8 +446,8 @@ html:not(.js) .home .site-header { position: absolute; left: 0; right: 0; } html
 @media (min-width: 48em) and (max-width: 56.1875em) { .area__pic, .area__name a::before { height: 62vw; } .area ul, .area h4 { max-width: 34em; margin-inline: auto; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .area__pic img { transition: transform 1.4s var(--ease), filter .9s var(--ease); }
-  .areas__row:has(.area__name a:hover) .area__pic img { filter: brightness(.62); }
-  .areas__row .area:has(.area__name a:hover) .area__pic img { filter: brightness(1.18); transform: scale(1.045); }
+  .areas__row:has(.area__name a:hover) .area__pic img { filter: brightness(.84); }
+  .areas__row .area:has(.area__name a:hover) .area__pic img { filter: brightness(1.12); transform: scale(1.045); }
 }
 .fold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .fold::after, .sides__tab::after, .faq-q::after, .scope summary::after, .article-toc > summary::after { content: ""; flex: none; width: 15px; height: 15px; margin-left: 18px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1.25px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 1.25px 100% no-repeat; transition: background-size .3s var(--ease); }
@@ -897,12 +894,12 @@ html:not(.js) .finder, html:not(.js) .load-more { display: none; }     /* a sear
 
 /* 8. QUICK EXIT ============================================================ */
 /* on every page about family law: one press leaves for a neutral site */
-.quick-exit { position: fixed; right: 0; top: 50%; z-index: 70; display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 132px; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--ink); color: var(--light); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+.quick-exit { position: fixed; right: 0; top: 50%; z-index: 70; display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 132px; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--night); color: var(--light); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
 @media (min-width: 62.5em) { .quick-exit { border: 1px solid var(--gold); border-right: 0; } }     /* the tab is seen on the dark grounds it passes over */
 .quick-exit:focus-visible { outline-color: var(--gold); outline-offset: -6px; }
 @media (max-width: 62.4375em) {
   .exit { position: sticky; top: 0; z-index: 65; }
-  .quick-exit { position: static; display: flex; width: 100%; min-height: 44px; transform: none; writing-mode: horizontal-tb; font-size: .8125rem; }
+  .quick-exit { position: static; display: flex; width: 100%; min-height: 44px; transform: none; writing-mode: horizontal-tb; font-size: .8125rem; border-bottom: 1px solid var(--brass); }
   .exit ~ .site-header { top: 44px; }
   .exit ~ .site-header--away:not(:focus-within) { transform: translateY(calc(-101% - 44px)); }
   html.has-quick-exit { scroll-padding-top: 132px; }
@@ -921,7 +918,7 @@ html:not(.js) .finder, html:not(.js) .load-more { display: none; }     /* a sear
     @keyframes draw { from { transform: scale(1.09); } }
     .area__pic picture { display: block; height: 100%; }
     .how__pic img { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 48%; }
-    @keyframes lit { from { filter: brightness(.35); transform: scale(1.12); } }
+    @keyframes lit { from { filter: brightness(.7); transform: scale(1.12); } }
     .hero__pic :is(img, canvas) { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }     /* what stands in the frame, and not the frame, which the opening moves */
     @keyframes sink { to { transform: translateY(13%) scale(1.05); } }
     .hero__words { animation: lift linear both; animation-timeline: scroll(root); animation-range: 8svh 62svh; }
@@ -946,7 +943,7 @@ html:not(.js) .finder, html:not(.js) .load-more { display: none; }     /* a sear
 
 /* On paper every page is its words, every answer open, and the firm's address and number at the end */
 @media print {
-  .site-header, .mobile-bar, .skip-link, .exit, .site-footer, .hero__pic, .band, .sides__pics, .area__pic, .how__pic, .reads__pic, .close, .find, .jump, .faq-back, .filters, .load-more, .article-foot, .article-toc, .article-print, .acts, .crumbs, .resource-subscribe, .tick-note, .form, .btn, .more { display: none !important; }
+  .site-header, .mobile-bar, .skip-link, .exit, .site-footer, .hero__view, .band, .sides__pics, .area__pic, .how__pic, .reads__pic, .close, .find, .jump, .faq-back, .filters, .load-more, .article-foot, .article-toc, .article-print, .acts, .crumbs, .resource-subscribe, .tick-note, .form, .btn, .more { display: none !important; }
   *, *::before, *::after { background: none !important; color: #111 !important; box-shadow: none !important; text-shadow: none !important; }
   html { font-size: 11pt; } body { padding: 0 !important; }
   .hero, .top { height: auto !important; min-height: 0; margin: 0 !important; padding: 0 0 12pt !important; } .hero__words { min-height: 0; padding: 0; } .hero__words > * { opacity: 1 !important; }

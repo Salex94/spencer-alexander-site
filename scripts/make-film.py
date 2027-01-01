@@ -20,27 +20,27 @@ from multiprocessing import Pool
 import cv2
 import numpy as np
 
-FPS, ROLL, END = 30, 1.1, 41.6      # the footage begins in the dark, once the lights of the city have gone down
+FPS, ROLL, END = 30, .9, 37.25      # the footage begins in the dark, once the lights of the city have gone down
 # name: the clip's id, its address at Coverr, the second of the clip it starts from, how many of its frames go by in one of the film's, and the film's seconds it is on the screen
 CLIPS = {
-    "match": ("bkijpjb20y", "coverr-lighting-a-match-4274", 4.0, 1, 1.1, 2.3),
-    "fire": ("9fn96jxjjh", "coverr-sparks-from-a-bonfire-3727", 9.97, 1, 2.3, 3.5),
-    "sparks": ("36xx0f3k1t", "coverr-welding-torch-3108", 8.47, 1, 3.5, 4.95),
-    "flour": ("idgvhvxkih", "coverr-clapping-hands-covered-in-flour-460", 2.72, 1, 4.95, 7.2),
-    "pages": ("ehceg7jkdy", "coverr-hands-turning-pages-in-a-notebook-8881", 8.47, 1, 3.5, 5.35),
-    "pen": ("3qazd7n07s", "coverr-a-trader-writing-something-in-a-notebook-7909", 2.3, 1, 5.35, 7.2),
-    "house": ("7xw4achadb", "coverr-taking-photos-of-a-house-under-construction-2417", 1.0, 1, 7.2, 9.6),
-    "curtain": ("8pj0gwbsub", "coverr-old-man-walking-out-onto-his-balcony-6613", 1.24, 1, 9.0, 11.55),
-    "lake": ("97aehsvuk4", "coverr-kids-playing-at-salote-lake-in-vilnius-2862", 5.3, 1, 11.0, 15.1),
-    "lights": ("f9c1kbdrwo", "coverr-blurred-car-lights-297", 4.0, .62, 18.5, 22.4),
-    "code": ("ewazwxuxd7", "coverr-coding-sequences-9906", .6, 3, 21.7, 23.0),
-    "stairs": ("pc34ecpuuv", "coverr-escalator-going-up-6761", 1, 2, 21.7, 24.8),
-    "roads": ("1thyt9rotw", "coverr-timelapse-of-circular-highways-9883", 1, 5, 21.7, 23.6),
-    "laptop": ("55wccangus", "coverr-browsing-on-laptop-8624", 10.8, 1, 22.5, 24.7),
-    "steel": ("3rsftiewl4", "coverr-steel-construction-1392", 1.2, .7, 22.7, 25.0),
-    "piano": ("eqqp2yyhtp", "coverr-a-finger-moving-over-piano-keys-5583", .02, .36, 24.1, 28.95),
-    "letter": ("49fmekjv7f", "coverr-woman-writing-in-her-notebook-9318", 1.2, .8, 34.6, 38.6),
-    "hands": ("dlwq5e1ysf", "coverr-a-loving-couple-holding-hands-1404", 2.2, .8, 37.5, END),
+    "match": ("bkijpjb20y", "coverr-lighting-a-match-4274", 4.0, 1, .9, 1.9),
+    "fire": ("9fn96jxjjh", "coverr-sparks-from-a-bonfire-3727", 9.97, 1, 1.9, 3),
+    "sparks": ("36xx0f3k1t", "coverr-welding-torch-3108", 8.47, 1, 3, 4.2),
+    "flour": ("idgvhvxkih", "coverr-clapping-hands-covered-in-flour-460", 2.72, 1, 4.2, 5.97),
+    "pages": ("ehceg7jkdy", "coverr-hands-turning-pages-in-a-notebook-8881", 8.47, 1, 3, 4.6),
+    "pen": ("3qazd7n07s", "coverr-a-trader-writing-something-in-a-notebook-7909", 2.3, 1, 4.6, 5.97),
+    "house": ("7xw4achadb", "coverr-taking-photos-of-a-house-under-construction-2417", 1.0, 1, 5.5, 7.8),
+    "curtain": ("8pj0gwbsub", "coverr-old-man-walking-out-onto-his-balcony-6613", 1.24, 1, 7.2, 9.65),
+    "lake": ("97aehsvuk4", "coverr-kids-playing-at-salote-lake-in-vilnius-2862", 5.3, 1, 9.15, 12.6),
+    "lights": ("f9c1kbdrwo", "coverr-blurred-car-lights-297", 4.0, .62, 16, 20.05),
+    "code": ("ewazwxuxd7", "coverr-coding-sequences-9906", .6, 3, 19.35, 20.65),
+    "stairs": ("pc34ecpuuv", "coverr-escalator-going-up-6761", 1, 2, 19.35, 22.6),
+    "roads": ("1thyt9rotw", "coverr-timelapse-of-circular-highways-9883", 1, 5, 19.35, 21.25),
+    "laptop": ("55wccangus", "coverr-browsing-on-laptop-8624", 10.8, 1, 20.15, 22.5),
+    "steel": ("3rsftiewl4", "coverr-steel-construction-1392", 1.2, .7, 20.35, 22.75),
+    "piano": ("eqqp2yyhtp", "coverr-a-finger-moving-over-piano-keys-5583", .02, .36, 21.85, 25.83),
+    "letter": ("49fmekjv7f", "coverr-woman-writing-in-her-notebook-9318", 1.2, .8, 30.9, 34.6),
+    "hands": ("dlwq5e1ysf", "coverr-a-loving-couple-holding-hands-1404", 2.2, .8, 33.6, END),
 }
 # each clip's darkest and lightest parts and the curve between them, so that many cameras read as one evening
 LIGHT = {"match": (.045, .86, .92), "fire": (.03, .90, 1.02), "sparks": (.05, .98, 1.35), "flour": (.05, 1.0, 1.45), "pages": (.01, .72, .96), "pen": (.01, .77, 1.08),
@@ -48,11 +48,11 @@ LIGHT = {"match": (.045, .86, .92), "fire": (.03, .90, 1.02), "sparks": (.05, .9
          "stairs": (.10, 1.05, 1.5), "roads": (.10, .95, 1.2), "laptop": (.02, .92, 1.15), "steel": (.12, 1.26, 1.9), "piano": (.015, .48, .80), "letter": (.02, .95, 1.1), "hands": (.05, .70, 1.38)}
 CAST = {"hands": (.84, 1, 1.13)}                # the blue of a grey day is taken out of one clip first, so that skin is warm
 # the firm's colours from dark to light: stone and paper go to ivory, whatever is warm to gold, and whatever is blue to wine
-IVORY = [(0, (30, 11, 19)), (.12, (58, 18, 30)), (.30, (112, 45, 53)), (.50, (180, 112, 92)), (.70, (233, 194, 148)), (.88, (251, 233, 200)), (1, (255, 250, 241))]
-GOLD = [(0, (30, 11, 19)), (.12, (62, 18, 30)), (.30, (124, 41, 46)), (.50, (194, 100, 66)), (.70, (240, 176, 108)), (.88, (252, 222, 167)), (1, (255, 247, 226))]
-WINE = [(0, (30, 11, 19)), (.18, (58, 16, 30)), (.40, (98, 25, 44)), (.62, (138, 38, 58)), (.82, (178, 76, 74)), (1, (220, 146, 114))]
+IVORY = [(0, (36, 13, 22)), (.12, (64, 20, 33)), (.30, (112, 45, 53)), (.50, (180, 112, 92)), (.70, (233, 194, 148)), (.88, (251, 233, 200)), (1, (255, 250, 241))]
+GOLD = [(0, (36, 13, 22)), (.12, (68, 20, 33)), (.30, (124, 41, 46)), (.50, (194, 100, 66)), (.70, (240, 176, 108)), (.88, (252, 222, 167)), (1, (255, 247, 226))]
+WINE = [(0, (36, 13, 22)), (.18, (64, 18, 33)), (.40, (98, 25, 44)), (.62, (138, 38, 58)), (.82, (178, 76, 74)), (1, (220, 146, 114))]
 SIZES = {"wide": (1920, 1080), "tall": (1080, 1920)}
-DOOR = np.array([85, 22, 41], np.float32) / 255
+DOOR = np.array([98, 26, 43], np.float32) / 255
 
 
 def scale(stops):
@@ -193,7 +193,7 @@ def shown(name, f):
 CELL = {"code": ((430, 620, 1.22), (640, 660, 1.0)), "laptop": ((800, 520, 1.0), (860, 520, .8)), "stairs": ((950, 470, 1.0), (950, 520, .78)), "roads": ((960, 520, 1.0), (960, 400, .8)),
         "steel": ((1000, 540, 1.0), (1000, 520, .8)), "lights": None, "piano": None}
 # each third in its turn: when a shot arrives, which it is, and from which side
-TURNS = [[(21.7, "code", 1), (22.55, "laptop", -1), (24.1, "piano", 1)], [(21.94, "stairs", -1), (22.82, "steel", 1), (24.36, "piano", -1)], [(21.82, "roads", 1), (23.2, "stairs", -1), (24.22, "piano", 1)]]
+TURNS = [[(19.35, "code", 1), (20.2, "laptop", -1), (21.85, "piano", 1)], [(19.59, "stairs", -1), (20.47, "steel", 1), (22.11, "piano", -1)], [(19.47, "roads", 1), (20.85, "stairs", -1), (21.97, "piano", 1)]]
 
 
 def whole(name, shape, f):
@@ -227,15 +227,15 @@ def reel(shape, f):
         if now:
             begins, _, side = turns[now[-1]]
             lasts = .62 if name == "piano" else .34
-            if f < at(begins + lasts):          # pushed, as a blur of ten moments of its movement
+            if f < at(begins + lasts):          # pushed, as a blur of forty moments of its movement, for with ten of them each light is seen as a row of rings
                 old, whole_, long = picture(before), 0, ch if shape == "wide" else cw
-                for k in range(10):
-                    t = ((f + k / 10 - .5) / FPS + ROLL - begins) / lasts
+                for k in range(40):
+                    t = ((f + k / 40 - .5) / FPS + ROLL - begins) / lasts
                     gone = round(eased(min(max(t, 0), 1), .3, .0, .1, 1) * long)
                     pair = [new, old] if side > 0 else [old, new]
                     strip = np.concatenate(pair, 0 if shape == "wide" else 1)
                     start = long - gone if side > 0 else gone
-                    whole_ = whole_ + (strip[start:start + long] if shape == "wide" else strip[:, start:start + long]) / 10
+                    whole_ = whole_ + (strip[start:start + long] if shape == "wide" else strip[:, start:start + long]) / 40
                 new = whole_
         out[box] = new
     return out
@@ -244,7 +244,7 @@ def reel(shape, f):
 def dome(shape, t):
     """The dome of the State Library, whose ribs all lead to one bright eye. The view rises towards it and at last goes through it."""
     w, h = SIZES[shape]
-    p, q = min(max((t - 15.1) / 3.8, 0), 1), max(t - 17.55, 0) / 1.35
+    p, q = min(max((t - 12.6) / 3.8, 0), 1), max(t - 15.05, 0) / 1.35
     near = 1 + .12 * p + 11 * q ** 3.2
     y = {"wide": .385, "tall": .27}[shape] + .10 * min(q, 1) ** 1.5
     size = {"wide": .83, "tall": 1.06}[shape] * near
@@ -254,21 +254,28 @@ def dome(shape, t):
     return coloured("dome", shape, img, more=lit)
 
 
+def at_home(name, shape, img, p, w, h, k=0):
+    """The house half built, and the one who lives there a lifetime later, seen from the same place."""
+    if shape == "wide":
+        return taken(img, *{"house": (958, 560, 1.12 + .05 * p), "curtain": (1002, 545, 1.06 + .06 * p)}[name], w, h)
+    return taken(img, *{"house": (958, 560, .78 + .03 * p), "curtain": (985 + 15 * k, 545, .69 + 1.11 * k + .03 * p)}[name], w, h)
+
+
 def frame(shape, f):
     """One frame. A wide screen has its pictures side by side, and an upright one has them one above another."""
     w, h = SIZES[shape]
     out, t = np.empty((h, w, 3), np.float32), f / FPS + ROLL
     out[:] = DOOR                               # the plain wine of the doors
 
-    if f < at(3.5):                             # one flame, and then the whole screen alight
-        name = "match" if f < at(2.3) else "fire"
+    if f < at(3):                             # one flame, and then the whole screen alight
+        name = "match" if f < at(1.9) else "fire"
         a, p = shown(name, f)
         if name == "match":                     # it flares up out of the dark in its first quarter of a second
             a, p = np.clip(a.astype(np.float32) * min(1, .06 + .94 * (f + 1) / 7), 0, 255), 1 - (1 - p) ** 2
         x, y, s = {"match": ((1012, 575, 1.16 + .10 * p), (1010, 640, 1.85 + .12 * p)), "fire": ((1230, 290, 2 + .08 * p), (1190, 300, 2.7 + .1 * p))}[name][shape == "tall"]
         out[:] = coloured(name, shape, taken(a, x, y, s, w, h))
-    elif f < at(7.2):                           # two pictures of people at work, either side of the words
-        first, second = "sparks" if f < at(4.95) else "flour", "pages" if f < at(5.35) else "pen"
+    elif f < at(5.97):                          # two pictures of people at work, either side of the words
+        first, second = "sparks" if f < at(4.2) else "flour", "pages" if f < at(4.6) else "pen"
         (a, p), (b, q) = shown(first, f), shown(second, f)
         if shape == "wide":
             where = {"sparks": (1479, 540, 1 + .03 * p), "flour": (1050, 540, 1 + .04 * p), "pages": (1060, 560, 1 + .03 * q), "pen": (840, 540, 1 + .04 * q)}
@@ -278,8 +285,14 @@ def frame(shape, f):
             where = {"sparks": (1340, 600, 1 + .03 * p), "flour": (900, 520, 1 + .04 * p), "pages": (1080, 520, 1 + .03 * q), "pen": (1000, 480, 1 + .04 * q)}
             out[:960] = coloured(first, shape, taken(a, *where[first], 1080, 960))
             out[960:] = coloured(second, shape, taken(b, *where[second], 1080, 960))
-    elif f < at(15.1):                          # a house half built, then in the same place a lifetime later someone at the window, and then the lake
-        for name, begins, ends in (("house", 0, 0), ("curtain", 9.0, 9.6), ("lake", 11.0, 11.5)):
+        if f >= at(5.5):                        # and the house is in the middle third already, because the door there lifts while the other two still close on them
+            a, p = shown("house", f)
+            if shape == "wide":
+                out[:, 640:1280] = coloured("house", shape, at_home("house", shape, a, p, 1920, 1080))[:, 640:1280]
+            else:
+                out[640:1280] = coloured("house", shape, at_home("house", shape, a, p, 1080, 720))[40:680]
+    elif f < at(12.6):                          # a house half built, then in the same place a lifetime later someone at the window, and then the lake
+        for name, begins, ends in (("house", 0, 0), ("curtain", 7.2, 7.8), ("lake", 9.15, 9.65)):
             if not at(CLIPS[name][4]) <= f < at(CLIPS[name][5]):
                 continue
             (a, p), here, box = shown(name, f), 1 if name == "house" else smooth(at(begins), at(ends), np.float32(f)), slice(None)
@@ -289,25 +302,25 @@ def frame(shape, f):
                 u = min(p * 1.05, 1)
                 there = taken(a, 2049 * (.44 + .17 * u * u * (3 - 2 * u)), 540, 1920 / 1080 * (1 + .02 * p), 1080, 1920)
             elif shape == "wide":
-                there = taken(a, *{"house": (958, 560, 1.12 + .05 * p), "curtain": (1002, 545, 1.06 + .06 * p)}[name], 1920, 1080)
+                there = at_home(name, shape, a, p, w, h)
             else:                               # on an upright screen it stands in the middle third, and comes closer as the doors above and below it part
-                k = swing((f + 1.5 - at(9.95)) / (at(10.95) - at(9.95)))
+                k = swing((f + 1.5 - at(8.3)) / (at(9.15) - at(8.3)))
                 box = slice(round(600 * (1 - k)), 1920 - round(600 * (1 - k)))
-                there = taken(a, *{"house": (958, 560, .78 + .03 * p), "curtain": (985 + 15 * k, 545, .69 + 1.11 * k + .03 * p)}[name], 1080, box.stop - box.start)
+                there = at_home(name, shape, a, p, 1080, box.stop - box.start, k)
             out[box] = out[box] * (1 - here) + coloured(name, shape, there, box) * here
-    elif f < at(18.95):                         # the old, and through its eye the new. The faster the view moves, the more moments of it one frame gathers
-        many = 1 if t < 17.6 else 3 if t < 18 else 7
+    elif f < at(16.45):                         # the old, and through its eye the new. The faster the view moves, the more moments of it one frame gathers
+        many = 1 if t < 15.1 else 3 if t < 15.5 else 7
         out[:] = sum(dome(shape, t + (k + .5) / many / FPS - .5 / FPS) for k in range(many)) / many
-        if f >= at(18.5):
-            k = smooth(at(18.5), at(18.95), np.float32(f))
+        if f >= at(16):
+            k = smooth(at(16), at(16.45), np.float32(f))
             out[:] = out * (1 - k) + whole("lights", shape, f) * k
-    elif f < at(21.7):
+    elif f < at(19.35):
         out[:] = whole("lights", shape, f)
-    elif f < at(25.1):
+    elif f < at(22.85):
         out[:] = reel(shape, f)
-    elif f < at(28.95):
+    elif f < at(25.83):
         out[:] = whole("piano", shape, f)
-    elif f >= at(34.6):                         # one who tells and one who listens, each in a half. Before them, from 28.95, the portrait stands over plain wine
+    elif f >= at(30.9):                         # one who tells and one who listens, each in a half. Before them, from 25.83, the portrait stands over plain wine
         for name, second in (("letter", 0), ("hands", 1)):
             if not at(CLIPS[name][4]) <= f < at(CLIPS[name][5]):
                 continue
@@ -344,7 +357,8 @@ def clip(folder, name):
 
 # the words in the notebook of "letter", on its page laid flat: from, to, top, foot, and the middle of the small letters
 WORDS = [(40, 210, 42, 134, 104), (250, 296, 64, 124, 94), (334, 532, 28, 108, 84), (562, 620, 38, 100, 76), (634, 712, 42, 114, 69), (738, 876, 8, 84, 62), (74, 192, 130, 204, 180),
-         (226, 362, 136, 200, 172), (380, 434, 124, 192, 166), (100, 142, 206, 282, 242), (160, 252, 224, 310, 249), (312, 450, 198, 272, 238), (150, 262, 280, 356, 324)]
+         (226, 362, 136, 200, 172), (380, 434, 124, 192, 166), (100, 142, 206, 282, 242), (160, 252, 224, 310, 249), (312, 450, 198, 272, 238), (150, 262, 280, 356, 324),
+         (466, 540, 126, 222, 162), (552, 628, 114, 176, 144), (518, 582, 194, 250, 222), (586, 652, 188, 242, 216), (306, 398, 280, 350, 316)]
 
 
 def unread(frames):
