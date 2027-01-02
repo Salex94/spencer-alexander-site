@@ -10,6 +10,40 @@ notes of the design of 26 December 2026 that an entry below calls `playbooks/red
 
 ---
 
+## 2027-01-02, midday: The headline is never seen before the end of the film
+
+Late in the morning of 2 January 2027 Spencer called the site "genuinely great" and "easily the best version so far", and named one fault in the
+film. "When it starts playing on any device, for a brief moment at the start, the end/hero line "a lifes work can turn on a word" appears for
+like a brief second, 2-3 seconds into the video itself, when it's not supposed to be there until the end, it looks like an obvious bug / error
+with the video." And then: "Change nothing else about the site or the video though, the rest is great, just fix that one bug." So only the script
+that plays the film has changed, and what the film shows, what it says and how long it takes are what they were.
+
+**The cause.** The headline belongs to the page, and the page's own styles raise it above the city three and a half seconds in, as the opening
+ends, so that a visitor who has no film is never left without it. The film is meant to have begun by then. Where its footage took a little longer
+to arrive, the page put the headline up on purpose, let it stand and then took it away for the film, which was wrong. And where the phone or the
+computer was busy at that moment, as many are while a page is still loading, the styles brought it up at full strength for an instant before the
+film could take its place. Both were made to happen here with the script then live, in the engine Safari uses and in Chrome. On a real Mac, iPad
+or iPhone there is probably a third way, which would show it every time and for just under a second. The styles' own fade was still on the
+headline while the film held it out of sight, and there the system draws such fades and lets the one that begins later win. The tests of the days
+before had looked at the film from its first second on, and never asked what had been seen just before it.
+
+**What was done.** From the moment a film is on its way the headline is held back on the element itself, where no style and no browser can bring
+it up, and it is let go as the film ends. Where the footage is late the lit city stands with no words on it, with the firm's name, the number and
+both buttons where they always are, and the film begins the moment it can, which is also sooner than it did. The headline stands before the film
+only where no film can come, on a phone held sideways, where the footage breaks off on the way, and where none has come ten seconds after the
+page opened. Then it has the same eight and a half seconds to itself as at the end of the film, and is never taken away after a moment. Whoever
+scrolls on, opens the menu or turns to another page before the film has begun, and then comes back, meets the film and not the headline for a
+moment.
+
+**How it was tested.** In Chrome the front page was met in fifty one ways, on lines and machines of every kind, and by sixty made up visitors who
+scroll, turn the phone, open the menu, print or look at another page at any moment of the first twelve seconds, and the headline was watched at
+every picture. In the engine Safari uses it was opened in forty five ways, as an iPhone, an iPad and a Mac, with the battery being saved, the
+page kept busy and the line slow, silent or broken. In none of them did the headline come up and go again after a moment, which is what he saw.
+The film itself is, picture for picture, the one he approved. The publishing check has a new rule for this, and refuses each of seventeen ways of
+undoing it.
+
+**What could not be tried.** No real iPhone, iPad, Mac or Android phone was at hand.
+
 ## 2027-01-02, after midnight: The film on phones, and a banking hall for Commercial Law
 
 Near midnight on 1 January 2027 Spencer wrote: "The video is very good, pretty much perfect. It works on desktop, but for some reason it is not
@@ -67,6 +101,10 @@ at the same ones on a phone, and it was the film then live, picture for picture.
 and the film came back every time. Four independent readers went over the finished copy, and each of their lists was tested by another. What they
 found was mended, and every one of these trials was run again on the version that was published. The tests stand in the firm's private
 repository, in `audits/2026-12-31/phone`.
+
+**On his own phone.** That morning Spencer answered that the film plays on his phone now. He was not asked which phone it is. So which of the
+two causes had been his, and whether he saw the ordinary film or the painted one, is still not known, and the painted one still counts as unseen
+on a real iPhone.
 
 ## 2027-01-01, late at night: An opening that fills the screen, a slightly quicker film, and nothing near black
 

@@ -1563,8 +1563,6 @@ def main():
                       ("if (low()) { away = true; wide = root.clientWidth; return past(); }", "a phone opened on its side never has the film"),
                       ("if (++fails > 3) { never(); return touched(again); }", "a line that goes quiet for a moment ends the film for good, or an iPhone it has failed on four times does not play it at a touch"),
                       ("got < 34 - 20 * got * 1000 / (now - asked))", "on a line slower than the footage the film stops again and again"),
-                      ("a.currentTime = (TURN + 1) * 1000; play(a); }); }, WAIT * 1000);", "where the footage is late the city stands for a second more with no words on it"),
-                      ("Math.max(shown + 3000 - performance.now(), 800)", "a film whose footage is late follows the headline too late, or before it can be read"),
                       ("var play = function (a) { if (apple) a.startTime = performance.now() - a.currentTime; else a.play(); };", "in Safari from version 26.2 the film may leap ahead by as long as it has been held, and a band of plain wine stands across the phone as it begins"),
                       ("each(function (a) { if (t >= ROLL || !a.late) play(a); });", "a busy phone shows the first picture of the film, takes it away and shows it again"),
                       ("[CUT, there], [CUT, gone]]); tracks[tracks.length - 1].late = true; });", "a busy phone shows the first picture of the film, takes it away and shows it again"),
@@ -1610,6 +1608,32 @@ def main():
         if not good:
             phone_bad.append(f + " is not laid out as scripts/film.js reads it, so an iPhone that is saving its battery would see nothing")
     check("the film plays on a phone that is saving its battery, and survives being turned", not phone_bad, "; ".join(phone_bad[:3]))
+
+    # The headline belongs to the end of the film (Spencer, 2 Jan 2027: it "appears for like a brief second, 2-3 seconds into the video itself, when it's not supposed to be there until the
+    # end"). Its styles raise it as the opening ends, for a page that has no film. Where the footage was a moment late or the page was busy, it was seen before the film took it away. So the
+    # script holds it back from the moment a film is on its way, and where it has to come first it has as long to itself as at the end.
+    early_bad = []
+    for need, why in (("if (document.hidden || done() < (TURN + 1.1) * 1000) hush(true);", "its own styles raise it while the film is on its way"),
+                      ('if (on) e.style.animation = "none"; e.style.opacity = on ? 0 : "";', "it is not held back on the element itself, so that a busy phone or its browser can bring it up"),
+                      ("if (t > .4) hush(t < CLOSE + TURN + 2);", "it is not held back for as long as the film plays, or it is missing when the film has ended"),
+                      ('track(e, [[0, back ? gone : there, "ease-in"], [.4, gone], [CLOSE + TURN + 1.1, gone, "ease-out"], [CLOSE + TURN + 2, there]])', "the film shows it as it begins, or not at its end"),
+                      ("limit = since + LATE * 1000;", "nothing brings it where the footage never comes"),
+                      ("back || t ? 1800 : Math.max(shown + REST * 1000 - performance.now(), 1800)", "one that came first is taken away before it can be read"),
+                      ("if (!wanted || !timer && !hindered()) raise(true);", "it comes up while the visitor is elsewhere and is taken away as they come back, or never where no film can come"),
+                      ("if (!ready) return due();", "a visitor who comes back before the footage is here has neither the film nor the headline"),
+                      ("if (!back || playing || clock() > .4) return;", "it can come up while the film plays"),
+                      ("var never = function () { wanted = once = false; label(); due(); };", "it stays away where the film is refused"),
+                      ("hold(); strike(); raise(); ready = false;", "it stays away where the footage has stopped"),
+                      ("away = low(); if (away) return raise();", "it stays away on a phone turned on its side"),
+                      ("if (!back) return again();", "the film begins over a headline that has only just come")):
+        if need not in film:
+            early_bad.append(why)
+    after = re.findall(r"\bLATE = (\d+);", film)
+    if len(after) != 1 or not 8 <= int(after[0]) <= 12:
+        early_bad.append("the film is given about ten seconds to arrive before the headline comes in its place")
+    if film.count("hush(true)") != 2 or film.count("e.style.opacity") != 1 or re.search(r"words\b[^;]*getAnimations|concat\(logo, words\)", film):
+        early_bad.append("something else raises the headline or takes it away")
+    check("the headline is never seen for a moment before the film", not early_bad, "; ".join(early_bad[:3]))
 
     # Two pictures that follow one another never show the same scene (Spencer, 1 Jan 2027, of the red sky above the city and the red sky behind a tower straight beneath it).
     first_area = re.search(r'class="area__pic".*?</picture>', idx, re.S)

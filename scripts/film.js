@@ -24,12 +24,12 @@
   var ROLL = .9, CUT = 37.2;                 // when the footage begins, in the dark, and when the last of it has been covered
   var SCENES = [[3.15, 5.35], [6.05, 8.3], [9.7, 11.9]];      // when each practice area has its name on the screen
   var LEFT = 46.2, THROUGH = [53.2, 54.5], CLOSE = 54.4;        // when one word is left, when the view passes through its letter, and when the window is drawn again for the firm's name
-  var JOIN = .05, TURN = parseFloat(getComputedStyle(hero).getPropertyValue("--turn")), LAG = .55, WAIT = 1.4;      // the second of the film that meets the opening, the second of the opening at which the view goes through the window and the name leaves, how soon after that the film begins, and how long the headline is held back for the footage
+  var JOIN = .05, TURN = parseFloat(getComputedStyle(hero).getPropertyValue("--turn")), LAG = .55, LATE = 10;      // the second of the film that meets the opening, the second of the opening at which the view goes through the window and the name leaves, how soon after that the film begins, and the second of the opening at which the headline comes if the footage has not
   var OUT = "cubic-bezier(.16, .84, .24, 1)", SWING = "cubic-bezier(.7, 0, .2, 1)";
   var apple = /^Apple/.test(navigator.vendor), list = function (nodes) { return Array.prototype.slice.call(nodes); };
   var pic = hero.querySelector(".hero__pic"), lead = hero.querySelector(".film--lead"), logo = list(document.querySelectorAll(".site-header .sa-logo > *")), words = list(hero.querySelectorAll(".hero__words > *"));
   var stage, video, stop, word, face, tracks = [], parts = [], mine = null, tall, wide, lit = -1, frame = 0, timer = 0;
-  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, joined = false, spent = 0, last = 0, drawn = 0, waiting = 0, spare = 0, mended = 0, moved = 0, at = 0;
+  var wanted = true, ready = false, seen = true, playing = false, once = false, away = false, back = false, spent = 0, last = 0, drawn = 0, waiting = 0, spare = 0, mended = 0, moved = 0, at = 0;
 
   /* 1. THE STAGE ----------------------------------------------------------- */
   var make = function (tag, name, parent, text) {
@@ -139,7 +139,7 @@
     });
     stage.appendChild(acts);
 
-    during(0, LONG + 1, function () { words.forEach(function (e) { track(e, [[0, joined ? gone : there, "ease-in"], [.4, gone], [CLOSE + TURN + 1.1, gone, "ease-out"], [CLOSE + TURN + 2, there]]); }); });      // straight after the opening there is no headline to take away
+    during(0, LONG + 1, function () { words.forEach(function (e) { track(e, [[0, back ? gone : there, "ease-in"], [.4, gone], [CLOSE + TURN + 1.1, gone, "ease-out"], [CLOSE + TURN + 2, there]]); }); });      // straight after the opening there is no headline to take away. In section 5 is what holds it back
     say("one", ["The business", "you built."], 2.95, 5.35);
     say("two", ["The home", "you made."], 5.85, 8.15);
     say("three", ["The family", "you raised."], 9.5, 11.9);
@@ -204,7 +204,7 @@
   var strike = function () {                   // the stage comes down and the page is as it was
     parts.forEach(clear); tracks.forEach(function (a) { a.cancel(); }); tracks = []; parts = []; light(-1); if (pic.lights) pic.lights(1);
     if (stage) stage.remove();
-    stage = null; joined = false; hero.classList.remove("is-covered");
+    stage = null; hero.classList.remove("is-covered");
   };
   var stands = function (t) {                  // each passage has its own things on the stage, only while it lasts
     parts.forEach(function (p) {
@@ -227,6 +227,7 @@
   var share = function (a, b, t) { return Math.min(Math.max((t - a) / (b - a), 0), 1); }, ease = function (a, b, t) { var p = share(a, b, t); return p * p * (3 - 2 * p); };
   var glide = function (a, b, t) { var p = share(a, b, t); return p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2; };
   var paint = function (t) {
+    if (t > .4) hush(t < CLOSE + TURN + 2);
     video.style.clipPath = t < .8 ? HALF : ""; if (video.draw) video.draw();
     if (pic.lights) pic.lights(t < 10 ? 1 - ease(.05, 1.15, t) : share(THROUGH[0], THROUGH[0] + 3.6, t));
     if (!word || !word.isConnected || t < LEFT - .1 || t > THROUGH[1] + .1) return;
@@ -404,7 +405,7 @@
     var t = clock();
     if (t >= LONG - .02) { t = 0; set(0); }
     if (t <= JOIN) { drawn = spent = 0; if (video.currentTime) video.currentTime = 0; stage.classList.toggle("has-lights", !!pic.lights && pic.classList.contains("is-live")); }
-    playing = true; waiting = mended = 0; spare = 3000; moved = last = performance.now();
+    clearTimeout(held); held = 0; playing = true; waiting = mended = 0; spare = 3000; moved = last = performance.now();
     each(function (a) { if (t >= ROLL || !a.late) play(a); });
     if (t >= ROLL && t < CUT) roll();
     frame = requestAnimationFrame(tick);
@@ -415,12 +416,12 @@
     if (t > CLOSE - .5) over();
   };
   var over = function () {                     // the city, the wordmark and the headline. It is shown once to a visitor who asked for it
-    set(LONG); joined = false; hero.classList.remove("is-covered"); video.currentTime = 0;
+    set(LONG); hero.classList.remove("is-covered"); video.currentTime = 0;
     if (once) { once = wanted = false; label(); }
   };
-  var never = function () { wanted = once = false; label(); };
+  var never = function () { wanted = once = false; label(); due(); };
   var fail = function () {                     // the footage has stopped for three seconds in all. An iPhone has a second way to show it, and elsewhere it is begun again once ten seconds more of it are here
-    hold(); strike(); ready = false; need = Math.min(got + 10, WHOLE);
+    hold(); strike(); raise(); ready = false; need = Math.min(got + 10, WHOLE);
     if (touch && codecs && !video.open) return instead(again);
     if (video.error && video.error.code > 2 && kinds.length > 1) kinds.shift();      // a picture in that form could not be read, and the next form is asked for
     if (++fails > 3) { never(); return touched(again); }
@@ -433,32 +434,38 @@
     if (wanted) timer = setTimeout(go, REST * 1000);
   };
   var again = function () {                    // whatever held it has passed: the page is back in view, or the menu is shut
-    if (!ready || playing || timer || hindered()) return;
-    var t = clock(); if (t > 0 && t < LONG - .02) go(); else timer = setTimeout(go, 1800);
+    if (playing || timer || hindered()) return;
+    if (!ready) return due();
+    var t = clock(); if (t > 0 && t < LONG - .02) go(); else timer = setTimeout(go, back || t ? 1800 : Math.max(shown + REST * 1000 - performance.now(), 1800));      // a headline that came before the film has its time first
   };
 
   /* 5. WHEN IT PLAYS -------------------------------------------------------- */
   // The opening is the page's own and needs no script. The film joins it as the view goes through the window. The name leaves when it is ready to, whatever has
-  // arrived. Where the footage has not, the whole city stands lit and the headline is held back a moment. After that it stands there, and the film begins once it can
-  var opening = [], since = 0, held = 0, shown = 0, broken = 0;
-  var next = function () { return opening.filter(function (a) { return a.effect.target === lead || words.indexOf(a.effect.target) > -1; }); };      // the headline, and the end of the opening with it
+  // arrived. Where the footage has not, the whole city stands lit, with no words on it, and the film begins the moment it can
+  var opening = [], since = 0, limit = 0, held = 0, shown = 0, broken = 0;
   var run = function () { opening.forEach(function (a) { if (a.currentTime < a.effect.getComputedTiming().endTime) play(a); }); };      // one that has run to its end would start again
   // The opening is shown once. When it is over, or the window changes its shape and breaks it off, its rules leave the page, and nothing can bring it back
-  var past = function () { root.classList.add("opened"); opening = []; clearTimeout(held); held = 0; since = -Infinity; shown = Math.min(shown, performance.now()); };
-  var join = function () {
-    held = 0; next().forEach(function (a) { if (a.playState === "paused") play(a); });
-    timer = setTimeout(function () { timer = 0; if (hindered()) return; joined = true; set(JOIN); go(); }, Math.max((TURN + LAG) * 1000 - (performance.now() - since), 0));
+  var past = function () { root.classList.add("opened"); opening = []; since = -Infinity; shown = Math.min(shown, performance.now()); };
+  // The headline belongs to the end of the film. Its styles raise it as the opening ends, for a page that has no film, and where the footage was a moment late or the page was busy it was seen for a second
+  // before the film took it away. So from the moment a film is on its way the headline is held back on the element itself, where no style and no browser brings it up. It comes at the end of the film, as
+  // the opening ends where there will be no film, and where the footage is not here after ten seconds. Then it has as long to itself as at the end, before the film begins
+  var hush = function (on) { if (on !== back) { back = on; words.forEach(function (e) { if (on) e.style.animation = "none"; e.style.opacity = on ? 0 : ""; }); } };
+  var raise = function (gently) {
+    clearTimeout(held); held = 0; if (!back || playing || clock() > .4) return;
+    if (stage) set(0);                         // a film stopped in its first instant has not begun
+    hush(false); shown = performance.now() + (gently ? 900 : 0);
+    if (gently) words.forEach(function (e) { e.animate([gone, there], { duration: 900, easing: "ease-out" }); });
   };
-  var turn = function () {                     // the name leaves
-    timer = 0; if (ready || !wanted) return ready && join();
-    next().forEach(function (a) { a.pause(); });
-    held = setTimeout(function () { held = 0; shown = performance.now() + 1100; next().forEach(function (a) { a.currentTime = (TURN + 1) * 1000; play(a); }); }, WAIT * 1000);      // the name has left by now, so the headline rises at once
+  var due = function () {
+    clearTimeout(held); held = 0; if (!back || since === Infinity) return;
+    held = setTimeout(function () { held = 0; if (!wanted || !timer && !hindered()) raise(true); }, Math.max((wanted ? limit : since + (TURN + 1.1) * 1000) - performance.now(), 0));      // whoever is elsewhere has not seen it, and on coming back is shown the film, or this where the footage is still missing
   };
-  var begin = function () {                    // the footage is here
-    if (held) { clearTimeout(held); return join(); }
-    if (performance.now() - since < TURN * 1000) return;       // the turn will find it ready
-    clearTimeout(timer); timer = setTimeout(go, Math.max(shown + 3000 - performance.now(), 800));
+  var meet = function () {                     // the footage is here, and the name has left
+    if (!back) return again();
+    clearTimeout(timer); timer = setTimeout(function () { timer = 0; if (hindered()) return; set(JOIN); go(); }, Math.max((TURN + LAG) * 1000 - (performance.now() - since), 0));
   };
+  var turn = function () { timer = 0; if (ready) meet(); };      // the name leaves
+  var begin = function () { if (performance.now() - since > TURN * 1000 - 9) meet(); };      // the footage is here. Before the name leaves, the turn will find it ready
   var label = function () { stop.firstChild.nodeValue = wanted ? "Pause" : "Play"; };
   var KINDS = [["av1", 'video/mp4; codecs="av01.0.08M.10"'], ["hevc", 'video/mp4; codecs="hvc1.2.4.L120.90"'], ["h264", 'video/mp4; codecs="avc1.640028"']];
   var kinds = KINDS.filter(function (k) { return make("video").canPlayType(k[1]); });
@@ -477,7 +484,7 @@
       wanted = true; label(); if (video.open) { strike(); video = null; }
       if (aside()) return;
       if (!stage) { build(); set(0); }
-      bring(then);
+      due(); bring(then);
     }, { once: true, passive: true });
   };
   var refused = function (then) {
@@ -524,6 +531,7 @@
       if (!wanted) { clearTimeout(timer); timer = 0; hold(); }
       else if (ready) go();
       else { once = true; if (!stage) build(); bring(go); }
+      due();
     });
     hero.querySelector(".acts").insertAdjacentElement("afterend", stop);
     stop.insertAdjacentElement("afterend", make("p", "unseen", null, "A silent film of about a minute plays here. We see the business you built, the home you made and the family you raised. The law is old, and the way we work is new, fast where it helps and careful where it counts. The firm is led by its principal, Spencer Alexander, and our name is on the line. You tell us what happened, and we find what matters. To us, there is no small print. Every page is read and every word is weighed, because a single word can be your whole world. It ends on the firm's name above Melbourne at night."));
@@ -546,13 +554,15 @@
     if (low()) { away = true; wide = root.clientWidth; return past(); }      // a phone held on its side has no room for the film until it is turned
     control();
     if (!wanted) return;                       // where less motion or less data is asked for nothing of the film is fetched, unless a keyboard asks for it
-    [lead, hero.querySelector(".hero__view")].concat(logo, words).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: true })); });
+    [lead, hero.querySelector(".hero__view")].concat(logo).forEach(function (e) { opening = opening.concat(e.getAnimations({ subtree: true })); });
     opening = opening.filter(function (a) { return /^lead-/.test(a.animationName); });
+    var done = function () { return opening.length ? Math.max.apply(null, opening.map(function (a) { return a.currentTime || 0; })) : 9000; };
     build(); set(0);
+    if (document.hidden || done() < (TURN + 1.1) * 1000) hush(true);      // where this script comes so late that the headline has begun to rise, it is left to stand
     var opened = function () {
-      var done = opening.length ? Math.max.apply(null, opening.map(function (a) { return a.currentTime || 0; })) : 9000;
-      since = performance.now() - done; shown = since + (TURN + 2) * 1000; clearTimeout(timer); timer = 0;
-      if (done < TURN * 1000) timer = setTimeout(turn, TURN * 1000 - done);
+      var t = done(); since = performance.now() - t; limit = since + LATE * 1000; shown = since + (TURN + 2) * 1000; clearTimeout(timer); timer = 0;
+      if (t < TURN * 1000) timer = setTimeout(turn, TURN * 1000 - t);
+      due();
     };
     if (document.hidden) {                     // a page opened behind another waits to be looked at
       opening.forEach(function (a) { a.pause(); }); since = Infinity;
@@ -573,11 +583,13 @@
   var settle = function () { var was = hero.offsetHeight; hero.style.paddingBottom = "1px"; was = hero.offsetHeight; hero.style.paddingBottom = ""; return was; };
   var turned = function () {                   // a window of another width or shape is another stage, and a phone turned on its side has no room for one. A page drawn larger with two fingers keeps its width here
     if (!stage && !away || root.clientWidth === wide && upright() === tall && low() === away) return;
-    var was = tall; broken = 0; past(); hold(); clearTimeout(timer); timer = 0; if (stage) strike();
-    wide = root.clientWidth; away = low(); if (away) return;
+    var was = tall, side = away; broken = 0; past(); hold(); clearTimeout(timer); timer = 0; if (stage) strike();
+    wide = root.clientWidth; away = low(); if (away) return raise();
     if (apple) settle();
     if (!stop) { control(); if (!wanted) return; }
-    build(); if (was === undefined || was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
+    build(); if (side && wanted) hush(true);      // on its side the phone had the headline, and the film begins without it
+    limit = performance.now() + LATE * 1000; due();
+    if (was === undefined || was !== tall && video.getAttribute("src")) { ready = false; bring(again); } else again();
   };
   window.addEventListener("resize", turned);
   [UP, SIDE].forEach(function (shape) { asks(shape).addEventListener("change", turned); });      // an iPhone tells a page nothing else of a turn while the page is still loading
